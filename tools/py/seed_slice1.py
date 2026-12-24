@@ -8,7 +8,13 @@ from shapely.ops import unary_union, voronoi_diagram, linemerge
 R2 = lambda q: [[round(x, 2), round(y, 2)] for x, y in q]
 def polys(g): return [] if g.is_empty else [g] if g.geom_type == 'Polygon' else [p for q in getattr(g, 'geoms', []) for p in polys(q)]
 def lines_of(g): return [] if g.is_empty else [g] if g.geom_type == 'LineString' else [p for q in getattr(g, 'geoms', []) for p in lines_of(q)]
-def shape(p, tol=.05): p = p.simplify(tol); d = dict(outline=R2(list(p.exterior.coords)[:-1])); return d if not p.interiors else dict(d, holes=[R2(list(r.coords)[:-1]) for r in p.interiors])
+def shape(p, tol=.05):
+    """outline and holes of a polygon, rounded to centimetres, never crossing itself"""
+    out = lambda q: dict(outline=R2(list(q.exterior.coords)[:-1]), **({'holes': [R2(list(r.coords)[:-1]) for r in q.interiors]} if q.interiors else {}))
+    for t in (tol, tol / 3, 0):
+        d = out(p.simplify(t) if t else p)
+        if Polygon(d['outline'], d.get('holes', [])).is_valid: return d
+    q = Polygon(d['outline'], d.get('holes', [])).buffer(0).buffer(-.02, join_style=2).buffer(.02, join_style=2); return out(max(q.geoms, key=lambda g: g.area) if q.geom_type != 'Polygon' else q)
 class Seeder:
     def __init__(self, d, name, about): self.d = d; self.data = worldio.read(d) if os.path.exists(worldio.path(d)) else dict(district=d, name=name, description=about, objects=[]); self.have = {o['id'] for o in self.data['objects']}; self.n = 0
     def add(self, i, **k):

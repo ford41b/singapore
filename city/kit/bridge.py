@@ -5,7 +5,7 @@ from mesh import Builder, unit
 from world import colour, shade
 import terrain, ground
 def build(o, ctx=None):
-    b = Builder(o['id'], 8.0); {'chain bridge': chain, 'road bridge': road}[o['type']](b, o); return b
+    b = Builder(o['id'], 8.0); {'chain bridge': chain, 'road bridge': road, 'footbridge': foot}[o['type']](b, o); return b
 def chain(b, o):
     A, B = np.array(o['path'][0], float), np.array(o['path'][-1], float); L = np.linalg.norm(B - A); d = (B - A) / L; W = o.get('width', 9.5); zd = o.get('deck', 3.4); rise = o.get('camber', .55); col = colour(o.get('colour'), 'off white'); m = 'painted metal'; inner = W / 2 - 1.75; H = o.get('pylon', 6.4); inset = o.get('inset', 9.0); warm = colour(o.get('light'), '#ffc98a'); zf = lambda x: zd + rise * (1 - (2 * x / L - 1) ** 2)
     with b.at(A[0], A[1], 0, rz=math.degrees(math.atan2(d[1], d[0]))), b.using(mat=m, tint=col, base=-100, grime=.3, streak=.3):
@@ -59,3 +59,33 @@ def road(b, o):
     for x, y in o.get('piers', []):
         d = unit(P[-1] - P[0])
         with b.at(x, y, 0, rz=math.degrees(math.atan2(d[1], d[0]))): b.box(-.9, -W / 2 + .8, -.5, .9, W / 2 - .8, z - th, bevel=.1, mat='painted concrete', tint=col, base=.1, grime=.8, streak=.6)
+
+def foot(b, o):
+    """slender concrete footbridge: a flat curved deck that is deep over its piers and thin in between, with fine steel rods and a lit handrail"""
+    from scipy.interpolate import CubicSpline
+    P = np.array(o['path'], float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = float(s[-1]); cs = CubicSpline(s, P); hw = o.get('width', 6.0) / 2; za, zm, zb = o.get('deck', [2.9, 4.2, 3.0]); piers = o.get('piers', [.33, .67]); white = colour(o.get('colour'), 'off white'); warm = colour(o.get('light'), '#ffd9a8')
+    Z = lambda x: (za if x < L / 2 else zb) + (zm - (za if x < L / 2 else zb)) * math.sin(math.pi * min(max(x / L, 0), 1)); D = lambda x: .55 + 1.25 * max(math.exp(-((x / L - f) * L / 11) ** 2) for f in piers)
+    def fr(x): p = cs(x); t = cs(x, 1); t = t / np.linalg.norm(t); return p, np.array([t[1], -t[0]])
+    m = max(4, int(L / 3)); X = np.linspace(0, L, m + 1); k = dict(mat='painted concrete', tint=white, base=-100, streak=.5, grime=.35, light='vert')
+    for x0, x1 in zip(X, X[1:]):
+        (p0, n0), (p1, n1) = fr(x0), fr(x1); z0, z1, d0, d1 = Z(x0), Z(x1), D(x0), D(x1); q = lambda p, n, e, z: (*(p + n * e), z)
+        b.quad(q(p0, n0, hw - .25, z0), q(p1, n1, hw - .25, z1), q(p1, n1, -hw + .25, z1), q(p0, n0, -hw + .25, z0), mat='granite slabs', tint=colour(o.get('paving'), 'pale grey'), step=3, base=-100); b.quad(q(p0, n0, -hw * .45, z0 - d0), q(p1, n1, -hw * .45, z1 - d1), q(p1, n1, hw * .45, z1 - d1), q(p0, n0, hw * .45, z0 - d0), step=3, **k)
+        for e in (-1, 1):
+            def face(*v): b.quad(*(v if e > 0 else v[::-1]), step=3, **k)
+            face(q(p0, n0, e * hw * .45, z0 - d0), q(p1, n1, e * hw * .45, z1 - d1), q(p1, n1, e * hw, z1 - .22), q(p0, n0, e * hw, z0 - .22)); face(q(p0, n0, e * hw, z0 - .22), q(p1, n1, e * hw, z1 - .22), q(p1, n1, e * hw, z1 + .12), q(p0, n0, e * hw, z0 + .12)); face(q(p0, n0, e * hw, z0 + .12), q(p1, n1, e * hw, z1 + .12), q(p1, n1, e * (hw - .25), z1 + .12), q(p0, n0, e * (hw - .25), z0 + .12)); face(q(p0, n0, e * (hw - .25), z0 + .12), q(p1, n1, e * (hw - .25), z1 + .12), q(p1, n1, e * (hw - .25), z1), q(p0, n0, e * (hw - .25), z0))
+            v = e * (hw - .12); b.tube([q(p0, n0, v, z0 + 1.15), q(p1, n1, v, z1 + 1.15)], .035, 7, mat='bare metal', tint=(.6, .6, .6), light='vert'); u = e * (hw - .16); b.tube([q(p0, n0, u, z0 + 1.1), q(p1, n1, u, z1 + 1.1)], .012, 4, mat='lamp', tint=warm, glow=float(o.get('glow', .35)), light='vert')
+            for i in range(int(round((x1 - x0) / .13))): f = i * .13 / (x1 - x0); a = p0 + (p1 - p0) * f + (n0 + (n1 - n0) * f) * v; z = z0 + (z1 - z0) * f; b.boxes([(a[0], a[1], z + .63)], [(.012, .012, 1.02)], bevel=0, mat='bare metal', tint=(.55, .55, .55), light='vert', detail=1)
+            b.colliders.append(('poly', [tuple(p0 + n0 * v), tuple(p1 + n1 * v), tuple(p1 + n1 * e * hw), tuple(p0 + n0 * e * hw)], min(z0, z1) - 1, max(z0, z1) + 1.2))
+    for f in piers:
+        p, n = fr(L * f); t = np.array([-n[1], n[0]]); z = Z(L * f) - D(L * f)
+        for w0, w1, y0, y1 in ((.55, 1.0, -3.0, z - .5), (1.0, 1.7, z - .5, z + .1)):
+            A, C = [[(*(p + n * a * w * hw / 2.2 + t * c * w * .55), y) for a, c in ((1, 1), (-1, 1), (-1, -1), (1, -1))] for w, y in ((w0, y0), (w1, y1))]
+            for i in range(4): j = (i + 1) % 4; b.quad(A[j], A[i], C[i], C[j], step=2, **k); b.quad(A[i], A[j], C[j], C[i], step=2, **k)
+def foot_walk(o):
+    """walkable pieces of a footbridge or helix bridge: (polygon, height at its start, slope)"""
+    from scipy.interpolate import CubicSpline
+    P = np.array(o['path'], float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = float(s[-1]); cs = CubicSpline(s, P); d = o.get('deck', 7.5 if o['type'] == 'helix bridge' else [2.9, 4.2, 3.0]); za, zm, zb = d if isinstance(d, list) else (d, d, d); hw = o.get('width', 6.0) / 2 - .3
+    Z = lambda x: (za if x < L / 2 else zb) + (zm - (za if x < L / 2 else zb)) * math.sin(math.pi * min(max(x / L, 0), 1)); m = max(4, int(L / 6)); X = np.linspace(0, L, m + 1); out = []
+    for i, (x0, x1) in enumerate(zip(X, X[1:])):
+        p0, p1 = cs(x0), cs(x1); f = [cs(x, 1) / np.linalg.norm(cs(x, 1)) for x in (x0, x1)]; n = [np.array([t[1], -t[0]]) for t in f]; a = p0 - f[0] * (.6 if i == 0 else .05); c = p1 + f[1] * (.6 if i == m - 1 else .05); sl = (Z(x1) - Z(x0)) / (x1 - x0); u = (p1 - p0) / np.linalg.norm(p1 - p0); out.append(([a + n[0] * hw, c + n[1] * hw, c - n[1] * hw, a - n[0] * hw], Z(x0), [round(float(u[0] * sl), 5), round(float(u[1] * sl), 5), round(float(p0[0]), 2), round(float(p0[1]), 2)]))
+    return out

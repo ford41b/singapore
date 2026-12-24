@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from shapely import STRtree
 import worldio, schema, terrain, walkable as walk
 from world import WORLD
-BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'chain bridge', 'arch bridge', 'helix bridge')
+BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'footbridge', 'chain bridge', 'arch bridge', 'helix bridge')
 SMALL = ('lamp post', 'tree', 'bench', 'bin', 'planter', 'prop', 'street sign', 'traffic light', 'road sign', 'bus stop')
 def poly(q, holes=()): return Polygon([p[:2] for p in q], [[p[:2] for p in h] for h in holes]).buffer(0)
 def foot(o):
@@ -20,6 +20,10 @@ def foot(o):
     if 'outline' in o: return poly(o['outline'], o.get('holes', []))
     if t == 'road': return LineString(o['path']).buffer(o['width'] / 2, cap_style=2)
     return None
+def free_spot(parts, at, room=.8):
+    """closest walkable point with a bit of space around it"""
+    from shapely.ops import nearest_points
+    q = unary_union([p.buffer(-room) for p in parts[:3]]); n = nearest_points(q, Point(at))[0]; return [round(n.x, 1), round(n.y, 1)]
 def main():
     t0 = time.time(); only = sys.argv[sys.argv.index('--district') + 1] if '--district' in sys.argv else None; out = [(m.split(', ')[1].split(':')[0] if ', ' in m else m, m) for m in schema.check()]
     if out: return report(out, t0)
@@ -71,7 +75,7 @@ def paths(D, obs, only, out, cell=.4):
     main_part = max(set(h for h in home if h is not None), key=home.count, default=None)
     for (d, p), h in zip(places, home):
         if only and d != only: continue
-        if h is None: out.append((p['id'], f'{d}: the place "{p["id"]}" at {p["at"]} is not on walkable ground, or something stands on it'))
+        if h is None: near = free_spot(parts, p['at']); out.append((p['id'], f'{d}: the place "{p["id"]}" at {p["at"]} is not on walkable ground, or something stands on it. Nearest free spot: {near}'))
         elif h != main_part: out.append((p['id'], f'{d}: nobody can walk to the place "{p["id"]}" from the others. Look for a railing, wall or gap in between'))
 def terrain_at(p): return float(terrain.height(*np.mean(p, 0)))
 def report(out, t0):

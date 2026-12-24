@@ -16,7 +16,7 @@ export async function loadCity( { renderer, base = '/city/build/', transcoder = 
 
 class City {
 	constructor( renderer, base, transcoder, manifest, districts, size, onProgress ) {
-		Object.assign( this, { renderer, base, manifest, districts, size, onProgress } ); this.store = new TextureStore( renderer, base, transcoder ); this.group = new THREE.Group(); this.group.name = 'city'; this.chunks = new Map(); this.bytes = 0; this.time = 0;
+		Object.assign( this, { renderer, base, manifest, districts, size, onProgress } ); this.store = new TextureStore( renderer, base, transcoder ); this.group = new THREE.Group(); this.group.name = 'city'; this.chunks = new Map(); this.bytes = 0; this.time = 0; this.arrivals = new Set(); this.walking = false;
 		for ( const id in manifest.chunks ) if ( districts.includes( id.split( '/' )[ 0 ] ) ) { const info = manifest.chunks[ id ], c = { id, info, status: 'none' }; this.chunks.set( id, c ); if ( info.close ) { const light = {}; for ( const s in info.light ) light[ s ] = { vert: info.light[ s ].close }; this.chunks.set( id + ' close-up', { id: id + ' close-up', parent: c, info: { file: info.close.file, light, lo: info.lo, hi: info.hi }, status: 'none' } ); } }
 		this.places = districts.flatMap( d => ( manifest.districts[ d ].places || [] ).map( p => ( { ...p, district: d } ) ) );
 	}
@@ -29,7 +29,7 @@ class City {
 		// the river and bay act as one mirror, drawn from below the surface at half size
 		this.waterLevel = 0; this.mirror = new THREE.RenderTarget( 8, 8, { type: THREE.HalfFloatType, depthBuffer: true } ); this.mirrorCamera = new THREE.PerspectiveCamera(); this.mirrorMatrix = new THREE.Matrix4();
 		const { uniform } = await import( 'three/tsl' ); this.mirrorUniform = uniform( this.mirrorMatrix );
-		this.materials = { solid: solidMaterial( S ), detail: solidMaterial( S, { detail: true } ), window: windowMaterial( S ), leaf: leafMaterial( S ), water: waterMaterial( S, this.mirror.texture, this.mirrorUniform ) };
+		this.materials = { solid: solidMaterial( S ), detail: solidMaterial( S, { detail: true } ), window: windowMaterial( S ), arriving: windowMaterial( S, { arriving: true } ), leaf: leafMaterial( S ), water: waterMaterial( S, this.mirror.texture, this.mirrorUniform ) };
 		if ( M.traffic ) { this.life = new Life( this, M.traffic ); this.group.add( this.life.group ); }
 		this.state = this.from = this.to = state; this.applied = this.numbers( state ); this.apply( this.applied );
 	}
@@ -75,6 +75,8 @@ class City {
 				const m = new THREE.Mesh( gg, [ detail ? this.materials.detail : this.materials.solid, this.materials.window, this.materials.leaf, this.materials.water ][ kind ] ); m.position.set( o[ 0 ], o[ 2 ], - o[ 1 ] ); m.updateMatrixWorld(); m.matrixAutoUpdate = false; m.userData = { chunk: c.id, light: c.light, detail, box, kind }; m.name = c.id + [ '', ' windows', ' leaves', ' water' ][ kind ] + ( detail ? ' detail ' + detail : '' ); c.meshes.push( m ); this.group.add( m );
 			}
 			if ( c.info.route ) { const n = c.info.route.length; c.curve = new THREE.CatmullRomCurve3( c.info.route.map( p => new THREE.Vector3( p[ 0 ], 0, - p[ 1 ] ) ), true, 'centripetal' ); c.length = c.curve.getLength(); c.base = new THREE.Matrix4().makeTranslation( o[ 0 ], o[ 2 ], - o[ 1 ] ); c.turn = new THREE.Matrix4(); c.phase = [ ...c.id ].reduce( ( a, ch ) => ( a * 31 + ch.charCodeAt( 0 ) ) % 997, 7 ) / 997; for ( const m of c.meshes ) { m.frustumCulled = false; m.userData.box = c.sail = new THREE.Box3(); } this.move( c ); }
+			// an area that turns up while someone is walking fades in; the see-through shader is only used until it is solid
+			if ( this.walking && c.header ) { c.light.born = c.parent ? 1 : 0; for ( const m of c.meshes ) { const k = m.userData.kind, solid = m.material; if ( ! c.parent && k < 2 && ! m.userData.detail ) { m.material = k ? this.materials.arriving : this.materials.detail; m.userData.after = solid; } } this.arrivals.add( c ); }
 			c.status = 'ready';
 		} catch ( e ) { c.status = 'failed'; console.error( `Area ${c.id}:`, e ); }
 	}
@@ -84,7 +86,7 @@ class City {
 		for ( let i = 0; i < N; i ++ ) { d[ i * 3 ] = a.rg[ i ]; d[ i * 3 + 1 ] = a.b[ i ]; d[ i * 3 + 2 ] = a.dir[ i ]; } at.needsUpdate = true; if ( map ) { c.light[ 'map' + slot ] = map; c.light[ 'dir' + slot ] = dir; }
 	}
 	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; if ( c.parent ) return; L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; }
-	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ].dispose(); c.meshes = []; c.geometry = null; c.status = 'none'; }
+	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ].dispose?.(); c.meshes = []; c.geometry = null; c.status = 'none'; }
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */
 	async stream( p ) {
@@ -101,6 +103,7 @@ class City {
 		const S = this.shared; this.time += dt; S.time.value = this.time; this.sky.position.copy( camera.position ); this.sky.updateMatrixWorld();
 		if ( this.fade ) { const f = this.fade; f.t = Math.min( 1, f.t + dt / f.seconds ); S.mixAB.value = smooth( f.t ); this.apply( f.a, f.b, smooth( f.t ) ); if ( f.t >= 1 ) { this.fade = null; f.done(); } }
 		if ( ! this._last || this._last.distanceTo( camera.position ) > 4 ) { ( this._last ||= new THREE.Vector3() ).copy( camera.position ); this.stream( camera.position ); }
+		for ( const c of this.arrivals ) { c.light.born = Math.min( 1, ( c.light.born ?? 0 ) + dt / 1.4 ); if ( c.light.born >= 1 || c.status !== 'ready' ) { for ( const m of c.meshes ) if ( m.userData.after ) { m.material = m.userData.after; m.userData.after = null; } this.arrivals.delete( c ); } }
 		for ( const c of this.chunks.values() ) if ( c.curve && c.status === 'ready' ) this.move( c );
 		for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.detail ) m.visible = m.userData.box.distanceToPoint( camera.position ) < DETAIL[ m.userData.detail ] * S.detail.value;
 		this.life?.update( camera, dt ); this.drawMirror( camera );

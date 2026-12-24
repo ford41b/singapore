@@ -2347,6 +2347,187 @@
      "about": "what is seen behind the windows, from materials/rooms.json"
     }
    }
+  },
+  "lantern string": {
+   "about": "Red lanterns on a cable, usually across a street.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "anything",
+     "about": "[[east, north, height], ...] the cable runs through these points"
+    },
+    "spacing": {
+     "is": "number",
+     "min": 0.3,
+     "max": 20,
+     "about": "metres between lanterns"
+    },
+    "size": {
+     "is": "number",
+     "min": 0.1,
+     "max": 2,
+     "about": "width of a lantern in metres"
+    },
+    "sag": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "how far the cable hangs down in the middle"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "paper"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness, 1 = usual"
+    }
+   }
+  },
+  "market stall": {
+   "about": "A street market stall with a canvas roof, a crowded table and a lamp.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "middle [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction the customers stand"
+    },
+    "length": {
+     "is": "number",
+     "min": 1,
+     "max": 8,
+     "about": "metres along the street"
+    },
+    "depth": {
+     "is": "number",
+     "min": 0.8,
+     "max": 4,
+     "about": "metres"
+    },
+    "height": {
+     "is": "number",
+     "min": 1.8,
+     "max": 4,
+     "about": "metres to the front of the roof"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "canvas"
+    },
+    "stripe": {
+     "is": "colour",
+     "about": "second stripe colour"
+    },
+    "plain": {
+     "is": "yes or no",
+     "about": "no stripes"
+    },
+    "goods": {
+     "is": "one of",
+     "options": [
+      "souvenirs",
+      "fruit",
+      "cloth",
+      "snacks"
+     ],
+     "about": "what is sold"
+    },
+    "light": {
+     "is": "colour",
+     "about": "lamp colour"
+    }
+   }
+  },
+  "footbridge": {
+   "about": "Slender concrete footbridge with steel rod railings and a lit handrail.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "centre line from bank to bank"
+    },
+    "width": {
+     "is": "number",
+     "min": 1.5,
+     "max": 20,
+     "about": "metres"
+    },
+    "deck": {
+     "is": "anything",
+     "about": "[height at the start, height in the middle, height at the end]"
+    },
+    "piers": {
+     "is": "anything",
+     "about": "piers, 0 to 1 along the bridge"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "concrete"
+    },
+    "paving": {
+     "is": "colour",
+     "about": "deck"
+    },
+    "light": {
+     "is": "colour",
+     "about": "handrail light"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness"
+    }
+   }
+  },
+  "floating stage": {
+   "about": "Floating stage with a grandstand on the shore.",
+   "required": [
+    "at",
+    "heading"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "middle of the stage"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction the audience looks"
+    },
+    "stage": {
+     "is": "anything",
+     "about": "[width, depth] in metres"
+    },
+    "stand": {
+     "is": "number",
+     "min": 0,
+     "max": 400,
+     "about": "length of the grandstand in metres"
+    },
+    "rows": {
+     "is": "whole number",
+     "min": 4,
+     "max": 80,
+     "about": "rows of seats"
+    }
+   }
   }
  }
 }

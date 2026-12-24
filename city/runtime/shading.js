@@ -24,6 +24,8 @@ export class Shared {
 		this.black = pixel( 0, 0, 0 ); this.neutral = pixel( 1 / 3, 1 / 3, 1 ); this.previous = null; // set by the look pipeline: { color, depth } of the last frame
 	}
 	// per-chunk textures follow the mesh being drawn, so the whole city shares one compiled shader
+	/** 0 to 1 while an area that was just loaded fades in */
+	get born() { return this._born ||= uniform( 1 ).onObjectUpdate( ( { object }, self ) => { self.value = object.userData.light?.born ?? 1; } ); }
 	chunkTexture( key, fallback ) { return texture( this[ fallback ] ).onObjectUpdate( ( { object }, self ) => { self.value = object.userData.light?.[ key ] || this[ fallback ]; } ); }
 	probe( layer, dir, rough ) { return mix( sampleProbe( this.probeA, layer, dir, rough ), sampleProbe( this.probeB, layer, dir, rough ), this.mixAB ); }
 	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account */
@@ -59,7 +61,7 @@ export function vertexData( S, { dither = false } = {} ) {
 	if ( dither ) { const far = f.z.equal( uint( 4 ) ), near = smoothstep( 1, .82, dist ); v.fade = varying( select( far, near.sub( 2 ), near ) ); v.position = select( select( far, dist.lessThan( .82 ), dist.greaterThan( 1 ) ), vec3( 0, - 1e4, 0 ), positionLocal ); }
 	return v;
 }
-export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ) ); };
+export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ).or( S.born.lessThanEqual( n ) ) ); };
 
 // tangent frame built from the normal alone, the same way the light baker does it
 export const frameOf = n => { const flat = abs( n.z ).greaterThan( .92 ), up = select( flat, vec3( 0, 1, 0 ), vec3( 0, 0, 1 ) ), T = normalize( cross( up, n ) ).toVar(), B = cross( n, T ).toVar(); return { T, B }; };
@@ -115,9 +117,10 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 }
 
 // ---- windows: a glass pane with a furnished room drawn behind it ---------------------------------
-export function windowMaterial( S ) {
+export function windowMaterial( S, { arriving = false } = {} ) {
 	const m = new THREE.MeshBasicNodeMaterial( { name: 'city windows' } ), v = vertexData( S ); m.fog = false; m.toneMapped = false;
 	m.colorNode = Fn( () => {
+		if ( arriving ) ditherOut( S, float( 1 ) );
 		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n = normalize( v.nrm ).toVar(), { T, B } = frameOf( n ), Vw = toWorld( V ).toVar();
 		const kind = int( v.tint.y.mul( 255 ).add( .5 ) ).mul( 4 ).toVar(), r0 = S.rooms.element( kind ).toVar(), r1 = S.rooms.element( kind.add( 1 ) ).toVar(), r2 = S.rooms.element( kind.add( 2 ) ).toVar(), r3 = S.rooms.element( kind.add( 3 ) ).toVar(), seed = v.tint.z;
 		// which room, and where the sight line leaves it

@@ -21,6 +21,8 @@ def areas_of(o):
         for k in range(8):
             s0, s1 = L * k / 8, L * (k + 1) / 8; h = lambda s: z + c * (1 - (2 * s / L - 1) ** 2); p0 = a + d * (s0 - (e if k == 0 else .02)); p1 = a + d * (s1 + (e if k == 7 else .02)); sl = (h(s1) - h(s0)) / (s1 - s0); out.append(dict(id=i, poly=r2([p0 - n * w, p1 - n * w, p1 + n * w, p0 + n * w]), z=round(h(s0), 3), slope=[round(d[0] * sl, 5), round(d[1] * sl, 5), round(float((a + d * s0)[0]), 2), round(float((a + d * s0)[1]), 2)]))
         return out
+    if t in ('footbridge', 'helix bridge'):
+        import bridge; return [dict(id=i, poly=r2(p), z=round(z, 3), slope=s) for p, z, s in bridge.foot_walk(o)]
     if t == 'road bridge': return [dict(id=i, poly=r2(p.exterior.coords[:-1]), z=o.get('deck', 4.5)) for p in [LineString(o['path']).buffer(o['width'] / 2, cap_style=2)]]
     if t == 'steps':
         import terrain; h = math.radians(o.get('heading', 0)); f = np.array([math.sin(h), math.cos(h)]); r = np.array([f[1], -f[0]]); a = np.array(o['at'], float); run = o['count'] * o.get('tread', .32); z = o.get('ground', float(terrain.height(*o['at']))); sl = o.get('rise', .16) / o.get('tread', .32); return [dict(id=i, poly=r2([a, a + r * o['width'], a + r * o['width'] + f * run, a + f * run]), z=round(z, 3), slope=[round(f[0] * sl, 5), round(f[1] * sl, 5), float(a[0]), float(a[1])])]

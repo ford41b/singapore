@@ -24,7 +24,7 @@ def cornice(b, w, d, z, out, h, tint, tint2):
         pr = [(0, 0), (-out * .55, .02), (-out, h * .28), (-out * .92, h * .5), (-out * .5, h * .85), (0, h)]
         for (y0, z0), (y1, z1) in zip(pr, pr[1:]): b.quad((-L / 2 + y0, y0, z + z0), (L / 2 - y0, y0, z + z0), (L / 2 - y1, y1, z + z1), (-L / 2 + y1, y1, z + z1), mat='painted concrete', tint=tint, light='vert', streak=.5)
         n = max(2, int(L / .8))
-        for i in range(n): x = (i + .5) * L / n - L / 2; b.lathe([(.001, 0), (.13, 0), (.13, .05), (.07, .06), (.05, .02), (.001, .02)], 9, mat='painted concrete', tint=tint2, light='vert', detail=1) if False else _gable(b, x, -out - .01, z + h * .34, .15, tint2)
+        for i in range(n): x = (i + .5) * L / n - L / 2; _gable(b, x, -out - .01, z + h * .34, .15, tint2)
 def _gable(b, x, y, z, s, c):
     with b.at(x, y, z, rx=90): b.lathe([(s, -.03), (s, .04), (s * .55, .05), (s * .5, 0), (.001, 0)], 9, mat='painted concrete', tint=c, light='vert', detail=1)
 def gopuram(b, w, d, base, tiers, top, r):
@@ -36,7 +36,7 @@ def gopuram(b, w, d, base, tiers, top, r):
         with b.at(sx * 1.2, -d / 2 + .5, 0, rz=sx * 78):
             q = (-1.15, 0) if sx > 0 else (0, 1.15); b.box(q[0], -.05, 0, q[1], .05, 3.4, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert')
             for i in range(4):
-                for j in range(9): b.lathe([(.03, 0), (.024, .03), (.001, .04)], 6, mat='bare metal', tint=(.8, .62, .3), light='vert', detail=3) if False else b.box(q[0] + .15 + i * .28 - .02, -.085, .3 + j * .36, q[0] + .15 + i * .28 + .02, .085, .34 + j * .36, bevel=.008, mat='bare metal', tint=(.75, .58, .28), light='vert', detail=2)
+                for j in range(9): b.box(q[0] + .15 + i * .28 - .02, -.085, .3 + j * .36, q[0] + .15 + i * .28 + .02, .085, .34 + j * .36, bevel=.008, mat='bare metal', tint=(.75, .58, .28), light='vert', detail=2)
     for sx in (-1, 1):                                                          # pilasters and niches beside the door
         for f in (.42, .62, .93): x = sx * w / 2 * f; b.box(x - .14, -d / 2 - .14, 0, x + .14, -d / 2, base - .1, bevel=.02, **k, tint=shade(cream, .95)); b.box(x - .2, -d / 2 - .2, base - .55, x + .2, -d / 2, base - .38, bevel=.02, **k, tint=pink)
         figure(b, sx * w / 2 * .78, -d / 2 - .3, 1.1, 1.9, r); b.box(sx * w / 2 * .78 - .32, -d / 2 - .55, 0, sx * w / 2 * .78 + .32, -d / 2, 1.1, bevel=.02, **k, tint=blue)
@@ -105,7 +105,7 @@ def hindu(b, o, r):
     b.colliders.append(('poly', q.tolist(), g - 1, g + wall))
 def minaret(b, z, H, s, c, c2):
     """octagonal tower in stages, each with small arched panels, under a little onion dome"""
-    k = dict(mat='painted plaster' if False else 'painted concrete', light='vert', streak=.6, grime=.4); stages = [(1.0, .26), (.92, .2), (.82, .17), (.7, .13)]; y = 0.0; body = H * .8
+    k = dict(mat='painted concrete', light='vert', streak=.6, grime=.4); stages = [(1.0, .26), (.92, .2), (.82, .17), (.7, .13)]; y = 0.0; body = H * .8
     for i, (w, h) in enumerate(stages):
         R, h = s * w, h / .76 * body
         with b.at(0, 0, z + y, rz=22.5): b.lathe([(R, 0), (R, h - .3), (R * 1.13, h - .22), (R * 1.16, h - .08), (R * 1.0, h)], 8, crease=10, tint=c if i % 2 == 0 else shade(c, 1.03), **k)
@@ -125,16 +125,13 @@ def mosque(b, o, r):
             half = (x1 - x0) / 2 * (n / 9) ** .8; j and b.box(-half, -.12, z0 - .2, half, .4, z0 + hh + .15, bevel=.02, tint=c, **k); b.box(-half - .08, -.27, z0 + hh + .1, half + .08, .45, z0 + hh + .2, bevel=.02, tint=c2, **k)
             for i in range(n):
                 x = (i + .5) / n * 2 * half - half; q = half / n * .56; y = -.215 if j == 0 else -.135; arch = [(x + math.cos(a) * q, y, z0 + hh * .6 + math.sin(a) * q) for a in np.linspace(0, math.pi, 7)]; b.poly([(x - q, y, z0), (x + q, y, z0), *arch], tint=(.2, .3, .26), detail=1, **k); b.box(x - q * 1.25 - .03, y - .03, z0, x - q * 1.05, y, z0 + hh * .7, bevel=0, tint=c2, detail=1, **k); b.box(x + q * 1.05, y - .03, z0, x + q * 1.25 + .03, y, z0 + hh * .7, bevel=0, tint=c2, detail=1, **k)
-            for i in range(n + 1): x = i / n * 2 * half - half; b.lathe([(.045, 0)], 6, tint=c2, **k) if False else b.box(x - .04, -.2, z0 + hh + .2, x + .04, -.1, z0 + hh + .42, bevel=.01, tint=c2, detail=1, **k)
+            for i in range(n + 1): x = i / n * 2 * half - half; b.box(x - .04, -.2, z0 + hh + .2, x + .04, -.1, z0 + hh + .42, bevel=.01, tint=c2, detail=1, **k)
     wall, W = o.get('wall', 5.4), []
     def side(L):
         n = max(1, round(L / 2.6)); op = [((i + .5) * L / n - .55, .9, (i + .5) * L / n + .55, 3.6, .55) for i in range(n)] if L > 3 else []; b.quad((0, 0, 0), (L, 0, 0), (L, 0, wall), (0, 0, wall), mat='painted concrete', tint=c, light='map' if L > 2 else 'vert', streak=.7, grime=.5, base=0); b.box(0, -.08, 0, L, 0, .55, bevel=.01, tint=c2, base=0, **k); b.moulding([(0, 0), (-.14, .05), (-.2, .16), (0, .24)], 0, L, z=wall - .24, tint=c2, **{a: v for a, v in k.items() if a != 'light'})
         for x0, z0, x1, z1, _ in op:
-            m, q = (x0 + x1) / 2, .55; arch = [(m + math.cos(a) * q, -.015, z1 - q + math.sin(a) * q) for a in np.linspace(0, math.pi, 9)]; b.poly([(x0, -.015, z0), (x1, -.015, z0), *arch], mat='window', tint=room('shuttered room' if False else 'upstairs room', .5, float(r.random())), light='vert', detail=0) if _has('upstairs room') else b.poly([(x0, -.015, z0), (x1, -.015, z0), *arch], tint=(.12, .16, .15), **k); [b.box(x0 + u - .02, -.05, z0, x0 + u + .02, 0, z1 - .1, bevel=0, tint=c2, detail=1, **k) for u in (0, .37, .73, 1.1)]; b.box(x0 - .1, -.12, z0 - .1, x1 + .1, 0, z0, bevel=.01, tint=c2, **k)
+            m, q = (x0 + x1) / 2, .55; arch = [(m + math.cos(a) * q, -.015, z1 - q + math.sin(a) * q) for a in np.linspace(0, math.pi, 9)]; b.poly([(x0, -.015, z0), (x1, -.015, z0), *arch], mat='window', tint=room('upstairs room', .5, float(r.random())), light='vert'); [b.box(x0 + u - .02, -.05, z0, x0 + u + .02, 0, z1 - .1, bevel=0, tint=c2, detail=1, **k) for u in (0, .37, .73, 1.1)]; b.box(x0 - .1, -.12, z0 - .1, x1 + .1, 0, z0, bevel=.01, tint=c2, **k)
     q = perimeter(b, o['outline'], g, wall, side, (G, w / 2 + .9)); from pavilion import hipped; hipped(b, q, g + wall, slope=22, overhang=.6, top=4.2); b.colliders += [('poly', q.tolist(), g - 1, g + wall)]
-def _has(n):
-    from world import load
-    return n in load('materials/rooms.json')['rooms']
 def tang_roof(b, hw, hd, z, rise, over, tint, ridge=None, lift=.9):
     """wide hipped roof with a hollow slope and corners that turn up. hw, hd = half size of the walls below; ridge = half length of the top"""
     W, D = hw + over, hd + over; ridge = max(0, W - D) if ridge is None else ridge; n, m = 16, 8
@@ -152,7 +149,7 @@ def tang_roof(b, hw, hd, z, rise, over, tint, ridge=None, lift=.9):
             a, c = pt(side, i / n * 2 - 1, 0), pt(side, (i + 1) / n * 2 - 1, 0); lo = lambda p, dz: (p[0], p[1], p[2] - dz); b.quad(lo(a, .32), lo(c, .32), c, a, mat='painted timber', tint=(.93, .88, .72), light='vert', step=30); k = lambda p, f: (p[0] * f, p[1] * f, z + .02); fi = max(.5, 1 - over * .97 / (D if side in (0, 2) else W)); e0, e1 = pt(side, (i / n * 2 - 1), 0), pt(side, ((i + 1) / n * 2 - 1), 0); inner = lambda p: (max(-hw, min(hw, p[0])), max(-hd, min(hd, p[1])), z - .12); b.quad(lo(c, .32), lo(a, .32), inner(e0), inner(e1), mat='painted timber', tint=(.62, .2, .14), light='vert', step=30) if np.linalg.norm(np.subtract(inner(e0), inner(e1))) > 1e-3 else b.poly([lo(c, .32), lo(a, .32), inner(e0)], mat='painted timber', tint=(.62, .2, .14), light='vert')
     dark = tuple(np.array(tint) * .75)
     for sx in (-1, 1):
-        for sy in (-1, 1): b.tube([(lambda p: (p[0], p[1], p[2] + .06))(pt(0 if sy < 0 else 2, sx * (1 if sy < 0 else -1), j / 10)) for j in range(11)], .13, 6, mat='roof tiles', tint=dark, light='vert'); p = pt(0 if sy < 0 else 2, sx * (1 if sy < 0 else -1), .02); b.lathe([(.001, 0)], 3, mat='painted metal', tint=GOLD) if False else b.box(p[0] - .1, p[1] - .1, p[2] + .1, p[0] + .1, p[1] + .1, p[2] + .5, bevel=.05, mat='bare metal', tint=(1, .74, .25), light='vert')
+        for sy in (-1, 1): b.tube([(lambda p: (p[0], p[1], p[2] + .06))(pt(0 if sy < 0 else 2, sx * (1 if sy < 0 else -1), j / 10)) for j in range(11)], .13, 6, mat='roof tiles', tint=dark, light='vert'); p = pt(0 if sy < 0 else 2, sx * (1 if sy < 0 else -1), .02); b.box(p[0] - .1, p[1] - .1, p[2] + .1, p[0] + .1, p[1] + .1, p[2] + .5, bevel=.05, mat='bare metal', tint=(1, .74, .25), light='vert')
     if ridge > .5:
         b.box(-ridge - .2, -.22, z + rise - .1, ridge + .2, .22, z + rise + .5, bevel=.05, mat='roof tiles', tint=dark, light='vert')
         for s in (-1, 1): b.tube([(s * (ridge + .1), 0, z + rise + .2), (s * (ridge + .45), 0, z + rise + .7), (s * (ridge + .25), 0, z + rise + 1.35), (s * (ridge - .25), 0, z + rise + 1.5)], .17, 7, mat='bare metal', tint=(1, .74, .25), light='vert')
@@ -168,7 +165,7 @@ def tang(b, o, r):
             for wl in faces(b, w, d):
                 n = max(3, 2 * round((wl / 4.6 - 1) / 2) + 1); bw = wl / n; hd = h - 1.1
                 b.quad((-wl / 2, 0, z), (wl / 2, 0, z), (wl / 2, 0, z + h), (-wl / 2, 0, z + h), mat='painted concrete', tint=white, light='map', streak=.4, base=0 if i == 0 else -100)
-                for j in range(n + 1): x = j * bw - wl / 2; b.cylinder(.24, z, z + hd, 12, mat='painted timber', tint=red, light='vert', caps=False) if False else _col(b, x, z, hd, red)
+                for j in range(n + 1): x = j * bw - wl / 2; _col(b, x, z, hd, red)
                 b.box(-wl / 2 - .2, -.3, z + hd - .1, wl / 2 + .2, 0, z + hd + .35, bevel=.02, mat='painted timber', tint=red, light='vert'); b.box(-wl / 2 - .15, -.16, z + .02, wl / 2 + .15, 0, z + .3, bevel=.02, mat='painted timber', tint=red, light='vert')
                 for j in range(n):
                     x = (j + .5) * bw - wl / 2; door = i == 0 and abs(j - n // 2) <= 1; q = bw * .36; z0, z1 = z + (.05 if door else .3 + .28 * h * .5), z + hd - .35

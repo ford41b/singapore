@@ -63,7 +63,7 @@ def collect():
             if sg:
                 out[sh['name']] = ('board', sg, 512, int(512 * sg.get('aspect', .2)))
                 if sg.get('blade'): out[sh['name'] + '|blade'] = ('blade', sg, 72, 256)
-            for q in ([o] if o.get('type') == 'street sign' else []): out['street:' + q['name']] = ('plate', q, 512, 84)
+            for q in ([o] if o.get('type') in ('street sign', 'bus stop') and o.get('name') else []): out['street:' + q['name']] = ('plate', q, 512, 84)
             for q in o.get('signs', []): out['text:' + q['text']] = ('board', q, 512, int(512 * q.get('aspect', .2)))
     return out
 def main():

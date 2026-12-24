@@ -191,5 +191,18 @@ def arch_bridge(b, o, r):
     R = lambda x, y: tuple(A + d * x + np.array([-d[1], d[0]]) * y)
     for s in (-1, 1): b.colliders.append(('poly', [R(0, s * W / 2 - .1), R(L, s * W / 2 - .1), R(L, s * W / 2 + .1), R(0, s * W / 2 + .1)], zd - 1, zd + 1.3))
     for x in (1.6, L - 1.6): [b.colliders.append(('poly', [R(x - 1.2, y - 1), R(x + 1.2, y - 1), R(x + 1.2, y + 1), R(x - 1.2, y + 1)], zd - 1, zd + 3)) for y in ribs]
-KINDS = {'sands tower': sands_tower, 'sky park': sky_park, 'lotus museum': lotus, 'observation wheel': wheel, 'spiked dome': spiked_dome, 'helix bridge': helix, 'arch bridge': arch_bridge}
+def float_stage(b, o, r):
+    """floating stage in the bay with a grandstand on the shore behind it. heading = way the audience looks"""
+    W, D = o.get('stage', [120.0, 83.0]); H = o.get('height', 20.0); L = o.get('stand', 200.0); n = int(o.get('rows', 34)); c = o['at']; seats = [(.12, .3, .62), (.75, .14, .12), (.85, .62, .12), (.12, .45, .28), (.8, .8, .78)]
+    with b.at(c[0], c[1], 0, rz=180 - o['heading']), b.using(base=-100, grime=.4):
+        b.box(-W / 2, -D / 2, -.6, W / 2, D / 2, 1.1, bevel=.1, light='vert', mat='painted concrete', tint=(.62, .63, .62)); [b.box(x - 4, D / 2, .3, x + 4, D / 2 + 16, 1.0, bevel=.05, light='vert', mat='painted concrete', tint=(.6, .6, .58)) for x in (-W * .4, 0, W * .4)]
+        y0 = D / 2 + 20; rise = (H - 3.4) / n; run = 34 / n; m = 18                             # rows of coloured seats, split by aisles
+        for i in range(n):
+            y, z = y0 + i * run, 3.4 + i * rise; b.box(-L / 2, y, z - .5, L / 2, y + run + .05, z, bevel=0, light='vert', mat='painted concrete', tint=(.7, .7, .68), skip='')
+            for j in range(m): a = -L / 2 + (j + .08) * L / m; e = -L / 2 + (j + .92) * L / m; b.box(a, y + run * .35, z, e, y + run * .75, z + .42, bevel=0, light='vert', mat='plastic', tint=seats[int((j * 7 + i // 5 * 3) % 5)])
+        for s in (-1, 1): q = [(s * L / 2, y0, 2.0), (s * L / 2, y0 + 34, 2.0), (s * L / 2, y0 + 34, H), (s * L / 2, y0, 3.4)]; b.poly(q if s > 0 else q[::-1], light='vert', mat='painted concrete', tint=(.72, .72, .7))
+        b.quad((L / 2, y0 + 34, 2.0), (-L / 2, y0 + 34, 2.0), (-L / 2, y0 + 34, H + 1), (L / 2, y0 + 34, H + 1), light='vert', mat='painted concrete', tint=(.74, .74, .72), step=12)
+        for x in (-L / 2 + 6, -L / 6, L / 6, L / 2 - 6):                                        # floodlight masts
+            b.tube([(x, y0 + 36, 2), (x, y0 + 36, H + 14)], .35, 8, light='vert', mat='painted metal', tint=(.7, .7, .7)); b.box(x - 2.6, y0 + 35.4, H + 13, x + 2.6, y0 + 35.8, H + 16, bevel=.05, light='vert', mat='painted metal', tint=(.3, .3, .3))
+KINDS = {'sands tower': sands_tower, 'sky park': sky_park, 'lotus museum': lotus, 'observation wheel': wheel, 'spiked dome': spiked_dome, 'helix bridge': helix, 'arch bridge': arch_bridge, 'floating stage': float_stage}
 def build(o, ctx=None): b = Builder(o['id'], o.get('light_density', 2.0)); KINDS[o['type']](b, o, b.rng); return b

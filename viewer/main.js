@@ -21,7 +21,7 @@ else if ( q.has( 'shot' ) ) { document.body.classList.add( 'bare' ); ( await imp
 else {
 	const sound = new Sound( city ); document.addEventListener( 'visibilitychange', () => sound.mute( document.hidden ) );
 	const go = $( 'go' ); go.disabled = false; go.textContent = 'Start walking'; go.focus();
-	go.onclick = () => { $( 'start' ).classList.add( 'gone' ); walker.enabled = true; sound.start(); canvas.requestPointerLock?.()?.catch?.( () => { walker.drag = true; } ); };
+	go.onclick = () => { $( 'start' ).classList.add( 'gone' ); walker.enabled = city.walking = true; sound.start(); canvas.requestPointerLock?.()?.catch?.( () => { walker.drag = true; } ); };
 	const order = Object.keys( city.manifest.states );
 	addEventListener( 'keydown', e => { if ( ! walker.enabled || e.repeat || e.metaKey || e.ctrlKey ) return;
 		if ( e.code === 'KeyT' ) { if ( city.changing ) return; const n = order[ ( order.indexOf( city.state ) + 1 ) % order.length ]; note( city.manifest.states[ n ].name ); city.setState( n ); }

@@ -69,5 +69,5 @@ def lay_rows(d, region, streets, names, area_of, floors=None, solid=(), kinds=('
     D = worldio.read(d); have = {o['id'] for o in D['objects']}; F = settle(fronts_of(region, streets), solid); F.sort(key=lambda f: (f[4], round(LineString(max((p for i, t, p in core.lines(lambda t: t.get('name') == f[4])), key=len)).project(Point(*np.mean(f[2], 0))), 1))); last = ['', '']; count = {}
     for i, t, fr, dep, nm in F:
         s = re.sub(r'[^a-z0-9]+', '-', nm.lower()).strip('-'); count[s] = count.get(s, 0) + 1; id = f'{d}/{s}-{count[s]}'; r = rng_of(d, id); lv = int(float(str(t.get('building:levels') or 0).split(';')[0] or 0)); fl = max(2, min(4, lv)) if lv else (3 if r.random() < .75 else 2)
-        if id not in have: D['objects'].append(shophouse(id, fr, dep, nm, r, names[(len(count) * 7 + count[s]) % len(names)], last, floors or fl, area=area_of(np.mean(fr, 0)), kinds=kinds, source=f'osm {i}'))
+        if id not in have: D['objects'].append(shophouse(id, fr, dep, nm, r, names[sum(count.values()) % len(names)], last, floors or fl, area=area_of(np.mean(fr, 0)), kinds=kinds, source=f'osm {i}'))
     worldio.write(d, D); print(d, count); return D

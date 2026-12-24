@@ -1,9 +1,28 @@
 # Singapore on foot
 
-A first-person walk through Singapore in the browser, at true scale, built from open map data and code.
+A first-person walk through Singapore in the browser, at true scale, built from open map data and code. No game engine, no paid assets.
 
 ```bash
 npm install && npm start
 ```
 
-Then open the address it prints in Chrome, Edge or Safari 26+.
+Open the address it prints in Chrome, Edge or Safari 26+. The built city is in the repository, so nothing else is needed to walk.
+
+| Key | |
+|---|---|
+| W A S D, mouse | walk and look. Shift walks faster |
+| T | change the light: blue hour after rain, late afternoon, night |
+| M | places |
+| N | sound on or off |
+| P | copy where you are and what you are looking at |
+| H | hide everything on screen |
+
+Stand still for a second and the picture refines to full quality.
+
+**Speed test.** Open the same address with `?benchmark` at the end. It walks a fixed route and saves the results as a file.
+
+**Change the city.** Everything is in readable text files under `city/world`. Run `npm run setup` once, then see [CLAUDE.md](CLAUDE.md) for the commands and worked examples. You can also open this folder in Claude Code and simply ask.
+
+**Use the city elsewhere.** `npm run starter` shows the smallest project that loads a district. The code is in `starter/main.js`.
+
+Why things are the way they are: [DECISIONS.md](DECISIONS.md). Sources and licences: [CREDITS.md](CREDITS.md). Map data © OpenStreetMap contributors.

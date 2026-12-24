@@ -117,5 +117,51 @@ def bus_stop(b, o):
         for q in np.linspace(-L / 2 + 1.2, L / 2 - 1.2, 3): b.box(q - .75, D / 2 - .62, .44, q + .75, D / 2 - .3, .48, bevel=.012, mat='bare metal', tint=(.7, .7, .7)); [b.cylinder(.025, 0, .44, 8, mat='bare metal', tint=(.5, .5, .5)) for _ in ()]
         u = props.sign_uv('street:' + o.get('name', 'Bus Stop')) if o.get('name') else None
 
-TYPES = {'lamp post': lamp_post, 'bench': bench, 'bin': bin_, 'planter': planter, 'street sign': street_sign, 'terrace': terrace, 'bus stop': bus_stop, 'string lights': string_lights, 'prop': prop, 'hedge': hedge, 'traffic light': traffic_light, 'road sign': road_sign}
+def lantern_string(b, o):
+    """red lanterns on a cable, usually across a street"""
+    P = [np.array(p, float) for p in o['path']]; col = colour(o.get('colour'), 'chinese red'); r = b.rng; every = o.get('spacing', 1.5); s = o.get('size', .34); sag = o.get('sag', .45)
+    for a, c in zip(P, P[1:]):
+        L = float(np.linalg.norm(c - a)); n = max(1, int(L / every)); t = np.linspace(0, 1, 11)[:, None]; w = a * (1 - t) + c * t; w[:, 2] -= (sag * 4 * t * (1 - t))[:, 0]; b.tube(w, .008, 4, mat='plastic', tint=(.03, .03, .03), detail=1)
+        for i in range(n):
+            u = (i + .5) / n; q = a + (c - a) * u; q[2] -= sag * 4 * u * (1 - u); k = s * float(r.uniform(.92, 1.08))
+            with b.at(q[0], q[1], q[2] - .1 - k * .42, rz=float(r.uniform(0, 90))):
+                b.lathe([(.16 * k, -.42 * k), (.36 * k, -.3 * k), (.5 * k, -.02 * k), (.46 * k, .18 * k), (.3 * k, .36 * k), (.16 * k, .42 * k)], 12, mat='lamp', tint=col, glow=.075 * float(o.get('glow', 1.0)), light='vert')
+                for z in (-.45, .42): b.lathe([(.001, (z - .03) * k), (.18 * k, (z - .03) * k), (.18 * k, (z + .05) * k), (.001, (z + .05) * k)], 10, mat='painted metal', tint=(.8, .58, .2), light='vert', detail=1)
+                b.tube([(0, 0, -.48 * k), (0, 0, -.95 * k)], .022 * k, 5, mat='canvas', tint=(.75, .1, .08), light='vert', detail=1); b.tube([(0, 0, .45 * k), (0, 0, .1 + .42 * k)], .006, 3, mat='plastic', tint=(.03, .03, .03), light='vert', detail=2)
+GOODS = {'souvenirs': [(.75, .15, .12), (.9, .72, .2), (.15, .4, .65), (.9, .88, .82), (.2, .5, .35), (.85, .4, .55)], 'fruit': [(.85, .45, .1), (.8, .7, .15), (.6, .12, .1), (.35, .5, .15), (.75, .25, .3)], 'cloth': [(.7, .12, .2), (.15, .3, .5), (.85, .75, .5), (.1, .4, .35), (.5, .2, .45)], 'snacks': [(.65, .45, .22), (.8, .65, .4), (.55, .3, .15), (.85, .8, .7)]}
+def market_stall(b, o):
+    """a street market stall: canvas roof on poles, a table and shelves crowded with goods, one bright lamp"""
+    L, D, H = o.get('length', 2.6), o.get('depth', 1.7), o.get('height', 2.5); x, y = o['at']; r = b.rng; c1, c2 = colour(o.get('colour'), 'chinese red'), colour(o.get('stripe'), 'cream'); pal = GOODS[o.get('goods', 'souvenirs')]; pick = lambda: pal[int(r.integers(len(pal)))]
+    with b.at(x, y, gz(x, y), rz=180 - o.get('heading', 0)):
+        for sx in (-1, 1):
+            for sy in (-1, 1): b.tube([(sx * (L / 2 - .05), sy * (D / 2 - .05), 0), (sx * (L / 2 - .05), sy * (D / 2 - .05), H + (.3 if sy > 0 else 0))], .02, 7, mat='bare metal', tint=(.5, .5, .5), light='vert')
+        n = max(3, int(L / .3)); f = lambda v: (-D / 2 - .45 + v * (D + .5), H - .02 + .36 * v ** .8)
+        for i in range(n):                                                      # sloped canvas roof in stripes, with a hanging edge
+            a, e = -L / 2 - .15 + (L + .3) * i / n, -L / 2 - .15 + (L + .3) * (i + 1) / n; c = c1 if i % 2 == 0 or o.get('plain') else c2
+            for v0, v1 in ((0, .33), (.33, .66), (.66, 1)): (y0, z0), (y1, z1) = f(v0), f(v1); sg = -.03; b.quad((a, y0, z0 + (sg if v0 else 0)), (e, y0, z0 + (sg if v0 else 0)), (e, y1, z1 + (sg if v1 < 1 else 0)), (a, y1, z1 + (sg if v1 < 1 else 0)), mat='canvas', tint=c, light='vert'); b.quad((a, y1, z1 - .012), (e, y1, z1 - .012), (e, y0, z0 - .012), (a, y0, z0 - .012), mat='canvas', tint=c, light='vert')
+            y0, z0 = f(0); w = .17 if i % 2 else .21; b.quad((a, y0 - .01, z0 - w), (e, y0 - .01, z0 - w), (e, y0, z0), (a, y0, z0), mat='canvas', tint=c, light='vert'); b.quad((e, y0 + .004, z0 - w), (a, y0 + .004, z0 - w), (a, y0 + .006, z0), (e, y0 + .006, z0), mat='canvas', tint=c, light='vert')
+        b.box(-L / 2, -D / 2, .78, L / 2, D / 2 - .5, .82, bevel=.005, mat='timber boards', tint=(.8, .7, .55), light='vert'); b.box(-L / 2 + .01, -D / 2 - .005, .12, L / 2 - .01, -D / 2 + .01, .8, bevel=0, mat='canvas', tint=shade(c1, .7), light='vert')
+        k = o.get('goods', 'souvenirs'); X = -L / 2 + .08
+        while X < L / 2 - .1:                                                   # goods on the table, in shallow trays
+            w = float(r.uniform(.26, .42)); w = min(w, L / 2 - .05 - X)
+            for row in range(3):
+                Y = -D / 2 + .06 + row * .36; z = .83 + row * .11; b.box(X, Y, z - .012, X + w - .03, Y + .32, z + .05, bevel=.004, mat='timber boards', tint=(.75, .62, .45), light='vert', detail=1); m = 3
+                for i in range(m):
+                    for j in range(2):
+                        cx, cy = X + (i + .5) * (w - .03) / m, Y + .08 + j * .15; h = float(r.uniform(.05, .13)); q = (w - .05) / m / 2.3
+                        if k in ('fruit', 'snacks'):
+                            with b.at(cx, cy, z + .04 + q * .8): b.lathe([(.001, -q), (q * .8, -q * .6), (q, 0), (q * .75, q * .65), (.001, q)], 7, mat='plastic', tint=shade(pick(), float(r.uniform(.8, 1.15))), light='vert', detail=2)
+                        else: b.box(cx - q, cy - .055, z + .03, cx + q, cy + .055, z + .04 + h, bevel=.006, mat='plastic', tint=shade(pick(), float(r.uniform(.8, 1.2))), light='vert', detail=2)
+            X += w
+        for z in (1.35, 1.75): b.box(-L / 2 + .05, D / 2 - .32, z, L / 2 - .05, D / 2 - .06, z + .02, bevel=0, mat='timber boards', tint=(.7, .6, .45), light='vert')
+        for z in (.84, 1.37, 1.77):
+            X = -L / 2 + .1
+            while X < L / 2 - .15: w = float(r.uniform(.1, .26)); h = float(r.uniform(.14, .32)); b.box(X, D / 2 - .3, z, X + w, D / 2 - .1, z + h, bevel=.006, mat='plastic', tint=shade(pick(), float(r.uniform(.7, 1.2))), light='vert', detail=1); X += w + float(r.uniform(.01, .05))
+        for i in range(int(L / .22)):                                           # things hanging from the front rail
+            if r.random() < .75: X = -L / 2 + .12 + i * .22; h = float(r.uniform(.18, .5)); w = float(r.uniform(.05, .09)); b.box(X - w, -D / 2 + .02, H - .22 - h, X + w, -D / 2 + .045, H - .2, bevel=.003, mat='canvas', tint=shade(pick(), float(r.uniform(.8, 1.2))), light='vert', detail=1)
+        for sx in ((-.28, .28) if L > 2.2 else (0,)):
+            b.tube([(sx * L, -.1, H + .1), (sx * L, -.1, H - .22)], .005, 4, mat='plastic', tint=(.03, .03, .03), light='vert', detail=1)
+            with b.at(sx * L, -.1, H - .32): b.lathe([(.001, -.075), (.05, -.05), (.06, 0), (.035, .06), (.018, .09)], 9, mat='lamp', tint=colour(o.get('light'), '#fff0d2'), glow=1.6, light='vert')
+        b.colliders.append(('box', b.M.copy(), (-L / 2, -D / 2, 0), (L / 2, D / 2, 2.0)))
+TYPES = {'lamp post': lamp_post, 'bench': bench, 'bin': bin_, 'planter': planter, 'street sign': street_sign, 'terrace': terrace, 'bus stop': bus_stop, 'string lights': string_lights, 'prop': prop, 'hedge': hedge, 'traffic light': traffic_light, 'road sign': road_sign, 'lantern string': lantern_string, 'market stall': market_stall}
 def build(o, ctx=None): b = Builder(o['id'], 10.0); TYPES[o['type']](b, o); return b

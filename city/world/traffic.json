@@ -1,0 +1,3773 @@
+{
+ "about": "Car lights seen from a distance. height: metres above the river. speed: metres a second. cars_per_km applies to every lane and is multiplied by \"traffic\" of the lighting state. Lights within hide_within metres of the walker are not drawn.",
+ "cars_per_km": 11,
+ "hide_within": 55,
+ "roads": [
+  {
+   "id": "marina-gardens-drive-477913750",
+   "path": [
+    [
+     1215.7,
+     -738.3
+    ],
+    [
+     1143.3,
+     -787.8
+    ],
+    [
+     1087.2,
+     -849.9
+    ],
+    [
+     902.1,
+     -1132.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 509
+  },
+  {
+   "id": "marina-gardens-drive-166311146",
+   "path": [
+    [
+     824.7,
+     -1222.2
+    ],
+    [
+     1073.3,
+     -839.0
+    ],
+    [
+     1087.1,
+     -822.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 478
+  },
+  {
+   "id": "east-coast-parkway-122067630",
+   "path": [
+    [
+     792.6,
+     419.5
+    ],
+    [
+     795.7,
+     484.6
+    ],
+    [
+     803.4,
+     543.6
+    ],
+    [
+     822.6,
+     607.3
+    ],
+    [
+     844.7,
+     651.1
+    ],
+    [
+     873.7,
+     685.3
+    ],
+    [
+     909.8,
+     718.7
+    ],
+    [
+     935.2,
+     736.4
+    ],
+    [
+     990.6,
+     762.8
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 427
+  },
+  {
+   "id": "east-coast-parkway-122067629",
+   "path": [
+    [
+     995.4,
+     749.8
+    ],
+    [
+     973.4,
+     742.1
+    ],
+    [
+     944.7,
+     727.3
+    ],
+    [
+     921.6,
+     711.1
+    ],
+    [
+     903.8,
+     696.7
+    ],
+    [
+     866.5,
+     660.3
+    ],
+    [
+     852.9,
+     643.4
+    ],
+    [
+     831.6,
+     604.7
+    ],
+    [
+     816.3,
+     551.8
+    ],
+    [
+     811.2,
+     526.5
+    ],
+    [
+     806.9,
+     484.9
+    ],
+    [
+     803.3,
+     419.7
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 413
+  },
+  {
+   "id": "bayfront-avenue-160588637",
+   "path": [
+    [
+     723.2,
+     261.0
+    ],
+    [
+     712.4,
+     -107.6
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 369
+  },
+  {
+   "id": "republic-boulevard-51511157",
+   "path": [
+    [
+     892.0,
+     876.7
+    ],
+    [
+     882.9,
+     809.0
+    ],
+    [
+     884.5,
+     774.9
+    ],
+    [
+     887.5,
+     759.2
+    ],
+    [
+     930.7,
+     644.1
+    ],
+    [
+     936.8,
+     620.5
+    ],
+    [
+     946.1,
+     533.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 354
+  },
+  {
+   "id": "east-coast-parkway-122067631",
+   "path": [
+    [
+     803.3,
+     419.7
+    ],
+    [
+     794.1,
+     183.9
+    ],
+    [
+     792.6,
+     67.6
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 352
+  },
+  {
+   "id": "bayfront-avenue-160588639",
+   "path": [
+    [
+     696.0,
+     -143.4
+    ],
+    [
+     709.2,
+     205.6
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 349
+  },
+  {
+   "id": "east-coast-parkway-122067627",
+   "path": [
+    [
+     990.6,
+     762.8
+    ],
+    [
+     1021.3,
+     773.4
+    ],
+    [
+     1274.4,
+     824.9
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 291
+  },
+  {
+   "id": "esplanade-drive-35037538",
+   "path": [
+    [
+     -80.1,
+     -14.3
+    ],
+    [
+     -26.0,
+     268.8
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 288
+  },
+  {
+   "id": "sheares-avenue-121906570",
+   "path": [
+    [
+     770.6,
+     -187.7
+    ],
+    [
+     775.8,
+     84.1
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 272
+  },
+  {
+   "id": "east-coast-parkway-74722808",
+   "path": [
+    [
+     1254.3,
+     803.9
+    ],
+    [
+     1058.0,
+     768.9
+    ],
+    [
+     1022.3,
+     759.6
+    ],
+    [
+     995.4,
+     749.8
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 265
+  },
+  {
+   "id": "east-coast-parkway-39961203",
+   "path": [
+    [
+     777.8,
+     173.8
+    ],
+    [
+     783.6,
+     319.0
+    ],
+    [
+     792.6,
+     419.5
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 246
+  },
+  {
+   "id": "sheares-avenue-639682610",
+   "path": [
+    [
+     688.0,
+     -590.8
+    ],
+    [
+     651.8,
+     -664.3
+    ],
+    [
+     569.1,
+     -804.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 244
+  },
+  {
+   "id": "sheares-avenue-39961207",
+   "path": [
+    [
+     786.2,
+     -188.2
+    ],
+    [
+     772.5,
+     -336.4
+    ],
+    [
+     751.1,
+     -425.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 241
+  },
+  {
+   "id": "sheares-avenue-477796391",
+   "path": [
+    [
+     731.1,
+     -417.7
+    ],
+    [
+     744.5,
+     -373.2
+    ],
+    [
+     753.4,
+     -332.3
+    ],
+    [
+     770.6,
+     -187.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 234
+  },
+  {
+   "id": "marina-boulevard-477797907",
+   "path": [
+    [
+     451.7,
+     -982.1
+    ],
+    [
+     633.5,
+     -1099.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 216
+  },
+  {
+   "id": "sheares-avenue-253945358",
+   "path": [
+    [
+     432.0,
+     -969.4
+    ],
+    [
+     550.3,
+     -789.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 215
+  },
+  {
+   "id": "republic-boulevard-21805129",
+   "path": [
+    [
+     929.1,
+     520.0
+    ],
+    [
+     933.7,
+     529.2
+    ],
+    [
+     935.8,
+     550.3
+    ],
+    [
+     926.0,
+     625.2
+    ],
+    [
+     914.6,
+     664.5
+    ],
+    [
+     893.3,
+     722.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 210
+  },
+  {
+   "id": "clemenceau-avenue-173767975",
+   "path": [
+    [
+     -1197.0,
+     675.2
+    ],
+    [
+     -1276.1,
+     540.3
+    ],
+    [
+     -1300.0,
+     494.8
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 208
+  },
+  {
+   "id": "park-street-652290325",
+   "path": [
+    [
+     -304.8,
+     -1086.0
+    ],
+    [
+     -141.8,
+     -1188.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 193
+  },
+  {
+   "id": "fullerton-road-670664313",
+   "path": [
+    [
+     -100.1,
+     -149.7
+    ],
+    [
+     -138.5,
+     -234.2
+    ],
+    [
+     -174.8,
+     -326.7
+    ]
+   ],
+   "height": 3.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 192
+  },
+  {
+   "id": "sheares-avenue-150396839",
+   "path": [
+    [
+     792.6,
+     67.6
+    ],
+    [
+     788.8,
+     -111.0
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 179
+  },
+  {
+   "id": "river-valley-road-21567400",
+   "path": [
+    [
+     -754.8,
+     374.1
+    ],
+    [
+     -794.6,
+     391.4
+    ],
+    [
+     -904.2,
+     464.0
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 175
+  },
+  {
+   "id": "bayfront-avenue-635341766",
+   "path": [
+    [
+     446.5,
+     -656.9
+    ],
+    [
+     358.0,
+     -793.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 163
+  },
+  {
+   "id": "marina-boulevard-150009788",
+   "path": [
+    [
+     153.9,
+     -791.6
+    ],
+    [
+     288.3,
+     -877.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 160
+  },
+  {
+   "id": "sheares-avenue-429060638",
+   "path": [
+    [
+     550.3,
+     -789.8
+    ],
+    [
+     631.4,
+     -654.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 157
+  },
+  {
+   "id": "bayfront-avenue-1009348663",
+   "path": [
+    [
+     87.1,
+     -1187.1
+    ],
+    [
+     167.0,
+     -1064.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 146
+  },
+  {
+   "id": "cecil-street-747030842",
+   "path": [
+    [
+     -812.9,
+     -994.0
+    ],
+    [
+     -736.0,
+     -871.8
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 144
+  },
+  {
+   "id": "esplanade-drive-35037535",
+   "path": [
+    [
+     -26.0,
+     268.8
+    ],
+    [
+     -5.8,
+     364.5
+    ],
+    [
+     5.8,
+     407.8
+    ]
+   ],
+   "height": 2.6,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 143
+  },
+  {
+   "id": "clemenceau-avenue-173767648",
+   "path": [
+    [
+     -1178.7,
+     740.6
+    ],
+    [
+     -1167.2,
+     766.2
+    ],
+    [
+     -1160.6,
+     795.0
+    ],
+    [
+     -1159.7,
+     825.8
+    ],
+    [
+     -1166.2,
+     880.3
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 143
+  },
+  {
+   "id": "river-valley-road-633272252",
+   "path": [
+    [
+     -999.6,
+     527.3
+    ],
+    [
+     -1111.0,
+     613.0
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 141
+  },
+  {
+   "id": "river-valley-road-651186800",
+   "path": [
+    [
+     -912.8,
+     487.4
+    ],
+    [
+     -797.6,
+     408.2
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 140
+  },
+  {
+   "id": "neil-road-481615565",
+   "path": [
+    [
+     -1175.8,
+     -698.9
+    ],
+    [
+     -1268.1,
+     -755.8
+    ],
+    [
+     -1292.9,
+     -768.8
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 136
+  },
+  {
+   "id": "victoria-street-21665446",
+   "path": [
+    [
+     -441.1,
+     850.3
+    ],
+    [
+     -352.3,
+     950.7
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 134
+  },
+  {
+   "id": "esplanade-drive-35037536",
+   "path": [
+    [
+     -14.5,
+     232.1
+    ],
+    [
+     -38.8,
+     106.7
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 128
+  },
+  {
+   "id": "park-street-1081680267",
+   "path": [
+    [
+     -389.3,
+     -1043.1
+    ],
+    [
+     -497.8,
+     -974.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 128
+  },
+  {
+   "id": "esplanade-drive-763010995",
+   "path": [
+    [
+     -38.8,
+     106.7
+    ],
+    [
+     -63.0,
+     -18.3
+    ]
+   ],
+   "height": 9,
+   "speed": 18,
+   "one_way": true,
+   "lanes": 4,
+   "length": 127
+  },
+  {
+   "id": "bayfront-avenue-479284867",
+   "path": [
+    [
+     701.7,
+     -207.0
+    ],
+    [
+     677.5,
+     -281.4
+    ],
+    [
+     657.1,
+     -322.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 125
+  },
+  {
+   "id": "beach-road-711797008",
+   "path": [
+    [
+     135.6,
+     956.5
+    ],
+    [
+     73.1,
+     854.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 120
+  },
+  {
+   "id": "marina-boulevard-479365739",
+   "path": [
+    [
+     -37.2,
+     -669.2
+    ],
+    [
+     63.0,
+     -733.3
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 119
+  },
+  {
+   "id": "robinson-road-661922136",
+   "path": [
+    [
+     -717.6,
+     -1022.5
+    ],
+    [
+     -654.8,
+     -921.1
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 119
+  },
+  {
+   "id": "river-valley-road-536908875",
+   "path": [
+    [
+     -1009.2,
+     554.4
+    ],
+    [
+     -912.8,
+     487.4
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 117
+  },
+  {
+   "id": "nicoll-highway-74731114",
+   "path": [
+    [
+     112.2,
+     598.0
+    ],
+    [
+     56.5,
+     496.9
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 115
+  },
+  {
+   "id": "south-bridge-road-614162714",
+   "path": [
+    [
+     -1086.1,
+     -614.0
+    ],
+    [
+     -1087.8,
+     -619.2
+    ],
+    [
+     -1136.6,
+     -689.5
+    ],
+    [
+     -1148.1,
+     -710.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 115
+  },
+  {
+   "id": "robinson-road-747038521",
+   "path": [
+    [
+     -633.3,
+     -886.2
+    ],
+    [
+     -572.6,
+     -788.6
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 115
+  },
+  {
+   "id": "central-boulevard-528658870",
+   "path": [
+    [
+     177.3,
+     -1049.1
+    ],
+    [
+     79.9,
+     -989.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 114
+  },
+  {
+   "id": "republic-boulevard-633814873",
+   "path": [
+    [
+     905.8,
+     988.9
+    ],
+    [
+     892.0,
+     876.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 113
+  },
+  {
+   "id": "sheares-avenue-763519451",
+   "path": [
+    [
+     569.1,
+     -804.2
+    ],
+    [
+     506.6,
+     -898.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 113
+  },
+  {
+   "id": "sheares-avenue-649139513",
+   "path": [
+    [
+     451.7,
+     -982.1
+    ],
+    [
+     392.3,
+     -1075.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 110
+  },
+  {
+   "id": "esplanade-drive-459186769",
+   "path": [
+    [
+     5.8,
+     407.8
+    ],
+    [
+     40.7,
+     510.9
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 109
+  },
+  {
+   "id": "beach-road-633798159",
+   "path": [
+    [
+     57.5,
+     855.3
+    ],
+    [
+     111.3,
+     950.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 109
+  },
+  {
+   "id": "nicoll-highway-459186770",
+   "path": [
+    [
+     164.4,
+     691.4
+    ],
+    [
+     112.2,
+     598.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 107
+  },
+  {
+   "id": "china-street-636929941",
+   "path": [
+    [
+     -765.9,
+     -380.9
+    ],
+    [
+     -709.2,
+     -291.3
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 106
+  },
+  {
+   "id": "hill-street-21567384",
+   "path": [
+    [
+     -429.7,
+     843.4
+    ],
+    [
+     -481.0,
+     752.2
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 105
+  },
+  {
+   "id": "temasek-avenue-174262771",
+   "path": [
+    [
+     716.0,
+     497.8
+    ],
+    [
+     719.2,
+     392.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 105
+  },
+  {
+   "id": "sheares-avenue-259855945",
+   "path": [
+    [
+     319.3,
+     -1141.7
+    ],
+    [
+     377.2,
+     -1054.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 105
+  },
+  {
+   "id": "park-street-515113757",
+   "path": [
+    [
+     -492.9,
+     -966.5
+    ],
+    [
+     -404.6,
+     -1022.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 105
+  },
+  {
+   "id": "robinson-road-776656803",
+   "path": [
+    [
+     -523.1,
+     -709.1
+    ],
+    [
+     -465.3,
+     -621.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 105
+  },
+  {
+   "id": "nicoll-highway-16688065",
+   "path": [
+    [
+     40.7,
+     510.9
+    ],
+    [
+     88.3,
+     603.7
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 104
+  },
+  {
+   "id": "raffles-quay-74735250",
+   "path": [
+    [
+     -383.4,
+     -672.3
+    ],
+    [
+     -438.6,
+     -760.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 6,
+   "length": 104
+  },
+  {
+   "id": "cecil-street-661928080",
+   "path": [
+    [
+     -713.0,
+     -836.4
+    ],
+    [
+     -658.8,
+     -748.2
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 104
+  },
+  {
+   "id": "temasek-avenue-696431881",
+   "path": [
+    [
+     707.4,
+     393.6
+    ],
+    [
+     704.7,
+     497.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 104
+  },
+  {
+   "id": "bayfront-avenue-477915674",
+   "path": [
+    [
+     177.3,
+     -1049.1
+    ],
+    [
+     233.9,
+     -963.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 103
+  },
+  {
+   "id": "cross-street-477930085",
+   "path": [
+    [
+     -465.3,
+     -621.8
+    ],
+    [
+     -553.8,
+     -570.3
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 102
+  },
+  {
+   "id": "cross-street-477930088",
+   "path": [
+    [
+     -847.5,
+     -404.6
+    ],
+    [
+     -934.5,
+     -353.6
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 101
+  },
+  {
+   "id": "sheares-avenue-175957564",
+   "path": [
+    [
+     506.6,
+     -898.7
+    ],
+    [
+     451.7,
+     -982.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 100
+  },
+  {
+   "id": "bayfront-avenue-763514664",
+   "path": [
+    [
+     380.2,
+     -732.8
+    ],
+    [
+     434.5,
+     -649.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 100
+  },
+  {
+   "id": "north-bridge-road-478356516",
+   "path": [
+    [
+     -393.2,
+     545.7
+    ],
+    [
+     -445.0,
+     460.8
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 99
+  },
+  {
+   "id": "fullerton-road-22919331",
+   "path": [
+    [
+     -69.8,
+     -57.1
+    ],
+    [
+     -73.8,
+     -76.6
+    ],
+    [
+     -87.5,
+     -119.8
+    ],
+    [
+     -100.1,
+     -149.7
+    ]
+   ],
+   "height": 3.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 98
+  },
+  {
+   "id": "upper-cross-street-480921265",
+   "path": [
+    [
+     -1080.2,
+     -265.8
+    ],
+    [
+     -1164.0,
+     -214.3
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 98
+  },
+  {
+   "id": "nicoll-highway-459186772",
+   "path": [
+    [
+     215.6,
+     773.3
+    ],
+    [
+     164.4,
+     691.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 97
+  },
+  {
+   "id": "sheares-avenue-477796390",
+   "path": [
+    [
+     735.5,
+     -474.4
+    ],
+    [
+     716.8,
+     -530.9
+    ],
+    [
+     701.8,
+     -564.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 97
+  },
+  {
+   "id": "eu-tong-sen-street-480923441",
+   "path": [
+    [
+     -842.6,
+     191.0
+    ],
+    [
+     -781.3,
+     266.0
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 97
+  },
+  {
+   "id": "sheares-avenue-477797908",
+   "path": [
+    [
+     392.3,
+     -1075.1
+    ],
+    [
+     341.1,
+     -1156.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 96
+  },
+  {
+   "id": "hill-street-75538366",
+   "path": [
+    [
+     -592.6,
+     544.9
+    ],
+    [
+     -580.3,
+     567.9
+    ],
+    [
+     -553.1,
+     631.1
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 95
+  },
+  {
+   "id": "bayfront-avenue-635341765",
+   "path": [
+    [
+     350.9,
+     -804.7
+    ],
+    [
+     301.4,
+     -886.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 95
+  },
+  {
+   "id": "robinson-road-479529432",
+   "path": [
+    [
+     -572.6,
+     -788.6
+    ],
+    [
+     -523.1,
+     -709.1
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 94
+  },
+  {
+   "id": "park-street-958438590",
+   "path": [
+    [
+     -384.2,
+     -1035.6
+    ],
+    [
+     -304.8,
+     -1086.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 94
+  },
+  {
+   "id": "park-street-1081680268",
+   "path": [
+    [
+     -309.7,
+     -1093.6
+    ],
+    [
+     -389.3,
+     -1043.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 94
+  },
+  {
+   "id": "raffles-quay-22323516",
+   "path": [
+    [
+     -332.7,
+     -594.8
+    ],
+    [
+     -383.4,
+     -672.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 6,
+   "length": 93
+  },
+  {
+   "id": "maxwell-road-465056811",
+   "path": [
+    [
+     -1148.1,
+     -710.4
+    ],
+    [
+     -1128.6,
+     -729.6
+    ],
+    [
+     -1086.4,
+     -779.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 93
+  },
+  {
+   "id": "tanjong-pagar-road-481596966",
+   "path": [
+    [
+     -1210.2,
+     -984.1
+    ],
+    [
+     -1186.8,
+     -915.3
+    ],
+    [
+     -1184.3,
+     -895.6
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 1,
+   "length": 93
+  },
+  {
+   "id": "raffles-avenue-633311062",
+   "path": [
+    [
+     276.8,
+     327.7
+    ],
+    [
+     240.9,
+     341.0
+    ],
+    [
+     227.8,
+     349.5
+    ],
+    [
+     198.9,
+     375.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 93
+  },
+  {
+   "id": "temasek-avenue-46595131",
+   "path": [
+    [
+     709.6,
+     302.4
+    ],
+    [
+     707.4,
+     393.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 91
+  },
+  {
+   "id": "temasek-avenue-633848189",
+   "path": [
+    [
+     719.2,
+     392.5
+    ],
+    [
+     721.8,
+     301.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 91
+  },
+  {
+   "id": "maxwell-road-465056806",
+   "path": [
+    [
+     -1094.7,
+     -785.6
+    ],
+    [
+     -1135.3,
+     -736.8
+    ],
+    [
+     -1153.8,
+     -718.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 90
+  },
+  {
+   "id": "central-boulevard-395677193",
+   "path": [
+    [
+     265.1,
+     -1106.4
+    ],
+    [
+     190.5,
+     -1057.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 89
+  },
+  {
+   "id": "shenton-way-479372387",
+   "path": [
+    [
+     -555.8,
+     -952.7
+    ],
+    [
+     -600.9,
+     -1029.5
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 89
+  },
+  {
+   "id": "bayfront-avenue-849812552",
+   "path": [
+    [
+     294.9,
+     -896.4
+    ],
+    [
+     246.9,
+     -971.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 89
+  },
+  {
+   "id": "marina-boulevard-49890790",
+   "path": [
+    [
+     -270.4,
+     -519.7
+    ],
+    [
+     -196.6,
+     -567.0
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 88
+  },
+  {
+   "id": "sheares-avenue-763521362",
+   "path": [
+    [
+     631.4,
+     -654.8
+    ],
+    [
+     671.9,
+     -576.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 88
+  },
+  {
+   "id": "esplanade-drive-21998987",
+   "path": [
+    [
+     20.5,
+     394.9
+    ],
+    [
+     1.0,
+     309.7
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 87
+  },
+  {
+   "id": "nicoll-highway-459186771",
+   "path": [
+    [
+     101.5,
+     626.9
+    ],
+    [
+     147.2,
+     701.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 87
+  },
+  {
+   "id": "bayfront-avenue-763514665",
+   "path": [
+    [
+     288.3,
+     -877.7
+    ],
+    [
+     333.6,
+     -803.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 87
+  },
+  {
+   "id": "clemenceau-avenue-38533986",
+   "path": [
+    [
+     -1297.1,
+     531.1
+    ],
+    [
+     -1253.0,
+     605.1
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 86
+  },
+  {
+   "id": "south-bridge-road-477930090",
+   "path": [
+    [
+     -1008.5,
+     -481.7
+    ],
+    [
+     -1050.3,
+     -556.2
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 86
+  },
+  {
+   "id": "marina-boulevard-49890791",
+   "path": [
+    [
+     -196.6,
+     -567.0
+    ],
+    [
+     -125.4,
+     -613.0
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 85
+  },
+  {
+   "id": "bayfront-avenue-635345724",
+   "path": [
+    [
+     333.6,
+     -803.3
+    ],
+    [
+     380.2,
+     -732.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 85
+  },
+  {
+   "id": "central-boulevard-49890802",
+   "path": [
+    [
+     11.2,
+     -944.4
+    ],
+    [
+     -59.7,
+     -899.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 84
+  },
+  {
+   "id": "cross-street-140573032",
+   "path": [
+    [
+     -394.0,
+     -665.8
+    ],
+    [
+     -465.3,
+     -621.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 84
+  },
+  {
+   "id": "hill-street-480890499",
+   "path": [
+    [
+     -508.7,
+     701.7
+    ],
+    [
+     -541.2,
+     624.7
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 84
+  },
+  {
+   "id": "marina-boulevard-649128791",
+   "path": [
+    [
+     350.8,
+     -917.1
+    ],
+    [
+     421.2,
+     -962.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 84
+  },
+  {
+   "id": "bayfront-avenue-763513330",
+   "path": [
+    [
+     549.5,
+     -500.4
+    ],
+    [
+     503.6,
+     -570.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 84
+  },
+  {
+   "id": "stamford-road-173779755",
+   "path": [
+    [
+     -157.0,
+     675.9
+    ],
+    [
+     -226.9,
+     720.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 83
+  },
+  {
+   "id": "south-bridge-road-478357692",
+   "path": [
+    [
+     -704.9,
+     37.3
+    ],
+    [
+     -744.8,
+     -35.5
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 83
+  },
+  {
+   "id": "hill-street-654723454",
+   "path": [
+    [
+     -553.1,
+     631.1
+    ],
+    [
+     -518.4,
+     706.4
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 83
+  },
+  {
+   "id": "central-boulevard-477915675",
+   "path": [
+    [
+     79.9,
+     -989.5
+    ],
+    [
+     11.2,
+     -944.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 82
+  },
+  {
+   "id": "raffles-boulevard-303311928",
+   "path": [
+    [
+     873.3,
+     489.3
+    ],
+    [
+     912.3,
+     479.7
+    ],
+    [
+     929.6,
+     471.1
+    ],
+    [
+     946.7,
+     458.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 81
+  },
+  {
+   "id": "south-bridge-road-445282984",
+   "path": [
+    [
+     -750.5,
+     -45.4
+    ],
+    [
+     -792.7,
+     -114.2
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 81
+  },
+  {
+   "id": "fullerton-road-635276800",
+   "path": [
+    [
+     -172.0,
+     -258.0
+    ],
+    [
+     -136.7,
+     -184.6
+    ]
+   ],
+   "height": 3.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 81
+  },
+  {
+   "id": "maxwell-road-749501202",
+   "path": [
+    [
+     -866.4,
+     -1065.0
+    ],
+    [
+     -920.3,
+     -1005.5
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 80
+  },
+  {
+   "id": "esplanade-drive-750071184",
+   "path": [
+    [
+     47.0,
+     470.2
+    ],
+    [
+     20.5,
+     394.9
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 80
+  },
+  {
+   "id": "eu-tong-sen-street-75589918",
+   "path": [
+    [
+     -1182.5,
+     -202.0
+    ],
+    [
+     -1130.6,
+     -142.6
+    ]
+   ],
+   "height": 1.9,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 79
+  },
+  {
+   "id": "south-bridge-road-447713241",
+   "path": [
+    [
+     -1086.1,
+     -614.0
+    ],
+    [
+     -1111.8,
+     -645.2
+    ],
+    [
+     -1139.7,
+     -671.9
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 79
+  },
+  {
+   "id": "bras-basah-road-155907158",
+   "path": [
+    [
+     -116.5,
+     888.2
+    ],
+    [
+     -54.2,
+     841.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 78
+  },
+  {
+   "id": "merchant-road-174552502",
+   "path": [
+    [
+     -1057.8,
+     154.5
+    ],
+    [
+     -1021.1,
+     123.0
+    ],
+    [
+     -996.9,
+     105.8
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 78
+  },
+  {
+   "id": "tanjong-pagar-road-665485312",
+   "path": [
+    [
+     -1181.2,
+     -913.6
+    ],
+    [
+     -1206.0,
+     -987.1
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 1,
+   "length": 78
+  },
+  {
+   "id": "north-bridge-road-155907159",
+   "path": [
+    [
+     -207.4,
+     843.9
+    ],
+    [
+     -249.9,
+     779.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 77
+  },
+  {
+   "id": "church-street-477933141",
+   "path": [
+    [
+     -500.2,
+     -396.4
+    ],
+    [
+     -467.5,
+     -444.7
+    ],
+    [
+     -453.5,
+     -457.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 77
+  },
+  {
+   "id": "maxwell-road-654769090",
+   "path": [
+    [
+     -975.0,
+     -932.1
+    ],
+    [
+     -927.0,
+     -991.9
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": false,
+   "lanes": 4,
+   "length": 77
+  },
+  {
+   "id": "eu-tong-sen-street-667358895",
+   "path": [
+    [
+     -1092.8,
+     -99.5
+    ],
+    [
+     -1042.5,
+     -40.9
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 77
+  },
+  {
+   "id": "sheares-avenue-763519453",
+   "path": [
+    [
+     788.8,
+     -111.0
+    ],
+    [
+     786.2,
+     -188.2
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 77
+  },
+  {
+   "id": "church-street-22921312",
+   "path": [
+    [
+     -639.2,
+     -252.8
+    ],
+    [
+     -600.7,
+     -274.8
+    ],
+    [
+     -576.1,
+     -294.7
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 76
+  },
+  {
+   "id": "stamford-road-74559743",
+   "path": [
+    [
+     -364.4,
+     806.0
+    ],
+    [
+     -429.7,
+     843.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 75
+  },
+  {
+   "id": "fullerton-road-479332225",
+   "path": [
+    [
+     -136.7,
+     -184.6
+    ],
+    [
+     -107.8,
+     -114.9
+    ]
+   ],
+   "height": 3.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 75
+  },
+  {
+   "id": "new-bridge-road-35037532",
+   "path": [
+    [
+     -691.0,
+     350.9
+    ],
+    [
+     -737.0,
+     292.5
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 74
+  },
+  {
+   "id": "nicoll-highway-174035888",
+   "path": [
+    [
+     327.7,
+     952.5
+    ],
+    [
+     286.3,
+     891.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 74
+  },
+  {
+   "id": "tanjong-pagar-road-538922850",
+   "path": [
+    [
+     -1214.2,
+     -1060.1
+    ],
+    [
+     -1223.3,
+     -1134.0
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 74
+  },
+  {
+   "id": "central-boulevard-646968408",
+   "path": [
+    [
+     -86.6,
+     -881.2
+    ],
+    [
+     -149.1,
+     -842.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 74
+  },
+  {
+   "id": "north-bridge-road-654734120",
+   "path": [
+    [
+     -164.6,
+     904.3
+    ],
+    [
+     -207.4,
+     843.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 74
+  },
+  {
+   "id": "clemenceau-avenue-654963620",
+   "path": [
+    [
+     -1154.7,
+     901.1
+    ],
+    [
+     -1146.0,
+     827.2
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 74
+  },
+  {
+   "id": "bras-basah-road-75523984",
+   "path": [
+    [
+     31.9,
+     774.2
+    ],
+    [
+     92.3,
+     733.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 6,
+   "length": 73
+  },
+  {
+   "id": "beach-road-21584516",
+   "path": [
+    [
+     -64.7,
+     651.2
+    ],
+    [
+     -24.0,
+     710.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 72
+  },
+  {
+   "id": "river-valley-road-479615877",
+   "path": [
+    [
+     -763.7,
+     389.9
+    ],
+    [
+     -745.4,
+     382.1
+    ],
+    [
+     -694.6,
+     373.1
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 72
+  },
+  {
+   "id": "new-bridge-road-633149629",
+   "path": [
+    [
+     -1115.8,
+     -161.5
+    ],
+    [
+     -1164.0,
+     -214.3
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 6,
+   "length": 72
+  },
+  {
+   "id": "bayfront-avenue-687958772",
+   "path": [
+    [
+     628.7,
+     -367.4
+    ],
+    [
+     590.8,
+     -428.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 72
+  },
+  {
+   "id": "river-valley-road-632495826",
+   "path": [
+    [
+     -1209.0,
+     682.6
+    ],
+    [
+     -1269.3,
+     721.0
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 71
+  },
+  {
+   "id": "robinson-road-690187435",
+   "path": [
+    [
+     -793.6,
+     -1118.2
+    ],
+    [
+     -767.2,
+     -1096.0
+    ],
+    [
+     -744.2,
+     -1067.1
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 71
+  },
+  {
+   "id": "eu-tong-sen-street-35037528",
+   "path": [
+    [
+     -767.6,
+     282.5
+    ],
+    [
+     -725.2,
+     337.6
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 70
+  },
+  {
+   "id": "stamford-road-51511337",
+   "path": [
+    [
+     -98.1,
+     638.4
+    ],
+    [
+     -157.0,
+     675.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 70
+  },
+  {
+   "id": "pickering-street-477933140",
+   "path": [
+    [
+     -744.6,
+     -192.5
+    ],
+    [
+     -683.4,
+     -226.7
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 70
+  },
+  {
+   "id": "marina-boulevard-528658872",
+   "path": [
+    [
+     63.0,
+     -733.3
+    ],
+    [
+     122.0,
+     -771.2
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 70
+  },
+  {
+   "id": "raffles-quay-459186763",
+   "path": [
+    [
+     -280.5,
+     -513.3
+    ],
+    [
+     -317.8,
+     -571.5
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 6,
+   "length": 69
+  },
+  {
+   "id": "raffles-avenue-581942152",
+   "path": [
+    [
+     678.1,
+     304.1
+    ],
+    [
+     609.0,
+     307.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 69
+  },
+  {
+   "id": "victoria-street-647614988",
+   "path": [
+    [
+     -385.9,
+     897.2
+    ],
+    [
+     -429.7,
+     843.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 69
+  },
+  {
+   "id": "shenton-way-22921959",
+   "path": [
+    [
+     -438.6,
+     -760.9
+    ],
+    [
+     -473.5,
+     -819.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 68
+  },
+  {
+   "id": "new-bridge-road-480923439",
+   "path": [
+    [
+     -773.5,
+     244.5
+    ],
+    [
+     -816.5,
+     191.6
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 68
+  },
+  {
+   "id": "hill-street-633855526",
+   "path": [
+    [
+     -639.4,
+     455.8
+    ],
+    [
+     -607.1,
+     515.6
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 68
+  },
+  {
+   "id": "bayfront-avenue-676479279",
+   "path": [
+    [
+     590.8,
+     -428.2
+    ],
+    [
+     557.8,
+     -488.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 68
+  },
+  {
+   "id": "central-boulevard-725993955",
+   "path": [
+    [
+     -332.9,
+     -718.1
+    ],
+    [
+     -383.4,
+     -672.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 68
+  },
+  {
+   "id": "cross-street-74735246",
+   "path": [
+    [
+     -604.4,
+     -542.2
+    ],
+    [
+     -662.7,
+     -509.7
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 67
+  },
+  {
+   "id": "south-bridge-road-478357857",
+   "path": [
+    [
+     -844.5,
+     -199.0
+    ],
+    [
+     -878.8,
+     -256.6
+    ]
+   ],
+   "height": 2.0,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 67
+  },
+  {
+   "id": "maxwell-road-538922841",
+   "path": [
+    [
+     -880.2,
+     -1033.3
+    ],
+    [
+     -833.1,
+     -1080.8
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 67
+  },
+  {
+   "id": "collyer-quay-747823929",
+   "path": [
+    [
+     -225.8,
+     -402.1
+    ],
+    [
+     -202.6,
+     -338.9
+    ]
+   ],
+   "height": 2.7,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 67
+  },
+  {
+   "id": "north-bridge-road-759540690",
+   "path": [
+    [
+     -464.1,
+     429.6
+    ],
+    [
+     -499.1,
+     372.2
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 67
+  },
+  {
+   "id": "upper-pickering-street-780421437",
+   "path": [
+    [
+     -957.7,
+     -74.2
+    ],
+    [
+     -899.0,
+     -107.1
+    ]
+   ],
+   "height": 1.9,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 67
+  },
+  {
+   "id": "raffles-avenue-842986950",
+   "path": [
+    [
+     799.0,
+     297.7
+    ],
+    [
+     732.4,
+     300.5
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 67
+  },
+  {
+   "id": "north-bridge-road-21998973",
+   "path": [
+    [
+     -564.7,
+     277.6
+    ],
+    [
+     -600.5,
+     222.2
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 66
+  },
+  {
+   "id": "bayfront-avenue-150009548",
+   "path": [
+    [
+     227.0,
+     -1002.9
+    ],
+    [
+     190.5,
+     -1057.7
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 66
+  },
+  {
+   "id": "cecil-street-459186767",
+   "path": [
+    [
+     -639.1,
+     -715.3
+    ],
+    [
+     -606.3,
+     -658.2
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 66
+  },
+  {
+   "id": "north-bridge-road-474832236",
+   "path": [
+    [
+     -556.5,
+     272.7
+    ],
+    [
+     -591.7,
+     216.6
+    ]
+   ],
+   "height": 5.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 66
+  },
+  {
+   "id": "central-boulevard-477930084",
+   "path": [
+    [
+     -226.6,
+     -789.3
+    ],
+    [
+     -283.8,
+     -756.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 66
+  },
+  {
+   "id": "raffles-avenue-479540207",
+   "path": [
+    [
+     915.1,
+     352.8
+    ],
+    [
+     904.2,
+     319.8
+    ],
+    [
+     893.8,
+     306.3
+    ],
+    [
+     882.9,
+     296.8
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 66
+  },
+  {
+   "id": "cross-street-633369730",
+   "path": [
+    [
+     -662.7,
+     -509.7
+    ],
+    [
+     -719.4,
+     -478.0
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 65
+  },
+  {
+   "id": "republic-boulevard-646661852",
+   "path": [
+    [
+     877.7,
+     852.9
+    ],
+    [
+     885.4,
+     917.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 65
+  },
+  {
+   "id": "clemenceau-avenue-745352144",
+   "path": [
+    [
+     -1240.9,
+     626.0
+    ],
+    [
+     -1209.0,
+     682.6
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 65
+  },
+  {
+   "id": "fort-canning-link-21815891",
+   "path": [
+    [
+     -526.1,
+     899.1
+    ],
+    [
+     -580.8,
+     932.5
+    ]
+   ],
+   "height": 2.2,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 64
+  },
+  {
+   "id": "bras-basah-road-173767590",
+   "path": [
+    [
+     92.3,
+     733.9
+    ],
+    [
+     147.2,
+     701.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 64
+  },
+  {
+   "id": "raffles-boulevard-75067163",
+   "path": [
+    [
+     304.0,
+     611.0
+    ],
+    [
+     359.0,
+     580.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 63
+  },
+  {
+   "id": "south-bridge-road-478357858",
+   "path": [
+    [
+     -904.1,
+     -298.4
+    ],
+    [
+     -934.5,
+     -353.6
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 63
+  },
+  {
+   "id": "park-street-633325343",
+   "path": [
+    [
+     -497.8,
+     -974.3
+    ],
+    [
+     -544.0,
+     -946.1
+    ],
+    [
+     -552.5,
+     -947.7
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 63
+  },
+  {
+   "id": "tanjong-pagar-road-654772975",
+   "path": [
+    [
+     -1178.9,
+     -771.9
+    ],
+    [
+     -1164.2,
+     -710.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 63
+  },
+  {
+   "id": "bayfront-avenue-687958770",
+   "path": [
+    [
+     572.1,
+     -432.7
+    ],
+    [
+     603.9,
+     -378.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 63
+  },
+  {
+   "id": "republic-boulevard-763524409",
+   "path": [
+    [
+     946.1,
+     533.2
+    ],
+    [
+     949.1,
+     470.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 63
+  },
+  {
+   "id": "central-boulevard-786486163",
+   "path": [
+    [
+     -283.8,
+     -756.8
+    ],
+    [
+     -332.9,
+     -718.1
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 63
+  },
+  {
+   "id": "upper-pickering-street-836659285",
+   "path": [
+    [
+     -871.5,
+     -122.1
+    ],
+    [
+     -815.9,
+     -152.2
+    ]
+   ],
+   "height": 1.9,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 63
+  },
+  {
+   "id": "cecil-street-22010713",
+   "path": [
+    [
+     -833.1,
+     -1080.8
+    ],
+    [
+     -834.3,
+     -1045.6
+    ],
+    [
+     -827.9,
+     -1019.9
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 62
+  },
+  {
+   "id": "robinson-road-479535467",
+   "path": [
+    [
+     -390.9,
+     -522.0
+    ],
+    [
+     -364.9,
+     -481.0
+    ],
+    [
+     -354.7,
+     -471.9
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 62
+  },
+  {
+   "id": "tanjong-pagar-road-538922847",
+   "path": [
+    [
+     -1184.4,
+     -882.2
+    ],
+    [
+     -1185.6,
+     -820.4
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 62
+  },
+  {
+   "id": "stamford-road-633276626",
+   "path": [
+    [
+     -285.2,
+     755.8
+    ],
+    [
+     -337.3,
+     789.0
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 62
+  },
+  {
+   "id": "fullerton-road-634751407",
+   "path": [
+    [
+     -107.8,
+     -114.9
+    ],
+    [
+     -89.8,
+     -55.6
+    ]
+   ],
+   "height": 3.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 62
+  },
+  {
+   "id": "bayfront-avenue-635392742",
+   "path": [
+    [
+     441.9,
+     -638.5
+    ],
+    [
+     476.3,
+     -587.2
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 62
+  },
+  {
+   "id": "china-street-639006474",
+   "path": [
+    [
+     -697.6,
+     -282.4
+    ],
+    [
+     -733.2,
+     -333.5
+    ]
+   ],
+   "height": 2.1,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 1,
+   "length": 62
+  },
+  {
+   "id": "tanjong-pagar-road-652384715",
+   "path": [
+    [
+     -1176.8,
+     -821.2
+    ],
+    [
+     -1177.1,
+     -883.1
+    ]
+   ],
+   "height": 2.3,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 62
+  },
+  {
+   "id": "new-bridge-road-480890502",
+   "path": [
+    [
+     -889.7,
+     106.8
+    ],
+    [
+     -929.0,
+     60.3
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 61
+  },
+  {
+   "id": "bayfront-avenue-627708719",
+   "path": [
+    [
+     687.4,
+     -203.8
+    ],
+    [
+     696.0,
+     -143.4
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 3,
+   "length": 61
+  },
+  {
+   "id": "north-bridge-road-633809591",
+   "path": [
+    [
+     -282.6,
+     735.0
+    ],
+    [
+     -315.2,
+     683.9
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 61
+  },
+  {
+   "id": "merchant-road-654860379",
+   "path": [
+    [
+     -996.9,
+     105.8
+    ],
+    [
+     -946.0,
+     72.1
+    ]
+   ],
+   "height": 1.8,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 61
+  },
+  {
+   "id": "marina-boulevard-747348659",
+   "path": [
+    [
+     -88.7,
+     -636.1
+    ],
+    [
+     -37.2,
+     -669.2
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 5,
+   "length": 61
+  },
+  {
+   "id": "bayfront-avenue-763513329",
+   "path": [
+    [
+     488.3,
+     -595.3
+    ],
+    [
+     453.9,
+     -646.3
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 4,
+   "length": 61
+  },
+  {
+   "id": "collyer-quay-22919332",
+   "path": [
+    [
+     -365.5,
+     -460.4
+    ],
+    [
+     -330.8,
+     -460.0
+    ],
+    [
+     -306.1,
+     -465.3
+    ]
+   ],
+   "height": 2.5,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 60
+  },
+  {
+   "id": "republic-boulevard-686335799",
+   "path": [
+    [
+     875.4,
+     770.4
+    ],
+    [
+     873.2,
+     794.5
+    ],
+    [
+     875.9,
+     830.6
+    ]
+   ],
+   "height": 2.4,
+   "speed": 11,
+   "one_way": true,
+   "lanes": 2,
+   "length": 60
+  }
+ ]
+}

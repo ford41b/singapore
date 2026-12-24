@@ -5,7 +5,7 @@
  "sky": {
   "photo": "industrial_sunset_puresky",
   "turn": 159,
-  "lux": 16,
+  "lux": 8.5,
   "clip": 99.6,
   "saturation": 0.95,
   "contrast": 1.05,
@@ -25,7 +25,7 @@
     0.62,
     0.36
    ],
-   "nits": 0.55,
+   "nits": 0.3,
    "height": 9
   }
  },
@@ -39,14 +39,16 @@
  },
  "office_lit": 0.55,
  "wetness": 1.0,
- "puddles": 0.75,
+ "puddles": 0.85,
  "haze": {
   "visibility_m": 5200,
   "colour_from": "sky"
  },
  "exposure": {
-  "ev": 3.2,
+  "ev": 2.95,
   "auto": 0.35
  },
- "wind": 0.35
+ "wind": 0.35,
+ "traffic": 0.8,
+ "car_light": 1
 }

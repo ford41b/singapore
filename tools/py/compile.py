@@ -1,11 +1,11 @@
 """Turns world objects into geometry. Results are cached per object, so only edited objects are rebuilt."""
-import sys, os, json, hashlib, importlib, pickle, glob, traceback
+import sys, os, json, hashlib, importlib, pickle, glob, time, traceback
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
 from world import ROOT, CITY, surfaces, surface_index
 KIT = os.path.join(CITY, 'kit'); CACHE = os.path.join(CITY, 'build', 'cache', 'objects')
-TYPES = {'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'landmarks' for t in ('sands tower', 'sky park', 'lotus museum', 'observation wheel', 'spiked dome', 'helix bridge', 'arch bridge')}, **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
+TYPES = {'bumboat': 'boat', 'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'landmarks' for t in ('sands tower', 'sky park', 'lotus museum', 'observation wheel', 'spiked dome', 'helix bridge', 'arch bridge')}, **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
 
 def _digest(*parts): return hashlib.sha1('\0'.join(parts).encode()).hexdigest()[:16]
 def _file(p): return open(p, encoding='utf8').read() if os.path.exists(p) else ''
@@ -40,8 +40,11 @@ def build_object(o, ctx=None):
         r = pickle.load(open(f, 'rb'))
         if 'light_key' in r: return r
     m = importlib.import_module(module_for(o['type'])); b = m.build(o, ctx); g = flatten(b); r = dict(id=o['id'], hash=h, light_key=light_key(g), geo=g, colliders=b.colliders, lamps=b.lamps, extra=getattr(b, 'extra', {}))
-    for old in glob.glob(os.path.join(CACHE, o['id'].replace('/', '__') + '.*.pkl')): os.remove(old)
-    pickle.dump(r, open(f, 'wb')); return r
+    for old in glob.glob(os.path.join(CACHE, o['id'].replace('/', '__') + '.*.pkl')):
+        try:
+            if time.time() - os.path.getmtime(old) > 6 * 3600: os.remove(old)      # another build may still be reading a recent one
+        except OSError: pass
+    t = f + f'.{os.getpid()}.new'; pickle.dump(r, open(t, 'wb')); os.replace(t, f); return r
 def light_key(g):
     """changes only when something that light can notice changes: shape, colour, material, brightness"""
     if g is None: return ''

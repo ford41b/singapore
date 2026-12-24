@@ -14,8 +14,9 @@ def split(g):
     """(map triangles, vertex triangles)"""
     m = g['C'][g['F'][:, 0]] >= 0; return g['F'][m], g['F'][~m]
 def compact(F, *arrs): u, inv = np.unique(F, return_inverse=True); return u, inv.reshape(-1, 3), [a[u] for a in arrs]
+CLAMP = 0.0                                                                   # stops single stray rays from leaving bright blotches
 def _bake(ob, target, spp):
-    s = bpy.context.scene; s.cycles.samples = spp; bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+    s = bpy.context.scene; s.cycles.samples = spp; s.cycles.sample_clamp_indirect = CLAMP; bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=0, use_clear=True, target=target)
 def smooth_vertices(P, N, V, r=.17):
     t = cKDTree(np.hstack([P, N * r * 1.6])); d, i = t.query(np.hstack([P, N * r * 1.6]), k=20, distance_upper_bound=r * 1.5, workers=-1); ok = np.isfinite(d); i = np.where(ok, i, 0); w = np.where(ok, np.exp(-(d / r) ** 2 * 2.5), 0); w[:, 0] = np.maximum(w[:, 0], 1e-6); return (V[i] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
@@ -54,7 +55,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
     if leaves is not None:
         lm = bscene.leaf_material()
         for i, (P, F, c) in enumerate(leaves): bscene.mesh(f'leaf{i}', P, F, None, c, None, mat=lm)
-    bscene.world(state); n = mat.node_tree.nodes; im = None
+    global CLAMP; CLAMP = 3.6 * 2 ** state['exposure']['ev']; bscene.world(state); n = mat.node_tree.nodes; im = None
     if 'map' in obs: im = bpy.data.images.new('light', W, H, float_buffer=True, is_data=True, alpha=True); t = n.new('ShaderNodeTexImage'); t.image = im; n.active = t; t.select = True
     if 'vert' in obs: a = obs['vert'].data.attributes.new('light', 'FLOAT_COLOR', 'POINT'); obs['vert'].data.color_attributes.active_color = a
     out = {}; res = {k: [] for k in obs}

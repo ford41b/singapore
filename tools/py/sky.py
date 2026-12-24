@@ -1,5 +1,5 @@
 """Turns, grades and scales a photographed sky to real light levels (cd/m2). Same file feeds Cycles and the browser."""
-import os, sys, json, hashlib, math
+import os, sys, json, hashlib, math, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
@@ -28,7 +28,7 @@ def prepare(state):
     key = hashlib.sha1((json.dumps(state['sky'], sort_keys=True) + open(__file__).read()).encode()).hexdigest()[:12]; d = os.path.join(CITY, 'build/cache/sky'); os.makedirs(d, exist_ok=True); p = os.path.join(d, f"{state['id']}.{key}.exr")
     if not os.path.exists(p):
         for f in os.listdir(d):
-            if f.startswith(state['id'] + '.'): os.remove(os.path.join(d, f))
+            if f.startswith(state['id'] + '.') and time.time() - os.path.getmtime(os.path.join(d, f)) > 6 * 3600: os.remove(os.path.join(d, f))      # another build may still need a recent one
         a = build(state); np.save(p[:-4] + '.npy', a); small = a.reshape(a.shape[0] // 2, 2, a.shape[1] // 2, 2, 3).mean((1, 3)); write_exr(small, p)
     return p
 def load_array(state): return np.load(prepare(state)[:-4] + '.npy')

@@ -8,7 +8,7 @@
       "type": "tower",
       "area": "far",
       "name": "State Courts",
-      "description": "35 m tower",
+      "description": "State Courts, 35 m, dark curtain",
       "height": 35.0,
       "height_source": "osm height",
       "parts": [
@@ -72,7 +72,7 @@
       "type": "tower",
       "area": "far",
       "name": "People's Park Complex",
-      "description": "102 m tower",
+      "description": "People's Park Complex, 102 m, blue curtain",
       "height": 102.0,
       "height_source": "osm height",
       "parts": [
@@ -101,7 +101,7 @@
       "type": "tower",
       "area": "far",
       "name": "Havelock II",
-      "description": "27 m tower",
+      "description": "Havelock II, 27 m, aluminium curtain",
       "height": 27.3,
       "height_source": "osm height",
       "parts": [
@@ -162,7 +162,7 @@
       "type": "tower",
       "area": "far",
       "name": "Afro Asia Building",
-      "description": "70 m tower",
+      "description": "Afro Asia Building, 70 m, white grid",
       "height": 70.2,
       "height_source": "osm height",
       "parts": [
@@ -193,7 +193,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "113 m tower",
+      "description": "Office block, 113 m, silver fins",
       "height": 113.1,
       "height_source": "osm height",
       "parts": [
@@ -224,7 +224,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Raffles Link",
-      "description": "40 m tower",
+      "description": "One Raffles Link, 40 m, silver fins",
       "height": 40.0,
       "height_source": "osm height",
       "parts": [
@@ -247,7 +247,7 @@
       "type": "tower",
       "area": "near",
       "name": "HSBC",
-      "description": "95 m tower",
+      "description": "HSBC, 95 m, silver fins",
       "height": 95.0,
       "height_source": "osm height",
       "parts": [
@@ -274,7 +274,7 @@
       "type": "tower",
       "area": "near",
       "name": "Tung Centre",
-      "description": "55 m tower",
+      "description": "Tung Centre, 55 m, dark curtain",
       "height": 55.0,
       "height_source": "osm height",
       "parts": [
@@ -297,7 +297,7 @@
       "type": "tower",
       "area": "near",
       "name": "Singapore Land Tower",
-      "description": "190 m tower",
+      "description": "Singapore Land Tower, 190 m, silver fins",
       "height": 190.0,
       "height_source": "osm height",
       "parts": [
@@ -315,7 +315,7 @@
       "type": "tower",
       "area": "far",
       "name": "New Bridge Centre",
-      "description": "31 m tower",
+      "description": "New Bridge Centre, 31 m, pale stone bands",
       "height": 31.2,
       "height_source": "osm height",
       "parts": [
@@ -346,7 +346,7 @@
       "type": "tower",
       "area": "far",
       "name": "Buddha Tooth Relic Temple",
-      "description": "30 m tower",
+      "description": "Buddha Tooth Relic Temple, 30 m, aluminium curtain",
       "height": 30.0,
       "height_source": "osm height",
       "parts": [
@@ -388,7 +388,7 @@
       "type": "tower",
       "area": "far",
       "name": "Chinatown Complex",
-      "description": "98 m tower",
+      "description": "Chinatown Complex, 98 m, concrete bands",
       "height": 97.5,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -426,7 +426,7 @@
       "type": "tower",
       "area": "far",
       "name": "OG Building",
-      "description": "32 m tower",
+      "description": "OG Building, 32 m, concrete bands",
       "height": 32.0,
       "height_source": "osm height",
       "parts": [
@@ -457,7 +457,7 @@
       "type": "tower",
       "area": "far",
       "name": "Blk 32",
-      "description": "35 m tower",
+      "description": "Blk 32, 35 m, white grid",
       "height": 35.1,
       "height_source": "osm height",
       "parts": [
@@ -482,7 +482,7 @@
       "type": "tower",
       "area": "far",
       "name": "Family Justice Courts",
-      "description": "38 m tower",
+      "description": "Family Justice Courts, 38 m, dark curtain",
       "height": 38.0,
       "height_source": "osm height",
       "parts": [
@@ -507,7 +507,7 @@
       "type": "tower",
       "area": "far",
       "name": "Fook Hai Building",
-      "description": "86 m tower",
+      "description": "Fook Hai Building, 86 m, silver fins",
       "height": 86.0,
       "height_source": "osm height",
       "parts": [
@@ -529,7 +529,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Great Eastern Centre",
-      "description": "75 m tower",
+      "description": "Great Eastern Centre, 75 m, silver fins",
       "height": 75.0,
       "height_source": "osm height",
       "parts": [
@@ -556,7 +556,7 @@
       "type": "tower",
       "area": "far",
       "name": "18 Cross",
-      "description": "80 m tower",
+      "description": "18 Cross, 80 m, concrete bands",
       "height": 80.0,
       "height_source": "osm height",
       "parts": [
@@ -593,7 +593,7 @@
       "type": "tower",
       "area": "middle",
       "name": "One George Street",
-      "description": "153 m tower",
+      "description": "One George Street, 153 m, pale stone bands",
       "height": 153.0,
       "height_source": "osm height",
       "parts": [
@@ -623,7 +623,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Bharat Building",
-      "description": "43 m tower",
+      "description": "Bharat Building, 43 m, silver fins",
       "height": 43.0,
       "height_source": "osm height",
       "parts": [
@@ -644,7 +644,7 @@
       "type": "tower",
       "area": "far",
       "name": "AIA Tower",
-      "description": "120 m tower",
+      "description": "AIA Tower, 120 m, dark curtain",
       "height": 120.0,
       "height_source": "osm height",
       "parts": [
@@ -675,7 +675,7 @@
       "type": "tower",
       "area": "far",
       "name": "6 Raffles Quay",
-      "description": "112 m tower",
+      "description": "6 Raffles Quay, 112 m, aluminium curtain",
       "height": 112.0,
       "height_source": "osm height",
       "parts": [
@@ -698,7 +698,7 @@
       "type": "tower",
       "area": "far",
       "name": "Ascott Raffles Place",
-      "description": "98 m tower",
+      "description": "Ascott Raffles Place, 98 m, concrete bands",
       "height": 97.5,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -729,7 +729,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Raffles Quay",
-      "description": "245 m tower",
+      "description": "One Raffles Quay, 245 m, white grid",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -763,7 +763,7 @@
       "type": "tower",
       "area": "far",
       "name": "Capital Tower",
-      "description": "254 m tower",
+      "description": "Capital Tower, 254 m, dark curtain",
       "height": 254.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -902,7 +902,7 @@
       "type": "tower",
       "area": "far",
       "name": "Tong Eng Building",
-      "description": "74 m tower",
+      "description": "Tong Eng Building, 74 m, silver fins",
       "height": 74.0,
       "height_source": "osm height",
       "parts": [
@@ -930,7 +930,7 @@
       "type": "tower",
       "area": "far",
       "name": "City House",
-      "description": "78 m tower",
+      "description": "City House, 78 m, silver fins",
       "height": 78.0,
       "height_source": "osm height",
       "parts": [
@@ -952,7 +952,7 @@
       "type": "tower",
       "area": "far",
       "name": "Hong Leong Building",
-      "description": "158 m tower",
+      "description": "Hong Leong Building, 158 m, dark curtain",
       "height": 158.0,
       "height_source": "osm height",
       "parts": [
@@ -1002,7 +1002,7 @@
       "type": "tower",
       "area": "far",
       "name": "Robinson Point",
-      "description": "82 m tower",
+      "description": "Robinson Point, 82 m, blue curtain",
       "height": 81.9,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1021,7 +1021,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Shenton",
-      "description": "214 m tower",
+      "description": "One Shenton, 214 m, silver fins",
       "height": 214.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1053,7 +1053,7 @@
       "type": "tower",
       "area": "far",
       "name": "Unity Tower Two",
-      "description": "187 m tower",
+      "description": "Unity Tower Two, 187 m, dark curtain",
       "height": 187.0,
       "height_source": "osm height",
       "parts": [
@@ -1075,7 +1075,7 @@
       "type": "tower",
       "area": "far",
       "name": "Unity Tower One",
-      "description": "187 m tower",
+      "description": "Unity Tower One, 187 m, pale stone bands",
       "height": 187.0,
       "height_source": "osm height",
       "parts": [
@@ -1097,7 +1097,7 @@
       "type": "tower",
       "area": "far",
       "name": "Robinson Centre",
-      "description": "82 m tower",
+      "description": "Robinson Centre, 82 m, pale stone bands",
       "height": 81.9,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1143,7 +1143,7 @@
       "type": "tower",
       "area": "far",
       "name": "OUE Downtown",
-      "description": "201 m tower",
+      "description": "OUE Downtown, 201 m, white grid",
       "height": 201.0,
       "height_source": "osm height",
       "parts": [
@@ -1217,7 +1217,7 @@
       "type": "tower",
       "area": "far",
       "name": "Robinson 77",
-      "description": "176 m tower",
+      "description": "Robinson 77, 176 m, silver fins",
       "height": 176.0,
       "height_source": "osm height",
       "parts": [
@@ -1239,7 +1239,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "51 m tower",
+      "description": "Office block, 51 m, dark curtain",
       "height": 51.0,
       "height_source": "osm height",
       "parts": [
@@ -1258,7 +1258,7 @@
       "type": "tower",
       "area": "far",
       "name": "URA Centre",
-      "description": "61 m tower",
+      "description": "URA Centre, 61 m, pale stone bands",
       "height": 61.0,
       "height_source": "osm height",
       "parts": [
@@ -1286,7 +1286,7 @@
       "type": "tower",
       "area": "far",
       "name": "MND Complex",
-      "description": "78 m tower",
+      "description": "MND Complex, 78 m, white grid",
       "height": 78.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1309,7 +1309,7 @@
       "type": "tower",
       "area": "far",
       "name": "SBF Center",
-      "description": "187 m tower",
+      "description": "SBF Center, 187 m, concrete bands",
       "height": 187.0,
       "height_source": "osm height",
       "parts": [
@@ -1346,7 +1346,7 @@
       "type": "tower",
       "area": "far",
       "name": "The Octagon",
-      "description": "80 m tower",
+      "description": "The Octagon, 80 m, silver fins",
       "height": 80.0,
       "height_source": "osm height",
       "parts": [
@@ -1368,7 +1368,7 @@
       "type": "tower",
       "area": "far",
       "name": "Fairfield Methodist Church",
-      "description": "30 m tower",
+      "description": "Fairfield Methodist Church, 30 m, concrete bands",
       "height": 30.0,
       "height_source": "osm height",
       "parts": [
@@ -1391,7 +1391,7 @@
       "type": "tower",
       "area": "near",
       "name": "UOB Plaza",
-      "description": "190 m tower",
+      "description": "UOB Plaza, 33 m, granite grid",
       "height": 33.0,
       "height_source": "osm height",
       "parts": [
@@ -1415,7 +1415,7 @@
       "type": "tower",
       "area": "near",
       "name": "Maybank",
-      "description": "175 m tower",
+      "description": "Maybank, 175 m, blue curtain",
       "height": 175.0,
       "height_source": "osm height",
       "parts": [
@@ -1457,7 +1457,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Chevron House",
-      "description": "152 m tower",
+      "description": "Chevron House, 152 m, pale stone bands",
       "height": 152.0,
       "height_source": "osm height",
       "parts": [
@@ -1480,7 +1480,7 @@
       "type": "tower",
       "area": "near",
       "name": "BOC",
-      "description": "168 m tower",
+      "description": "BOC, 168 m, concrete bands",
       "height": 168.0,
       "height_source": "osm height",
       "parts": [
@@ -1549,7 +1549,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina Bay Financial Centre Tower 1",
-      "description": "245 m tower",
+      "description": "Marina Bay Financial Centre Tower 1, 245 m, aluminium curtain",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -1571,7 +1571,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina Bay Financial Centre Tower 2",
-      "description": "245 m tower",
+      "description": "Marina Bay Financial Centre Tower 2, 245 m, blue curtain",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -1590,7 +1590,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina Bay Residences",
-      "description": "245 m tower",
+      "description": "Marina Bay Residences, 245 m, concrete bands",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -1609,7 +1609,7 @@
       "type": "tower",
       "area": "far",
       "name": "Chinatown Point",
-      "description": "118 m tower",
+      "description": "Chinatown Point, 118 m, silver fins",
       "height": 118.0,
       "height_source": "osm height",
       "parts": [
@@ -1639,7 +1639,7 @@
       "type": "tower",
       "area": "far",
       "name": "Hong Lim Market and Food Centre",
-      "description": "56 m tower",
+      "description": "Hong Lim Market and Food Centre, 56 m, dark curtain",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -1661,7 +1661,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Pickering Operation Complex",
-      "description": "177 m tower",
+      "description": "Pickering Operation Complex, 177 m, concrete bands",
       "height": 177.0,
       "height_source": "osm height",
       "parts": [
@@ -1687,7 +1687,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Samsung",
-      "description": "172 m tower",
+      "description": "Samsung, 172 m, concrete bands",
       "height": 172.0,
       "height_source": "osm height",
       "parts": [
@@ -1709,7 +1709,7 @@
       "type": "tower",
       "area": "far",
       "name": "Craig Place",
-      "description": "47 m tower",
+      "description": "Craig Place, 47 m, white grid",
       "height": 46.8,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1731,7 +1731,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "98 m tower",
+      "description": "Office block, 98 m, dark curtain",
       "height": 97.5,
       "height_source": "osm height",
       "parts": [
@@ -1759,7 +1759,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "82 m tower",
+      "description": "Office block, 82 m, silver fins",
       "height": 81.9,
       "height_source": "osm height",
       "parts": [
@@ -1786,7 +1786,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "38 m tower",
+      "description": "Office block, 38 m, pale stone bands",
       "height": 38.0,
       "height_source": "osm height",
       "parts": [
@@ -1834,7 +1834,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "80 m tower",
+      "description": "Office block, 80 m, pale stone bands",
       "height": 80.0,
       "height_source": "osm height",
       "parts": [
@@ -1866,7 +1866,7 @@
       "type": "tower",
       "area": "far",
       "name": "Kreta Ayer Heights",
-      "description": "60 m tower",
+      "description": "Kreta Ayer Heights, 60 m, concrete bands",
       "height": 60.0,
       "height_source": "osm height",
       "parts": [
@@ -1894,7 +1894,7 @@
       "type": "tower",
       "area": "far",
       "name": "URA Centre (East Wing)",
-      "description": "50 m tower",
+      "description": "URA Centre (East Wing), 50 m, white grid",
       "height": 50.0,
       "height_source": "osm height",
       "parts": [
@@ -1913,7 +1913,7 @@
       "type": "tower",
       "area": "far",
       "name": "Far Eastern Bank Building",
-      "description": "56 m tower",
+      "description": "Far Eastern Bank Building, 56 m, pale stone bands",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -1932,7 +1932,7 @@
       "type": "tower",
       "area": "far",
       "name": "The Clift",
-      "description": "146 m tower",
+      "description": "The Clift, 146 m, silver fins",
       "height": 146.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -1951,7 +1951,7 @@
       "type": "tower",
       "area": "far",
       "name": "Wing On Life Building",
-      "description": "56 m tower",
+      "description": "Wing On Life Building, 56 m, blue curtain",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -1970,7 +1970,7 @@
       "type": "tower",
       "area": "far",
       "name": "Tokio Marine Centre",
-      "description": "121 m tower",
+      "description": "Tokio Marine Centre, 121 m, dark curtain",
       "height": 121.0,
       "height_source": "osm height",
       "parts": [
@@ -1992,7 +1992,7 @@
       "type": "tower",
       "area": "far",
       "name": "Bangkok Bank",
-      "description": "57 m tower",
+      "description": "Bangkok Bank, 57 m, aluminium curtain",
       "height": 57.0,
       "height_source": "osm height",
       "parts": [
@@ -2011,7 +2011,7 @@
       "type": "tower",
       "area": "far",
       "name": "158 Cecil Street",
-      "description": "55 m tower",
+      "description": "158 Cecil Street, 55 m, aluminium curtain",
       "height": 54.6,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -2030,7 +2030,7 @@
       "type": "tower",
       "area": "middle",
       "name": "GSH Plaza",
-      "description": "95 m tower",
+      "description": "GSH Plaza, 95 m, dark curtain",
       "height": 95.0,
       "height_source": "osm height",
       "parts": [
@@ -2054,7 +2054,7 @@
       "type": "tower",
       "area": "near",
       "name": "UOB Plaza Tower 2",
-      "description": "162 m tower",
+      "description": "UOB Plaza Tower 2, 162 m, granite grid",
       "height": 162.0,
       "height_source": "osm height",
       "parts": [
@@ -2150,7 +2150,7 @@
       "type": "tower",
       "area": "near",
       "name": "MYP Centre",
-      "description": "148 m tower",
+      "description": "MYP Centre, 148 m, aluminium curtain",
       "height": 148.0,
       "height_source": "osm height",
       "parts": [
@@ -2223,7 +2223,7 @@
       "type": "tower",
       "area": "middle",
       "name": "The Arcade",
-      "description": "78 m tower",
+      "description": "The Arcade, 78 m, silver fins",
       "height": 78.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -2253,7 +2253,7 @@
       "type": "tower",
       "area": "far",
       "name": "KPB Building",
-      "description": "26 m tower",
+      "description": "KPB Building, 26 m, blue curtain",
       "height": 26.0,
       "height_source": "osm height",
       "parts": [
@@ -2275,7 +2275,7 @@
       "type": "tower",
       "area": "near",
       "name": "One Raffles Place",
-      "description": "283 m tower",
+      "description": "One Raffles Place, 278 m, triangle aluminium",
       "height": 278,
       "height_source": "landmark table",
       "parts": [
@@ -2309,7 +2309,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Malacca Centre",
-      "description": "65 m tower",
+      "description": "Malacca Centre, 65 m, aluminium curtain",
       "height": 65.0,
       "height_source": "osm height",
       "parts": [
@@ -2327,7 +2327,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "26 m tower",
+      "description": "Office block, 26 m, silver fins",
       "height": 26.0,
       "height_source": "osm height",
       "parts": [
@@ -2346,7 +2346,7 @@
       "type": "tower",
       "area": "far",
       "name": "TPI Building",
-      "description": "26 m tower",
+      "description": "TPI Building, 26 m, dark curtain",
       "height": 26.0,
       "height_source": "osm height",
       "parts": [
@@ -2365,7 +2365,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Republic Plaza",
-      "description": "280 m tower",
+      "description": "Republic Plaza, 276 m, dark curtain",
       "height": 276,
       "height_source": "landmark table",
       "parts": [
@@ -2485,7 +2485,7 @@
       "type": "tower",
       "area": "far",
       "name": "Prudential Tower",
-      "description": "145 m tower",
+      "description": "Prudential Tower, 145 m, aluminium curtain",
       "height": 145.0,
       "height_source": "osm height",
       "parts": [
@@ -2508,7 +2508,7 @@
       "type": "tower",
       "area": "middle",
       "name": "RB Capita Building",
-      "description": "65 m tower",
+      "description": "RB Capita Building, 65 m, silver fins",
       "height": 65.0,
       "height_source": "osm height",
       "parts": [
@@ -2526,7 +2526,7 @@
       "type": "tower",
       "area": "near",
       "name": "OCBC Bank",
-      "description": "198 m tower",
+      "description": "OCBC Bank, 198 m, concrete bands",
       "height": 198,
       "height_source": "landmark table",
       "parts": [
@@ -2614,7 +2614,7 @@
       "type": "tower",
       "area": "middle",
       "name": "CIMB Plaza",
-      "description": "179 m tower",
+      "description": "CIMB Plaza, 179 m, dark curtain",
       "height": 179.0,
       "height_source": "osm height",
       "parts": [
@@ -2651,7 +2651,7 @@
       "type": "tower",
       "area": "far",
       "name": "Manulife Tower",
-      "description": "136 m tower",
+      "description": "Manulife Tower, 136 m, dark curtain",
       "height": 136.0,
       "height_source": "osm height",
       "parts": [
@@ -2682,7 +2682,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Bank of Singapore Centre",
-      "description": "76 m tower",
+      "description": "Bank of Singapore Centre, 76 m, dark curtain",
       "height": 76.0,
       "height_source": "osm height",
       "parts": [
@@ -2703,7 +2703,7 @@
       "type": "tower",
       "area": "middle",
       "name": "office block",
-      "description": "60 m tower",
+      "description": "Office block, 60 m, dark curtain",
       "height": 60.0,
       "height_source": "osm height",
       "parts": [
@@ -2721,7 +2721,7 @@
       "type": "tower",
       "area": "far",
       "name": "ASO Building",
-      "description": "54 m tower",
+      "description": "ASO Building, 54 m, aluminium curtain",
       "height": 54.0,
       "height_source": "osm height",
       "parts": [
@@ -2743,7 +2743,7 @@
       "type": "tower",
       "area": "far",
       "name": "Grace Global Raffles",
-      "description": "68 m tower",
+      "description": "Grace Global Raffles, 68 m, concrete bands",
       "height": 68.0,
       "height_source": "osm height",
       "parts": [
@@ -2762,7 +2762,7 @@
       "type": "tower",
       "area": "far",
       "name": "The House of Eden",
-      "description": "47 m tower",
+      "description": "The House of Eden, 47 m, silver fins",
       "height": 46.8,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -2784,7 +2784,7 @@
       "type": "tower",
       "area": "far",
       "name": "Far East Financial Building",
-      "description": "51 m tower",
+      "description": "Far East Financial Building, 51 m, pale stone bands",
       "height": 51.0,
       "height_source": "osm height",
       "parts": [
@@ -2806,7 +2806,7 @@
       "type": "tower",
       "area": "near",
       "name": "Royal Group Building",
-      "description": "83 m tower",
+      "description": "Royal Group Building, 83 m, dark curtain",
       "height": 83.0,
       "height_source": "osm height",
       "parts": [
@@ -2824,7 +2824,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Tan Ean Kiam Building",
-      "description": "32 m tower",
+      "description": "Tan Ean Kiam Building, 32 m, silver fins",
       "height": 32.0,
       "height_source": "osm height",
       "parts": [
@@ -2842,7 +2842,7 @@
       "type": "tower",
       "area": "near",
       "name": "Royal One Phillip",
-      "description": "58 m tower",
+      "description": "Royal One Phillip, 58 m, silver fins",
       "height": 58.0,
       "height_source": "osm height",
       "parts": [
@@ -2863,7 +2863,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Grand Building",
-      "description": "32 m tower",
+      "description": "Grand Building, 32 m, silver fins",
       "height": 32.0,
       "height_source": "osm height",
       "parts": [
@@ -2884,7 +2884,7 @@
       "type": "tower",
       "area": "middle",
       "name": "office block",
-      "description": "98 m tower",
+      "description": "Office block, 98 m, pale stone bands",
       "height": 98.0,
       "height_source": "osm height",
       "parts": [
@@ -2908,7 +2908,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "65 m tower",
+      "description": "Office block, 65 m, silver fins",
       "height": 65.0,
       "height_source": "osm height",
       "parts": [
@@ -2930,7 +2930,7 @@
       "type": "tower",
       "area": "far",
       "name": "Orchid Hotel",
-      "description": "78 m tower",
+      "description": "Orchid Hotel, 78 m, silver fins",
       "height": 78.0,
       "height_source": "osm height",
       "parts": [
@@ -2955,7 +2955,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "62 m tower",
+      "description": "Office block, 62 m, silver fins",
       "height": 62.4,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -2977,7 +2977,7 @@
       "type": "tower",
       "area": "far",
       "name": "Finexis Building",
-      "description": "37 m tower",
+      "description": "Finexis Building, 37 m, aluminium curtain",
       "height": 37.0,
       "height_source": "osm height",
       "parts": [
@@ -2996,7 +2996,7 @@
       "type": "tower",
       "area": "far",
       "name": "Tung Ann Association Building",
-      "description": "44 m tower",
+      "description": "Tung Ann Association Building, 44 m, pale stone bands",
       "height": 44.0,
       "height_source": "osm height",
       "parts": [
@@ -3015,7 +3015,7 @@
       "type": "tower",
       "area": "far",
       "name": "HB Robinson",
-      "description": "47 m tower",
+      "description": "HB Robinson, 47 m, white grid",
       "height": 47.0,
       "height_source": "osm height",
       "parts": [
@@ -3037,7 +3037,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "85 m tower",
+      "description": "Office block, 85 m, pale stone bands",
       "height": 85.0,
       "height_source": "osm height",
       "parts": [
@@ -3059,7 +3059,7 @@
       "type": "tower",
       "area": "far",
       "name": "Keck Seng Tower",
-      "description": "58 m tower",
+      "description": "Keck Seng Tower, 58 m, concrete bands",
       "height": 58.0,
       "height_source": "osm height",
       "parts": [
@@ -3078,7 +3078,7 @@
       "type": "tower",
       "area": "far",
       "name": "MYP Plaza",
-      "description": "41 m tower",
+      "description": "MYP Plaza, 41 m, pale stone bands",
       "height": 41.0,
       "height_source": "osm height",
       "parts": [
@@ -3097,7 +3097,7 @@
       "type": "tower",
       "area": "far",
       "name": "Cecil Court",
-      "description": "61 m tower",
+      "description": "Cecil Court, 61 m, concrete bands",
       "height": 61.0,
       "height_source": "osm height",
       "parts": [
@@ -3119,7 +3119,7 @@
       "type": "tower",
       "area": "far",
       "name": "United Overseas Insurance Building",
-      "description": "34 m tower",
+      "description": "United Overseas Insurance Building, 34 m, dark curtain",
       "height": 34.0,
       "height_source": "osm height",
       "parts": [
@@ -3138,7 +3138,7 @@
       "type": "tower",
       "area": "far",
       "name": "Oxley Tower",
-      "description": "174 m tower",
+      "description": "Oxley Tower, 174 m, blue curtain",
       "height": 174.0,
       "height_source": "osm height",
       "parts": [
@@ -3179,7 +3179,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "40 m tower",
+      "description": "Office block, 40 m, white grid",
       "height": 40.0,
       "height_source": "osm height",
       "parts": [
@@ -3198,7 +3198,7 @@
       "type": "tower",
       "area": "far",
       "name": "TAHIR Building",
-      "description": "74 m tower",
+      "description": "TAHIR Building, 74 m, dark curtain",
       "height": 74.1,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -3217,7 +3217,7 @@
       "type": "tower",
       "area": "far",
       "name": "PARKROYAL COLLECTION Pickering, Singapore",
-      "description": "89 m tower",
+      "description": "PARKROYAL COLLECTION Pickering, Singapore, 89 m, white grid",
       "height": 89.0,
       "height_source": "osm height",
       "parts": [
@@ -3319,7 +3319,7 @@
       "type": "tower",
       "area": "far",
       "name": "Tanjong Pagar Plaza",
-      "description": "88 m tower",
+      "description": "Tanjong Pagar Plaza, 88 m, silver fins",
       "height": 88.0,
       "height_source": "osm height",
       "parts": [
@@ -3344,7 +3344,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "40 m tower",
+      "description": "Office block, 40 m, concrete bands",
       "height": 40.0,
       "height_source": "osm height",
       "parts": [
@@ -3372,7 +3372,7 @@
       "type": "tower",
       "area": "far",
       "name": "OUE Downtown Tower 2",
-      "description": "150 m tower",
+      "description": "OUE Downtown Tower 2, 150 m, pale stone bands",
       "height": 150.0,
       "height_source": "osm height",
       "parts": [
@@ -3391,7 +3391,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Ocean Financial Centre",
-      "description": "245 m tower",
+      "description": "Ocean Financial Centre, 245 m, aluminium curtain",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -3444,7 +3444,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Raffles Quay South Tower",
-      "description": "146 m tower",
+      "description": "One Raffles Quay South Tower, 146 m, silver fins",
       "height": 146.0,
       "height_source": "osm height",
       "parts": [
@@ -3469,7 +3469,7 @@
       "type": "tower",
       "area": "middle",
       "name": "NTUC Centre",
-      "description": "163 m tower",
+      "description": "NTUC Centre, 163 m, dark curtain",
       "height": 163.0,
       "height_source": "osm height",
       "parts": [
@@ -3498,7 +3498,7 @@
       "type": "tower",
       "area": "far",
       "name": "Robinson Suites",
-      "description": "164 m tower",
+      "description": "Robinson Suites, 164 m, concrete bands",
       "height": 163.8,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -3526,7 +3526,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "69 m tower",
+      "description": "Office block, 69 m, silver fins",
       "height": 69.0,
       "height_source": "osm height",
       "parts": [
@@ -3545,7 +3545,7 @@
       "type": "tower",
       "area": "far",
       "name": "Bank of East Asia",
-      "description": "91 m tower",
+      "description": "Bank of East Asia, 91 m, silver fins",
       "height": 91.0,
       "height_source": "osm height",
       "parts": [
@@ -3567,7 +3567,7 @@
       "type": "tower",
       "area": "near",
       "name": "Six Battery Road",
-      "description": "174 m tower",
+      "description": "Six Battery Road, 174 m, pale stone bands",
       "height": 174.0,
       "height_source": "osm height",
       "parts": [
@@ -3585,7 +3585,7 @@
       "type": "tower",
       "area": "near",
       "name": "Sinsov Building",
-      "description": "56 m tower",
+      "description": "Sinsov Building, 56 m, dark curtain",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -3603,7 +3603,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Finlayson Green",
-      "description": "64 m tower",
+      "description": "One Finlayson Green, 64 m, pale stone bands",
       "height": 64.0,
       "height_source": "osm height",
       "parts": [
@@ -3622,7 +3622,7 @@
       "type": "tower",
       "area": "far",
       "name": "Central Park Tower",
-      "description": "215 m tower",
+      "description": "Central Park Tower, 215 m, dark curtain",
       "height": 215.0,
       "height_source": "osm height",
       "parts": [
@@ -3645,7 +3645,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina Bay Tower",
-      "description": "245 m tower",
+      "description": "Marina Bay Tower, 245 m, silver fins",
       "height": 245.0,
       "height_source": "osm height",
       "parts": [
@@ -3669,7 +3669,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Shenton Tower 2",
-      "description": "178 m tower",
+      "description": "One Shenton Tower 2, 178 m, blue curtain",
       "height": 178.0,
       "height_source": "osm height",
       "parts": [
@@ -3692,7 +3692,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "56 m tower",
+      "description": "Office block, 56 m, silver fins",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -3715,7 +3715,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "56 m tower",
+      "description": "Office block, 56 m, concrete bands",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -3739,7 +3739,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "56 m tower",
+      "description": "Office block, 56 m, concrete bands",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -3762,7 +3762,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "56 m tower",
+      "description": "Office block, 56 m, dark curtain",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -3786,7 +3786,7 @@
       "type": "tower",
       "area": "near",
       "name": "UOB Plaza Tower 1",
-      "description": "280 m tower",
+      "description": "UOB Plaza Tower 1, 280 m, granite grid",
       "height": 280,
       "height_source": "landmark table",
       "parts": [
@@ -3936,7 +3936,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "227 m tower",
+      "description": "Office block, 227 m, pale stone bands",
       "height": 227.0,
       "height_source": "osm height",
       "parts": [
@@ -3958,7 +3958,7 @@
       "type": "tower",
       "area": "far",
       "name": "Guoco Tower",
-      "description": "290 m tower",
+      "description": "Guoco Tower, 290 m, pale stone bands",
       "height": 290.0,
       "height_source": "osm height",
       "parts": [
@@ -3989,7 +3989,7 @@
       "type": "tower",
       "area": "far",
       "name": "CapitaGreen",
-      "description": "242 m tower",
+      "description": "CapitaGreen, 242 m, white grid",
       "height": 242.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -4017,7 +4017,7 @@
       "type": "tower",
       "area": "far",
       "name": "One Upper Pickering",
-      "description": "89 m tower",
+      "description": "One Upper Pickering, 89 m, aluminium curtain",
       "height": 89.0,
       "height_source": "osm height",
       "parts": [
@@ -4054,7 +4054,7 @@
       "type": "tower",
       "area": "near",
       "name": "One Raffles Place Tower 2",
-      "description": "179 m tower",
+      "description": "One Raffles Place Tower 2, 179 m, silver fins",
       "height": 179.0,
       "height_source": "osm height",
       "parts": [
@@ -4072,7 +4072,7 @@
       "type": "tower",
       "area": "middle",
       "name": "Hitachi Tower",
-      "description": "179 m tower",
+      "description": "Hitachi Tower, 179 m, white grid",
       "height": 179.0,
       "height_source": "osm height",
       "parts": [
@@ -4109,7 +4109,7 @@
       "type": "tower",
       "area": "far",
       "name": "Asia Square Tower 1",
-      "description": "221 m tower",
+      "description": "Asia Square Tower 1, 221 m, dark curtain",
       "height": 221.0,
       "height_source": "osm height",
       "parts": [
@@ -4176,7 +4176,7 @@
       "type": "tower",
       "area": "far",
       "name": "Asia Square Tower 2",
-      "description": "228 m tower",
+      "description": "Asia Square Tower 2, 228 m, pale stone bands",
       "height": 228.0,
       "height_source": "osm height",
       "parts": [
@@ -4243,7 +4243,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "69 m tower",
+      "description": "Office block, 69 m, silver fins",
       "height": 69.0,
       "height_source": "osm height",
       "parts": [
@@ -4262,7 +4262,7 @@
       "type": "tower",
       "area": "far",
       "name": "18 Robinson",
-      "description": "180 m tower",
+      "description": "18 Robinson, 180 m, blue curtain",
       "height": 180.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -4329,7 +4329,7 @@
       "type": "tower",
       "area": "far",
       "name": "South Beach Residences",
-      "description": "176 m tower",
+      "description": "South Beach Residences, 176 m, silver fins",
       "height": 175.5,
       "height_source": "osm height",
       "parts": [
@@ -4372,7 +4372,7 @@
       "type": "tower",
       "area": "far",
       "name": "V on Shenton",
-      "description": "237 m tower",
+      "description": "V on Shenton, 237 m, dark curtain",
       "height": 237.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -4412,7 +4412,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina One Offices",
-      "description": "225 m tower",
+      "description": "Marina One Offices, 225 m, white grid",
       "height": 225.0,
       "height_source": "osm height",
       "parts": [
@@ -4499,7 +4499,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "75 m tower",
+      "description": "Office block, 75 m, blue curtain",
       "height": 75.0,
       "height_source": "osm height",
       "parts": [
@@ -4530,7 +4530,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina One Residences - Garden Tower",
-      "description": "141 m tower",
+      "description": "Marina One Residences - Garden Tower, 141 m, white grid",
       "height": 141.0,
       "height_source": "osm height",
       "parts": [
@@ -4564,7 +4564,7 @@
       "type": "tower",
       "area": "far",
       "name": "Furama City Centre Singapore",
-      "description": "94 m tower",
+      "description": "Furama City Centre Singapore, 94 m, blue curtain",
       "height": 93.6,
       "height_source": "osm height",
       "parts": [
@@ -4712,7 +4712,7 @@
       "type": "tower",
       "area": "far",
       "name": "GB Building",
-      "description": "73 m tower",
+      "description": "GB Building, 73 m, silver fins",
       "height": 73.0,
       "height_source": "osm height",
       "parts": [
@@ -4745,7 +4745,7 @@
       "type": "tower",
       "area": "far",
       "name": "UIC Building , Shenton Way",
-      "description": "123 m tower",
+      "description": "UIC Building , Shenton Way, 123 m, dark curtain",
       "height": 123.0,
       "height_source": "osm height",
       "parts": [
@@ -4764,7 +4764,7 @@
       "type": "tower",
       "area": "far",
       "name": "Shenton House",
-      "description": "108 m tower",
+      "description": "Shenton House, 108 m, blue curtain",
       "height": 108.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -4783,7 +4783,7 @@
       "type": "tower",
       "area": "far",
       "name": "Fraser Tower",
-      "description": "235 m tower",
+      "description": "Fraser Tower, 235 m, concrete bands",
       "height": 235.0,
       "height_source": "osm height",
       "parts": [
@@ -4812,7 +4812,7 @@
       "type": "tower",
       "area": "middle",
       "name": "OUE Bayfront",
-      "description": "100 m tower",
+      "description": "OUE Bayfront, 100 m, white grid",
       "height": 100.0,
       "height_source": "osm height",
       "parts": [
@@ -4833,7 +4833,7 @@
       "type": "tower",
       "area": "middle",
       "name": "CapitaSpring",
-      "description": "280 m tower",
+      "description": "CapitaSpring, 280 m, silver fins",
       "height": 280,
       "height_source": "landmark table",
       "parts": [
@@ -4863,7 +4863,7 @@
       "type": "tower",
       "area": "far",
       "name": "Office Tower",
-      "description": "178 m tower",
+      "description": "Office Tower, 178 m, dark curtain",
       "height": 178.0,
       "height_source": "osm height",
       "parts": [
@@ -4882,7 +4882,7 @@
       "type": "tower",
       "area": "far",
       "name": "Court Tower",
-      "description": "178 m tower",
+      "description": "Court Tower, 178 m, dark curtain",
       "height": 178.0,
       "height_source": "osm height",
       "parts": [
@@ -4905,7 +4905,7 @@
       "type": "tower",
       "area": "far",
       "name": "office block",
-      "description": "78 m tower",
+      "description": "Office block, 78 m, silver fins",
       "height": 78.0,
       "height_source": "osm height",
       "parts": [
@@ -4927,7 +4927,7 @@
       "type": "tower",
       "area": "far",
       "name": "The Clan Hotel",
-      "description": "30 m tower",
+      "description": "The Clan Hotel, 30 m, silver fins",
       "height": 30.0,
       "height_source": "osm height",
       "parts": [
@@ -4946,7 +4946,7 @@
       "type": "tower",
       "area": "far",
       "name": "Marina Bay Financial Centre",
-      "description": "239 m tower",
+      "description": "Marina Bay Financial Centre, 239 m, white grid",
       "height": 239.0,
       "height_source": "osm height",
       "parts": [
@@ -4994,7 +4994,7 @@
       "type": "tower",
       "area": "middle",
       "name": "office block",
-      "description": "96 m tower",
+      "description": "Office block, 96 m, pale stone bands",
       "height": 96.0,
       "height_source": "osm height",
       "parts": [
@@ -5012,7 +5012,7 @@
       "type": "tower",
       "area": "near",
       "name": "Bar On Chulia",
-      "description": "56 m tower",
+      "description": "Bar On Chulia, 56 m, white grid",
       "height": 56.0,
       "height_source": "osm height",
       "parts": [
@@ -5033,7 +5033,7 @@
       "type": "tower",
       "area": "middle",
       "name": "OUE Tower",
-      "description": "28 m tower",
+      "description": "OUE Tower, 28 m, white grid",
       "height": 28.0,
       "height_source": "osm height",
       "parts": [
@@ -5058,7 +5058,7 @@
       "type": "tower",
       "area": "far",
       "name": "TMW Maxwell",
-      "description": "78 m tower",
+      "description": "TMW Maxwell, 78 m, white grid",
       "height": 78.0,
       "height_source": "osm height",
       "parts": [
@@ -5099,7 +5099,7 @@
       "type": "tower",
       "area": "middle",
       "name": "office block",
-      "description": "39 m tower",
+      "description": "Office block, 39 m, pale stone bands",
       "height": 39.0,
       "height_source": "osm levels x 3.9 m",
       "parts": [
@@ -5117,7 +5117,7 @@
       "type": "tower",
       "area": "far",
       "name": "People's Park Centre",
-      "description": "99 m tower",
+      "description": "People's Park Centre, 99 m, silver fins",
       "height": 99.0,
       "height_source": "osm height",
       "parts": [

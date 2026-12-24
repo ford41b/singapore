@@ -4,7 +4,7 @@
 import sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-BAKE_VERSION = 'light 4'      # raise this when bake.py changes the way light looks
+BAKE_VERSION = 'light 5'      # raise this when bake.py changes the way light looks
 import worldio, compile as comp, atlas, export_bin as ex
 import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
@@ -18,7 +18,7 @@ def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d
 def chunks_of(d):
     """objects grouped by their 'area' (default: one per district); each area is one download"""
     out = {}
-    for o in worldio.read(d)['objects']: out.setdefault(d + '/' + o.get('area', 'main'), []).append(o)
+    for o in worldio.read(d)['objects']: out.setdefault(d + '/' + ('moving-' + o['id'].split('/')[1] if o.get('route') else o.get('area', 'main')), []).append(o)       # things that move are downloads of their own
     return out
 def solid_shape(i, c):
     if c[0] == 'line': _, a, d, w, z, h = c; a, d = np.array(a[:2], float), np.array(d[:2], float); n = (d - a) / max(np.linalg.norm(d - a), 1e-6) * w; r = np.array([n[1], -n[0]]); return dict(id=i, poly=np.round([a - n + r, d + n + r, d + n - r, a - n - r], 2).tolist(), z0=round(z, 2), z1=round(z + h, 2))
@@ -61,14 +61,14 @@ def main():
         for cid, obs in chunks_of(d).items():
             rs = comp.build_all(obs); h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
             if g['P'] is None: continue
-            G[cid] = g; geo_hash[cid] = h; light_hash[cid] = sha(*[r['light_key'] for r in rs], q['size']); info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)])
+            G[cid] = g; geo_hash[cid] = h; light_hash[cid] = sha(*[r['light_key'] for r in rs], q['size']); info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)], eaves=[q for o in obs for q in eaves_of(o)], route=obs[0].get('route'), speed=obs[0].get('speed', 1.6))
     for k in [k for k in man['chunks'] if k not in G]: del man['chunks'][k]
     states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
     from bscene import light_state, average_albedo; average_albedo()
     for cid, g in G.items():
         if (a.district and not cid.startswith(a.district + '/')) or (a.area and not cid.endswith('/' + a.area)): continue
-        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: always(k); near = [k for k in G if k != cid and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
-        geo = os.path.join(B, f + '.geo.gz'); perm, meta = ex.geometry(geo + '.new', g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, always=far(cid), colliders=info[cid]['colliders'], walkable=info[cid]['walkable'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
+        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: always(k); near = [k for k in G if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
+        geo = os.path.join(B, f + '.geo.gz'); perm, meta = ex.geometry(geo + '.new', g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, always=far(cid) or moving(cid), **({'route': info[cid]['route'], 'speed': info[cid]['speed']} if moving(cid) else {}), colliders=info[cid]['colliders'], walkable=info[cid]['walkable'], eaves=info[cid]['eaves'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
         put = lambda: os.path.exists(geo + '.new') and os.replace(geo + '.new', geo)      # new shape and new light appear together
         if a.no_light: put(); continue
         tops = None
@@ -80,10 +80,23 @@ def main():
             r = bake.bake(g, sh, S, [G[k] for k in near], q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv)
             c['light'][st] = dict(hash=lh, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz'); put(); save_manifest(man, {cid}); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
     from textures import layers; man['textures'] = [t.replace(':', '_') for t in layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
-    man['probes'] = J(os.path.join(B, 'probes/layout.json'), dict(list=[], grid=None)); man['terrain'] = terrain_table()
+    man['probes'] = J(os.path.join(B, 'probes/layout.json'), dict(list=[], grid=None)); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     save_manifest(man, set()); print('built in', round(time.time() - t0), 's')
+def sound_table():
+    """where water laps (banks, every 12 m) and where insects sing (trees, thinned out)"""
+    import terrain; W, T = [], []
+    for d in worldio.districts():
+        for o in worldio.read(d)['objects']:
+            if o['type'] == 'water':
+                from shapely.geometry import LineString; l = LineString([*o['outline'], o['outline'][0]]); W += [[round(c) for c in l.interpolate(s).coords[0]] for s in np.arange(0, l.length, 12)]
+            if o['type'] == 'tree' and all(abs(o['at'][0] - q[0]) + abs(o['at'][1] - q[1]) > 14 for q in T): T.append([round(v) for v in o['at'][:2]])
+    return dict(water=W, insects=T)
+def eaves_of(o):
+    if o['type'] != 'shophouse': return []
+    import terrain; a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); n = np.array([d[1], -d[0]]) * .62; c = comp.build_object(o)['colliders']; z = next((float(q[1][2, 3]) for q in c if q[0] == 'box'), 2.0); top = max((q[3][2] for q in c if q[0] == 'box'), default=9); return [[round(float(v), 2) for v in (*(a + n), *(b + n), z + top - .25, z)]]
+def moving(cid): return cid.split('/')[1].startswith('moving-')
 def always(cid):
     """areas that stay loaded wherever you are: a whole district with "always": true, or the areas it lists in "always_areas" """
     d, a = cid.split('/'); D = worldio.read(d); return bool(D.get('always')) or a in D.get('always_areas', [])

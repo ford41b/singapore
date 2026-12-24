@@ -29,7 +29,7 @@ export class Shared {
 	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account */
 	reflect( P, R, rough, E ) {
 		return Fn( () => {
-			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 7.13 ).mul( this.jitter ) ) ), id = int( select( n.lessThan( g.z.div( 255 ) ), g.y, g.x ).add( .5 ) ).toVar();
+			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 7.13 ).mul( this.jitter ) ) ), id = int( select( n.lessThan( g.z.div( 255 ) ), g.y, g.x ).add( .5 ) ).toVar(); id.mulAssign( select( P.y.lessThan( 16 ), int( 1 ), int( 0 ) ) );
 			const info = k => this.probeInfo.load( ivec2( id, k ) ), c = info( 0 ).toVar(), lo = info( 1 ).toVar(), hi = info( 2 ).toVar(), d = normalize( R ).toVar(), dir = d.toVar();
 			If( id.greaterThan( int( 0 ) ), () => { const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t = max( lo.xyz.sub( P ).mul( inv ), hi.xyz.sub( P ).mul( inv ) ), k = max( min( min( t.x, t.y ), t.z ), 0 ); dir.assign( P.add( d.mul( k ) ).sub( c.xyz ) ); } );
 			const s = this.probe( id, dir, rough ).toVar(); const here = luminance( E ), there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 );
@@ -48,10 +48,11 @@ export const sampleProbe = ( tex, layer, dir, rough ) => { const uv = octa( norm
 const envBRDF = Fn( ( [ f0, rough, nv ] ) => { const r = rough.mul( vec4( - 1, - .0275, - .572, .022 ) ).add( vec4( 1, .0425, 1.04, - .04 ) ).toVar(); const a = min( r.x.mul( r.x ), exp2( nv.mul( - 9.28 ) ) ).mul( r.x ).add( r.y ); const q = vec2( - 1.04, 1.04 ).mul( a ).add( r.zw ); return f0.mul( q.x ).add( q.y ); } );
 
 // ---- vertex data -------------------------------------------------------------------------------
+const hash = p => fract( sin( dot( p, vec3( 127.1, 311.7, 74.7 ) ) ).mul( 43758.5453 ) );
 export function vertexData( S, { dither = false } = {} ) {
 	const d = attribute( 'data', 'uvec4' ), u = attribute( 'uvm', 'vec3' ), f = attribute( 'flag', 'uvec4' ), la = attribute( 'lightA', 'uvec3' ), lb = attribute( 'lightB', 'uvec3' ), flat = v => varying( v ).setInterpolation( THREE.InterpolationSamplingType.FLAT );
 	const gs = unpackHalf2x16( d.w ), light = l => vec3( unpackHalf2x16( l.x ), unpackHalf2x16( l.y ).x );
-	const v = { nrm: varying( unpackSnorm4x8( d.x ).xyz ), tint: varying( unpackUnorm4x8( d.y ).xyz ), luv: varying( unpackUnorm2x16( d.z ) ), uv: varying( u.xy ), base: varying( u.z ), grime: varying( gs.x ), streak: varying( gs.y ), mat: flat( f.x ), mapped: flat( f.y ), vl: varying( mix( light( la ), light( lb ), S.mixAB ) ), vd: varying( mix( unpackUnorm4x8( la.z ), unpackUnorm4x8( lb.z ), S.mixAB ).xyz ) };
+	const v = { nrm: varying( toWorld( modelWorldMatrix.mul( vec4( toScene( unpackSnorm4x8( d.x ).xyz ), 0 ) ).xyz ) ), tint: varying( unpackUnorm4x8( d.y ).xyz ), luv: varying( unpackUnorm2x16( d.z ) ), uv: varying( u.xy ), base: varying( u.z ), grime: varying( gs.x ), streak: varying( gs.y ), mat: flat( f.x ), mapped: flat( f.y ), vl: varying( mix( light( la ), light( lb ), S.mixAB ) ), vd: varying( mix( unpackUnorm4x8( la.z ), unpackUnorm4x8( lb.z ), S.mixAB ).xyz ) };
 	// small parts melt away with distance instead of popping
 	const wp = modelWorldMatrix.mul( vec4( positionLocal, 1 ) ).xyz, lim = select( f.z.equal( uint( 1 ) ), float( DETAIL[ 1 ] ), select( f.z.equal( uint( 2 ) ), float( DETAIL[ 2 ] ), select( f.z.equal( uint( 3 ) ), float( DETAIL[ 3 ] ), select( f.z.equal( uint( 4 ) ), float( DETAIL[ 3 ] ), float( DETAIL[ 0 ] ) ) ) ) ).mul( S.detail ), dist = wp.distance( cameraPosition ).div( lim );
 	if ( dither ) { const far = f.z.equal( uint( 4 ) ), near = smoothstep( 1, .82, dist ); v.fade = varying( select( far, near.sub( 2 ), near ) ); v.position = select( select( far, dist.lessThan( .82 ), dist.greaterThan( 1 ) ), vec3( 0, - 1e4, 0 ), positionLocal ); }
@@ -94,24 +95,23 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 		const light = bakedLight( S, v, L );
 		// water: damp stone is darker, puddles sit in low spots and joints
 		const open = clamp( light.rain, 0, 1 ).mul( S.wet ).toVar(), height = tex.a, low = big.g.mul( .55 ).add( S.noise.sample( P.xz.mul( .11 ) ).r.mul( .45 ) ).toVar();
-		const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .5, .62, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
-		base.mulAssign( mix( float( 1 ), float( .55 ), damp ) );
-		const rough = mix( Bm.x, Bm.y, nr.z ).add( dirt.mul( .12 ) ).toVar(); rough.assign( mix( rough, nr.z, atlas.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ) ) ); rough.assign( mix( rough, rough.mul( .42 ), damp.mul( .85 ) ) ); rough.assign( mix( rough, .16, film.mul( .6 ) ) ); rough.assign( mix( rough, .025, pool ) );
-		const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .45 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
+		const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .47, .6, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
+		base.mulAssign( mix( float( 1 ), mix( float( .55 ), float( .36 ), ground ), damp ) );
+		const rough = mix( Bm.x, Bm.y, nr.z ).add( dirt.mul( .12 ) ).toVar(); rough.assign( mix( rough, nr.z, atlas.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ) ) ); rough.assign( mix( rough, rough.mul( .42 ), damp.mul( .85 ) ) ); rough.assign( mix( rough, .13, film.mul( .8 ) ) ); rough.assign( mix( rough, .025, pool ) );
+		const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .3 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
 		const N = normalize( T.mul( nt.x ).add( B.mul( nt.y ) ).add( n.mul( nt.z ) ) ).toVar(), Ns = toScene( N ).toVar(), nv = clamp( dot( Ns, V ), .02, 1 ).toVar(), ao = mix( nr.w, 1, pool );
 		const metal = Bm.z, diffuse = base.mul( float( 1 ).sub( metal ) ).mul( light.E ).mul( relight( light.r, nt ) ).mul( ao );
 		const f0 = mix( vec3( mix( float( .04 ), float( .022 ), pool ) ), base, metal ), R = reflect( V.negate(), Ns ).toVar(), Rl = vec3( R.x, abs( R.y ).mul( step( 0, n.z ) ).add( R.y.mul( float( 1 ).sub( step( 0, n.z ) ) ) ), R.z );
 		const spec = S.reflect( P, Rl, rough, light.E ).toVar(); if ( S.trace ) S.trace( { P, R: Rl, N: Ns, V, rough, ground, spec, wet: open } );
 		const F = envBRDF( f0, rough, nv ), out = diffuse.add( spec.mul( F ).mul( ao ) ).toVar();
 		// light sources
-		If( glow.greaterThan( int( 0 ) ), () => { const g = S.glow.element( glow.sub( 1 ) ).mul( v.streak ); out.assign( mix( tint, tex.rgb, atlas ).mul( g ).add( out.mul( .6 ) ) ); } );
+		If( glow.greaterThan( int( 0 ) ), () => { const tube = hash( floor( vec3( P.x, P.z, P.y ).div( vec3( 4, 4, 2.5 ) ) ) ), tick = hash( vec3( floor( S.time.mul( 11 ) ), tube, 2.2 ) ), flicker = select( glow.equal( int( GLOW.indexOf( 'neon' ) + 1 ) ).and( tube.greaterThan( .8 ) ), mix( float( 1 ), mix( float( .35 ), float( 1 ), step( .3, tick ) ), step( .72, fract( S.time.mul( .13 ).add( tube.mul( 9 ) ) ) ) ), float( 1 ) ), g = S.glow.element( glow.sub( 1 ) ).mul( v.streak ).mul( flicker ); out.assign( mix( tint, tex.rgb, atlas ).mul( g ).add( out.mul( .6 ) ) ); } );
 		return finish( S, out, P );
 	} )();
 	return m;
 }
 
 // ---- windows: a glass pane with a furnished room drawn behind it ---------------------------------
-const hash = p => fract( sin( dot( p, vec3( 127.1, 311.7, 74.7 ) ) ).mul( 43758.5453 ) );
 export function windowMaterial( S ) {
 	const m = new THREE.MeshBasicNodeMaterial( { name: 'city windows' } ), v = vertexData( S ); m.fog = false; m.toneMapped = false;
 	m.colorNode = Fn( () => {

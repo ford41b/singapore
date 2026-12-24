@@ -2098,6 +2098,44 @@
      "about": "stop number"
     }
    }
+  },
+  "bumboat": {
+   "about": "A wooden river boat. With a route it sails back and forth; without one it lies moored.",
+   "required": [],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "where it is moored [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction of the bow"
+    },
+    "route": {
+     "is": "points",
+     "about": "the line it sails along, on the water"
+    },
+    "speed": {
+     "is": "number",
+     "min": 0.2,
+     "max": 6,
+     "about": "metres per second, usually 1.6"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "hull"
+    },
+    "trim": {
+     "is": "colour",
+     "about": "stripe and roof edge"
+    },
+    "roof": {
+     "is": "colour",
+     "about": "top of the roof"
+    }
+   }
   }
  }
 }

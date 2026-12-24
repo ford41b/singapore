@@ -8,3 +8,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;margin:1.8rem 0 0
 #note{position:fixed;left:50%;bottom:2.4rem;transform:translateX(-50%);background:#0b0f14cc;padding:.5rem .95rem;border-radius:3px;opacity:0;transition:opacity .35s;pointer-events:none;max-width:80vw}#note.on{opacity:1}
 #places{position:fixed;left:2rem;top:2rem;background:#0b0f14d9;padding:.6rem;border-radius:4px;display:grid;gap:.1rem}#places[hidden]{display:none}#places button{background:none;color:#eef0ee;text-align:left;font-weight:400;padding:.4rem .8rem}#places button:hover,#places button:focus-visible{background:#ffffff1c}
 .bare #note,.bare #places,.bare #start{display:none}
+.bench{position:fixed;left:2rem;top:2rem;background:#0b0f14e0;padding:.7rem 1rem;border-radius:4px;max-height:90vh;overflow:auto}.bench h2{font-size:1rem;margin:0 0 .6rem;max-width:30rem}.bench td,.bench th{text-align:left;padding:.12rem .9rem .12rem 0;font-variant-numeric:tabular-nums}

@@ -67,9 +67,9 @@ def positions():
     return keep[:254]
 def key(p, man, state): 
     c = [m['light'].get(state, {}).get('hash', '') for k, m in sorted(man['chunks'].items()) if m['lo'][0] - 25 < p[1] < m['hi'][0] + 25 and m['lo'][1] - 25 < p[2] < m['hi'][1] + 25]; return hashlib.sha1(json.dumps([[round(v, 1) for v in p[1:]], c]).encode()).hexdigest()[:12]
-def run(mode, state, only=''):
+def run(mode, state, only='', near=''):
     import export_bin as ex; from world import CITY; from bscene import light_state; B = os.path.join(CITY, 'build'); man = json.load(open(B + '/manifest.json')); C = f'{B}/cache/probes/{state}'; P = positions(); K = [key(p, man, state) for p in P]
-    if mode == 'place': os.makedirs(C, exist_ok=True); json.dump([dict(key=k, at=list(p[1:])) for p, k in zip(P, K) if not os.path.exists(f'{C}/{k}.bin') and (not only or p[0] == only)], open(C + '/todo.json', 'w')); return
+    if mode == 'place': os.makedirs(C, exist_ok=True); json.dump([dict(key=k, at=list(p[1:])) for p, k in zip(P, K) if not os.path.exists(f'{C}/{k}.bin') and (not only or p[0] == only) and (not near or np.hypot(p[1] - float(near.split(',')[0]), p[2] - float(near.split(',')[1])) < float(near.split(',')[2]))], open(C + '/todo.json', 'w')); return
     os.makedirs(B + '/probes', exist_ok=True); files, light, listed = [], [], []; have = [(p, k) for p, k in zip(P, K) if os.path.exists(f'{C}/{k}.bin')]
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as pool: sheets = list(pool.map(_filter, [f'{C}/{k}' for _, k in have]))
@@ -79,12 +79,13 @@ def run(mode, state, only=''):
         if 'probes/' + os.path.basename(f) not in files and not f.endswith('.sky.ktx2'): os.remove(f)
     json.dump(dict(files=files, light=light), open(f'{B}/probes/{state}.json', 'w')); json.dump(dict(list=[{a: [round(v, 2) for v in b] for a, b in q.items()} for q in listed], grid=grid(listed)), open(f'{B}/probes/layout.json', 'w')); print(len(files), 'probes for', state)
 def _filter(p):
-    a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; s = prefilter(cube_sampler(np.minimum(a, 3000))); return s, mean_light(s), j['box']
+    a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; j['box'] = [max(v, 2.0) for v in j['box']]; s = prefilter(cube_sampler(np.minimum(a, 3000))); return s, mean_light(s), j['box']
 def grid(L, cell=2.0):
     import base64
     from scipy.spatial import cKDTree
     if not L: return None
     P = np.array([q['at'] for q in L]); x0, y0 = P[:, :2].min(0) - 16; x1, y1 = P[:, :2].max(0) + 16; w, h = int((x1 - x0) / cell) + 1, int((y1 - y0) / cell) + 1; X, Y = np.meshgrid(x0 + (np.arange(w) + .5) * cell, y0 + (np.arange(h) + .5) * cell); t = cKDTree(P[:, :2]); d, i = t.query(np.stack([X, Y], -1).reshape(-1, 2), k=min(2, len(P))); d, i = d.reshape(len(X.ravel()), -1), i.reshape(len(X.ravel()), -1)
     if i.shape[1] == 1: d, i = np.hstack([d, d * 9]), np.hstack([i, i])
-    a, b = i[:, 0] + 1, i[:, 1] + 1; f = np.clip(d[:, 0] ** 2 / np.maximum(d[:, 0] ** 2 + d[:, 1] ** 2, 1e-6), 0, .5); out = d[:, 0] > 22; a[out] = b[out] = 0; q = np.stack([a, b, f * 255], 1).astype(np.uint8).reshape(h, w, 3)[::-1]; return dict(x=float(x0), y=float(y0), w=w, h=h, cell=cell, data=base64.b64encode(q.tobytes()).decode())
+    a, b = i[:, 0] + 1, i[:, 1] + 1; f = np.clip(d[:, 0] ** 2 / np.maximum(d[:, 0] ** 2 + d[:, 1] ** 2, 1e-6), 0, .5); out = d[:, 0] > 22; E = np.ones((h, w), bool); E[1:-1, 1:-1] = False; out |= E.ravel(); a[out] = b[out] = 0                                                        # the rim stays 'sky': lookups outside the grid read the rim
+    q = np.stack([a, b, f * 255], 1).astype(np.uint8).reshape(h, w, 3)[::-1]; return dict(x=float(x0), y=float(y0), w=w, h=h, cell=cell, data=base64.b64encode(q.tobytes()).decode())
 if __name__ == '__main__': run(*sys.argv[1:])

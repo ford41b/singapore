@@ -139,7 +139,7 @@ def bar_room(b, x0, x1, y0, y1, z, zt, shop, r):
     else:
         for q in np.arange(y0 + 1.0, y1 - 1.0, 1.65):
             for x in np.linspace(x0 + 1.05, x1 - 1.05, max(2, int(W / 2.3))): table_set(b, x, q, z, r, chair=shop.get('chairs', 'dining_chair_02')); pendant(b, x, q, zt, zt - z - 1.85, warm, r)
-        b.box(x0 + .5, y1 - .75, z, x1 - .5, y1 - .1, z + 1.1, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert'); b.box(x0 + .8, y1 - .05, z + 1.5, x1 - .8, y1 - .02, z + 2.5, mat='lamp', tint=warm, glow=.03)
+        b.box(x0 + .5, y1 - .75, z, x1 - .5, y1 - .1, z + 1.1, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert'); b.box(x0 + .8, y1 - .05, z + 1.55, x1 - .8, y1 - .02, z + 1.62, mat='lamp', tint=warm, glow=.05); b.box(x0 + .8, y1 - .05, z + 2.05, x1 - .8, y1 - .02, z + 2.12, mat='lamp', tint=warm, glow=.05)
     # soft general light: slim lamps along both sides of the ceiling
     for q in np.arange(y0 + 1.1, y1 - .5, 2.1):
         for x in (x0 + W * .27, x0 + W * .73): b.box(x - .035, q - .55, zt - .12, x + .035, q + .55, zt - .07, bevel=0, mat='lamp', tint=warm, glow=.55, light='vert'); b.box(x - .045, q - .57, zt - .07, x + .045, q + .57, zt - .01, bevel=.004, mat='painted metal', tint=(.07, .07, .07), light='vert', detail=1)

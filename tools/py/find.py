@@ -39,7 +39,7 @@ def main():
     obs = [o for d in worldio.districts() if opt.get('district') in (None, d) for o in worldio.read(d)['objects'] if opt.get('type') in (None, o['type'])]; H = search(' '.join(q), obs) if q else [(0, 0, o) for o in obs]; n = int(opt.get('n', 12))
     if not H: print('Nothing matches. Types in the city: ' + ', '.join(sorted({o['type'] for o in obs}))); sys.exit(1)
     for s, d, o in H[:n]:
-        p = where(o); print(f"{o['id']}   {o.get('name') or ''}{' - ' if o.get('name') else ''}{o['description']}" + (f'   at [{p[0]:.0f}, {p[1]:.0f}]' if p is not None else '') + (f', {d:.0f} m away' if d else ''))
+        p = where(o); print(f"{o['id']}   {o['name'] + ' - ' if o.get('name') and o['name'] not in o['description'] else ''}{o['description']}" + (f'   at [{p[0]:.0f}, {p[1]:.0f}]' if p is not None else '') + (f', {d:.0f} m away' if d else ''))
         if 'full' in opt: print(worldio.dumps(o))
     if len(H) > n: print(f'... and {len(H) - n} more (use --n {len(H)} to see all)')
 if __name__ == '__main__': main()

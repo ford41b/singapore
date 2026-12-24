@@ -1,6 +1,7 @@
 // loadCity(): the one function that puts the city into any three.js project.
 import * as THREE from 'three/webgpu';
 import { readPacked } from './files.js';
+import { Life } from './life.js';
 import { TextureStore, pixel } from './textures.js';
 import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, GLOW, DETAIL, PROBE } from './shading.js';
 
@@ -28,11 +29,12 @@ class City {
 		this.waterLevel = 0; this.mirror = new THREE.RenderTarget( 8, 8, { type: THREE.HalfFloatType, depthBuffer: true } ); this.mirrorCamera = new THREE.PerspectiveCamera(); this.mirrorMatrix = new THREE.Matrix4();
 		const { uniform } = await import( 'three/tsl' ); this.mirrorUniform = uniform( this.mirrorMatrix );
 		this.materials = { solid: solidMaterial( S ), detail: solidMaterial( S, { detail: true } ), window: windowMaterial( S ), leaf: leafMaterial( S ), water: waterMaterial( S, this.mirror.texture, this.mirrorUniform ) };
+		if ( M.traffic ) { this.life = new Life( this, M.traffic ); this.group.add( this.life.group ); }
 		this.state = this.from = this.to = state; this.applied = this.numbers( state ); this.apply( this.applied );
 	}
 	// ---- lighting states
-	numbers( id ) { const s = this.manifest.states[ id ]; return { glow: GLOW.map( g => s.glow[ g ] ?? 0 ), wet: s.wetness, puddles: s.puddles, haze: 3 / s.haze.visibility_m, officeLit: s.office_lit, wind: s.wind, ev: s.exposure.ev, auto: s.exposure.auto ?? .3 }; }
-	apply( a, b = a, t = 0 ) { const S = this.shared, L = ( x, y ) => x + ( y - x ) * t; a.glow.forEach( ( g, i ) => S.glow.array[ i ] = L( g, b.glow[ i ] ) ); S.wet.value = L( a.wet, b.wet ); S.puddles.value = L( a.puddles, b.puddles ); S.haze.value = L( a.haze, b.haze ); S.officeLit.value = L( a.officeLit, b.officeLit ); S.wind.value = L( a.wind, b.wind ); this.ev = L( a.ev, b.ev ); this.auto = L( a.auto, b.auto ); }
+	numbers( id ) { const s = this.manifest.states[ id ]; return { glow: GLOW.map( g => s.glow[ g ] ?? 0 ), wet: s.wetness, puddles: s.puddles, haze: 3 / s.haze.visibility_m, officeLit: s.office_lit, wind: s.wind, ev: s.exposure.ev, auto: s.exposure.auto ?? .3, traffic: s.traffic ?? .7, carLight: s.car_light ?? 1 }; }
+	apply( a, b = a, t = 0 ) { const S = this.shared, L = ( x, y ) => x + ( y - x ) * t; a.glow.forEach( ( g, i ) => S.glow.array[ i ] = L( g, b.glow[ i ] ) ); S.wet.value = L( a.wet, b.wet ); S.puddles.value = L( a.puddles, b.puddles ); S.haze.value = L( a.haze, b.haze ); S.officeLit.value = L( a.officeLit, b.officeLit ); S.wind.value = L( a.wind, b.wind ); this.ev = L( a.ev, b.ev ); this.auto = L( a.auto, b.auto ); this.traffic = L( a.traffic, b.traffic ); this.carLight = L( a.carLight, b.carLight ); this.dropLight = 1.2 * 2 ** this.ev * .55; }
 	/** smoothly change the lighting; resolves when finished */
 	async setState( id, seconds = 4 ) {
 		if ( ! this.manifest.states[ id ] ) throw new Error( `No lighting state "${id}". Available: ${Object.keys( this.manifest.states ).join( ', ' )}` );
@@ -71,6 +73,7 @@ class City {
 				const gg = new THREE.BufferGeometry(); for ( const k in g.attributes ) gg.setAttribute( k, g.attributes[ k ] ); gg.setIndex( g.index ); gg.setDrawRange( start, count ); gg.boundingSphere = c.sphere.clone();
 				const m = new THREE.Mesh( gg, [ detail ? this.materials.detail : this.materials.solid, this.materials.window, this.materials.leaf, this.materials.water ][ kind ] ); m.position.set( o[ 0 ], o[ 2 ], - o[ 1 ] ); m.updateMatrixWorld(); m.matrixAutoUpdate = false; m.userData = { chunk: c.id, light: c.light, detail, box, kind }; m.name = c.id + [ '', ' windows', ' leaves', ' water' ][ kind ] + ( detail ? ' detail ' + detail : '' ); c.meshes.push( m ); this.group.add( m );
 			}
+			if ( c.info.route ) { const n = c.info.route.length; c.curve = new THREE.CatmullRomCurve3( c.info.route.map( p => new THREE.Vector3( p[ 0 ], 0, - p[ 1 ] ) ), true, 'centripetal' ); c.length = c.curve.getLength(); c.base = new THREE.Matrix4().makeTranslation( o[ 0 ], o[ 2 ], - o[ 1 ] ); c.turn = new THREE.Matrix4(); c.phase = [ ...c.id ].reduce( ( a, ch ) => ( a * 31 + ch.charCodeAt( 0 ) ) % 997, 7 ) / 997; for ( const m of c.meshes ) { m.frustumCulled = false; m.userData.box = c.sail = new THREE.Box3(); } this.move( c ); }
 			c.status = 'ready';
 		} catch ( e ) { c.status = 'failed'; console.error( `Area ${c.id}:`, e ); }
 	}
@@ -87,14 +90,22 @@ class City {
 		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ); if ( c.status === 'none' && d < NEAR ) want.push( [ d, c ] ); else if ( c.status === 'ready' && d > FAR && ! this.changing ) this.drop( c ); }
 		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' ) await this.load( c ); } ); return this.queue;
 	}
+	/** boats and other things with a route: once round takes length / speed seconds */
+	move( c ) {
+		const u = ( c.phase + this.time * c.info.speed / c.length ) % 1, p = c.curve.getPointAt( u ), t = c.curve.getTangentAt( u ), a = Math.atan2( - t.z, t.x ), w = this.time + c.phase * 60, q = new THREE.Quaternion().setFromEuler( new THREE.Euler( Math.sin( w * .9 ) * .012, a, Math.sin( w * .63 ) * .006, 'YXZ' ) );
+		p.y = Math.sin( w * .8 ) * .025; c.turn.compose( p, q, new THREE.Vector3( 1, 1, 1 ) ).multiply( c.base ); c.sail.setFromCenterAndSize( p, new THREE.Vector3( 14, 6, 14 ) ); for ( const m of c.meshes ) { m.matrix.copy( c.turn ); m.matrixWorld.copy( c.turn ); }
+	}
 	/** call once per frame, before drawing */
 	update( camera, dt ) {
 		const S = this.shared; this.time += dt; S.time.value = this.time; this.sky.position.copy( camera.position ); this.sky.updateMatrixWorld();
 		if ( this.fade ) { const f = this.fade; f.t = Math.min( 1, f.t + dt / f.seconds ); S.mixAB.value = smooth( f.t ); this.apply( f.a, f.b, smooth( f.t ) ); if ( f.t >= 1 ) { this.fade = null; f.done(); } }
 		if ( ! this._last || this._last.distanceTo( camera.position ) > 4 ) { ( this._last ||= new THREE.Vector3() ).copy( camera.position ); this.stream( camera.position ); }
+		for ( const c of this.chunks.values() ) if ( c.curve && c.status === 'ready' ) this.move( c );
 		for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.detail ) m.visible = m.userData.box.distanceToPoint( camera.position ) < DETAIL[ m.userData.detail ] * S.detail.value;
-		this.drawMirror( camera );
+		this.life?.update( camera, dt ); this.drawMirror( camera );
 	}
+	/** roof edges that drip after rain: [ x0, y0, x1, y1, height, ground ] */
+	get eaves() { const n = [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).length; if ( this._en !== n ) { this._en = n; this._eaves = [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).flatMap( c => c.info.eaves || [] ); } return this._eaves; }
 	drawMirror( camera ) {
 		const r = this.renderer, S = this.shared; let water = false; for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.kind === 3 ) water = true; if ( ! water ) return;
 		const size = r.getDrawingBufferSize( new THREE.Vector2() ), k = this.mirrorScale || .5, w = Math.max( 8, Math.round( size.x * k ) ), h = Math.max( 8, Math.round( size.y * k ) ); if ( this.mirror.width !== w || this.mirror.height !== h ) this.mirror.setSize( w, h );
@@ -107,7 +118,7 @@ class City {
 	/** the object in the middle of the view (or along any ray): { id, point, distance } */
 	pick( raycaster ) {
 		let best = null; const ray = new THREE.Ray(), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), hit = new THREE.Vector3();
-		for ( const c of this.chunks.values() ) { if ( c.status !== 'ready' || ! raycaster.ray.intersectsBox( c.box ) ) continue; const o = c.header.origin, p = c.geometry.attributes.position.array, ix = c.geometry.index.array, R = c.header.ranges, kinds = c.header.groups; ray.copy( raycaster.ray ); ray.origin.sub( d.set( o[ 0 ], o[ 2 ], - o[ 1 ] ) );
+		for ( const c of this.chunks.values() ) { if ( c.status !== 'ready' || c.curve || ! raycaster.ray.intersectsBox( c.box ) ) continue; const o = c.header.origin, p = c.geometry.attributes.position.array, ix = c.geometry.index.array, R = c.header.ranges, kinds = c.header.groups; ray.copy( raycaster.ray ); ray.origin.sub( d.set( o[ 0 ], o[ 2 ], - o[ 1 ] ) );
 			for ( let k = 0; k < R.length; k ++ ) { const end = k + 1 < R.length ? R[ k + 1 ][ 0 ] : ix.length / 3, box = ( R[ k ][ 2 ] ||= this.rangeBox( p, ix, R[ k ][ 0 ], end ) ); if ( ! ray.intersectsBox( box ) ) continue;
 				for ( let t = R[ k ][ 0 ]; t < end; t ++ ) { a.fromArray( p, ix[ t * 3 ] * 3 ); b.fromArray( p, ix[ t * 3 + 1 ] * 3 ); d.fromArray( p, ix[ t * 3 + 2 ] * 3 ); if ( ray.intersectTriangle( a, b, d, false, hit ) ) { const D = hit.distanceTo( ray.origin ); if ( ! best || D < best.distance ) best = { id: c.header.ids[ R[ k ][ 1 ] ], distance: D, point: raycaster.ray.at( D, new THREE.Vector3() ) }; } } } }
 		return best;

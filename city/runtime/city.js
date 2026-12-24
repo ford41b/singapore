@@ -3,6 +3,7 @@ import * as THREE from 'three/webgpu';
 import { readPacked } from './files.js';
 import { Life } from './life.js';
 import { ProbeSet } from './probes.js';
+import { Seen } from './seen.js';
 import { TextureStore, pixel } from './textures.js';
 import { Grass } from './grass.js';
 import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, GLOW, DETAIL, PROBE } from './shading.js';
@@ -26,7 +27,7 @@ class City {
 		const M = this.manifest, layer = k => M.textures.map( t => `textures/${t}.${k}.${this.size}.ktx2` ); let n = 0; const tick = () => this.onProgress( ++ n / ( 2 * M.textures.length + 6 ) );
 		const [ color, normal, sky, probes ] = await Promise.all( [ this.store.array( layer( 'c' ), { aniso: 8 }, tick ), this.store.array( layer( 'n' ), { aniso: 4 }, tick ), this.store.ktx( M.states[ state ].sky_file ), ( this.probes = new ProbeSet( this.store, M.states, this.renderer ) ).start( state ) ] );
 		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, probeInfo: this.probes.info, probeGrid: this.probes.grid } ); S.show = this.show; S.gridBox.value = this.probes.box;
-		this.skyTexture = { [ state ]: sky };
+		this.skyTexture = { [ state ]: sky }; this.seen = await Seen.open( this.base, this.chunks );
 		const sm = this.skyMat = skyMaterial( S, sky, sky, M.states[ state ].sky_cover ); this.sky = new THREE.Mesh( new THREE.SphereGeometry( 3000, 48, 24 ), sm ); this.sky.frustumCulled = false; this.sky.renderOrder = 10; this.sky.name = 'sky'; this.group.add( this.sky );
 		// the river and bay act as one mirror, drawn from below the surface at half size
 		this.waterLevel = 0; this.mirror = new THREE.RenderTarget( 8, 8, { type: THREE.HalfFloatType, depthBuffer: true } ); this.mirrorCamera = new THREE.PerspectiveCamera(); this.mirrorMatrix = new THREE.Matrix4();
@@ -37,8 +38,8 @@ class City {
 		this.state = this.from = this.to = state; this.applied = this.numbers( state ); this.apply( this.applied );
 	}
 	// ---- lighting states
-	numbers( id ) { const s = this.manifest.states[ id ]; return { glow: GLOW.map( g => s.glow[ g ] ?? 0 ), wet: s.wetness, puddles: s.puddles, haze: 3 / s.haze.visibility_m, officeLit: s.office_lit, wind: s.wind, ev: s.exposure.ev, auto: s.exposure.auto ?? .3, traffic: s.traffic ?? .7, carLight: s.car_light ?? 1 }; }
-	apply( a, b = a, t = 0 ) { const S = this.shared, L = ( x, y ) => x + ( y - x ) * t; a.glow.forEach( ( g, i ) => S.glow.array[ i ] = L( g, b.glow[ i ] ) ); S.wet.value = L( a.wet, b.wet ); S.puddles.value = L( a.puddles, b.puddles ); S.haze.value = L( a.haze, b.haze ); S.officeLit.value = L( a.officeLit, b.officeLit ); S.wind.value = L( a.wind, b.wind ); this.ev = L( a.ev, b.ev ); this.auto = L( a.auto, b.auto ); this.traffic = L( a.traffic, b.traffic ); this.carLight = L( a.carLight, b.carLight ); this.dropLight = 1.2 * 2 ** this.ev * .55; }
+	numbers( id ) { const s = this.manifest.states[ id ]; return { glow: GLOW.map( g => s.glow[ g ] ?? 0 ), wet: s.wetness, puddles: s.puddles, haze: 3 / s.haze.visibility_m, officeLit: s.office_lit, wind: s.wind, ev: s.exposure.ev, auto: s.exposure.auto ?? .3, traffic: s.traffic ?? .7, carLight: s.car_light ?? 1, contrast: s.grade?.contrast ?? 1, saturation: s.grade?.saturation ?? 1, balance: s.grade?.tint ?? [ 1, 1, 1 ] }; }
+	apply( a, b = a, t = 0 ) { const S = this.shared, L = ( x, y ) => x + ( y - x ) * t; a.glow.forEach( ( g, i ) => S.glow.array[ i ] = L( g, b.glow[ i ] ) ); S.wet.value = L( a.wet, b.wet ); S.puddles.value = L( a.puddles, b.puddles ); S.haze.value = L( a.haze, b.haze ); S.officeLit.value = L( a.officeLit, b.officeLit ); S.wind.value = L( a.wind, b.wind ); this.ev = L( a.ev, b.ev ); this.auto = L( a.auto, b.auto ); this.contrast = L( a.contrast, b.contrast ); this.saturation = L( a.saturation, b.saturation ); this.balance = a.balance.map( ( v, i ) => L( v, b.balance[ i ] ) ); this.traffic = L( a.traffic, b.traffic ); this.carLight = L( a.carLight, b.carLight ); this.dropLight = 1.2 * 2 ** this.ev * .55; }
 	/** smoothly change the lighting; resolves when finished */
 	async setState( id, seconds = 4 ) {
 		if ( ! this.manifest.states[ id ] ) throw new Error( `No lighting state "${id}". Available: ${Object.keys( this.manifest.states ).join( ', ' )}` );
@@ -73,17 +74,19 @@ class City {
 		} catch ( e ) { c.status = 'failed'; console.error( `Area ${c.id}:`, e ); }
 	}
 	async light( c, state, slot ) {
-		const l = c.info.light[ state ]; if ( ! l ) { console.warn( `Area ${c.id} has no light for ${state}` ); return; }
+		const l = c.info.light[ state ]; if ( ! l ) { console.warn( `Area ${c.id} has no light for ${state}: it keeps the light it has. Run npm run world:build -- --state ${state}` ); if ( slot === 'B' ) { const g = c.geometry.attributes, L = c.light; g.lightB.array.set( g.lightA.array ); g.lightB.needsUpdate = true; if ( ! c.parent ) { L.mapB = L.mapA; L.dirB = L.dirA; } } return; }
 		const [ { arrays: a }, map, dir ] = await Promise.all( [ readPacked( this.base + l.vert, n => this.bytes += n ), l.map && this.store.ktx( l.map ), l.dir && this.store.ktx( l.dir ) ] ), at = c.geometry.attributes[ 'light' + slot ], d = at.array, N = c.verts;
 		for ( let i = 0; i < N; i ++ ) { d[ i * 3 ] = a.rg[ i ]; d[ i * 3 + 1 ] = a.b[ i ]; d[ i * 3 + 2 ] = a.dir[ i ]; } at.needsUpdate = true; if ( map ) { c.light[ 'map' + slot ] = map; c.light[ 'dir' + slot ] = dir; }
 	}
-	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; if ( c.parent ) return; L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; }
-	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ].dispose?.(); c.meshes = []; c.geometry = null; c.status = 'none'; }
+	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; if ( c.parent ) return; if ( L.mapA !== L.mapB ) { L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; } }
+	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ]?.dispose?.(); c.meshes = []; c.geometry = null; c.status = 'none'; }
+	isSeen( c ) { return !! c.curve || !! c.info.route || this.seen.has( ( c.parent || c ).id ); }
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */
 	async stream( p ) {
-		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), seen = this.manifest.districts[ c.id.split( '/' )[ 0 ] ].seen_from || NEAR, [ near, far ] = c.parent ? CLOSE : [ seen, Math.max( FAR, seen * 1.25 ) ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
-		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } ); return Promise.all( [ this.queue, this.probes.stream( p ) ] );
+		this.seen.from( p ); const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), seen = this.manifest.districts[ c.id.split( '/' )[ 0 ] ].seen_from || NEAR, [ near, far ] = c.parent ? CLOSE : [ seen, Math.max( FAR, seen * 1.25 ) ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ) + ( this.isSeen( c ) ? 0 : 1e4 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
+		// what can be seen from here comes first and is waited for; the rest follows quietly
+		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); let shown; const first = new Promise( done => shown = done ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ d, c ] of want ) { if ( d >= 1e4 ) shown(); if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } shown(); } ); return Promise.all( [ first, this.probes.stream( p ) ] );
 	}
 	/** boats and other things with a route: once round takes length / speed seconds */
 	move( c ) {
@@ -97,7 +100,7 @@ class City {
 		if ( ! this._last || this._last.distanceTo( camera.position ) > 4 ) { ( this._last ||= new THREE.Vector3() ).copy( camera.position ); this.stream( camera.position ); }
 		for ( const c of this.arrivals ) { c.light.born = Math.min( 1, ( c.light.born ?? 0 ) + dt / 1.4 ); if ( c.light.born >= 1 || c.status !== 'ready' ) { for ( const m of c.meshes ) if ( m.userData.after ) { m.material = m.userData.after; m.userData.after = null; } this.arrivals.delete( c ); } }
 		for ( const c of this.chunks.values() ) if ( c.curve && c.status === 'ready' ) this.move( c );
-		for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.detail ) m.visible = m.userData.box.distanceToPoint( camera.position ) < DETAIL[ m.userData.detail ] * S.detail.value;
+		this.seen.from( camera.position ); for ( const c of this.chunks.values() ) { const seen = this.isSeen( c ); for ( const m of c.meshes || [] ) m.visible = seen && ( ! m.userData.detail || m.userData.box.distanceToPoint( camera.position ) < DETAIL[ m.userData.detail ] * S.detail.value ); }
 		this.life?.update( camera, dt ); this.grass.update( camera ); this.drawMirror( camera );
 	}
 	/** roof edges that drip after rain: [ x0, y0, x1, y1, height, ground ] */

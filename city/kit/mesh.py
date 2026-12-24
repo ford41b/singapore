@@ -130,6 +130,17 @@ class Builder:
                                mat=mat or self.mat, n=n))
         self.nv += n
 
+    def keep(self, test):
+        """throw away every part for which test(part) is false"""
+        old, self.parts, self.nv, at, used = self.parts, [], 0, 0, {}; charts = self.charts; self.charts = []
+        for q in old:
+            if test(q):
+                q['F'] = q['F'] - at + self.nv; self.parts.append(q); self.nv += q['n']
+                for c in np.unique(q['C'][q['C'] >= 0]):
+                    if c not in used: used[c] = len(self.charts); self.charts.append(charts[int(c)])
+                q['C'] = np.array([used.get(c, -1) for c in q['C']]) if (q['C'] >= 0).any() else q['C']
+            at += q['n']
+
     # --- flat faces -------------------------------------------------------------------------
     @staticmethod
     def axes(n):
@@ -186,7 +197,7 @@ class Builder:
         big = np.sort(S, 1)[:, 1] > MAP_MIN
         if light == 'vert': big = np.zeros(len(C), bool)
         skips = {('xyz'.index(s[0]), 1 if s[1] == '+' else -1) for s in skip.split()}
-        H = S / 2; b = np.minimum(bevel, S.min(1) * 0.35)[:, None]
+        H = S / 2; b = np.minimum(0 if getattr(self, 'square', False) else bevel, S.min(1) * 0.35)[:, None]
         ax = np.tile(np.arange(3), 8); sg = np.repeat(_SG, 3, 0)
         L = sg[None] * (H[:, None, :] - np.where(np.arange(3)[None, None] == ax[None, :, None], 0, b[:, None, :]))   # n,24,3
         N = np.zeros((24, 3)); N[np.arange(24), ax] = sg[np.arange(24), ax]

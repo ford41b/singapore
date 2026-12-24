@@ -13,11 +13,11 @@ export class Look {
 		const color = p.getTextureNode( 'output' ), depth = p.getTextureNode( 'depth' ), vel = p.getTextureNode( 'velocity' ); p.getTexture( 'velocity' ).type = THREE.HalfFloatType; p.getPreviousTextureNode( 'output' ); p.getPreviousTextureNode( 'velocity' );
 		this.lastColor = texture( p.getTexture( 'output' ) ); this.lastInfo = texture( p.getTexture( 'velocity' ) ); this.lastExposure = uniform( 1 ); S.trace = this.trace( S );
 		const up = this.up = taau( color, depth, vel, camera ), sharp = sharpen( up.getTextureNode(), .25 ), glow = this.bloom = bloom( up.getTextureNode(), .09, .72, .9 );
-		this.grain = uniform( .5 ); this.frame = uniform( 0 ); this.fade = uniform( 1 );
+		this.grain = uniform( .5 ); this.frame = uniform( 0 ); this.fade = uniform( 1 ); this.contrast = uniform( 1 ); this.saturation = uniform( 1 ); this.balance = uniform( new THREE.Vector3( 1, 1, 1 ) );
 		this.pipeline = new THREE.RenderPipeline( renderer ); this.pipeline.outputColorTransform = false;
 		this.pipeline.outputNode = Fn( () => {
 			const c = max( sharp.rgb, 0 ).add( glow.rgb ).toVar(), q = screenUV.sub( .5 ); c.mulAssign( float( 1 ).sub( dot( q, q ).mul( .34 ) ) );
-			const o = renderOutput( vec4( c, 1 ), THREE.AgXToneMapping, THREE.SRGBColorSpace ).rgb.toVar(); const l = luminance( o ); o.assign( mix( vec3( l ), o, 1.12 ) ); o.assign( mix( o, o.mul( o ).mul( float( 3 ).sub( o.mul( 2 ) ) ), .16 ) );
+			const o = renderOutput( vec4( c.mul( this.balance ), 1 ), THREE.AgXToneMapping, THREE.SRGBColorSpace ).rgb.toVar(); const l = luminance( o ); o.assign( max( mix( vec3( l ), o, this.saturation.mul( 1.12 ) ), 0 ) ); o.assign( mix( o, o.mul( o ).mul( float( 3 ).sub( o.mul( 2 ) ) ), this.contrast.mul( .16 ) ) );
 			const n = fract( sin( dot( screenCoordinate.xy.add( this.frame.mul( 17.3 ) ), vec2( 12.9898, 78.233 ) ) ).mul( 43758.5453 ) ).sub( .5 ); o.addAssign( n.mul( .035 ).mul( this.grain ).mul( float( 1 ).sub( l.mul( .7 ) ) ) );
 			return vec4( clamp( o, 0, 1 ).mul( this.fade ), 1 );
 		} )();
@@ -50,7 +50,7 @@ export class Look {
 	setScale( s ) { if ( Math.abs( s - this.scale ) > .004 ) { this.scale = s; this.pass.setResolutionScale( s ); } }
 	render( dt ) {
 		const S = this.city.shared, r = this.renderer, c = this.camera; const auto = this.city.auto; this.adapt += ( ( this.wantAdapt ?? 0 ) * auto - this.adapt ) * Math.min( 1, dt * 1.2 );
-		this.lastExposure.value = S.exposure.value; S.exposure.value = 1 / ( 1.2 * 2 ** ( this.city.ev - this.adapt ) );
+		this.contrast.value = this.city.contrast; this.saturation.value = this.city.saturation; this.balance.value.fromArray( this.city.balance ); this.lastExposure.value = S.exposure.value; S.exposure.value = 1 / ( 1.2 * 2 ** ( this.city.ev - this.adapt ) );
 		c.updateMatrixWorld(); this.viewProj ||= new THREE.Matrix4(); S.prevViewProj.value.copy( this.viewProj ); S.viewProj.value.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse ); S.prevTime.value = S.time.value; this.city.update( c, dt );
 		this.lastColor.value = this.pass.getTexture( 'output' ); this.lastInfo.value = this.pass.getTexture( 'velocity' ); this.frame.value = ( this.frame.value + 1 ) % 1024;
 		this.pipeline.render(); this.viewProj.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse );

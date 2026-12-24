@@ -27,6 +27,11 @@ Written as they were made. Newest at the bottom of each section.
 - **A build only touches areas whose text changed.** Each area remembers the text of its objects, the generators they use and the light around them. The memory is part of `city/build`, so it also holds on another computer.
 - **Draft and final light.** `--draft` lights only what changed. `--final` also lights the neighbours. Light that is already final is never replaced by a draft unless the object itself changed.
 
+- **Blotches on plain walls.** Few light rays leave soft clouds in the baked sky and bounce light. After noise removal, `calm()` in `bake.py` averages points on the same flat wall only, stops at real shadow edges, and smooths the colour more than the strength. The light of lamps is computed exactly and added afterwards, so lamp shadows are not touched.
+- **Window panes** are measured further in from their frame and 16 cm in front of it. The corners sit in the shadow of the frame, which made every unlit room black.
+- **Colour per lighting state.** Each state has a small `"grade"` (contrast, saturation, tint) after the film curve. Blue hour uses none.
+- **Late afternoon** is 5.30 pm in July: sun in the west-north-west, 24 degrees up. Boat Quay gets no direct sun then, at this or any other late hour, because the towers stand west of it. That is true of the real place.
+
 ## Browser
 - **three.js r188 `WebGPURenderer`**, exact version pinned.
 - **One surface shader.** All solid surfaces share one shader and two texture arrays, so an area is one or two draw calls.
@@ -66,6 +71,19 @@ Written as they were made. Newest at the bottom of each section.
 - **Reflection points stream in near the walker.** There are more than 400, each with its own picture. 64 at a time are kept on the graphics card.
 - **The market goods are one drawn sheet** of invented fruit, boxes and cloth, so the stalls hold no brands.
 - **The Esplanade foyer is a glazed drum with a lit hall behind it,** because the domes stand on a dark plinth otherwise.
+- **The Merlion's scales are real overlapping shells**, not a picture. They disappear beyond 110 m, where they would only shimmer.
+- **Light under overlapping parts is borrowed.** A sample point that lies beneath another part (a scale under its neighbour) takes light from the open points around it, a little darker. Otherwise such points come out black and show as dirt.
+- **Back streets are real shophouses too.** 253 houses stand on the mapped plots behind Boat Quay and around Chinatown. Those nobody can walk up to use `"detail": "far"`: the same house without rooms and small fittings, about a tenth of the triangles.
+- **Hidden because they were built later than the early 2020s:** Guoco Midtown, IOI Central Boulevard Towers and Keppel South Central. They stay in the files with `"hidden": true`.
+- **Streets that cannot be seen are not drawn.** A table made after a full build (`tools/py/visible.py`) lists, for every 8 m of walkway, which areas can be seen from eye height, directly or in the water. From an average spot that is 37 of 120. Hidden areas also download last. After an edit the viewer notices that the table is older than the city and draws everything there, so nothing can go missing.
+- **The speed test walks a fixed route** written in `city/world/viewpoints.json`, so results from different days can be compared.
+
+- **Houses follow the terrain.** Houses without `"ground"` once stood at height 0, about 2 m too low. They now take the height of the pavement at their front, and `world:check` compares explicit heights with the terrain.
+- **Side and back walls.** A row house has blank party walls and a back lane. Where nothing covers a side wall it gets shuttered windows, pipes, vents and aircon units (`open_side`); where people can walk behind a house the back gets a door, barred window, kitchen duct, pipes and units (`back`). `world:check` finds walls that came into view.
+- **Colour textures and transparency.** Height is stored in the fourth channel of the colour pictures. Shrinking them as pictures with transparency turned timber black. Channels are now shrunk one by one, and the build stops if a colour picture comes out black.
+- **Sound** is made in the browser from noise and tones, no recordings: traffic, water against the quay, insects, drips, the Merlion's jet. Each follows the nearest source.
+
+- **Photo mode: tried and removed.** A path-traced still with `C` was built on `three-gpu-pathtracer` 0.0.31 (its WebGPU version) using the real materials. It drew a correct but noisy picture. Reasons to drop it: it needed a patched copy of the library to accept the compressed texture arrays; it kept a second copy of the city in memory (3.5 million triangles, 446 MB for a radius of 90 m, before its search tree); about one pixel in eight never finished, so a picture never completed; and it could not be shown to look clearly better than standing still for a second, which already refines the normal picture to full resolution. The test ran on a software renderer only, so its speed on a real graphics card is unknown.
 
 ## Look test
 - The 60 m of Boat Quay passed in blue hour: the brick paving, shop rooms and wet reflections hold up. Main faults found and fixed on the way: blotchy lamp light, pale stone too dark, reflections of lamps too soft.

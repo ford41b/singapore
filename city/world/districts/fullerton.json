@@ -312,10 +312,18 @@
       "height": 1.05,
       "raised": 0.08,
       "description": "railing along the water",
-      "path": [
-        [-179.8, 2.53], [-187.21, -4.14], [-213.53, -42.2], [-211.34, -45.33], [-220.55, -53.94], [-223.88, -55.81],
-        [-229.16, -59.5], [-231.79, -61.67], [-226.92, -69.52], [-235.76, -74.57]
-      ]
+      "path": [[-179.8, 2.53], [-187.21, -4.14], [-213.53, -42.2], [-211.34, -45.33], [-220.11, -53.53]]
+    },
+    {
+      "id": "fullerton/railing-west-1b",
+      "type": "railing",
+      "area": "west",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-227.91, -58.63], [-229.16, -59.5], [-231.79, -61.67], [-226.92, -69.52], [-235.76, -74.57]]
     },
     {
       "id": "fullerton/road-east",
@@ -546,7 +554,7 @@
       "height": 1.05,
       "raised": 0.08,
       "description": "railing along the water",
-      "path": [[-139.2, 39.83], [-168.5, 12.7], [-179.8, 2.53]]
+      "path": [[-154.4, 25.75], [-168.5, 12.7], [-179.8, 2.53]]
     },
     {
       "id": "fullerton/river-wall-east-2",
@@ -1771,6 +1779,145 @@
       "description": "double utility cover in the paving",
       "at": [-163.32, -202.57],
       "heading": 109.4,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-bench-1",
+      "type": "bench",
+      "at": [-180.63, -2.52],
+      "kind": "stone",
+      "heading": 318,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-palm-1",
+      "type": "tree",
+      "at": [-183.73, -7.19],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-planter-1",
+      "type": "planter",
+      "at": [-188.08, -12.08],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 305,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-lamp-1",
+      "type": "lamp post",
+      "at": [-193.75, -16.06],
+      "kind": "heritage",
+      "heading": 215,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-palm-2",
+      "type": "tree",
+      "at": [-208.89, -43.47],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-bin-1",
+      "type": "bin",
+      "at": [-209.98, -50.35],
+      "heading": 317,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-palm-3",
+      "type": "tree",
+      "at": [-226.62, -66.48],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-lamp-2",
+      "type": "lamp post",
+      "at": [-228.68, -72.14],
+      "kind": "heritage",
+      "heading": 240,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "fullerton/quay-bench-2",
+      "type": "bench",
+      "at": [-155.16, 20.68],
+      "kind": "stone",
+      "heading": 317,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-tree-1",
+      "type": "tree",
+      "at": [-158.98, 15.24],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-planter-2",
+      "type": "planter",
+      "at": [-163.75, 10.83],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 317,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-lamp-3",
+      "type": "lamp post",
+      "at": [-170.75, 8.79],
+      "kind": "heritage",
+      "heading": 228,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-palm-4",
+      "type": "tree",
+      "at": [-173.44, 2.06],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "fullerton/quay-bin-2",
+      "type": "bin",
+      "at": [-93.89, 37.22],
+      "heading": 37,
+      "colour": "charcoal",
+      "description": "litter bin",
       "area": "east"
     }
   ]

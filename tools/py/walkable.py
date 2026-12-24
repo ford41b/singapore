@@ -15,7 +15,7 @@ def areas_of(o):
         return [q]
     if t == 'road': return [dict(id=i, poly=r2(p.exterior.coords[:-1]), raised=-.13) for p in [LineString(o['path']).buffer(o['width'] / 2, cap_style=2)]]
     if t == 'shophouse':
-        a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); n = np.array([-d[1], d[0]]); w = o.get('five_foot_way', {}).get('depth', 2.3); return [dict(id=i, poly=r2([a - n * .1, b - n * .1, b + n * w, a + n * w]), z=round(o.get('ground', 1.75) + .16, 2))]
+        a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); n = np.array([-d[1], d[0]]); w = o.get('five_foot_way', {}).get('depth', 2.3); return [dict(id=i, poly=r2([a - n * .1, b - n * .1, b + n * w, a + n * w]), z=round(__import__('shophouse').ground_of(o) + .16, 2))]
     if t == 'chain bridge':
         a, b = np.array(o['path'][0], float), np.array(o['path'][-1], float); L = np.linalg.norm(b - a); d = (b - a) / L; n = np.array([-d[1], d[0]]); w = o.get('width', 9.5) / 2; z = o.get('deck', 3.4); c = o.get('camber', .55); out = []; e = 1.0
         for k in range(8):

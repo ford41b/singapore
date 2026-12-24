@@ -8,7 +8,8 @@ from mesh import rng_of
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union
 from shapely import STRtree
-core = Osm('core'); SKIP = ('roof', 'canopy', 'train_station', 'temple', 'mosque', 'construction')
+REACH = 17                                  # how far a front may be from the middle of its street
+core = Osm("core"); SKIP = ('roof', 'canopy', 'train_station', 'temple', 'mosque', 'construction')
 COL = ['cream', 'pale mint', 'white', 'pale yellow', 'blush pink', 'pale blue', 'ivory', 'apricot', 'sage', 'butter yellow', 'off white', 'sky blue', 'peach', 'stone', 'rose', 'pale grey', 'ochre', 'lavender', 'terracotta', 'faded teal', 'coral', 'mustard', 'sage', 'pale blue']
 SH = ['dark green', 'teal', 'white', 'chocolate', 'faded teal', 'bottle green', 'slate blue', 'oxblood', 'jade', 'navy', 'grey', 'teak', 'olive', 'cream', 'brick red', 'dark brown']
 ST = ['late', 'second transitional', 'first transitional', 'late', 'second transitional', 'art deco', 'first transitional', 'late', 'early', 'second transitional']; TL = ['terracotta floor', 'star tiles', 'concrete floor', 'flower tiles', 'terracotta floor', 'terrazzo', 'clay pavers', 'star tiles']
@@ -33,7 +34,7 @@ def fronts_of(region, streets, max_area=520, min_area=28):
             d = (b - a) / L; n = np.array([d[1], -d[0]]); m = (a + b) / 2                      # n points out of the building
             for nm, l in W:
                 q = np.array(l.interpolate(l.project(Point(m))).coords[0]); v = q - m; dist = float(np.linalg.norm(v))
-                if dist > 17 or dist < .5 or v @ n / dist < .8: continue
+                if dist > REACH or dist < .5 or v @ n / dist < .8: continue
                 ray = LineString([m + n * .4, m + n * (dist - .3)]); hit = any(allb[j].intersects(ray) and allb[j].intersection(ray).length > .5 for j in tree.query(ray))
                 if hit: continue
                 s = dist + (0 if L < 9 else (L - 9) * .25) + (4 if not 3.8 < L < 9.5 else 0)

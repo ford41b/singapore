@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { open, readArgs, root } from './browser.mjs';
-const args = readArgs(), [ W, H ] = ( args.size || '1280x720' ).split( 'x' ).map( Number ), state = args.state || 'blue-hour', out = resolve( args.out || `${root}/city/build/looks/${args.at || ( args.object || 'view' ).replaceAll( '/', '.' )}.${state}.png` ), t0 = Date.now();
+const args = readArgs(), [ W, H ] = ( args.size || '1280x720' ).split( 'x' ).map( Number ), state = args.state || 'blue-hour', name = `${args.at || ( args.object || 'view' ).replaceAll( '/', '.' )}.${state}.png`, out = ! args.out ? `${root}/city/build/looks/${name}` : /\.png$/.test( args.out ) ? resolve( args.out ) : resolve( args.out, name ), t0 = Date.now();      // --out takes a folder or a .png
 // --views "deck:-222,-40,6.4:-222,60,6:62; quay:-480,-60,4:-500,40,8"   several free views in one go (name:eye:look:lens)
 const free = args.views && args.views.split( ';' ).map( v => v.trim().split( ':' ) ).map( ( [ id, e, l, fov ] ) => ( { id, eye: e.split( ',' ).map( Number ), look: l.split( ',' ).map( Number ), fov: + fov || 62 } ) ); if ( free ) args.at = free.map( v => v.id ).join( ',' ) + ',';
 const cmp = args.before && await import( './before.mjs' ), was = out.replace( /\.png$/, '.was.png' ); if ( cmp ) cmp.oldPicture( process.argv.slice( 2 ), was );

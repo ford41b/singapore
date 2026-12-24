@@ -19,7 +19,7 @@ window.app = { renderer, scene, camera, city, look, walker, THREE };
 if ( q.has( 'probes' ) ) { document.body.classList.add( 'bare' ); ( await import( './probes.js' ) ).run( window.app, q ); }
 else if ( q.has( 'shot' ) ) { document.body.classList.add( 'bare' ); ( await import( './shot.js' ) ).run( window.app, q ); }
 else {
-	const sound = new Sound( city ); document.addEventListener( 'visibilitychange', () => sound.mute( document.hidden ) );
+	const sound = window.app.sound = new Sound( city ); document.addEventListener( 'visibilitychange', () => sound.mute( document.hidden ) );
 	const go = $( 'go' ); go.disabled = false; go.textContent = 'Start walking'; go.focus();
 	go.onclick = () => { $( 'start' ).classList.add( 'gone' ); walker.enabled = city.walking = true; sound.start(); canvas.requestPointerLock?.()?.catch?.( () => { walker.drag = true; } ); };
 	const order = Object.keys( city.manifest.states );

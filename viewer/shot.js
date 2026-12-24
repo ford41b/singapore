@@ -7,7 +7,7 @@ export async function run( { renderer, camera, city, look, THREE }, q ) {
 	// several views in one go: --at all, or --at boat-quay-street,merlion
 	const at = q.get( 'at' ), many = at === 'all' ? points : at?.includes( ',' ) ? at.split( ',' ).filter( Boolean ).map( find ) : null;
 	if ( many ) { for ( const v of many ) { place( v.eye, v.look ); lens( v.fov || 62 ); await shoot( v.id ); console.log( 'picture ' + v.id ); } document.title = 'ready'; return; }
-	if ( at && ! city.places.some( p => p.id === at ) ) { const v = find( at ); place( v.eye, v.look ); lens( v.fov || 62 ); }
+	if ( at && ( points.some( p => p.id === at ) || ! city.places.some( p => p.id === at ) ) ) { const v = find( at ); place( v.eye, v.look ); lens( v.fov || 62 ); }
 	if ( q.has( 'eye' ) ) place( xyz( q.get( 'eye' ) ), xyz( q.get( 'look' ) ) );
 	if ( q.has( 'object' ) ) await frame( q.get( 'object' ) );
 	if ( q.has( 'fov' ) ) lens( +q.get( 'fov' ) );

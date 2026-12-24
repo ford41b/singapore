@@ -1199,6 +1199,379 @@
       "at": [-244.83, -170.06],
       "heading": 62.9,
       "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bench-1",
+      "type": "bench",
+      "at": [-379.5, -123.83],
+      "kind": "stone",
+      "heading": 9,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-palm-1",
+      "type": "tree",
+      "at": [-386.14, -124.2],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-planter-1",
+      "type": "planter",
+      "at": [-392.56, -123.18],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 9,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-1",
+      "type": "lamp post",
+      "at": [-398.48, -119.01],
+      "kind": "promenade",
+      "heading": 279,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-bench-2",
+      "type": "bench",
+      "at": [-405.18, -119.77],
+      "kind": "stone",
+      "heading": 9,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-tree-1",
+      "type": "tree",
+      "at": [-411.82, -120.14],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-planter-2",
+      "type": "planter",
+      "at": [-418.24, -119.13],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 9,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-2",
+      "type": "lamp post",
+      "at": [-424.16, -114.95],
+      "kind": "promenade",
+      "heading": 279,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-palm-2",
+      "type": "tree",
+      "at": [-431.08, -117.1],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-bin-1",
+      "type": "bin",
+      "at": [-438.04, -115.48],
+      "heading": 17,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-bench-3",
+      "type": "bench",
+      "at": [-443.83, -112.22],
+      "kind": "stone",
+      "heading": 17,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-palm-3",
+      "type": "tree",
+      "at": [-451.17, -113.93],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-planter-3",
+      "type": "planter",
+      "at": [-456.67, -109.72],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 17,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-3",
+      "type": "lamp post",
+      "at": [-461.93, -104.74],
+      "kind": "promenade",
+      "heading": 287,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/quay-tree-2",
+      "type": "tree",
+      "at": [-236.88, -80.51],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-4",
+      "type": "lamp post",
+      "at": [-246.9, -85.4],
+      "kind": "promenade",
+      "heading": 241,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-palm-4",
+      "type": "tree",
+      "at": [-251.03, -91.35],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bin-2",
+      "type": "bin",
+      "at": [-256.71, -94.51],
+      "heading": 331,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bench-4",
+      "type": "bench",
+      "at": [-263.07, -96.45],
+      "kind": "stone",
+      "heading": 331,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-palm-5",
+      "type": "tree",
+      "at": [-268.07, -100.83],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-planter-4",
+      "type": "planter",
+      "at": [-273.75, -103.99],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 331,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-5",
+      "type": "lamp post",
+      "at": [-280.99, -104.35],
+      "kind": "promenade",
+      "heading": 241,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bench-5",
+      "type": "bench",
+      "at": [-284.74, -105.81],
+      "kind": "stone",
+      "heading": 332,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-tree-3",
+      "type": "tree",
+      "at": [-289.81, -110.11],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-planter-5",
+      "type": "planter",
+      "at": [-295.55, -113.17],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 332,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-6",
+      "type": "lamp post",
+      "at": [-302.79, -113.4],
+      "kind": "promenade",
+      "heading": 242,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-palm-6",
+      "type": "tree",
+      "at": [-307.02, -119.28],
+      "species": "palm",
+      "height": 10.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bin-3",
+      "type": "bin",
+      "at": [-312.75, -122.34],
+      "heading": 332,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bench-6",
+      "type": "bench",
+      "at": [-320.57, -123.22],
+      "kind": "stone",
+      "heading": 351,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-palm-7",
+      "type": "tree",
+      "at": [-326.59, -126.64],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-planter-6",
+      "type": "planter",
+      "at": [-333.17, -126.71],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 351,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-7",
+      "type": "lamp post",
+      "at": [-340.1, -124.61],
+      "kind": "promenade",
+      "heading": 261,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-bench-7",
+      "type": "bench",
+      "at": [-344.24, -129.39],
+      "kind": "stone",
+      "heading": 9,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-tree-4",
+      "type": "tree",
+      "at": [-350.88, -129.76],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-planter-7",
+      "type": "planter",
+      "at": [-357.3, -128.75],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 9,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-lamp-8",
+      "type": "lamp post",
+      "at": [-363.22, -124.57],
+      "kind": "promenade",
+      "heading": 279,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/quay-palm-8",
+      "type": "tree",
+      "at": [-370.14, -126.72],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
     }
   ]
 }

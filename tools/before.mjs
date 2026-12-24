@@ -1,14 +1,14 @@
 // world:look --before : draws the same view from the last commit and puts the two pictures side by side.
-// It unpacks the committed viewer and built city into city/build/cache/before (nothing is rebuilt) and runs that copy's own look tool.
+// It unpacks the committed viewer and built city into .before (outside any folder called cache, which the page server never serves) (nothing is rebuilt) and runs that copy's own look tool.
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { open, root } from './browser.mjs';
 const git = ( ...a ) => execFileSync( 'git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1e9 } ).trim();
 export function oldPicture( argv, out ) {
-	const dir = resolve( root, 'city/build/cache/before' ), rev = git( 'rev-parse', 'HEAD' ), mark = dir + '/rev';
+	const dir = resolve( root, '.before' ), rev = git( 'rev-parse', 'HEAD' ), mark = dir + '/rev';
 	if ( ! existsSync( mark ) || readFileSync( mark, 'utf8' ) !== rev ) {
-		rmSync( dir, { recursive: true, force: true } ); mkdirSync( dir, { recursive: true } ); const parts = [ 'city/build', 'city/runtime', 'viewer', 'tools/look.mjs', 'tools/browser.mjs', 'vite.config.js', 'package.json' ].filter( p => git( 'ls-tree', 'HEAD', p ) );
+		rmSync( dir, { recursive: true, force: true } ); mkdirSync( dir, { recursive: true } ); const parts = [ 'city/build', 'city/runtime', 'city/world', 'viewer', 'tools/look.mjs', 'tools/browser.mjs', 'vite.config.js', 'package.json' ].filter( p => git( 'ls-tree', 'HEAD', p ) );
 		if ( spawnSync( `git archive HEAD ${parts.join( ' ' )} | tar -x -C "${dir}"`, { cwd: root, shell: true, stdio: 'inherit' } ).status ) throw new Error( 'The last commit could not be unpacked.' );
 		symlinkSync( resolve( root, 'node_modules' ), dir + '/node_modules', 'junction' ); writeFileSync( mark, rev );
 	}

@@ -52,7 +52,9 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/126012562"
+      "source": "way/126012562",
+      "open_side": "left",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-27",
@@ -103,7 +105,8 @@
         {"kind": "cables", "count": 3},
         {"kind": "awning", "colour": "cream", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/126012585"
+      "source": "way/126012585",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-28",
@@ -146,7 +149,8 @@
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012559"
+      "source": "way/126012559",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-29",
@@ -192,7 +196,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 1.84, "z": 0.3}, {"kind": "cables", "count": 3}],
-      "source": "between 28 and 30"
+      "source": "between 28 and 30",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-30",
@@ -231,7 +236,8 @@
       },
       "roof": {"type": "pitched", "jack": true},
       "extras": ["downpipe", {"kind": "cables", "count": 3}, {"kind": "plants", "count": 2}],
-      "source": "way/172775226"
+      "source": "way/172775226",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-31",
@@ -276,7 +282,8 @@
         {"kind": "cables", "count": 4},
         {"kind": "awning", "colour": "oxblood", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775232"
+      "source": "way/172775232",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-32",
@@ -321,7 +328,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/172775235"
+      "source": "way/172775235",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-33",
@@ -367,7 +375,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 3.58, "z": 0.3}],
-      "source": "between 32 and 34"
+      "source": "between 32 and 34",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-34",
@@ -412,7 +421,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 2.6, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/172775244"
+      "source": "way/172775244",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-35",
@@ -454,7 +464,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}, {"kind": "plants", "count": 2}],
-      "source": "way/172775246"
+      "source": "way/172775246",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-36",
@@ -504,7 +515,8 @@
         {"kind": "cables", "count": 2},
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775248"
+      "source": "way/172775248",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-37",
@@ -539,7 +551,9 @@
         {"kind": "cables", "count": 2},
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775250"
+      "source": "way/172775250",
+      "open_side": "right",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-38",
@@ -587,7 +601,9 @@
         {"kind": "cables", "count": 3},
         {"kind": "awning", "colour": "cream", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775252"
+      "source": "way/172775252",
+      "open_side": "left",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-39",
@@ -634,7 +650,8 @@
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/172775254"
+      "source": "way/172775254",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-40",
@@ -678,7 +695,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 2.55, "z": 0.3}, {"kind": "cables", "count": 3}],
-      "source": "way/172775257"
+      "source": "way/172775257",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-41",
@@ -722,7 +740,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "plants", "count": 2}],
-      "source": "way/172775259"
+      "source": "way/172775259",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-42",
@@ -768,7 +787,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 4}, {"kind": "plants", "count": 2}],
-      "source": "way/172775260"
+      "source": "way/172775260",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-43",
@@ -814,7 +834,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 2}],
-      "source": "way/172775261"
+      "source": "way/172775261",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-44",
@@ -859,7 +880,8 @@
       },
       "roof": {"type": "parapet", "year": "1930", "steps": 2, "height": 0.9},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}],
-      "source": "way/172775262"
+      "source": "way/172775262",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-45",
@@ -903,7 +925,8 @@
         {"kind": "cables", "count": 4},
         {"kind": "awning", "colour": "navy", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775263"
+      "source": "way/172775263",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-46",
@@ -945,7 +968,8 @@
       },
       "roof": {"type": "pitched", "jack": true},
       "extras": ["downpipe", {"kind": "aircon", "x": 1.61, "z": 0.3}],
-      "source": "way/172775265"
+      "source": "way/172775265",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-47",
@@ -989,7 +1013,8 @@
       },
       "roof": {"type": "parapet", "year": "1925", "steps": 2, "height": 0.9},
       "extras": ["downpipe", {"kind": "cables", "count": 3}],
-      "source": "way/172775267"
+      "source": "way/172775267",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-48",
@@ -1039,7 +1064,8 @@
         {"kind": "aircon", "x": 1.06, "z": 0.3},
         {"kind": "awning", "colour": "cream", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775269"
+      "source": "way/172775269",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-49",
@@ -1085,7 +1111,8 @@
       },
       "roof": {"type": "pitched", "jack": true},
       "extras": ["downpipe", "wall lamps"],
-      "source": "way/172775271"
+      "source": "way/172775271",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-50",
@@ -1137,7 +1164,8 @@
         {"kind": "cables", "count": 2},
         {"kind": "awning", "colour": "navy", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775278"
+      "source": "way/172775278",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-51",
@@ -1182,7 +1210,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "plants", "count": 2}],
-      "source": "way/172775284"
+      "source": "way/172775284",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-52",
@@ -1226,7 +1255,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
-      "source": "way/172775286"
+      "source": "way/172775286",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-53",
@@ -1265,7 +1295,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 4}],
-      "source": "way/172775294"
+      "source": "way/172775294",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-54",
@@ -1309,7 +1340,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/172775295"
+      "source": "way/172775295",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-55",
@@ -1353,7 +1385,8 @@
         {"kind": "aircon", "x": 2.58, "z": 0.3},
         {"kind": "awning", "colour": "oxblood", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/172775296"
+      "source": "way/172775296",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-56",
@@ -1400,7 +1433,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 2.99, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/172775298"
+      "source": "way/172775298",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-57",
@@ -1446,7 +1480,8 @@
       },
       "roof": {"type": "parapet", "year": "1926", "steps": 2, "height": 0.9},
       "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 3.35, "z": 0.3}],
-      "source": "way/172775305"
+      "source": "way/172775305",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-58",
@@ -1490,7 +1525,9 @@
       },
       "roof": {"type": "pitched", "jack": true},
       "extras": ["downpipe"],
-      "source": "way/172775306"
+      "source": "way/172775306",
+      "open_side": "right",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-60",
@@ -1532,7 +1569,9 @@
         {"kind": "cables", "count": 3},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/172775317"
+      "source": "way/172775317",
+      "open_side": "left",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-61",
@@ -1571,7 +1610,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/126012601"
+      "source": "way/126012601",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-62",
@@ -1616,7 +1656,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 3}],
-      "source": "way/126012571"
+      "source": "way/126012571",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-63",
@@ -1662,7 +1703,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 2.35, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/126012600"
+      "source": "way/126012600",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-64",
@@ -1713,7 +1755,8 @@
         {"kind": "awning", "colour": "navy", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012549"
+      "source": "way/126012549",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-65",
@@ -1758,7 +1801,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/126012575"
+      "source": "way/126012575",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-66",
@@ -1804,7 +1848,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}, {"kind": "plants", "count": 2}],
-      "source": "way/126012557"
+      "source": "way/126012557",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-67",
@@ -1843,7 +1888,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "plants", "count": 2}],
-      "source": "way/126012578"
+      "source": "way/126012578",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-68",
@@ -1885,7 +1931,8 @@
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012577"
+      "source": "way/126012577",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-69",
@@ -1930,7 +1977,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 1.37, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/126012591"
+      "source": "way/126012591",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-70",
@@ -2014,7 +2062,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 0.86, "z": 0.3}, {"kind": "plants", "count": 2}],
-      "source": "way/126012545"
+      "source": "way/126012545",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-72",
@@ -2059,7 +2108,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 4}, {"kind": "plants", "count": 2}],
-      "source": "way/126012589"
+      "source": "way/126012589",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-73",
@@ -2105,7 +2155,8 @@
         {"kind": "awning", "colour": "cream", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012565"
+      "source": "way/126012565",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-74",
@@ -2144,7 +2195,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 3.71, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/126012604"
+      "source": "way/126012604",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-75",
@@ -2195,7 +2247,8 @@
         {"kind": "cables", "count": 3},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012558"
+      "source": "way/126012558",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-76",
@@ -2242,7 +2295,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "aircon", "x": 1.41, "z": 0.3}, {"kind": "cables", "count": 4}],
-      "source": "way/126012534"
+      "source": "way/126012534",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-77",
@@ -2287,7 +2341,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 4}],
-      "source": "way/126012564"
+      "source": "way/126012564",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-78",
@@ -2332,7 +2387,8 @@
       },
       "roof": {"type": "pitched", "jack": true},
       "extras": ["downpipe", {"kind": "cables", "count": 4}],
-      "source": "way/126012595"
+      "source": "way/126012595",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-79",
@@ -2376,7 +2432,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", {"kind": "cables", "count": 3}],
-      "source": "way/126012530"
+      "source": "way/126012530",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-80",
@@ -2422,7 +2479,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 3.44, "z": 0.3}, {"kind": "cables", "count": 2}],
-      "source": "way/126012535"
+      "source": "way/126012535",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-81",
@@ -2464,7 +2522,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe", "wall lamps", {"kind": "plants", "count": 2}],
-      "source": "way/126012569"
+      "source": "way/126012569",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-82",
@@ -2504,7 +2563,8 @@
       },
       "roof": {"type": "pitched"},
       "extras": ["downpipe"],
-      "source": "way/126012594"
+      "source": "way/126012594",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-83",
@@ -2553,7 +2613,8 @@
         {"kind": "awning", "colour": "bottle green", "stripe": "cream", "reach": 1.6},
         {"kind": "plants", "count": 2}
       ],
-      "source": "way/126012563"
+      "source": "way/126012563",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-84",
@@ -2603,7 +2664,8 @@
         {"kind": "cables", "count": 2},
         {"kind": "awning", "colour": "oxblood", "stripe": "cream", "reach": 1.6}
       ],
-      "source": "way/126012597"
+      "source": "way/126012597",
+      "back": "lane"
     },
     {
       "id": "boat-quay/shophouse-85",
@@ -2642,7 +2704,9 @@
       },
       "roof": {"type": "parapet", "year": "1929", "steps": 2, "height": 0.9},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}, {"kind": "plants", "count": 2}],
-      "source": "way/126012592"
+      "source": "way/126012592",
+      "open_side": "right",
+      "back": "lane"
     },
     {
       "id": "boat-quay/quay-street-elgin",
@@ -2686,7 +2750,8 @@
       "outline": [
         [-591.9, 231.53], [-590.89, 231.61], [-578.34, 222.39], [-557.65, 137.85], [-563.73, 137.63],
         [-583.61, 218.87], [-598.4, 229.74], [-596.86, 230.35], [-594.41, 231.06]
-      ]
+      ],
+      "colour": "#c9c1b4"
     },
     {
       "id": "boat-quay/river-wall-elgin",
@@ -2705,7 +2770,7 @@
       "height": 1.0,
       "raised": 0.08,
       "description": "black river railing",
-      "path": [[-557.49, 137.8], [-578.22, 222.47], [-590.46, 231.47]]
+      "path": [[-557.49, 137.8], [-578.22, 222.47], [-579.07, 223.09]]
     },
     {
       "id": "boat-quay/terrace-elgin-1",
@@ -2885,7 +2950,8 @@
       "outline": [
         [-557.28, 136.37], [-563.25, 87.53], [-562.22, 68.48], [-568.17, 68.22], [-569.21, 87.73], [-563.33, 136.02],
         [-563.73, 137.64], [-557.65, 137.85]
-      ]
+      ],
+      "colour": "#c9c1b4"
     },
     {
       "id": "boat-quay/river-wall-north",
@@ -3055,7 +3121,8 @@
       "outline": [
         [-561.49, 55.22], [-557.43, 32.32], [-551.42, 16.27], [-557.03, 14.27], [-563.0, 30.19], [-563.3, 31.32],
         [-567.36, 54.12], [-568.17, 68.22], [-562.22, 68.48]
-      ]
+      ],
+      "colour": "#c9c1b4"
     },
     {
       "id": "boat-quay/river-wall-middle",
@@ -3198,7 +3265,8 @@
       "outline": [
         [-524.89, -38.86], [-472.6, -97.2], [-475.46, -102.93], [-529.27, -42.92], [-530.11, -41.74],
         [-532.86, -36.75], [-528.26, -32.75]
-      ]
+      ],
+      "colour": "#c9c1b4"
     },
     {
       "id": "boat-quay/river-wall-south",
@@ -3381,7 +3449,8 @@
       "outline": [
         [-543.21, -5.62], [-528.26, -32.75], [-532.86, -36.75], [-548.41, -8.56], [-548.8, -7.71], [-557.03, 14.27],
         [-551.42, 16.27]
-      ]
+      ],
+      "colour": "#c9c1b4"
     },
     {
       "id": "boat-quay/river-wall-bend",
@@ -3865,6 +3934,2160 @@
       "at": [-538.62, -24.22],
       "heading": 151.1,
       "area": "bend"
+    },
+    {
+      "id": "boat-quay/canton-street-1",
+      "type": "shophouse",
+      "description": "2-storey faded teal shophouse with cream shutters on Canton Street, seen only from a distance",
+      "front": [[-575.51, -62.7], [-569.2, -58.32]],
+      "depth": 8.7,
+      "floors": 2,
+      "style": "early",
+      "colour": "faded teal",
+      "trim": "off white",
+      "wear": 0.27,
+      "shutters": {
+        "colour": "cream",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "ajar", "0-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [0, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "teak", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 3.07, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-l9",
+      "source": "osm 126015024",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/canton-street-2",
+      "type": "shophouse",
+      "description": "3-storey mustard shophouse with dark brown shutters on Canton Street, seen only from a distance",
+      "front": [[-569.2, -58.32], [-565.74, -56.14]],
+      "depth": 14.7,
+      "floors": 3,
+      "style": "late",
+      "colour": "mustard",
+      "trim": "cream",
+      "wear": 0.59,
+      "shutters": {"colour": "dark brown", "kind": "louvred", "default": "closed", "state": {"0-0": "open"}},
+      "windows": {"bays": 2, "lit": [[0, 0]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "dark grey", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.06, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-l9",
+      "source": "osm 126015040",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/canton-street-3",
+      "type": "shophouse",
+      "description": "2-storey lavender shophouse with oxblood shutters on Canton Street, seen only from a distance",
+      "front": [[-565.74, -56.14], [-562.36, -54.0]],
+      "depth": 14.7,
+      "floors": 2,
+      "style": "art deco",
+      "colour": "lavender",
+      "trim": "ivory",
+      "wear": 0.46,
+      "shutters": {"colour": "oxblood", "kind": "louvred", "default": "closed", "state": {"0-1": "ajar"}},
+      "windows": {"bays": 2, "lit": [[0, 1]], "balustrade": "iron", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "dark green",
+        "ceiling": "charcoal",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "parapet", "year": "1930", "steps": 2, "height": 0.9},
+      "extras": ["downpipe"],
+      "area": "behind-l9",
+      "source": "osm 126015038",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-1",
+      "type": "shophouse",
+      "description": "3-storey butter yellow shophouse with brick red shutters on Circular Road, seen only from a distance",
+      "front": [[-620.74, 104.53], [-619.96, 99.83]],
+      "depth": 20.4,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "butter yellow",
+      "trim": "white",
+      "wear": 0.41,
+      "shutters": {
+        "colour": "brick red",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "open", "0-2": "open", "1-0": "open", "1-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.21, "z": 0.3}],
+      "area": "behind-k12",
+      "source": "osm 172775151",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-2",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with grey shutters on Circular Road, seen only from a distance",
+      "front": [[-619.96, 99.83], [-619.98, 94.86]],
+      "depth": 19.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "sage",
+      "trim": "off white",
+      "wear": 0.35,
+      "shutters": {
+        "colour": "grey",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "ajar", "1-0": "open", "1-1": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [1, 0]], "balustrade": "plaster", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "dark grey", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 4.0, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775164",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-3",
+      "type": "shophouse",
+      "description": "2-storey pale blue shophouse with oxblood shutters on Circular Road, seen only from a distance",
+      "front": [[-619.65, 90.41], [-619.67, 85.27]],
+      "depth": 18.6,
+      "floors": 2,
+      "style": "second transitional",
+      "colour": "pale blue",
+      "trim": "white",
+      "wear": 0.22,
+      "shutters": {"colour": "oxblood", "kind": "louvred", "default": "closed", "state": {"0-0": "half", "0-2": "half"}},
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.09, "z": 0.3}, {"kind": "cables", "count": 3}],
+      "area": "behind-k11",
+      "source": "osm 172775176",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-4",
+      "type": "shophouse",
+      "description": "3-storey apricot shophouse with white shutters on Circular Road, seen only from a distance",
+      "front": [[-619.67, 85.27], [-619.87, 79.42]],
+      "depth": 19.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "apricot",
+      "trim": "cream",
+      "wear": 0.73,
+      "shutters": {
+        "colour": "white",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "ajar", "0-2": "open", "1-1": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.79, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775184",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-5",
+      "type": "shophouse",
+      "description": "3-storey white shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-619.87, 79.42], [-619.88, 74.99]],
+      "depth": 18.2,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "white",
+      "trim": "white",
+      "wear": 0.44,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "ajar", "0-2": "open", "1-0": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [0, 2]], "balustrade": "plaster", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.83, "z": 0.3}],
+      "area": "behind-k11",
+      "source": "osm 172775188",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-6",
+      "type": "shophouse",
+      "description": "2-storey off white shophouse with teak shutters on Circular Road, seen only from a distance",
+      "front": [[-619.88, 74.99], [-620.26, 70.54]],
+      "depth": 7.8,
+      "floors": 2,
+      "style": "late",
+      "colour": "off white",
+      "trim": "ivory",
+      "wear": 0.65,
+      "shutters": {
+        "colour": "teak",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-1": "half", "0-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775192",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-7",
+      "type": "shophouse",
+      "description": "3-storey pale grey shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-620.26, 70.54], [-620.2, 65.83]],
+      "depth": 19.2,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale grey",
+      "trim": "off white",
+      "wear": 0.24,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "open", "0-2": "half", "1-1": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [1, 1]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "dark grey", "accent": "teak"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775194",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-8",
+      "type": "shophouse",
+      "description": "2-storey terracotta shophouse with brick red shutters on Circular Road, seen only from a distance",
+      "front": [[-631.27, 56.45], [-631.85, 62.41]],
+      "depth": 18.7,
+      "floors": 2,
+      "style": "second transitional",
+      "colour": "terracotta",
+      "trim": "ivory",
+      "wear": 0.34,
+      "shutters": {"colour": "brick red", "kind": "louvred", "default": "closed", "state": {"0-1": "ajar", "0-2": "half"}},
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "iron", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172021062",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-9",
+      "type": "shophouse",
+      "description": "3-storey stone shophouse with faded teal shutters on Circular Road, seen only from a distance",
+      "front": [[-620.2, 65.83], [-620.13, 61.04]],
+      "depth": 19.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "stone",
+      "trim": "cream",
+      "wear": 0.22,
+      "shutters": {
+        "colour": "faded teal",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "half", "1-0": "open", "1-1": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 0], [1, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 1.97, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775197",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-10",
+      "type": "shophouse",
+      "description": "3-storey terracotta shophouse with dark green shutters on Circular Road, seen only from a distance",
+      "front": [[-630.89, 50.37], [-631.27, 56.45]],
+      "depth": 15.7,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "terracotta",
+      "trim": "white",
+      "wear": 0.62,
+      "shutters": {
+        "colour": "dark green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-2": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "dark green",
+        "ceiling": "dark grey",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "aircon", "x": 4.28, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172021070",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-11",
+      "type": "shophouse",
+      "description": "2-storey stone shophouse with jade shutters on Circular Road, seen only from a distance",
+      "front": [[-619.09, 55.49], [-618.94, 50.62]],
+      "depth": 17.6,
+      "floors": 2,
+      "style": "late",
+      "colour": "stone",
+      "trim": "off white",
+      "wear": 0.62,
+      "shutters": {"colour": "jade", "kind": "panelled", "default": "closed", "state": {"0-0": "half", "0-1": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "charcoal", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-k11",
+      "source": "osm 126015048a",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-12",
+      "type": "shophouse",
+      "description": "3-storey terracotta shophouse with teak shutters on Circular Road, seen only from a distance",
+      "front": [[-634.13, 38.43], [-631.64, 44.42]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "terracotta",
+      "trim": "cream",
+      "wear": 0.32,
+      "shutters": {
+        "colour": "teak",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "ajar", "0-2": "half", "1-1": "half", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 2]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe"],
+      "area": "behind-k11",
+      "source": "osm 172775150",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-13",
+      "type": "shophouse",
+      "description": "3-storey white shophouse with dark green shutters on Circular Road, seen only from a distance",
+      "front": [[-636.55, 33.5], [-634.13, 38.43]],
+      "depth": 11.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "white",
+      "trim": "off white",
+      "wear": 0.22,
+      "shutters": {"colour": "dark green", "kind": "louvred", "default": "closed", "state": {"0-0": "half", "1-0": "ajar"}},
+      "windows": {"bays": 3, "lit": [[0, 0], [1, 0]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.99, "z": 0.3}],
+      "area": "behind-k11",
+      "source": "osm 172775200",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-14",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with navy shutters on Circular Road, seen only from a distance",
+      "front": [[-618.94, 50.62], [-618.79, 45.75]],
+      "depth": 17.6,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "sage",
+      "trim": "off white",
+      "wear": 0.48,
+      "shutters": {
+        "colour": "navy",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "0-2": "open", "1-1": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.72, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k11",
+      "source": "osm 126015048b",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-15",
+      "type": "shophouse",
+      "description": "2-storey blush pink shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-618.79, 41.34], [-617.74, 35.53]],
+      "depth": 17.8,
+      "floors": 2,
+      "style": "late",
+      "colour": "blush pink",
+      "trim": "white",
+      "wear": 0.41,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "half", "0-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 2]], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "dark green",
+        "ceiling": "charcoal",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.32, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k11",
+      "source": "osm 172775203",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-16",
+      "type": "shophouse",
+      "description": "3-storey stone shophouse with jade shutters on Circular Road, seen only from a distance",
+      "front": [[-617.74, 35.53], [-616.76, 30.69]],
+      "depth": 18.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "stone",
+      "trim": "white",
+      "wear": 0.31,
+      "shutters": {"colour": "jade", "kind": "louvred", "default": "closed", "state": {"0-1": "open", "0-2": "ajar"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "plaster", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "dark grey", "accent": "bottle green"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775207",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-17",
+      "type": "shophouse",
+      "description": "3-storey pale blue shophouse with faded teal shutters on Circular Road, seen only from a distance",
+      "front": [[-616.76, 30.69], [-615.78, 25.84]],
+      "depth": 18.1,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "pale blue",
+      "trim": "white",
+      "wear": 0.5,
+      "shutters": {
+        "colour": "faded teal",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "open", "0-2": "half", "1-1": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 1], [1, 2]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "teak", "accent": "bottle green"},
+      "roof": {"type": "parapet", "year": "1937", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.91, "z": 0.3}],
+      "area": "behind-k11",
+      "source": "osm 172775208",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-18",
+      "type": "shophouse",
+      "description": "2-storey pale grey shophouse with dark green shutters on Circular Road, seen only from a distance",
+      "front": [[-615.78, 25.84], [-615.03, 21.21]],
+      "depth": 8.1,
+      "floors": 2,
+      "style": "second transitional",
+      "colour": "pale grey",
+      "trim": "white",
+      "wear": 0.3,
+      "shutters": {"colour": "dark green", "kind": "louvred", "default": "closed", "state": {"0-0": "open", "0-2": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 2]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775213",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-19",
+      "type": "shophouse",
+      "description": "3-storey rose shophouse with cream shutters on Circular Road, seen only from a distance",
+      "front": [[-615.03, 21.21], [-613.54, 15.45]],
+      "depth": 18.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "rose",
+      "trim": "off white",
+      "wear": 0.22,
+      "shutters": {
+        "colour": "cream",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "half", "1-0": "open", "1-1": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 0], [1, 1], [1, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775215",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-20",
+      "type": "shophouse",
+      "description": "2-storey butter yellow shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-613.54, 15.45], [-612.24, 10.69]],
+      "depth": 10.0,
+      "floors": 2,
+      "style": "second transitional",
+      "colour": "butter yellow",
+      "trim": "ivory",
+      "wear": 0.28,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "open", "0-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "bottle green"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 2.93, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775219",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-21",
+      "type": "shophouse",
+      "description": "2-storey coral shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-612.24, 10.69], [-610.02, 4.41]],
+      "depth": 18.1,
+      "floors": 2,
+      "style": "late",
+      "colour": "coral",
+      "trim": "white",
+      "wear": 0.74,
+      "shutters": {"colour": "dark brown", "kind": "louvred", "default": "closed", "state": {"0-0": "ajar"}},
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775221",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-22",
+      "type": "shophouse",
+      "description": "2-storey terracotta shophouse with jade shutters on Circular Road, seen only from a distance",
+      "front": [[-621.21, -2.02], [-622.6, 2.7]],
+      "depth": 20.2,
+      "floors": 2,
+      "style": "late",
+      "colour": "terracotta",
+      "trim": "white",
+      "wear": 0.6,
+      "shutters": {"colour": "jade", "kind": "panelled", "default": "closed", "state": {"0-0": "open", "0-1": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775363",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/circular-road-23",
+      "type": "shophouse",
+      "description": "3-storey cream shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-610.02, 4.41], [-608.35, -0.25]],
+      "depth": 18.1,
+      "floors": 3,
+      "style": "late",
+      "colour": "cream",
+      "trim": "ivory",
+      "wear": 0.57,
+      "shutters": {
+        "colour": "dark brown",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "half", "1-0": "open", "1-1": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [1, 1], [1, 2]], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775230",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-24",
+      "type": "shophouse",
+      "description": "2-storey coral shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-619.72, -6.09], [-621.21, -2.02]],
+      "depth": 20.6,
+      "floors": 2,
+      "style": "late",
+      "colour": "coral",
+      "trim": "white",
+      "wear": 0.47,
+      "shutters": {"colour": "slate blue", "kind": "louvred", "default": "closed", "state": {"0-0": "open", "0-1": "open"}},
+      "windows": {"bays": 2, "lit": [[0, 0], [0, 1]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "slate blue",
+        "ceiling": "dark grey",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 3}],
+      "area": "behind-k10",
+      "source": "osm 172775357",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-25",
+      "type": "shophouse",
+      "description": "3-storey off white shophouse with white shutters on Circular Road, seen only from a distance",
+      "front": [[-608.35, -0.25], [-606.7, -4.9]],
+      "depth": 18.1,
+      "floors": 3,
+      "style": "early",
+      "colour": "off white",
+      "trim": "white",
+      "wear": 0.69,
+      "shutters": {
+        "colour": "white",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "half", "1-0": "half", "1-1": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 0], [1, 2]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "cream", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.44, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775233",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-26",
+      "type": "shophouse",
+      "description": "3-storey pale mint shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-618.27, -10.18], [-619.72, -6.09]],
+      "depth": 20.5,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale mint",
+      "trim": "white",
+      "wear": 0.62,
+      "shutters": {"colour": "bottle green", "kind": "louvred", "default": "closed", "state": {}},
+      "windows": {"bays": 2, "lit": [], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "charcoal", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.74, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k10",
+      "source": "osm 172775356",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-27",
+      "type": "shophouse",
+      "description": "3-storey ochre shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-606.7, -4.9], [-604.28, -12.03]],
+      "depth": 17.8,
+      "floors": 3,
+      "style": "early",
+      "colour": "ochre",
+      "trim": "ivory",
+      "wear": 0.64,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-2": "ajar", "1-0": "open", "1-1": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 2], [1, 2]], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775237",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-28",
+      "type": "shophouse",
+      "description": "3-storey off white shophouse with teak shutters on Circular Road, seen only from a distance",
+      "front": [[-616.59, -15.11], [-618.27, -10.18]],
+      "depth": 20.4,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "off white",
+      "trim": "ivory",
+      "wear": 0.56,
+      "shutters": {
+        "colour": "teak",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "1-0": "half", "1-1": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [1, 2]], "balustrade": "plaster", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps"],
+      "area": "behind-k10",
+      "source": "osm 172775355",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-29",
+      "type": "shophouse",
+      "description": "2-storey sage shophouse with teal shutters on Circular Road, seen only from a distance",
+      "front": [[-615.11, -19.18], [-616.59, -15.11]],
+      "depth": 20.3,
+      "floors": 2,
+      "style": "second transitional",
+      "colour": "sage",
+      "trim": "white",
+      "wear": 0.5,
+      "shutters": {"colour": "teal", "kind": "louvred", "default": "closed", "state": {"0-1": "open"}},
+      "windows": {"bays": 2, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.4, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-k10",
+      "source": "osm 172775353",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-30",
+      "type": "shophouse",
+      "description": "3-storey coral shophouse with brick red shutters on Circular Road, seen only from a distance",
+      "front": [[-604.28, -12.03], [-602.61, -16.69]],
+      "depth": 17.9,
+      "floors": 3,
+      "style": "late",
+      "colour": "coral",
+      "trim": "cream",
+      "wear": 0.69,
+      "shutters": {
+        "colour": "brick red",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "ajar", "0-2": "open", "1-0": "half", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [0, 2]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "cream", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 3}],
+      "area": "behind-k10",
+      "source": "osm 172775242",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-31",
+      "type": "shophouse",
+      "description": "3-storey ochre shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-613.54, -23.23], [-615.11, -19.18]],
+      "depth": 20.5,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "ochre",
+      "trim": "white",
+      "wear": 0.64,
+      "shutters": {"colour": "dark brown", "kind": "louvred", "default": "closed", "state": {"1-1": "ajar"}},
+      "windows": {"bays": 2, "lit": [], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "charcoal",
+        "ceiling": "dark grey",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 1.29, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775351",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-32",
+      "type": "shophouse",
+      "description": "2-storey sky blue shophouse with grey shutters on Circular Road, seen only from a distance",
+      "front": [[-602.61, -16.69], [-600.95, -21.35]],
+      "depth": 17.9,
+      "floors": 2,
+      "style": "late",
+      "colour": "sky blue",
+      "trim": "off white",
+      "wear": 0.63,
+      "shutters": {"colour": "grey", "kind": "panelled", "default": "closed", "state": {"0-0": "half"}},
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.15, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775245",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-33",
+      "type": "shophouse",
+      "description": "3-storey pale blue shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-611.96, -27.26], [-613.54, -23.23]],
+      "depth": 20.6,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale blue",
+      "trim": "cream",
+      "wear": 0.67,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "half", "1-0": "ajar", "1-1": "half"}
+      },
+      "windows": {"bays": 2, "lit": [[1, 0]], "balustrade": "plaster", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "cream", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775345",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-34",
+      "type": "shophouse",
+      "description": "3-storey terracotta shophouse with chocolate shutters on Circular Road, seen only from a distance",
+      "front": [[-600.95, -21.35], [-599.28, -26.0]],
+      "depth": 9.9,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "terracotta",
+      "trim": "ivory",
+      "wear": 0.34,
+      "shutters": {
+        "colour": "chocolate",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-2": "open", "1-0": "ajar", "1-1": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [], "balustrade": "iron", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "slate blue",
+        "ceiling": "charcoal",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.53, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775247",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-35",
+      "type": "shophouse",
+      "description": "3-storey coral shophouse with brick red shutters on Circular Road, seen only from a distance",
+      "front": [[-610.35, -31.29], [-611.96, -27.26]],
+      "depth": 9.6,
+      "floors": 3,
+      "style": "late",
+      "colour": "coral",
+      "trim": "off white",
+      "wear": 0.68,
+      "shutters": {
+        "colour": "brick red",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "1-0": "half", "1-1": "ajar"}
+      },
+      "windows": {"bays": 2, "lit": [[0, 0], [0, 1]], "balustrade": "iron", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "dark grey", "accent": "teak"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 3}],
+      "area": "behind-k10",
+      "source": "osm 172775343",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-36",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with jade shutters on Circular Road, seen only from a distance",
+      "front": [[-599.28, -26.0], [-596.93, -31.41]],
+      "depth": 19.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "sage",
+      "trim": "white",
+      "wear": 0.45,
+      "shutters": {
+        "colour": "jade",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-2": "open", "1-0": "ajar", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 0], [1, 2]], "balustrade": "iron", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.83, "z": 0.3}, {"kind": "cables", "count": 3}],
+      "area": "behind-k10",
+      "source": "osm 172775249",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-37",
+      "type": "shophouse",
+      "description": "3-storey pale blue shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-608.79, -36.1], [-610.35, -31.29]],
+      "depth": 20.1,
+      "floors": 3,
+      "style": "late",
+      "colour": "pale blue",
+      "trim": "white",
+      "wear": 0.71,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-1": "ajar", "0-2": "open", "1-1": "half", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [1, 1]], "balustrade": "plaster", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "cream", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775333",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-38",
+      "type": "shophouse",
+      "description": "3-storey mustard shophouse with chocolate shutters on Circular Road, seen only from a distance",
+      "front": [[-606.47, -40.2], [-608.79, -36.1]],
+      "depth": 20.5,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "mustard",
+      "trim": "cream",
+      "wear": 0.4,
+      "shutters": {
+        "colour": "chocolate",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "open", "1-0": "ajar", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [1, 1]], "balustrade": "plaster", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 0.89, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775332",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-39",
+      "type": "shophouse",
+      "description": "3-storey white shophouse with navy shutters on Circular Road, seen only from a distance",
+      "front": [[-596.93, -31.41], [-594.46, -36.74]],
+      "depth": 7.1,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "white",
+      "trim": "white",
+      "wear": 0.43,
+      "shutters": {
+        "colour": "navy",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "ajar", "1-0": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [1, 2]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 0.84, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775251",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-40",
+      "type": "shophouse",
+      "description": "2-storey ivory shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-604.11, -43.85], [-606.47, -40.2]],
+      "depth": 19.7,
+      "floors": 2,
+      "style": "first transitional",
+      "colour": "ivory",
+      "trim": "ivory",
+      "wear": 0.39,
+      "shutters": {"colour": "slate blue", "kind": "louvred", "default": "closed", "state": {"0-1": "open"}},
+      "windows": {"bays": 2, "lit": [], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "cream", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.49, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775331",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-41",
+      "type": "shophouse",
+      "description": "3-storey stone shophouse with dark green shutters on Circular Road, seen only from a distance",
+      "front": [[-594.46, -36.74], [-591.3, -41.83]],
+      "depth": 19.1,
+      "floors": 3,
+      "style": "late",
+      "colour": "stone",
+      "trim": "off white",
+      "wear": 0.25,
+      "shutters": {
+        "colour": "dark green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "half", "1-1": "half", "1-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.43, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775253",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-42",
+      "type": "shophouse",
+      "description": "3-storey butter yellow shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-601.8, -47.52], [-604.11, -43.85]],
+      "depth": 19.4,
+      "floors": 3,
+      "style": "late",
+      "colour": "butter yellow",
+      "trim": "ivory",
+      "wear": 0.46,
+      "shutters": {"colour": "dark brown", "kind": "panelled", "default": "closed", "state": {"0-1": "ajar", "1-1": "ajar"}},
+      "windows": {"bays": 2, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 3.22, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775330",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-43",
+      "type": "shophouse",
+      "description": "3-storey faded teal shophouse with oxblood shutters on Circular Road, seen only from a distance",
+      "front": [[-591.3, -41.83], [-588.3, -47.18]],
+      "depth": 18.4,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "faded teal",
+      "trim": "cream",
+      "wear": 0.5,
+      "shutters": {
+        "colour": "oxblood",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "0-2": "open", "1-0": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 2], [1, 0]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "charcoal", "accent": "teak"},
+      "roof": {"type": "parapet", "year": "1933", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.09, "z": 0.3}],
+      "area": "behind-k10",
+      "source": "osm 172775255",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-44",
+      "type": "shophouse",
+      "description": "3-storey rose shophouse with teak shutters on Circular Road, seen only from a distance",
+      "front": [[-599.37, -51.49], [-601.8, -47.52]],
+      "depth": 18.7,
+      "floors": 3,
+      "style": "late",
+      "colour": "rose",
+      "trim": "off white",
+      "wear": 0.29,
+      "shutters": {
+        "colour": "teak",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "1-0": "half", "1-1": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 1]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 0.91, "z": 0.3}, {"kind": "cables", "count": 3}],
+      "area": "behind-k10",
+      "source": "osm 172775328",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-45",
+      "type": "shophouse",
+      "description": "3-storey peach shophouse with olive shutters on Circular Road, seen only from a distance",
+      "front": [[-596.88, -55.05], [-599.37, -51.49]],
+      "depth": 8.9,
+      "floors": 3,
+      "style": "late",
+      "colour": "peach",
+      "trim": "white",
+      "wear": 0.7,
+      "shutters": {"colour": "olive", "kind": "louvred", "default": "closed", "state": {"1-0": "ajar"}},
+      "windows": {"bays": 2, "lit": [], "balustrade": "iron", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 2.62, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-k9",
+      "source": "osm 172775322",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-46",
+      "type": "shophouse",
+      "description": "2-storey white shophouse with chocolate shutters on Circular Road, seen only from a distance",
+      "front": [[-588.3, -47.18], [-585.64, -51.32]],
+      "depth": 11.2,
+      "floors": 2,
+      "style": "late",
+      "colour": "white",
+      "trim": "white",
+      "wear": 0.29,
+      "shutters": {"colour": "chocolate", "kind": "louvred", "default": "closed", "state": {"0-1": "ajar", "0-2": "ajar"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "concrete floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "charcoal", "accent": "black"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe"],
+      "area": "behind-k10",
+      "source": "osm 172775258",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-47",
+      "type": "shophouse",
+      "description": "3-storey coral shophouse with faded teal shutters on Circular Road, seen only from a distance",
+      "front": [[-594.23, -59.63], [-596.88, -55.05]],
+      "depth": 17.3,
+      "floors": 3,
+      "style": "late",
+      "colour": "coral",
+      "trim": "ivory",
+      "wear": 0.21,
+      "shutters": {
+        "colour": "faded teal",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "open", "0-2": "half", "1-0": "open", "1-1": "ajar", "1-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 0]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-k9",
+      "source": "osm 172775320",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-48",
+      "type": "shophouse",
+      "description": "3-storey blush pink shophouse with slate blue shutters on Circular Road, seen only from a distance",
+      "front": [[-585.64, -51.32], [-582.18, -56.73]],
+      "depth": 10.1,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "blush pink",
+      "trim": "cream",
+      "wear": 0.59,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-2": "open", "1-0": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 0], [1, 2]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "bottle green"},
+      "roof": {"type": "parapet", "year": "1930", "steps": 2, "height": 0.9},
+      "extras": ["downpipe"],
+      "area": "behind-k9",
+      "source": "osm 126015045",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-49",
+      "type": "shophouse",
+      "description": "2-storey sage shophouse with olive shutters on Circular Road, seen only from a distance",
+      "front": [[-590.98, -63.84], [-594.23, -59.63]],
+      "depth": 16.3,
+      "floors": 2,
+      "style": "late",
+      "colour": "sage",
+      "trim": "ivory",
+      "wear": 0.3,
+      "shutters": {"colour": "olive", "kind": "louvred", "default": "closed", "state": {"0-0": "open", "0-1": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
+      "area": "behind-k9",
+      "source": "osm 172775372",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-50",
+      "type": "shophouse",
+      "description": "3-storey ochre shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-588.48, -67.39], [-590.98, -63.84]],
+      "depth": 14.2,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "ochre",
+      "trim": "white",
+      "wear": 0.72,
+      "shutters": {"colour": "bottle green", "kind": "louvred", "default": "closed", "state": {"1-0": "open"}},
+      "windows": {"bays": 2, "lit": [], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
+      "area": "behind-k9",
+      "source": "osm 172775319",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-51",
+      "type": "shophouse",
+      "description": "3-storey sky blue shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-583.72, -75.12], [-585.82, -70.82]],
+      "depth": 14.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "sky blue",
+      "trim": "ivory",
+      "wear": 0.24,
+      "shutters": {
+        "colour": "dark brown",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "open", "0-2": "ajar", "1-0": "half", "1-1": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [0, 2], [1, 0], [1, 1]], "balustrade": "iron", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 3}],
+      "area": "behind-k9",
+      "source": "osm 126514909",
+      "detail": "far",
+      "open_side": "both"
+    },
+    {
+      "id": "boat-quay/circular-road-52",
+      "type": "shophouse",
+      "description": "3-storey faded teal shophouse with white shutters on Circular Road, seen only from a distance",
+      "front": [[-574.92, -71.68], [-570.71, -77.41]],
+      "depth": 19.4,
+      "floors": 3,
+      "style": "early",
+      "colour": "faded teal",
+      "trim": "cream",
+      "wear": 0.3,
+      "shutters": {"colour": "white", "kind": "louvred", "default": "closed", "state": {}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "cream", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-l9",
+      "source": "osm 126015053",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/circular-road-53",
+      "type": "shophouse",
+      "description": "2-storey pale grey shophouse with navy shutters on Circular Road, seen only from a distance",
+      "front": [[-579.25, -83.12], [-581.34, -78.97]],
+      "depth": 22.5,
+      "floors": 2,
+      "style": "late",
+      "colour": "pale grey",
+      "trim": "ivory",
+      "wear": 0.24,
+      "shutters": {
+        "colour": "navy",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-1": "open", "0-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [0, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "cream", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps"],
+      "area": "behind-k9",
+      "source": "osm 126514910",
+      "detail": "far",
+      "open_side": "both"
+    },
+    {
+      "id": "boat-quay/circular-road-54",
+      "type": "shophouse",
+      "description": "3-storey faded teal shophouse with bottle green shutters on Circular Road, seen only from a distance",
+      "front": [[-570.71, -77.41], [-567.35, -82.02]],
+      "depth": 19.4,
+      "floors": 3,
+      "style": "late",
+      "colour": "faded teal",
+      "trim": "white",
+      "wear": 0.61,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "0-2": "half", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "charcoal", "ceiling": "charcoal", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 4}],
+      "area": "behind-l9",
+      "source": "osm 172775264",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-55",
+      "type": "shophouse",
+      "description": "3-storey peach shophouse with brick red shutters on Circular Road, seen only from a distance",
+      "front": [[-567.35, -82.02], [-563.91, -87.29]],
+      "depth": 19.5,
+      "floors": 3,
+      "style": "late",
+      "colour": "peach",
+      "trim": "white",
+      "wear": 0.38,
+      "shutters": {"colour": "brick red", "kind": "louvred", "default": "closed", "state": {"1-0": "half", "1-1": "open"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 4}],
+      "area": "behind-l9",
+      "source": "osm 172775266",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-56",
+      "type": "shophouse",
+      "description": "3-storey lavender shophouse with olive shutters on Circular Road, seen only from a distance",
+      "front": [[-563.91, -87.29], [-560.55, -92.02]],
+      "depth": 15.5,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "lavender",
+      "trim": "ivory",
+      "wear": 0.49,
+      "shutters": {"colour": "olive", "kind": "louvred", "default": "closed", "state": {"0-0": "ajar", "0-2": "ajar"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "cream", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-l9",
+      "source": "osm 172775268",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-57",
+      "type": "shophouse",
+      "description": "2-storey pale grey shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-560.55, -92.02], [-556.91, -97.07]],
+      "depth": 19.4,
+      "floors": 2,
+      "style": "art deco",
+      "colour": "pale grey",
+      "trim": "ivory",
+      "wear": 0.28,
+      "shutters": {"colour": "dark brown", "kind": "louvred", "default": "closed", "state": {"0-1": "open"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "parapet", "year": "1937", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.47, "z": 0.3}],
+      "area": "behind-l9",
+      "source": "osm 172775270",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-58",
+      "type": "shophouse",
+      "description": "2-storey sage shophouse with jade shutters on Circular Road, seen only from a distance",
+      "front": [[-556.91, -97.07], [-553.33, -102.47]],
+      "depth": 19.5,
+      "floors": 2,
+      "style": "early",
+      "colour": "sage",
+      "trim": "off white",
+      "wear": 0.39,
+      "shutters": {
+        "colour": "jade",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "open", "0-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1]], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps"],
+      "area": "behind-l9",
+      "source": "osm 172775272",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-59",
+      "type": "shophouse",
+      "description": "3-storey pale blue shophouse with grey shutters on Circular Road, seen only from a distance",
+      "front": [[-553.33, -102.47], [-550.5, -107.05]],
+      "depth": 19.6,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale blue",
+      "trim": "off white",
+      "wear": 0.64,
+      "shutters": {
+        "colour": "grey",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-1": "open", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 1]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.59, "z": 0.3}],
+      "area": "behind-l9",
+      "source": "osm 172775283",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-60",
+      "type": "shophouse",
+      "description": "3-storey lavender shophouse with cream shutters on Circular Road, seen only from a distance",
+      "front": [[-550.5, -107.05], [-547.28, -112.16]],
+      "depth": 14.6,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "lavender",
+      "trim": "off white",
+      "wear": 0.72,
+      "shutters": {
+        "colour": "cream",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "half", "1-0": "open", "1-1": "half", "1-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [1, 0], [1, 2]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "downlights"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "terracotta",
+        "ceiling": "dark grey",
+        "accent": "dark brown"
+      },
+      "roof": {"type": "parapet", "year": "1924", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 5.14, "z": 0.3}],
+      "area": "behind-l9",
+      "source": "osm 172775285",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-61",
+      "type": "shophouse",
+      "description": "3-storey rose shophouse with dark brown shutters on Circular Road, seen only from a distance",
+      "front": [[-547.28, -112.16], [-543.34, -117.87]],
+      "depth": 19.6,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "rose",
+      "trim": "off white",
+      "wear": 0.64,
+      "shutters": {
+        "colour": "dark brown",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "ajar", "0-2": "half", "1-0": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "cream", "accent": "teak"},
+      "roof": {"type": "parapet", "year": "1924", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.5, "z": 0.3}],
+      "area": "behind-l9",
+      "source": "osm 172775289",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/circular-road-62",
+      "type": "shophouse",
+      "description": "2-storey ochre shophouse with dark green shutters on Circular Road, seen only from a distance",
+      "front": [[-543.34, -117.87], [-540.44, -124.05]],
+      "depth": 12.3,
+      "floors": 2,
+      "style": "first transitional",
+      "colour": "ochre",
+      "trim": "cream",
+      "wear": 0.22,
+      "shutters": {"colour": "dark green", "kind": "louvred", "default": "closed", "state": {"0-0": "open", "0-1": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "dark grey", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 5.86, "z": 0.3}],
+      "area": "behind-l9",
+      "source": "osm 126012528",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/lorong-telok-1",
+      "type": "shophouse",
+      "description": "3-storey pale blue shophouse with dark brown shutters on Lorong Telok, seen only from a distance",
+      "front": [[-638.99, 28.57], [-636.55, 33.5]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale blue",
+      "trim": "ivory",
+      "wear": 0.22,
+      "shutters": {
+        "colour": "dark brown",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "1-1": "open", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[1, 2]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe"],
+      "area": "behind-k11",
+      "source": "osm 172775223",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-2",
+      "type": "shophouse",
+      "description": "3-storey pale grey shophouse with oxblood shutters on Lorong Telok, seen only from a distance",
+      "front": [[-641.42, 23.64], [-638.99, 28.57]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "pale grey",
+      "trim": "off white",
+      "wear": 0.73,
+      "shutters": {"colour": "oxblood", "kind": "panelled", "default": "closed", "state": {"0-1": "open", "1-1": "open"}},
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 4}],
+      "area": "behind-k11",
+      "source": "osm 172775256",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-3",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with faded teal shutters on Lorong Telok, seen only from a distance",
+      "front": [[-643.86, 18.7], [-641.42, 23.64]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "sage",
+      "trim": "white",
+      "wear": 0.38,
+      "shutters": {
+        "colour": "faded teal",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-2": "open", "1-0": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 0]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "cream", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775273",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-4",
+      "type": "shophouse",
+      "description": "3-storey ivory shophouse with brick red shutters on Lorong Telok, seen only from a distance",
+      "front": [[-646.47, 14.02], [-643.86, 18.7]],
+      "depth": 13.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "ivory",
+      "trim": "ivory",
+      "wear": 0.22,
+      "shutters": {
+        "colour": "brick red",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-1": "half", "1-0": "half", "1-1": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-k10",
+      "source": "osm 172775308",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-5",
+      "type": "shophouse",
+      "description": "2-storey peach shophouse with teal shutters on Lorong Telok, seen only from a distance",
+      "front": [[-648.9, 9.08], [-646.47, 14.02]],
+      "depth": 24.0,
+      "floors": 2,
+      "style": "art deco",
+      "colour": "peach",
+      "trim": "ivory",
+      "wear": 0.58,
+      "shutters": {"colour": "teal", "kind": "louvred", "default": "closed", "state": {"0-0": "ajar"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "charcoal",
+        "ceiling": "dark grey",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "parapet", "year": "1929", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", "wall lamps"],
+      "area": "behind-k10",
+      "source": "osm 172775341",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-6",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with bottle green shutters on Lorong Telok, seen only from a distance",
+      "front": [[-651.33, 4.15], [-648.9, 9.08]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "sage",
+      "trim": "ivory",
+      "wear": 0.75,
+      "shutters": {"colour": "bottle green", "kind": "panelled", "default": "closed", "state": {"1-0": "open"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 4.2, "z": 0.3}, {"kind": "cables", "count": 3}],
+      "area": "behind-j10",
+      "source": "osm 172775366",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-7",
+      "type": "shophouse",
+      "description": "2-storey coral shophouse with teal shutters on Lorong Telok, seen only from a distance",
+      "front": [[-653.76, -0.79], [-651.33, 4.15]],
+      "depth": 24.0,
+      "floors": 2,
+      "style": "late",
+      "colour": "coral",
+      "trim": "white",
+      "wear": 0.49,
+      "shutters": {"colour": "teal", "kind": "louvred", "default": "closed", "state": {}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "plaster", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "cream", "accent": "bottle green"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 2}],
+      "area": "behind-j10",
+      "source": "osm 172775370",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-8",
+      "type": "shophouse",
+      "description": "3-storey sage shophouse with chocolate shutters on Lorong Telok, seen only from a distance",
+      "front": [[-656.39, -4.73], [-653.76, -0.79]],
+      "depth": 6.0,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "sage",
+      "trim": "cream",
+      "wear": 0.31,
+      "shutters": {
+        "colour": "chocolate",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "1-1": "open", "1-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "iron", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "tube"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "terracotta",
+        "ceiling": "dark grey",
+        "accent": "dark brown"
+      },
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 2.63, "z": 0.3}],
+      "area": "behind-j10",
+      "source": "osm 172775154",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-9",
+      "type": "shophouse",
+      "description": "3-storey pale mint shophouse with oxblood shutters on Lorong Telok, seen only from a distance",
+      "front": [[-658.81, -9.66], [-656.39, -4.73]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "pale mint",
+      "trim": "white",
+      "wear": 0.56,
+      "shutters": {
+        "colour": "oxblood",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "half", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0]], "balustrade": "plaster", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "teak", "accent": "teak"},
+      "roof": {"type": "parapet", "year": "1929", "steps": 2, "height": 0.9},
+      "extras": ["downpipe"],
+      "area": "behind-j10",
+      "source": "osm 172775165",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-10",
+      "type": "shophouse",
+      "description": "3-storey coral shophouse with navy shutters on Lorong Telok, seen only from a distance",
+      "front": [[-661.25, -14.59], [-658.81, -9.66]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "coral",
+      "trim": "off white",
+      "wear": 0.74,
+      "shutters": {
+        "colour": "navy",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-1": "ajar", "0-2": "open", "1-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [0, 2], [1, 2]], "balustrade": "plaster", "baluster_colour": "jade"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched", "jack": true},
+      "extras": ["downpipe", {"kind": "cables", "count": 3}],
+      "area": "behind-j10",
+      "source": "osm 172775173",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-11",
+      "type": "shophouse",
+      "description": "3-storey rose shophouse with grey shutters on Lorong Telok, seen only from a distance",
+      "front": [[-663.68, -19.52], [-661.25, -14.59]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "early",
+      "colour": "rose",
+      "trim": "white",
+      "wear": 0.71,
+      "shutters": {
+        "colour": "grey",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "half", "0-1": "open", "1-0": "open", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "cream", "ceiling": "teak", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "aircon", "x": 2.14, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-j10",
+      "source": "osm 172775180",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-12",
+      "type": "shophouse",
+      "description": "3-storey pale yellow shophouse with teak shutters on Lorong Telok, seen only from a distance",
+      "front": [[-666.11, -24.46], [-663.68, -19.52]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "pale yellow",
+      "trim": "off white",
+      "wear": 0.74,
+      "shutters": {"colour": "teak", "kind": "panelled", "default": "closed", "state": {"0-2": "open", "1-1": "ajar"}},
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 1]], "balustrade": "iron", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "charcoal", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-j10",
+      "source": "osm 172775185",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/lorong-telok-13",
+      "type": "shophouse",
+      "description": "3-storey apricot shophouse with teal shutters on Lorong Telok, seen only from a distance",
+      "front": [[-668.54, -29.4], [-666.11, -24.46]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "late",
+      "colour": "apricot",
+      "trim": "white",
+      "wear": 0.55,
+      "shutters": {"colour": "teal", "kind": "louvred", "default": "closed", "state": {"0-0": "open", "1-0": "half"}},
+      "windows": {"bays": 3, "lit": [[1, 0]], "balustrade": "iron", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "clay pavers", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "dark green", "ceiling": "dark grey", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}],
+      "area": "behind-j10",
+      "source": "osm 172775189",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/north-canal-road-1",
+      "type": "shophouse",
+      "description": "4-storey sage shophouse with bottle green shutters on North Canal Road, seen only from a distance",
+      "front": [[-806.1, 4.41], [-800.28, 1.49]],
+      "depth": 24.0,
+      "floors": 4,
+      "style": "second transitional",
+      "colour": "sage",
+      "trim": "ivory",
+      "wear": 0.74,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "open", "0-2": "open", "1-2": "open", "2-1": "half", "2-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [2, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 5.07, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-h10",
+      "source": "osm 172781448",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/north-canal-road-2",
+      "type": "shophouse",
+      "description": "4-storey white shophouse with jade shutters on North Canal Road, seen only from a distance",
+      "front": [[-800.28, 1.49], [-796.26, -0.53]],
+      "depth": 24.0,
+      "floors": 4,
+      "style": "early",
+      "colour": "white",
+      "trim": "white",
+      "wear": 0.26,
+      "shutters": {
+        "colour": "jade",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-1": "open", "1-0": "ajar", "2-0": "open", "2-1": "open", "2-2": "open"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [2, 2]], "balustrade": "ceramic", "baluster_colour": "bottle green"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "oxblood", "ceiling": "charcoal", "accent": "black"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.62, "z": 0.3}, {"kind": "cables", "count": 2}],
+      "area": "behind-i10",
+      "source": "osm 172781445",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/north-canal-road-3",
+      "type": "shophouse",
+      "description": "4-storey pale mint shophouse with slate blue shutters on North Canal Road, seen only from a distance",
+      "front": [[-796.26, -0.53], [-791.25, -3.02]],
+      "depth": 24.0,
+      "floors": 4,
+      "style": "first transitional",
+      "colour": "pale mint",
+      "trim": "white",
+      "wear": 0.52,
+      "shutters": {
+        "colour": "slate blue",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "open", "0-2": "ajar", "1-2": "open", "2-0": "open", "2-1": "ajar", "2-2": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 1], [0, 2], [2, 0]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "warm grey", "ceiling": "charcoal", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "aircon", "x": 3.84, "z": 0.3}, {"kind": "cables", "count": 4}],
+      "area": "behind-i10",
+      "source": "osm 172781442",
+      "detail": "far",
+      "open_side": "right"
+    },
+    {
+      "id": "boat-quay/north-canal-road-4",
+      "type": "shophouse",
+      "description": "3-storey cream shophouse with bottle green shutters on North Canal Road, seen only from a distance",
+      "front": [[-705.64, -46.29], [-700.93, -48.39]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "art deco",
+      "colour": "cream",
+      "trim": "off white",
+      "wear": 0.44,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "open", "1-0": "ajar", "1-1": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [1, 0]], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terracotta floor", "light": "lantern"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "dark grey", "accent": "black"},
+      "roof": {"type": "parapet", "year": "1936", "steps": 2, "height": 0.9},
+      "extras": ["downpipe", {"kind": "aircon", "x": 1.9, "z": 0.3}],
+      "area": "behind-j10",
+      "source": "osm 172021066",
+      "detail": "far",
+      "open_side": "left"
+    },
+    {
+      "id": "boat-quay/north-canal-road-5",
+      "type": "shophouse",
+      "description": "3-storey white shophouse with grey shutters on North Canal Road, seen only from a distance",
+      "front": [[-700.93, -48.39], [-696.6, -50.34]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "white",
+      "trim": "cream",
+      "wear": 0.71,
+      "shutters": {
+        "colour": "grey",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-2": "open", "1-0": "open", "1-1": "half"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 2], [1, 0], [1, 1]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "downlights"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "charcoal", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", {"kind": "cables", "count": 2}],
+      "area": "behind-j10",
+      "source": "osm 172021061",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/north-canal-road-6",
+      "type": "shophouse",
+      "description": "2-storey ivory shophouse with white shutters on North Canal Road, seen only from a distance",
+      "front": [[-696.6, -50.34], [-692.03, -52.37]],
+      "depth": 24.0,
+      "floors": 2,
+      "style": "late",
+      "colour": "ivory",
+      "trim": "cream",
+      "wear": 0.49,
+      "shutters": {"colour": "white", "kind": "louvred", "default": "closed", "state": {"0-0": "ajar", "0-1": "half"}},
+      "windows": {"bays": 3, "lit": [], "balustrade": "ceramic", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "terrazzo", "light": "tube"},
+      "shop": {
+        "kind": "closed",
+        "front": "traditional",
+        "walls": "charcoal",
+        "ceiling": "dark grey",
+        "accent": "bottle green"
+      },
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps"],
+      "area": "behind-j9",
+      "source": "osm 172021004",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/north-canal-road-7",
+      "type": "shophouse",
+      "description": "3-storey terracotta shophouse with bottle green shutters on North Canal Road, seen only from a distance",
+      "front": [[-692.03, -52.37], [-687.69, -54.32]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "second transitional",
+      "colour": "terracotta",
+      "trim": "off white",
+      "wear": 0.46,
+      "shutters": {
+        "colour": "bottle green",
+        "kind": "louvred",
+        "default": "closed",
+        "state": {"0-0": "ajar", "0-1": "ajar", "0-2": "open", "1-0": "open", "1-1": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [1, 1]], "balustrade": "plaster", "baluster_colour": "white"},
+      "five_foot_way": {"depth": 2.3, "tiles": "flower tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "terracotta", "ceiling": "teak", "accent": "dark brown"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 3}],
+      "area": "behind-j9",
+      "source": "osm 172021010",
+      "detail": "far"
+    },
+    {
+      "id": "boat-quay/north-canal-road-8",
+      "type": "shophouse",
+      "description": "3-storey pale grey shophouse with teal shutters on North Canal Road, seen only from a distance",
+      "front": [[-687.69, -54.32], [-680.98, -57.33]],
+      "depth": 24.0,
+      "floors": 3,
+      "style": "first transitional",
+      "colour": "pale grey",
+      "trim": "ivory",
+      "wear": 0.44,
+      "shutters": {
+        "colour": "teal",
+        "kind": "panelled",
+        "default": "closed",
+        "state": {"0-0": "open", "0-1": "ajar", "1-2": "ajar"}
+      },
+      "windows": {"bays": 3, "lit": [[0, 0], [0, 1], [1, 2]], "balustrade": "ceramic", "baluster_colour": "teal"},
+      "five_foot_way": {"depth": 2.3, "tiles": "star tiles", "light": "tube"},
+      "shop": {"kind": "closed", "front": "traditional", "walls": "slate blue", "ceiling": "cream", "accent": "teak"},
+      "roof": {"type": "pitched"},
+      "extras": ["downpipe"],
+      "area": "behind-j9",
+      "source": "osm 172020995",
+      "detail": "far",
+      "open_side": "right"
     }
   ]
 }

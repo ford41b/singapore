@@ -4,7 +4,7 @@
 import sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-BAKE_VERSION = 'light 8'      # raise this when bake.py changes the way light looks
+BAKE_VERSION = 'light 9'      # raise this when bake.py changes the way light looks
 import worldio, compile as comp, atlas, export_bin as ex
 import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
@@ -12,10 +12,11 @@ B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0; FORMAT = 1      # raise FO
 # draft: quick light for the areas that changed. final: clean light, also for neighbours and for areas still at draft quality
 Q = {'draft': dict(spp=8, dir=3, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=0, size=1024)}
 def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
-def save_manifest(man, mine):
-    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
+def save_manifest(man, mine, done=True):
+    """done=False: in the middle of a long build only the finished area is written, so settings changed meanwhile are not rolled back"""
+    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, chunks=ch) if not done else dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
 def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
-def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else open(p, 'w').write(t))
+def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else (open(p + '.new', 'w').write(t), os.replace(p + '.new', p)))
 def chunks_of(d):
     """objects grouped by their 'area' (default: one per district); each area is one download"""
     out = {}
@@ -83,15 +84,16 @@ def main():
     looks = json.dumps({k: [v.get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')] for k, v in surfaces().items()}, sort_keys=True)
     for cid in todo:
         c = C.setdefault(cid, {}); light = c.setdefault('light', {}); size = max(q0['size'], c.get('size', 0)); lo, hi = F[cid][0] - LIGHT_RADIUS, F[cid][1] + LIGHT_RADIUS
-        near = sorted(k for k in F if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (F[k][0][:2] < hi[:2]).all() and (F[k][1][:2] > lo[:2]).all()); work = {}
+        near = sorted(k for k in F if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (F[k][0][:2] < hi[:2]).all() and (F[k][1][:2] > lo[:2]).all()); work, notes = {}, {}
         for st in states:
             S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks)
-            own = sha(F[cid][2], S, size, BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()})); full = sha(own, *[F[k][2] for k in near]); good = there and not (a.final and had.get('quality') != 'final')
+            own = sha(F[cid][2], S, size, BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()})); full = sha(own, *[F[k][2] for k in near]); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
             if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
             if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
-            work[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
+            work[st] = notes[st]
         if same(cid) and (a.no_light or not work): quiet += 1; continue
         g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
+        if not fits: work = {st: n for st, n in notes.items() if st in work or st in light}                                               # light is stored corner by corner, so a new order of corners needs it again even when nothing looks different
         perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up triangles, {meta['bytes'] / 1e6:.1f} MB", flush=True)
         entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
         jets = [j for r in rs for j in r.get('extra', {}).get('jets', [])]
@@ -104,26 +106,32 @@ def main():
             """new shape and new light appear together"""
             for z in (geo, near_geo):
                 if os.path.exists(z + '.new'): os.replace(z + '.new', z)
-            c.clear(); c.update(entry, light=light); save_manifest(man, {cid})
+            c.clear(); c.update(entry, light=light); save_manifest(man, {cid}, done=False)
         if fits and a.no_light: put(); continue
         for st in [st for st in light if not fits and st not in states]: print(f'  {st} needs new light too, because the shape changed: run world:build without --state'); del light[st]          # light is stored per corner
         if a.no_light: print('  new shape: it gets a quick rough light'); work = {st: dict(hash='', own='', text='', quality='rough') for st in work}
         q = dict(Q['rough']) if a.no_light else q0
+        for st in work:
+            if st in light: stash(light[st], c.get('shape'))
+        for st in list(work):                                                      # the same place with the same surroundings was lit before
+            p = f'light/{st}/' + cid.replace('/', '.'); files = dict(map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {}))
+            if unstash(work[st], shape, files): light[st] = dict(work.pop(st), **files, quality='final'); print(' ', st, 'light taken from the cache')
         if work:
             import bake
             N = [shape_of(k)[0] for k in near]; tops = height_map([g] + N, F[cid][0], F[cid][1]); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops); ok.any() or ok.__setitem__(slice(None), False)
         for st, note in work.items():
-            r = bake.bake(g, sh, light_state(st), N, q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv); perm2 is not None and ex.vertex_light(os.path.join(B, p + '.close.light.gz'), perm2, r, rv)
+            r = bake.bake(g, sh, light_state(st), N, q['spp'], 0 if distant(cid, areas[cid]) else q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv); perm2 is not None and ex.vertex_light(os.path.join(B, p + '.close.light.gz'), perm2, r, rv)
             light[st] = dict(note, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {})); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
         put()
     man['textures'] = [t.replace(':', '_') for t in textures.layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
-    man.pop('probes', None); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
+    man.pop('probes', None); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['benchmark'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('benchmark'); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     json.dump(where, open(os.path.join(B, 'objects.json'), 'w'), separators=(',', ':')); save_manifest(man, set(todo)); sweep(man)
     if quiet: print(f'{quiet} area(s) unchanged')
     if later: print('Light from the change has not reached these neighbours yet (npm run world:build -- --final does that):\n  ' + '\n  '.join(later))
     print('built in', round(time.time() - t0), 's')
+    if a.final and not (a.only or a.district or a.area): import visible; sys.argv = sys.argv[:1]; visible.main()                   # what can be seen from where, only after a full build
 def sweep(man):
     """remove files of areas that no longer exist"""
     keep = {os.path.normpath(os.path.join(B, f)) for c in man['chunks'].values() for f in [c.get('file', ''), c.get('close', {}).get('file', '')] + [v for l in c.get('light', {}).values() for k, v in l.items() if k in ('map', 'dir', 'vert', 'close')]}
@@ -141,6 +149,23 @@ def sound_table():
 def eaves_of(o):
     if o['type'] != 'shophouse': return []
     import terrain; a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); n = np.array([d[1], -d[0]]) * .62; c = comp.build_object(o)['colliders']; z = next((float(q[1][2, 3]) for q in c if q[0] == 'box'), 2.0); top = max((q[3][2] for q in c if q[0] == 'box'), default=9); return [[round(float(v), 2) for v in (*(a + n), *(b + n), z + top - .25, z)]]
+STASH = os.path.join(B, 'cache', 'light')
+def stash(entry, shape, keep=60):
+    """keeps finished light that is about to be replaced, so undoing a change brings it back in seconds"""
+    if entry.get('quality') != 'final' or not entry.get('hash') or not shape: return
+    d = os.path.join(STASH, sha(entry['hash'], shape)); os.makedirs(d, exist_ok=True)
+    for k in ('map', 'dir', 'vert', 'close'):
+        f = entry.get(k) and os.path.join(B, entry[k])
+        if f and os.path.exists(f): shutil.copyfile(f, os.path.join(d, k))
+    for old in sorted((os.path.join(STASH, x) for x in os.listdir(STASH)), key=os.path.getmtime)[:-keep]: shutil.rmtree(old, ignore_errors=True)
+def unstash(note, shape, files):
+    d = os.path.join(STASH, sha(note['hash'], shape))
+    if not note['hash'] or not all(os.path.exists(os.path.join(d, k)) for k in files): return False
+    for k, f in files.items(): shutil.copyfile(os.path.join(d, k), os.path.join(B, f))
+    os.utime(d); return True
+def distant(cid, obs):
+    """never seen from close by: a district with "distant": true, or an area made only of things with "detail": "far". One light pass is enough there"""
+    return bool(worldio.read(cid.split('/')[0]).get('distant')) or all(o.get('detail') == 'far' for o in obs)
 def moving(cid): return cid.split('/')[1].startswith('moving-')
 def always(cid):
     """areas that stay loaded wherever you are: a whole district with "always": true, or the areas it lists in "always_areas" """

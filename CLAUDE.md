@@ -79,9 +79,10 @@ npm run world:look -- --object boat-quay/shophouse-14 --before
 
 ### Remove a building
 Add `"hidden": true` to it. It leaves the city but the record stays, so it can come back. Delete the whole entry only if it should be gone for good.
+The neighbours' side walls are now in view and blank. `npm run world:check` names them; `npm run world:check -- --dress` gives them windows, pipes and aircon units (`"open_side"`, `"back"`).
 
 ### Add a building
-Copy the entry of a similar one, give it a new ID that was never used, change `front` (the two ends of the street front; the house is on the **left** when walking from the first point to the second) and `depth`. Then build, look and check. `world:check` tells you if it overlaps something.
+Copy the entry of a similar one, give it a new ID that was never used, change `front` (the two ends of the street front; the house is on the **left** when walking from the first point to the second) and `depth`. Then build, look and check. `world:check` tells you if it overlaps something. Leave `ground` out: the house then stands on the terrain. At a street corner add `"open_side": "left"` or `"right"` (as seen from the street), and `"back": "lane"` if people can walk behind it.
 
 ### Move a row of street lamps
 ```bash
@@ -98,6 +99,7 @@ Edit `city/world/lighting/<state>.json`:
 | Fog | `"haze": {"visibility_m": 900}` | no |
 | Wind in the trees | `"wind"` 0 to 1 | no |
 | Brighter or darker picture | `"exposure": {"ev"}` lower = brighter | no |
+| Punchier or softer colours | `"grade": {"contrast": 1.5, "saturation": 1.1, "tint": [1.03, 1, 0.96]}` (1 = neutral, tint is red, green, blue) | no |
 | Other sky, sun position, lamp strength | `sky`, `sun`, `glow` | yes |
 
 Changes that need no new light are ready after `npm run world:build -- --draft --no-light`. A new state is a new file in that folder with its own `id`; it then appears in the viewer under `T`.
@@ -124,9 +126,12 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 
 ## Good to know
 
-- A district can say `"seen_from": 760`: its areas then load from that many metres away (260 if left out). Used for waterfronts seen across the bay. `"always_areas"` never unload.
-- Pictures from `world:look` use a slow software renderer when there is no graphics card. They show how it looks, **never how fast it runs**. Speed: open `/?benchmark` on a real computer.
+- A district can say `"seen_from": 760`: its areas then load from that many metres away (260 if left out). Used for waterfronts seen across the bay. `"always_areas"` never unload. `"distant": true` marks a district nobody walks up to; its light takes a quarter of the time.
+- Pictures from `world:look` use a slow software renderer when there is no graphics card. They show how it looks, **never how fast it runs**. Speed: open `/?benchmark` on a real computer (`?benchmark=long` for three rounds, which shows the effect of heat). Its route is in `city/world/viewpoints.json`.
 - The city behind the walk (district `skyline`: towers, the civic buildings, parks and trees nobody walks up to) uses `"detail": "far"` or `"distant"`: few triangles, always loaded. When a new street brings walkers near one of them, take `detail` out and it becomes a full object.
+- `shophouse` also takes `"detail": "far"` for streets nobody walks into. Take it out when a new street reaches them.
+- `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.
+- `--before` unpacks the last commit to `/.before`. It can be deleted at any time.
 - Grass blades appear by themselves on any surface that has `"blades"` (height in metres) in `surfaces.json`.
 - Reflections keep their old pictures until `world:probes` is run again for that district.
 - Fine detail (`detail` 2 and 3) only loads within about 60 m, so far views do not need it.

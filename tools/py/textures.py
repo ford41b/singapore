@@ -53,20 +53,23 @@ def prepare(tex, paint):
         d = os.path.join(SRC, tex); C = im(d + '/color.jpg'); n = im(d + '/normal.jpg'); h = im(d + '/height.jpg', 'L') if os.path.exists(d + '/height.jpg') else np.full(C.shape[:2], .5, np.float32)
         if os.path.exists(d + '/arm.jpg'): o = im(d + '/arm.jpg'); ao, r = o[..., 0], o[..., 1]
         else: r = im(d + '/rough.jpg', 'L'); ao = im(d + '/ao.jpg', 'L') if os.path.exists(d + '/ao.jpg') else np.ones(r.shape)
-        lo, hi = np.percentile(r, (1, 99)); r = np.clip((r - lo) / max(hi - lo, .08), 0, 1); lo, hi = np.percentile(h, (.5, 99.5)); h = np.clip((h - lo) / max(hi - lo, .02), 0, 1)
+        lo, hi = np.percentile(r, (1, 99)); r = np.clip((r - lo) / max(hi - lo, .08), 0, 1); lo, hi = np.percentile(h, (.5, 99.5)); h = np.clip((h - lo) / (hi - lo), 0, 1) if hi - lo > .02 else np.full_like(h, .5)
     if paint:
         L = lin(C); m = L.reshape(-1, 3).mean(0); g = L @ np.array([.2126, .7152, .0722]); q = L / m; k = (g / g.mean())[..., None]; C = srgb(np.clip((.75 * k + .25 * q) * .5, 0, 1))
     return np.dstack([C, h]), np.dstack([n[..., 0], n[..., 1], r, ao])
 def encode(png, out, size, linear):
     a = Image.open(png); 
-    if size != a.size[0]: q = png[:-4] + f'_{size}.png'; a.resize((size, size), Image.BOX).save(q); png = q
+    if size != a.size[0]:
+        # Shrunk channel by channel: the fourth channel holds height, and the image library would take it for transparency and blacken low places.
+        q = png[:-4] + f'_{size}.png'; v = np.asarray(a, np.float32); k = a.size[0] // size; assert k * size == a.size[0]; v = v.reshape(size, k, size, k, -1).mean((1, 3)); a = Image.fromarray((v + .5).astype(np.uint8)); a.save(q, compress_level=1); png = q
+    if not linear and np.asarray(a)[..., :3].mean() < 2: raise SystemExit(f'The colour picture {os.path.basename(png)} came out black. Look at its source in city/source/textures.')
     subprocess.run([BASISU, '-uastc', '-uastc_level', '1', '-uastc_rdo_l', '1.2', '-mipmap', '-linear' if linear else '-srgb', '-ktx2', '-file', png, '-output_file', out], check=True, stdout=subprocess.DEVNULL)
 def main(sizes=(1024, 2048), only=None):
     os.makedirs(TMP, exist_ok=True); os.makedirs(OUT, exist_ok=True); L = layers(); paint = {}
     for s in surfaces().values(): paint[s['texture']] = bool(s.get('paint'))
     man = os.path.join(OUT, 'layers.json'); old = json.load(open(man)) if os.path.exists(man) else {}; new = {}; todo = []; code = open(__file__).read()
     def src_hash(t):
-        fs = [os.path.join(SRC, t, f) for f in ('color.jpg', 'normal.jpg', 'arm.jpg')] if ':' not in t else [os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')]; return hashlib.sha1((t + str(paint[t]) + (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'made_more.py')).read() if t[5:] in MORE else code[code.index('def made'):code.index('def main')] if t.startswith('made:') else 'v2')).encode() + b''.join(hashlib.sha1(open(f, 'rb').read()).digest() for f in fs if os.path.exists(f))).hexdigest()[:12]
+        fs = [os.path.join(SRC, t, f) for f in ('color.jpg', 'normal.jpg', 'arm.jpg')] if ':' not in t else [os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')]; return hashlib.sha1((t + str(paint[t]) + (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'made_more.py')).read() if t[5:] in MORE else code[code.index('def made'):code.index('def main')] if t.startswith('made:') else 'v3')).encode() + b''.join(hashlib.sha1(open(f, 'rb').read()).digest() for f in fs if os.path.exists(f))).hexdigest()[:12]
     def job(t):
         h = src_hash(t); f = t.replace(':', '_'); done = old.get(t, {}).get('hash') == h and all(os.path.exists(f'{OUT}/{f}.{k}.{z}.ktx2') for k in 'cn' for z in sizes); new[t] = dict(layer=L[t], file=f, hash=h)
         if done or (only and t not in only): return

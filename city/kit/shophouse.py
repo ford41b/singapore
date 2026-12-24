@@ -7,7 +7,7 @@ import math
 import numpy as np
 from mesh import Builder, frame, rotate, translate, rng_of, unit, opening_outline
 from world import colour, shade, mix, room
-import props
+import props, terrain
 
 STYLES = {
     # window rows: arch type, transom light over the shutters, balustrade under the opening
@@ -26,11 +26,17 @@ CORNICES = {
 STRING = [(0, 0), (0.04, 0.012), (0.04, 0.05), (0.075, 0.075), (0.075, 0.115), (0.03, 0.135), (0, 0.14)]
 SILL = [(0, 0), (0.05, 0.0), (0.07, 0.02), (0.07, 0.05), (0, 0.06)]
 
+def ground_of(spec):
+    """the pavement in front of the house, unless the object gives its own height"""
+    return spec['ground'] if 'ground' in spec else round(float(terrain.height(*np.mean(np.array(spec['front'], float)[:, :2], 0))), 3)
+
 def build(spec, ctx=None):
     b = Builder(spec['id'], density=17); r = rng_of(spec['id'], 'shape')
-    a, c = np.array(spec['front'][0], float), np.array(spec['front'][1], float); W = float(np.linalg.norm(c - a)); z0 = spec.get('ground', 0.0)
+    a, c = np.array(spec['front'][0], float), np.array(spec['front'][1], float); W = float(np.linalg.norm(c - a)); z0 = ground_of(spec)
     b.M = frame((a[0], a[1], z0), (*(c - a), 0)); b.base = z0
-    s = House(b, spec, W, r); s.run(); return b
+    s = House(b, spec, W, r); s.run()
+    if s.far: b.keep(lambda q: q['D'].max() == 0 and q['mat'] != 'lamp' and not q['mat'].startswith('propsheet'))
+    return b
 
 class House:
     def __init__(self, b, spec, W, r):
@@ -42,13 +48,23 @@ class House:
         self.gh = spec.get('ground_height', 4.0); self.fh = spec.get('floor_heights') or [3.55 - 0.12 * i for i in range(self.floors - 1)]
         self.ffw = spec.get('five_foot_way', {}).get('depth', 2.3); self.step = 0.16; self.party = 0.22
         self.top = self.gh + sum(self.fh)
-        self.style = b.using
+        self.style = b.using; self.far = spec.get('detail') == 'far'                # far: a house that is only seen over roofs or down a lane
+        if self.far: b.density = 7; b.square = True
     def run(self):
         b = self.b; b.grime = 0.15 + 0.5 * self.wear; b.streak = 0.0; b.tint = self.wall
-        self.walkway(); self.shopfront(); self.interior(); self.upper(); self.roof(); self.extras()
+        self.walkway(); self.shopfront(); self.shut_up() if self.far else self.interior(); self.upper(); self.roof(); self.far or self.extras()
+        for s in ('left', 'right'):
+            if self.spec.get('open_side') in (s, 'both'): self.flank(s)
+        if self.spec.get('back') == 'lane' and not self.far: self.rear()
         b.colliders.append(('box', b.M.copy(), (0, self.ffw, 0), (self.W, self.D, self.top)))
         for x in (0, self.W): b.colliders.append(('box', b.M.copy(), (x - self.cw(), 0, 0), (x + self.cw(), 0.46, self.gh)))
     def cw(self): return 0.21 + 0.04 * (self.spec.get('style') == 'late')
+
+    def shut_up(self):
+        """the ground floor of a far house: closed timber doors in panels"""
+        b, W, f, st = self.b, self.W, self.ffw + .10, self.step; n = max(3, round(W / .85)); w = W / n; c = shade(self.shut, .8)
+        b.quad((0, f, st), (W, f, st), (W, f, self.gh), (0, f, self.gh), mat='painted timber', tint=shade(c, .7), light='vert')
+        b.boxes([((i + .5) * w, f - .02, st + 1.35) for i in range(n)], [(w - .07, .04, 2.6)], mat='painted timber', tint=c, light='vert')
 
     # ---- five-foot way ---------------------------------------------------------------------
     def walkway(self):
@@ -356,6 +372,62 @@ class House:
                 b.quad((x0 - .3, jy0 - .4, jz), (x0 + jw + .3, jy0 - .4, jz), (x0 + jw + .3, ridge, jz + .95), (x0 - .3, ridge, jz + .95), mat='roof tiles', tint=(1, 1, 1)); b.quad((x0 + jw + .3, jy1 + .4, jz), (x0 - .3, jy1 + .4, jz), (x0 - .3, ridge, jz + .95), (x0 + jw + .3, ridge, jz + .95), mat='roof tiles', tint=(1, 1, 1))
                 for x, s in ((x0, -1), (x0 + jw, 1)): t = [(x, jy0, jz), (x, jy1, jz), (x, ridge, jz + .85)]; b.poly(t[::-1] if s < 0 else t)
 
+    # ---- the side wall at a street corner ----------------------------------------------------
+    def flank(self, side):
+        """shuttered windows, pipes, aircon units and vents on a side wall that no neighbour covers"""
+        b, D, gh = self.b, self.D, self.gh; r = rng_of(self.spec['id'], 'flank ' + side); left = side == 'left'; far = self.far; kind = (self.spec.get('shutters') or {}).get('kind', 'louvred'); kind = 'louvred' if kind == 'none' else kind; ridge = min(D * .42, 7.0)
+        # along the wall: t metres from the front; the wall faces local -y
+        with b.at(0 if left else self.W, D if left else 0, 0, rz=-90 if left else 90):
+            X = lambda t: D - t if left else t; n = max(1, int((min(D, 17) - self.ffw - 1.2) / r.uniform(2.7, 3.6))); T = self.ffw + .9 + (np.arange(n) + .5) * (min(D, 17) - self.ffw - 1.8) / n; z = gh; used = []
+            for fl in range(self.floors - 1):
+                h = self.fh[fl]; wh = min(1.75, h - 1.35)
+                for k, t in enumerate(T):
+                    if r.random() < (.24 if fl else .34): used.append((t, z)); continue
+                    w = 1.05; x0 = X(t) - w / 2; z0 = z + .78
+                    with b.using(mat='smooth plaster', tint=self.trim, streak=.6, grime=.35): b.box(x0 - .14, -.09, z0 - .12, x0 + w + .14, .02, z0 - .01, bevel=.012); b.box(x0 - .1, -.05, z0 + wh + .02, x0 + w + .1, .02, z0 + wh + .16, bevel=.01); b.boxes([(x0 - .05, -.02, z0 + wh / 2), (x0 + w + .05, -.02, z0 + wh / 2)], [(.1, .05, wh + .06)], bevel=.006)
+                    b.quad((x0, -.006, z0), (x0 + w, -.006, z0), (x0 + w, -.006, z0 + wh), (x0, -.006, z0 + wh), mat='painted timber', tint=shade(self.shut, .25), light='vert')
+                    for q in (0, 1):
+                        a = 0 if r.random() < .8 else r.uniform(8, 26); lw = w / 2 - .006
+                        if far: b.box(x0 + q * w / 2 + .01, -.05, z0 + .02, x0 + q * w / 2 + lw, -.012, z0 + wh - .02, mat='painted timber', tint=self.shut); continue
+                        with b.at(m=translate(x0 + .004 if q == 0 else x0 + w - .004, -.036, z0 + .015) @ rotate('z', -a if q == 0 else a) @ (np.eye(4) if q == 0 else np.diag([-1., 1, 1, 1]))): self._shutter(lw, wh - .03, kind)
+                z += h
+            zt = self.top; pc = shade(self.trim, .85); t0 = float(r.uniform(ridge + 1.5, min(D - .8, 13)))
+            with b.using(mat='painted metal', tint=pc, streak=.5, grime=.4):                                              # drainpipe and a bundle of cables beside it
+                b.tube([(X(t0), -.075, zt - .1), (X(t0), -.075, .25), (X(t0), -.16, .12)], .048, 8 if not far else 5); q = np.arange(.7, zt - .4, 1.7); b.boxes([(X(t0), -.045, v) for v in q], [(.14, .1, .035)], bevel=.003, detail=1)
+            zc = float(r.uniform(gh - .5, gh - .1)); b.tube([(X(t), -.03, zc - .05 * math.sin(i * 1.9)) for i, t in enumerate(np.linspace(self.ffw + .3, t0 - .12, 8))], .014, 5, mat='plastic', tint=(.12, .12, .12), detail=1)
+            # aircon units where a window was left out, each with its white pipe up the wall
+            for t, zz in used[:int(r.integers(1, 4))]:
+                if not far:
+                    props.prop(b, 'exterior_aircon_unit', X(t), -.36, zz + .55, rz=180, tint=(.95, .94, .9)); self._bracket(X(t), zz + .55)
+                else: b.box(X(t) - .42, -.38, zz + .55, X(t) + .42, -.06, zz + 1.15, mat='painted metal', tint=(.8, .8, .77))
+                b.tube([(X(t) + .3, -.14, zz + .7), (X(t) + .48, -.05, zz + .8), (X(t) + .48, -.05, min(zz + 2.7, zt - .2))], .035, 6, mat='plastic', tint=(.86, .85, .8), detail=0 if far else 1)
+            with b.using(mat='painted metal', tint=(.22, .22, .21)): b.boxes([(X(t), -.012, 2.75) for t in T[::2]], [(.46, .03, .3)], detail=1)        # air vents of the shop
+    # ---- the back wall along a service lane --------------------------------------------------
+    def rear(self):
+        """steel back door, meter box, kitchen duct, waste pipes, aircon units and cables, as in the lanes behind the rows"""
+        b, W, gh = self.b, self.W, self.gh; r = rng_of(self.spec['id'], 'rear'); rf = self.spec.get('roof', {}); pitch = math.tan(math.radians(rf.get('pitch', 29))); ridge = min(self.D * .42, 7.0); zt = max(gh + 1.2, self.zc + (ridge + .62) * pitch - (self.D - ridge) * pitch * .8 - .25)
+        with b.at(W, self.D, 0, rz=180):                                                                                  # the wall faces local -y, x runs 0..W
+            flip = r.random() < .5; X = lambda x: W - x if flip else x; c = colour(['charcoal', 'dark green', 'teak', 'pale grey', 'faded teal', 'off white'][int(r.integers(6))], 'charcoal'); dx = X(.95 + r.uniform(0, .4)); dw = .95
+            with b.using(mat='painted concrete', tint=(.62, .6, .57), grime=.7): b.box(dx - .75, -.55, 0, dx + .75, 0, .13, bevel=.015, skip='z-')                      # door step
+            with b.using(mat='painted metal', tint=c, grime=.55, streak=.5):
+                b.box(dx - dw / 2, -.03, .13, dx + dw / 2, .01, 2.2, bevel=.006); b.boxes([(dx, -.036, .62), (dx, -.036, 1.62)], [(dw - .26, .02, .72), (dw - .26, .02, .82)], bevel=.006, detail=1); b.box(dx + dw / 2 - .13, -.09, 1.08, dx + dw / 2 - .09, -.03, 1.24, bevel=.004, tint=(.7, .7, .68), detail=1)
+                b.boxes([(dx - dw / 2 - .035, -.03, 1.18), (dx + dw / 2 + .035, -.03, 1.18), (dx, -.03, 2.235)], [(.07, .08, 2.12), (.07, .08, 2.12), (dw + .14, .08, .07)], bevel=.005)
+            with b.using(mat='painted metal', tint=(.55, .56, .55), streak=.6, grime=.4): b.box(dx - .75, -.72, 2.42, dx + .75, 0, 2.46, bevel=.004); b.boxes([(dx - .6, -.3, 2.36), (dx + .6, -.3, 2.36)], [(.035, .6, .06)] * 2, detail=1)      # small canopy
+            gx = X(W * .62); gw = min(1.25, W * .28)                                                                      # barred kitchen window with an extractor fan
+            b.quad((gx - gw / 2, -.004, 1.5), (gx + gw / 2, -.004, 1.5), (gx + gw / 2, -.004, 2.35), (gx - gw / 2, -.004, 2.35), mat='window', tint=room('back office', 1 if r.random() < .45 else 0, float(r.random())), light='vert', step=9, uvoff=False, uv=[(0, 1.5), (gw, 1.5), (gw, 2.35), (0, 2.35)])
+            with b.using(mat='painted metal', tint=(.8, .79, .75), streak=.5, grime=.5):
+                b.boxes([(gx, -.03, 1.46), (gx, -.03, 2.39), (gx - gw / 2 - .03, -.03, 1.925), (gx + gw / 2 + .03, -.03, 1.925)], [(gw + .16, .09, .08), (gw + .16, .07, .08), (.06, .07, .9), (.06, .07, .9)], bevel=.004); n = int(gw / .13); b.boxes([(gx - gw / 2 + (i + .5) * gw / n, -.05, 1.925) for i in range(n)], [(.016, .016, .88)] * n, detail=1)
+            mx = X(.95 + 1.35); b.box(mx - .19, -.17, 1.25, mx + .19, 0, 1.8, bevel=.008, mat='painted metal', tint=(.62, .64, .63), grime=.5)                       # meter box and its conduit
+            b.tube([(mx, -.03, 1.8), (mx, -.03, gh + .1), (mx + (.9 if mx < W / 2 else -.9), -.03, gh + .16)], .016, 5, mat='plastic', tint=(.75, .74, .7), detail=1)
+            for px, rad, col in ((X(W - .2), .055, (.80, .78, .72)), (X(W - .42), .038, (.62, .6, .56))):                 # waste pipes with their collars
+                b.tube([(px, -.085, zt - .15), (px, -.085, .22), (px, -.2, .1)], rad, 8, mat='plastic', tint=col, streak=.6, grime=.5); q = np.arange(.8, zt - .3, 1.8); b.boxes([(px, -.05, v) for v in q], [(rad * 2 + .05, .1, .05)], bevel=.003, mat='plastic', tint=col, detail=1)
+            if r.random() < .5:                                                                                           # galvanised kitchen duct up to the roof
+                qx = X(W * .62 + gw / 2 + .42); s = .17; b.box(qx - s, -.42, 2.55, qx + s, -.08, zt + .5, bevel=.006, mat='painted metal', tint=(.66, .67, .67), streak=.7, grime=.35); b.boxes([(qx, -.25, v) for v in np.arange(3.3, zt + .3, 1.15)], [(2 * s + .05, .39, .035)], mat='painted metal', tint=(.55, .56, .56), detail=1)
+            for k in range(int(r.integers(1, 4))):
+                x = X(W * (.2 + .22 * k)); z = 2.75 + (k % 2) * .85 if gh > 3.6 else 2.7
+                if abs(x - dx) < 1.0: z = max(z, 2.75)
+                props.prop(b, 'exterior_aircon_unit', x, -.36, z, rz=180, tint=(.9, .89, .84)); self._bracket(x, z); b.tube([(x + .3, -.13, z + .15), (x + .47, -.05, z + .3), (x + .47, -.05, min(z + 2.2, zt - .1))], .03, 6, mat='plastic', tint=(.85, .84, .78), detail=1)
+            for k in range(3): z = gh - .12 + .05 * k; b.tube([(W * t, -.045 - .012 * k, z - .06 * math.sin(math.pi * t * (2 + k)) * .5) for t in np.linspace(0, 1, 8)], .011, 4, mat='plastic', tint=(.1, .1, .1) if k != 1 else (.7, .69, .64), detail=1)
     # ---- pipes, units, plants --------------------------------------------------------------
     def extras(self):
         b, W, gh = self.b, self.W, self.gh; r = rng_of(self.spec['id'], 'extras'); zt = self.top

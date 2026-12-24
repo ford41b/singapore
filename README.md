@@ -19,7 +19,7 @@ Open the address it prints in Chrome, Edge or Safari 26+. The built city is in t
 
 Stand still for a second and the picture refines to full quality.
 
-**Speed test.** Open the same address with `?benchmark` at the end. It walks a fixed route and saves the results as a file.
+**Speed test.** Open the same address with `?benchmark` at the end. It walks a fixed route in all three lighting states (about four minutes) and saves the results as a file. `?benchmark=long` walks it three times, which shows what happens once a computer without a fan is warm.
 
 **Change the city.** Everything is in readable text files under `city/world`. Run `npm run setup` once, then see [CLAUDE.md](CLAUDE.md) for the commands and worked examples. You can also open this folder in Claude Code and simply ask.
 

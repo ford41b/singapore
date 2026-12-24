@@ -77,7 +77,7 @@
       "type": "tower",
       "area": "south",
       "name": "IOI Central Boulevard Towers",
-      "description": "IOI Central Boulevard Towers, 245 m, seen from afar",
+      "description": "IOI Central Boulevard Towers, 245 m, seen from afar (built after the early 2020s, so left out)",
       "height": 245.0,
       "height_source": "osm floors",
       "detail": "distant",
@@ -131,7 +131,8 @@
           ]
         }
       ],
-      "source": "osm/1206694672"
+      "source": "osm/1206694672",
+      "hidden": true
     },
     {
       "id": "skyline/block-1431662713",
@@ -473,7 +474,7 @@
       "type": "tower",
       "area": "south-west",
       "name": "Keppel South Central",
-      "description": "Keppel South Central, 207 m, seen from afar",
+      "description": "Keppel South Central, 207 m, seen from afar (built after the early 2020s, so left out)",
       "height": 207.0,
       "height_source": "osm floors",
       "detail": "distant",
@@ -500,7 +501,8 @@
           "outline": [[-1365.4, -1349.0], [-1339.3, -1354.0], [-1345.2, -1367.0], [-1364.2, -1363.0], [-1362.9, -1360.1]]
         }
       ],
-      "source": "osm/1228196509"
+      "source": "osm/1228196509",
+      "hidden": true
     },
     {
       "id": "skyline/block-19628574",
@@ -3326,7 +3328,7 @@
       "type": "tower",
       "area": "north-east",
       "name": "Guoco Midtown Office Tower",
-      "description": "Guoco Midtown Office Tower, 114 m, seen from afar",
+      "description": "Guoco Midtown Office Tower, 114 m, seen from afar (built after the early 2020s, so left out)",
       "height": 114.0,
       "height_source": "osm floors",
       "detail": "distant",
@@ -3347,7 +3349,8 @@
           "outline": [[394.2, 1202.5], [428.6, 1170.0], [419.7, 1160.9], [385.7, 1193.3]]
         }
       ],
-      "source": "osm/725743263"
+      "source": "osm/725743263",
+      "hidden": true
     },
     {
       "id": "skyline/block-762767564",
@@ -20865,25 +20868,6 @@
       "source": "osm/172781441"
     },
     {
-      "id": "skyline/wing-joo-loong-ginseng-hong",
-      "type": "tower",
-      "area": "west",
-      "name": "Wing Joo Loong Ginseng Hong",
-      "description": "Wing Joo Loong Ginseng Hong, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "pale stone bands",
-          "outline": [[-791.2, -3.0], [-796.3, -0.5], [-783.7, 23.1], [-778.8, 20.3]]
-        }
-      ],
-      "source": "osm/172781442"
-    },
-    {
       "id": "skyline/block-172781443",
       "type": "tower",
       "area": "north-west",
@@ -20922,25 +20906,6 @@
       "source": "osm/172781444"
     },
     {
-      "id": "skyline/block-172781445",
-      "type": "tower",
-      "area": "west",
-      "name": "flats",
-      "description": "Block of flats, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "flats",
-          "outline": [[-796.3, -0.5], [-800.3, 1.5], [-787.8, 25.2], [-783.7, 23.1]]
-        }
-      ],
-      "source": "osm/172781445"
-    },
-    {
       "id": "skyline/block-172781446",
       "type": "tower",
       "area": "north-west",
@@ -20977,25 +20942,6 @@
         }
       ],
       "source": "osm/172781447"
-    },
-    {
-      "id": "skyline/block-172781448",
-      "type": "tower",
-      "area": "west",
-      "name": "flats",
-      "description": "Block of flats, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "hotel balconies",
-          "outline": [[-800.3, 1.5], [-806.1, 4.4], [-793.6, 28.4], [-787.8, 25.2]]
-        }
-      ],
-      "source": "osm/172781448"
     },
     {
       "id": "skyline/block-172781449",
@@ -21188,25 +21134,6 @@
       "source": "osm/172781466"
     },
     {
-      "id": "skyline/hui-seng-building",
-      "type": "tower",
-      "area": "north-west",
-      "name": "Hui Seng Building",
-      "description": "Hui Seng Building, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "white grid",
-          "outline": [[-741.5, 137.2], [-733.1, 131.8], [-749.2, 106.9], [-757.6, 112.2]]
-        }
-      ],
-      "source": "osm/172781470"
-    },
-    {
       "id": "skyline/block-172781471",
       "type": "tower",
       "area": "west",
@@ -21283,25 +21210,6 @@
       "source": "osm/172781474"
     },
     {
-      "id": "skyline/block-172781475",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "flats",
-          "outline": [[-733.1, 131.8], [-728.0, 128.6], [-744.1, 103.6], [-749.2, 106.9]]
-        }
-      ],
-      "source": "osm/172781475"
-    },
-    {
       "id": "skyline/block-172781476",
       "type": "tower",
       "area": "west",
@@ -21338,25 +21246,6 @@
         }
       ],
       "source": "osm/172781477"
-    },
-    {
-      "id": "skyline/block-172781479",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "white grid",
-          "outline": [[-728.0, 128.6], [-723.6, 125.8], [-739.8, 100.8], [-744.1, 103.6]]
-        }
-      ],
-      "source": "osm/172781479"
     },
     {
       "id": "skyline/block-172781480",
@@ -21397,44 +21286,6 @@
       "source": "osm/172781481"
     },
     {
-      "id": "skyline/jayleen-1918-hotel",
-      "type": "tower",
-      "area": "north-west",
-      "name": "Jayleen 1918 Hotel",
-      "description": "Jayleen 1918 Hotel, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "concrete bands",
-          "outline": [[-723.6, 125.8], [-714.3, 119.9], [-730.4, 94.9], [-739.8, 100.8]]
-        }
-      ],
-      "source": "osm/172781482"
-    },
-    {
-      "id": "skyline/block-172781483",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "concrete bands",
-          "outline": [[-776.4, 58.9], [-770.2, 55.2], [-784.8, 30.1], [-791.1, 33.6]]
-        }
-      ],
-      "source": "osm/172781483"
-    },
-    {
       "id": "skyline/block-172781484",
       "type": "tower",
       "area": "west",
@@ -21452,25 +21303,6 @@
         }
       ],
       "source": "osm/172781484"
-    },
-    {
-      "id": "skyline/block-172781485",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "pale stone bands",
-          "outline": [[-770.2, 55.2], [-765.4, 52.5], [-780.0, 27.4], [-784.8, 30.1]]
-        }
-      ],
-      "source": "osm/172781485"
     },
     {
       "id": "skyline/block-172781486",
@@ -21492,44 +21324,6 @@
       "source": "osm/172781486"
     },
     {
-      "id": "skyline/block-172781487",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "concrete bands",
-          "outline": [[-730.4, 94.9], [-714.3, 119.9], [-705.6, 114.3], [-721.8, 89.4]]
-        }
-      ],
-      "source": "osm/172781487"
-    },
-    {
-      "id": "skyline/block-172781488",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "concrete bands",
-          "outline": [[-765.4, 52.5], [-760.3, 49.6], [-774.8, 24.5], [-780.0, 27.4]]
-        }
-      ],
-      "source": "osm/172781488"
-    },
-    {
       "id": "skyline/block-172781489",
       "type": "tower",
       "area": "west",
@@ -21547,25 +21341,6 @@
         }
       ],
       "source": "osm/172781489"
-    },
-    {
-      "id": "skyline/block-172781490",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "pale stone bands",
-          "outline": [[-760.3, 49.6], [-755.4, 46.8], [-769.8, 21.7], [-774.8, 24.5]]
-        }
-      ],
-      "source": "osm/172781490"
     },
     {
       "id": "skyline/block-172781491",
@@ -21587,25 +21362,6 @@
       "source": "osm/172781491"
     },
     {
-      "id": "skyline/block-172781492",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "flats",
-          "outline": [[-755.4, 46.8], [-750.5, 43.9], [-765.0, 18.9], [-769.8, 21.7]]
-        }
-      ],
-      "source": "osm/172781492"
-    },
-    {
       "id": "skyline/lew-building",
       "type": "tower",
       "area": "west",
@@ -21623,120 +21379,6 @@
         }
       ],
       "source": "osm/172781493"
-    },
-    {
-      "id": "skyline/block-172781494",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "pale stone bands",
-          "outline": [[-750.5, 43.9], [-745.7, 41.2], [-760.2, 16.1], [-765.0, 18.9]]
-        }
-      ],
-      "source": "osm/172781494"
-    },
-    {
-      "id": "skyline/block-172781495",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "flats",
-          "outline": [[-749.5, 61.3], [-732.3, 88.1], [-722.8, 82.0], [-739.9, 55.2]]
-        }
-      ],
-      "source": "osm/172781495"
-    },
-    {
-      "id": "skyline/block-172781496",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "white grid",
-          "outline": [[-737.2, 91.1], [-732.3, 88.1], [-749.5, 61.3], [-754.3, 64.3]]
-        }
-      ],
-      "source": "osm/172781496"
-    },
-    {
-      "id": "skyline/block-172781497",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "concrete bands",
-          "outline": [[-741.8, 94.0], [-737.2, 91.1], [-754.3, 64.3], [-759.0, 67.3]]
-        }
-      ],
-      "source": "osm/172781497"
-    },
-    {
-      "id": "skyline/block-172781499",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "flats",
-          "outline": [[-746.2, 96.9], [-741.8, 94.0], [-759.0, 67.3], [-763.4, 70.1]]
-        }
-      ],
-      "source": "osm/172781499"
-    },
-    {
-      "id": "skyline/block-172781500",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 18 m, seen from afar",
-      "height": 18.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 18.0,
-          "facade": "white grid",
-          "outline": [[-751.0, 99.9], [-746.2, 96.9], [-763.4, 70.1], [-768.2, 73.1]]
-        }
-      ],
-      "source": "osm/172781500"
     },
     {
       "id": "skyline/block-193443219",
@@ -22227,180 +21869,6 @@
       "source": "osm/47298582"
     },
     {
-      "id": "skyline/block-126012528",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-540.4, -124.0], [-543.3, -117.9], [-534.4, -110.8], [-530.2, -116.8], [-534.8, -120.0], [-533.0, -122.4]]
-        }
-      ],
-      "source": "osm/126012528"
-    },
-    {
-      "id": "skyline/block-126015024",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-582.2, -56.7], [-573.7, -51.4], [-569.2, -58.3], [-575.5, -62.7], [-579.1, -62.0]]
-        }
-      ],
-      "source": "osm/126015024"
-    },
-    {
-      "id": "skyline/block-126015038",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-573.7, -43.8], [-570.3, -41.6], [-562.4, -54.0], [-565.7, -56.1]]
-        }
-      ],
-      "source": "osm/126015038"
-    },
-    {
-      "id": "skyline/block-126015040",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-569.2, -58.3], [-577.1, -45.9], [-573.7, -43.8], [-565.7, -56.1]]
-        }
-      ],
-      "source": "osm/126015040"
-    },
-    {
-      "id": "skyline/block-126015045",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-585.6, -51.3], [-577.1, -45.9], [-573.7, -51.4], [-582.2, -56.7]]
-        }
-      ],
-      "source": "osm/126015045"
-    },
-    {
-      "id": "skyline/block-126015048",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-619.1, 55.5], [-601.6, 60.2], [-601.8, 53.2], [-604.4, 52.4], [-604.0, 50.4], [-618.8, 45.8]]
-        }
-      ],
-      "source": "osm/126015048"
-    },
-    {
-      "id": "skyline/block-126015053",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-574.9, -71.7], [-559.2, -60.3], [-555.0, -66.0], [-570.7, -77.4]]
-        }
-      ],
-      "source": "osm/126015053"
-    },
-    {
-      "id": "skyline/block-126514909",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-583.7, -75.1], [-592.5, -80.9], [-595.5, -81.0], [-597.6, -78.7], [-585.8, -70.8]]
-        }
-      ],
-      "source": "osm/126514909"
-    },
-    {
-      "id": "skyline/block-126514910",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [
-            [-598.3, -95.3], [-593.3, -84.6], [-592.8, -85.8], [-591.6, -84.2], [-590.6, -85.6], [-581.3, -79.0],
-            [-579.3, -83.1], [-591.3, -90.8], [-593.5, -97.2]
-          ]
-        }
-      ],
-      "source": "osm/126514910"
-    },
-    {
       "id": "skyline/block-126514911",
       "type": "tower",
       "area": "west",
@@ -22437,25 +21905,6 @@
         }
       ],
       "source": "osm/126514915"
-    },
-    {
-      "id": "skyline/block-126514917",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-638.9, -13.3], [-639.8, -11.4], [-635.7, -3.0], [-638.0, -1.7], [-627.8, 20.1], [-622.6, 2.7]]
-        }
-      ],
-      "source": "osm/126514917"
     },
     {
       "id": "skyline/block-126514922",
@@ -22610,215 +22059,6 @@
       "source": "osm/126514952"
     },
     {
-      "id": "skyline/block-172020995",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-670.8, -34.9], [-681.0, -57.3], [-687.7, -54.3], [-677.5, -31.9]]
-        }
-      ],
-      "source": "osm/172020995"
-    },
-    {
-      "id": "skyline/block-172021004",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-681.9, -29.9], [-692.0, -52.4], [-696.6, -50.3], [-686.4, -27.9]]
-        }
-      ],
-      "source": "osm/172021004"
-    },
-    {
-      "id": "skyline/block-172021010",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-677.5, -31.9], [-687.7, -54.3], [-692.0, -52.4], [-681.9, -29.9]]
-        }
-      ],
-      "source": "osm/172021010"
-    },
-    {
-      "id": "skyline/block-172021036",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-652.0, 56.8], [-630.9, 50.4], [-631.6, 44.4], [-653.7, 52.9]]
-        }
-      ],
-      "source": "osm/172021036"
-    },
-    {
-      "id": "skyline/block-172021061",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-686.4, -27.9], [-696.6, -50.3], [-700.9, -48.4], [-690.7, -25.9]]
-        }
-      ],
-      "source": "osm/172021061"
-    },
-    {
-      "id": "skyline/block-172021062",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-649.1, 68.7], [-631.8, 62.4], [-631.3, 56.5], [-650.7, 63.1]]
-        }
-      ],
-      "source": "osm/172021062"
-    },
-    {
-      "id": "skyline/block-172021066",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-700.9, -48.4], [-705.6, -46.3], [-695.4, -23.8], [-690.7, -25.9]]
-        }
-      ],
-      "source": "osm/172021066"
-    },
-    {
-      "id": "skyline/block-172021070",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-650.7, 63.1], [-631.3, 56.5], [-630.9, 50.4], [-652.0, 56.8]]
-        }
-      ],
-      "source": "osm/172021070"
-    },
-    {
-      "id": "skyline/block-172775150",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-631.6, 44.4], [-634.1, 38.4], [-656.9, 47.2], [-653.7, 52.9]]
-        }
-      ],
-      "source": "osm/172775150"
-    },
-    {
-      "id": "skyline/block-172775151",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-620.0, 99.8], [-620.7, 104.5], [-600.9, 109.5], [-601.1, 104.4]]
-        }
-      ],
-      "source": "osm/172775151"
-    },
-    {
-      "id": "skyline/block-172775154",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-653.8, -0.8], [-656.4, -4.7], [-679.9, 3.9], [-677.5, 8.8]]
-        }
-      ],
-      "source": "osm/172775154"
-    },
-    {
       "id": "skyline/block-172775158",
       "type": "tower",
       "area": "west",
@@ -22836,44 +22076,6 @@
         }
       ],
       "source": "osm/172775158"
-    },
-    {
-      "id": "skyline/block-172775164",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-620.0, 94.9], [-620.0, 99.8], [-601.1, 104.4], [-601.0, 99.4]]
-        }
-      ],
-      "source": "osm/172775164"
-    },
-    {
-      "id": "skyline/block-172775165",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-656.4, -4.7], [-658.8, -9.7], [-682.4, -1.1], [-679.9, 3.9]]
-        }
-      ],
-      "source": "osm/172775165"
     },
     {
       "id": "skyline/block-172775166",
@@ -22895,25 +22097,6 @@
       "source": "osm/172775166"
     },
     {
-      "id": "skyline/block-172775173",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-658.8, -9.7], [-661.3, -14.6], [-684.8, -6.0], [-682.4, -1.1]]
-        }
-      ],
-      "source": "osm/172775173"
-    },
-    {
       "id": "skyline/block-172775174",
       "type": "tower",
       "area": "west",
@@ -22931,44 +22114,6 @@
         }
       ],
       "source": "osm/172775174"
-    },
-    {
-      "id": "skyline/block-172775176",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-619.7, 85.3], [-619.6, 90.4], [-601.3, 93.9], [-601.0, 88.9]]
-        }
-      ],
-      "source": "osm/172775176"
-    },
-    {
-      "id": "skyline/block-172775180",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-661.3, -14.6], [-663.7, -19.5], [-687.2, -11.0], [-684.8, -6.0]]
-        }
-      ],
-      "source": "osm/172775180"
     },
     {
       "id": "skyline/block-172775182",
@@ -22990,671 +22135,6 @@
       "source": "osm/172775182"
     },
     {
-      "id": "skyline/block-172775184",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-619.9, 79.4], [-619.7, 85.3], [-601.0, 88.9], [-600.7, 83.7]]
-        }
-      ],
-      "source": "osm/172775184"
-    },
-    {
-      "id": "skyline/block-172775185",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-663.7, -19.5], [-666.1, -24.5], [-689.7, -15.9], [-687.2, -11.0]]
-        }
-      ],
-      "source": "osm/172775185"
-    },
-    {
-      "id": "skyline/block-172775188",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-619.9, 75.0], [-619.9, 79.4], [-600.7, 83.7], [-600.9, 78.0]]
-        }
-      ],
-      "source": "osm/172775188"
-    },
-    {
-      "id": "skyline/block-172775189",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-666.1, -24.5], [-668.5, -29.4], [-692.1, -20.8], [-689.7, -15.9]]
-        }
-      ],
-      "source": "osm/172775189"
-    },
-    {
-      "id": "skyline/block-172775192",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-620.3, 70.5], [-619.9, 75.0], [-600.9, 78.0], [-601.1, 74.2]]
-        }
-      ],
-      "source": "osm/172775192"
-    },
-    {
-      "id": "skyline/block-172775194",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-620.2, 65.8], [-620.3, 70.5], [-601.1, 74.2], [-601.6, 68.9]]
-        }
-      ],
-      "source": "osm/172775194"
-    },
-    {
-      "id": "skyline/block-172775197",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-620.1, 61.0], [-620.2, 65.8], [-601.6, 68.9], [-601.2, 64.5]]
-        }
-      ],
-      "source": "osm/172775197"
-    },
-    {
-      "id": "skyline/block-172775200",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-634.1, 38.4], [-636.6, 33.5], [-659.3, 42.2], [-656.9, 47.2]]
-        }
-      ],
-      "source": "osm/172775200"
-    },
-    {
-      "id": "skyline/block-172775202",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-618.8, 41.3], [-618.8, 45.8], [-604.0, 50.4], [-604.4, 52.4], [-601.8, 53.2], [-601.6, 46.0]]
-        }
-      ],
-      "source": "osm/172775202"
-    },
-    {
-      "id": "skyline/block-172775203",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-617.7, 35.5], [-618.8, 41.3], [-601.6, 46.0], [-600.8, 41.1]]
-        }
-      ],
-      "source": "osm/172775203"
-    },
-    {
-      "id": "skyline/block-172775207",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-616.8, 30.7], [-617.7, 35.5], [-600.8, 41.1], [-599.4, 35.7]]
-        }
-      ],
-      "source": "osm/172775207"
-    },
-    {
-      "id": "skyline/block-172775208",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-615.8, 25.8], [-616.8, 30.7], [-599.4, 35.7], [-598.3, 30.9]]
-        }
-      ],
-      "source": "osm/172775208"
-    },
-    {
-      "id": "skyline/block-172775213",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-615.0, 21.2], [-615.8, 25.8], [-598.3, 30.9], [-597.8, 26.3]]
-        }
-      ],
-      "source": "osm/172775213"
-    },
-    {
-      "id": "skyline/block-172775215",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-613.5, 15.5], [-615.0, 21.2], [-597.8, 26.3], [-596.8, 21.3]]
-        }
-      ],
-      "source": "osm/172775215"
-    },
-    {
-      "id": "skyline/block-172775219",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-612.2, 10.7], [-613.5, 15.5], [-596.8, 21.3], [-595.1, 16.6]]
-        }
-      ],
-      "source": "osm/172775219"
-    },
-    {
-      "id": "skyline/block-172775221",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-610.0, 4.4], [-612.2, 10.7], [-595.1, 16.6], [-593.0, 10.4]]
-        }
-      ],
-      "source": "osm/172775221"
-    },
-    {
-      "id": "skyline/block-172775223",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-636.6, 33.5], [-639.0, 28.6], [-661.9, 37.4], [-659.3, 42.2]]
-        }
-      ],
-      "source": "osm/172775223"
-    },
-    {
-      "id": "skyline/block-172775230",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-608.4, -0.2], [-610.0, 4.4], [-593.0, 10.4], [-591.3, 5.7]]
-        }
-      ],
-      "source": "osm/172775230"
-    },
-    {
-      "id": "skyline/block-172775233",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-606.7, -4.9], [-608.4, -0.2], [-591.3, 5.7], [-589.7, 0.3]]
-        }
-      ],
-      "source": "osm/172775233"
-    },
-    {
-      "id": "skyline/block-172775237",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-604.3, -12.0], [-606.7, -4.9], [-589.7, 0.3], [-588.1, -4.3]]
-        }
-      ],
-      "source": "osm/172775237"
-    },
-    {
-      "id": "skyline/block-172775242",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-602.6, -16.7], [-604.3, -12.0], [-588.1, -4.3], [-586.4, -9.0]]
-        }
-      ],
-      "source": "osm/172775242"
-    },
-    {
-      "id": "skyline/block-172775245",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-601.0, -21.3], [-602.6, -16.7], [-586.4, -9.0], [-584.7, -13.6]]
-        }
-      ],
-      "source": "osm/172775245"
-    },
-    {
-      "id": "skyline/block-172775247",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-599.3, -26.0], [-601.0, -21.3], [-584.7, -13.6], [-582.0, -18.1]]
-        }
-      ],
-      "source": "osm/172775247"
-    },
-    {
-      "id": "skyline/block-172775249",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-596.9, -31.4], [-599.3, -26.0], [-582.0, -18.1], [-580.0, -22.6]]
-        }
-      ],
-      "source": "osm/172775249"
-    },
-    {
-      "id": "skyline/block-172775251",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-594.5, -36.7], [-596.9, -31.4], [-580.0, -22.6], [-578.0, -27.1]]
-        }
-      ],
-      "source": "osm/172775251"
-    },
-    {
-      "id": "skyline/block-172775253",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-591.3, -41.8], [-594.5, -36.7], [-578.0, -27.1], [-576.0, -31.7]]
-        }
-      ],
-      "source": "osm/172775253"
-    },
-    {
-      "id": "skyline/block-172775255",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-588.3, -47.2], [-591.3, -41.8], [-576.0, -31.7], [-572.9, -37.5]]
-        }
-      ],
-      "source": "osm/172775255"
-    },
-    {
-      "id": "skyline/block-172775256",
-      "type": "tower",
-      "area": "north-west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-639.0, 28.6], [-641.4, 23.6], [-664.5, 32.5], [-661.9, 37.4]]
-        }
-      ],
-      "source": "osm/172775256"
-    },
-    {
-      "id": "skyline/block-172775258",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-585.6, -51.3], [-588.3, -47.2], [-572.9, -37.5], [-570.3, -41.6]]
-        }
-      ],
-      "source": "osm/172775258"
-    },
-    {
-      "id": "skyline/block-172775264",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-570.7, -77.4], [-555.0, -66.0], [-551.8, -70.9], [-567.4, -82.0]]
-        }
-      ],
-      "source": "osm/172775264"
-    },
-    {
-      "id": "skyline/block-172775266",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-567.4, -82.0], [-551.8, -70.9], [-547.9, -76.1], [-563.9, -87.3]]
-        }
-      ],
-      "source": "osm/172775266"
-    },
-    {
-      "id": "skyline/block-172775268",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-563.9, -87.3], [-547.9, -76.1], [-544.4, -81.2], [-560.6, -92.0]]
-        }
-      ],
-      "source": "osm/172775268"
-    },
-    {
-      "id": "skyline/block-172775270",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-560.6, -92.0], [-544.4, -81.2], [-541.2, -85.9], [-556.9, -97.1]]
-        }
-      ],
-      "source": "osm/172775270"
-    },
-    {
-      "id": "skyline/heisei-japanese-restaurant",
-      "type": "tower",
-      "area": "west",
-      "name": "Heisei Japanese Restaurant",
-      "description": "Heisei Japanese Restaurant, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-556.9, -97.1], [-541.2, -85.9], [-537.8, -90.5], [-553.3, -102.5]]
-        }
-      ],
-      "source": "osm/172775272"
-    },
-    {
-      "id": "skyline/block-172775273",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-641.4, 23.6], [-643.9, 18.7], [-667.1, 27.7], [-664.5, 32.5]]
-        }
-      ],
-      "source": "osm/172775273"
-    },
-    {
       "id": "skyline/block-172775275",
       "type": "tower",
       "area": "west",
@@ -23672,82 +22152,6 @@
         }
       ],
       "source": "osm/172775275"
-    },
-    {
-      "id": "skyline/block-172775283",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-553.3, -102.5], [-537.8, -90.5], [-534.5, -95.8], [-550.5, -107.1]]
-        }
-      ],
-      "source": "osm/172775283"
-    },
-    {
-      "id": "skyline/block-172775285",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-550.5, -107.1], [-534.5, -95.8], [-531.6, -100.5], [-547.3, -112.2]]
-        }
-      ],
-      "source": "osm/172775285"
-    },
-    {
-      "id": "skyline/block-172775289",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-547.3, -112.2], [-531.6, -100.5], [-528.3, -106.0], [-543.3, -117.9]]
-        }
-      ],
-      "source": "osm/172775289"
-    },
-    {
-      "id": "skyline/block-172775308",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-643.9, 18.7], [-646.5, 14.0], [-669.8, 22.9], [-667.1, 27.7]]
-        }
-      ],
-      "source": "osm/172775308"
     },
     {
       "id": "skyline/block-172775310",
@@ -23769,196 +22173,6 @@
       "source": "osm/172775310"
     },
     {
-      "id": "skyline/block-172775318",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-588.5, -67.4], [-585.8, -70.8], [-597.6, -78.7], [-600.4, -75.6]]
-        }
-      ],
-      "source": "osm/172775318"
-    },
-    {
-      "id": "skyline/block-172775319",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-591.0, -63.8], [-588.5, -67.4], [-600.4, -75.6], [-603.3, -72.7]]
-        }
-      ],
-      "source": "osm/172775319"
-    },
-    {
-      "id": "skyline/block-172775320",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-596.9, -55.0], [-594.2, -59.6], [-607.4, -69.2], [-610.7, -65.7]]
-        }
-      ],
-      "source": "osm/172775320"
-    },
-    {
-      "id": "skyline/block-172775322",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-599.4, -51.5], [-596.9, -55.0], [-610.7, -65.7], [-613.4, -62.5]]
-        }
-      ],
-      "source": "osm/172775322"
-    },
-    {
-      "id": "skyline/block-172775328",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-601.8, -47.5], [-599.4, -51.5], [-613.4, -62.5], [-616.8, -58.9]]
-        }
-      ],
-      "source": "osm/172775328"
-    },
-    {
-      "id": "skyline/block-172775330",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-604.1, -43.8], [-601.8, -47.5], [-616.8, -58.9], [-619.6, -55.8]]
-        }
-      ],
-      "source": "osm/172775330"
-    },
-    {
-      "id": "skyline/geoinstinct",
-      "type": "tower",
-      "area": "west",
-      "name": "GeoInstinct",
-      "description": "GeoInstinct, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-606.5, -40.2], [-604.1, -43.8], [-619.6, -55.8], [-622.2, -52.1]]
-        }
-      ],
-      "source": "osm/172775331"
-    },
-    {
-      "id": "skyline/block-172775332",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-608.8, -36.1], [-606.5, -40.2], [-622.2, -52.1], [-625.5, -48.3]]
-        }
-      ],
-      "source": "osm/172775332"
-    },
-    {
-      "id": "skyline/block-172775333",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-610.3, -31.3], [-608.8, -36.1], [-625.5, -48.3], [-627.2, -44.7]]
-        }
-      ],
-      "source": "osm/172775333"
-    },
-    {
-      "id": "skyline/block-172775341",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-646.5, 14.0], [-648.9, 9.1], [-672.4, 18.0], [-669.8, 22.9]]
-        }
-      ],
-      "source": "osm/172775341"
-    },
-    {
       "id": "skyline/block-172775342",
       "type": "tower",
       "area": "west",
@@ -23976,177 +22190,6 @@
         }
       ],
       "source": "osm/172775342"
-    },
-    {
-      "id": "skyline/block-172775343",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-612.0, -27.3], [-610.3, -31.3], [-627.2, -44.7], [-629.1, -39.9]]
-        }
-      ],
-      "source": "osm/172775343"
-    },
-    {
-      "id": "skyline/block-172775345",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-613.5, -23.2], [-612.0, -27.3], [-629.1, -39.9], [-630.5, -36.1]]
-        }
-      ],
-      "source": "osm/172775345"
-    },
-    {
-      "id": "skyline/block-172775351",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-615.1, -19.2], [-613.5, -23.2], [-630.5, -36.1], [-632.0, -32.2]]
-        }
-      ],
-      "source": "osm/172775351"
-    },
-    {
-      "id": "skyline/block-172775353",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "flats",
-          "outline": [[-616.6, -15.1], [-615.1, -19.2], [-632.0, -32.2], [-633.6, -27.6]]
-        }
-      ],
-      "source": "osm/172775353"
-    },
-    {
-      "id": "skyline/block-172775355",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-618.3, -10.2], [-616.6, -15.1], [-633.6, -27.6], [-635.5, -23.0]]
-        }
-      ],
-      "source": "osm/172775355"
-    },
-    {
-      "id": "skyline/block-172775356",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "pale stone bands",
-          "outline": [[-619.7, -6.1], [-618.3, -10.2], [-635.5, -23.0], [-636.4, -20.3]]
-        }
-      ],
-      "source": "osm/172775356"
-    },
-    {
-      "id": "skyline/block-172775357",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "white grid",
-          "outline": [[-621.2, -2.0], [-619.7, -6.1], [-636.4, -20.3], [-637.6, -16.8]]
-        }
-      ],
-      "source": "osm/172775357"
-    },
-    {
-      "id": "skyline/block-172775363",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-622.6, 2.7], [-621.2, -2.0], [-637.6, -16.8], [-638.9, -13.3]]
-        }
-      ],
-      "source": "osm/172775363"
-    },
-    {
-      "id": "skyline/block-172775366",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-648.9, 9.1], [-651.3, 4.2], [-675.1, 13.7], [-672.4, 18.0]]
-        }
-      ],
-      "source": "osm/172775366"
     },
     {
       "id": "skyline/block-172775367",
@@ -24187,25 +22230,6 @@
       "source": "osm/172775369"
     },
     {
-      "id": "skyline/block-172775370",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-651.3, 4.2], [-653.8, -0.8], [-677.5, 8.8], [-675.1, 13.7]]
-        }
-      ],
-      "source": "osm/172775370"
-    },
-    {
       "id": "skyline/block-172775371",
       "type": "tower",
       "area": "west",
@@ -24223,25 +22247,6 @@
         }
       ],
       "source": "osm/172775371"
-    },
-    {
-      "id": "skyline/block-172775372",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 15 m, seen from afar",
-      "height": 15.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 15.0,
-          "facade": "concrete bands",
-          "outline": [[-594.2, -59.6], [-591.0, -63.8], [-603.3, -72.7], [-607.4, -69.2]]
-        }
-      ],
-      "source": "osm/172775372"
     },
     {
       "id": "skyline/front-hall",
@@ -24288,25 +22293,6 @@
         }
       ],
       "source": "osm/474991677"
-    },
-    {
-      "id": "skyline/block-172769517",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 11 m, seen from afar",
-      "height": 11.4,
-      "height_source": "osm floors",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 11.4,
-          "facade": "white grid",
-          "outline": [[-1234.2, -359.7], [-1230.9, -359.0], [-1229.0, -360.2], [-1240.7, -380.1], [-1244.7, -377.6]]
-        }
-      ],
-      "source": "osm/172769517"
     },
     {
       "id": "skyline/block-172892195",
@@ -24514,25 +22500,6 @@
       "source": "osm/172270396"
     },
     {
-      "id": "skyline/block-172270402",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-923.3, -463.5], [-920.0, -476.1], [-945.3, -482.6], [-948.6, -470.0]]
-        }
-      ],
-      "source": "osm/172270402"
-    },
-    {
       "id": "skyline/liberty-house",
       "type": "tower",
       "area": "south-west",
@@ -24571,44 +22538,6 @@
       "source": "osm/172270411"
     },
     {
-      "id": "skyline/block-172270418",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-948.0, -459.4], [-944.2, -461.4], [-952.5, -476.8], [-956.4, -474.7]]
-        }
-      ],
-      "source": "osm/172270418"
-    },
-    {
-      "id": "skyline/block-172270420",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1003.6, -601.7], [-992.6, -616.1], [-1009.8, -627.9], [-1016.1, -620.5]]
-        }
-      ],
-      "source": "osm/172270420"
-    },
-    {
       "id": "skyline/block-172270433",
       "type": "tower",
       "area": "south-west",
@@ -24626,63 +22555,6 @@
         }
       ],
       "source": "osm/172270433"
-    },
-    {
-      "id": "skyline/block-172768624",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1139.6, -307.5], [-1135.2, -310.0], [-1147.6, -331.1], [-1152.0, -328.6]]
-        }
-      ],
-      "source": "osm/172768624"
-    },
-    {
-      "id": "skyline/block-172768629",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-991.3, -332.4], [-986.0, -335.4], [-995.1, -351.5], [-1000.5, -348.4]]
-        }
-      ],
-      "source": "osm/172768629"
-    },
-    {
-      "id": "skyline/block-172768644",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1135.2, -310.0], [-1130.8, -312.6], [-1143.2, -333.7], [-1147.6, -331.1]]
-        }
-      ],
-      "source": "osm/172768644"
     },
     {
       "id": "skyline/block-172768645",
@@ -24704,63 +22576,6 @@
       "source": "osm/172768645"
     },
     {
-      "id": "skyline/block-172768665",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1130.8, -312.6], [-1126.4, -315.1], [-1138.8, -336.2], [-1143.2, -333.7]]
-        }
-      ],
-      "source": "osm/172768665"
-    },
-    {
-      "id": "skyline/block-172768670",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-996.7, -329.4], [-991.3, -332.4], [-1000.5, -348.4], [-1005.9, -345.4]]
-        }
-      ],
-      "source": "osm/172768670"
-    },
-    {
-      "id": "skyline/block-172768687",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1126.4, -315.1], [-1122.7, -317.3], [-1135.1, -338.4], [-1138.8, -336.2]]
-        }
-      ],
-      "source": "osm/172768687"
-    },
-    {
       "id": "skyline/block-172768688",
       "type": "tower",
       "area": "south-west",
@@ -24778,63 +22593,6 @@
         }
       ],
       "source": "osm/172768688"
-    },
-    {
-      "id": "skyline/block-172768711",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1122.7, -317.3], [-1118.0, -320.1], [-1130.4, -341.2], [-1135.1, -338.4]]
-        }
-      ],
-      "source": "osm/172768711"
-    },
-    {
-      "id": "skyline/block-172768716",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1002.1, -326.3], [-996.7, -329.4], [-1005.9, -345.4], [-1011.3, -342.4]]
-        }
-      ],
-      "source": "osm/172768716"
-    },
-    {
-      "id": "skyline/block-172768734",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1118.0, -320.1], [-1114.1, -322.3], [-1126.5, -343.4], [-1130.4, -341.2]]
-        }
-      ],
-      "source": "osm/172768734"
     },
     {
       "id": "skyline/block-172768735",
@@ -24856,63 +22614,6 @@
       "source": "osm/172768735"
     },
     {
-      "id": "skyline/block-172768750",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1114.1, -322.3], [-1109.8, -324.8], [-1122.2, -345.9], [-1126.5, -343.4]]
-        }
-      ],
-      "source": "osm/172768750"
-    },
-    {
-      "id": "skyline/block-172768755",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1007.5, -323.3], [-1002.1, -326.3], [-1011.3, -342.4], [-1016.6, -339.3]]
-        }
-      ],
-      "source": "osm/172768755"
-    },
-    {
-      "id": "skyline/block-172768767",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1109.8, -324.8], [-1105.4, -327.3], [-1117.8, -348.4], [-1122.2, -345.9]]
-        }
-      ],
-      "source": "osm/172768767"
-    },
-    {
       "id": "skyline/block-172768768",
       "type": "tower",
       "area": "south-west",
@@ -24930,25 +22631,6 @@
         }
       ],
       "source": "osm/172768768"
-    },
-    {
-      "id": "skyline/block-172768775",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1105.4, -327.3], [-1101.5, -329.6], [-1113.8, -350.7], [-1117.8, -348.4]]
-        }
-      ],
-      "source": "osm/172768775"
     },
     {
       "id": "skyline/block-172768785",
@@ -24987,25 +22669,6 @@
         }
       ],
       "source": "osm/172768791"
-    },
-    {
-      "id": "skyline/block-172768798",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1101.5, -329.6], [-1096.9, -332.3], [-1109.3, -353.4], [-1113.8, -350.7]]
-        }
-      ],
-      "source": "osm/172768798"
     },
     {
       "id": "skyline/block-172768799",
@@ -25049,44 +22712,6 @@
       "source": "osm/172768808"
     },
     {
-      "id": "skyline/block-172768817",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1173.1, -288.1], [-1168.4, -290.8], [-1180.8, -311.9], [-1185.5, -309.2]]
-        }
-      ],
-      "source": "osm/172768817"
-    },
-    {
-      "id": "skyline/block-172768828",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1096.9, -332.3], [-1091.2, -335.6], [-1103.6, -356.7], [-1109.3, -353.4]]
-        }
-      ],
-      "source": "osm/172768828"
-    },
-    {
       "id": "skyline/block-172768835",
       "type": "tower",
       "area": "west",
@@ -25104,25 +22729,6 @@
         }
       ],
       "source": "osm/172768835"
-    },
-    {
-      "id": "skyline/block-172768837",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1195.6, -306.5], [-1198.7, -311.8], [-1218.6, -301.6], [-1215.4, -297.4]]
-        }
-      ],
-      "source": "osm/172768837"
     },
     {
       "id": "skyline/the-southbridge-hotel",
@@ -25144,63 +22750,6 @@
       "source": "osm/172768839"
     },
     {
-      "id": "skyline/block-172768840",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1198.7, -311.8], [-1201.3, -316.3], [-1221.7, -304.8], [-1218.6, -301.6]]
-        }
-      ],
-      "source": "osm/172768840"
-    },
-    {
-      "id": "skyline/block-172768851",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1209.6, -311.8], [-1212.5, -316.5], [-1225.1, -308.3], [-1221.7, -304.8]]
-        }
-      ],
-      "source": "osm/172768851"
-    },
-    {
-      "id": "skyline/block-172768854",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1212.5, -316.5], [-1216.5, -322.0], [-1227.6, -314.6], [-1227.6, -310.9], [-1225.1, -308.3]]
-        }
-      ],
-      "source": "osm/172768854"
-    },
-    {
       "id": "skyline/block-172768857",
       "type": "tower",
       "area": "south-west",
@@ -25220,25 +22769,6 @@
       "source": "osm/172768857"
     },
     {
-      "id": "skyline/block-172768863",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1091.2, -335.6], [-1086.6, -338.3], [-1099.0, -359.4], [-1103.6, -356.7]]
-        }
-      ],
-      "source": "osm/172768863"
-    },
-    {
       "id": "skyline/block-172768865",
       "type": "tower",
       "area": "south-west",
@@ -25256,25 +22786,6 @@
         }
       ],
       "source": "osm/172768865"
-    },
-    {
-      "id": "skyline/block-172768892",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1086.6, -338.3], [-1081.8, -341.0], [-1094.2, -362.1], [-1099.0, -359.4]]
-        }
-      ],
-      "source": "osm/172768892"
     },
     {
       "id": "skyline/block-172768912",
@@ -25332,25 +22843,6 @@
         }
       ],
       "source": "osm/172768925"
-    },
-    {
-      "id": "skyline/block-172768949",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1081.8, -341.0], [-1077.8, -343.4], [-1090.2, -364.5], [-1094.2, -362.1]]
-        }
-      ],
-      "source": "osm/172768949"
     },
     {
       "id": "skyline/block-172768961",
@@ -25448,25 +22940,6 @@
       "source": "osm/172768981"
     },
     {
-      "id": "skyline/block-172768985",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1077.8, -343.4], [-1073.5, -345.9], [-1085.9, -367.0], [-1090.2, -364.5]]
-        }
-      ],
-      "source": "osm/172768985"
-    },
-    {
       "id": "skyline/block-172769002",
       "type": "tower",
       "area": "west",
@@ -25505,25 +22978,6 @@
       "source": "osm/172769009"
     },
     {
-      "id": "skyline/block-172769031",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1061.9, -499.1], [-1059.1, -494.5], [-1037.4, -507.2], [-1040.2, -511.9]]
-        }
-      ],
-      "source": "osm/172769031"
-    },
-    {
       "id": "skyline/block-172769054",
       "type": "tower",
       "area": "west",
@@ -25541,63 +22995,6 @@
         }
       ],
       "source": "osm/172769054"
-    },
-    {
-      "id": "skyline/block-172769069",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1089.2, -546.3], [-1086.4, -541.6], [-1065.5, -554.0], [-1068.3, -558.6]]
-        }
-      ],
-      "source": "osm/172769069"
-    },
-    {
-      "id": "skyline/block-172769075",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-996.9, -376.2], [-1002.2, -373.2], [-993.0, -357.4], [-987.7, -360.4]]
-        }
-      ],
-      "source": "osm/172769075"
-    },
-    {
-      "id": "skyline/block-172769100",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1002.2, -373.2], [-1007.4, -370.2], [-998.2, -354.4], [-993.0, -357.4]]
-        }
-      ],
-      "source": "osm/172769100"
     },
     {
       "id": "skyline/block-172769109",
@@ -25619,44 +23016,6 @@
       "source": "osm/172769109"
     },
     {
-      "id": "skyline/block-172769127",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1007.4, -370.2], [-1012.6, -367.2], [-1003.4, -351.4], [-998.2, -354.4]]
-        }
-      ],
-      "source": "osm/172769127"
-    },
-    {
-      "id": "skyline/block-172769146",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1168.4, -290.8], [-1164.4, -293.1], [-1176.8, -314.2], [-1180.8, -311.9]]
-        }
-      ],
-      "source": "osm/172769146"
-    },
-    {
       "id": "skyline/block-172769147",
       "type": "tower",
       "area": "south-west",
@@ -25674,25 +23033,6 @@
         }
       ],
       "source": "osm/172769147"
-    },
-    {
-      "id": "skyline/block-172769161",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1012.6, -367.2], [-1017.8, -364.2], [-1008.6, -348.4], [-1003.4, -351.4]]
-        }
-      ],
-      "source": "osm/172769161"
     },
     {
       "id": "skyline/block-172769167",
@@ -25714,44 +23054,6 @@
       "source": "osm/172769167"
     },
     {
-      "id": "skyline/block-172769173",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1017.8, -364.2], [-1023.0, -361.2], [-1013.8, -345.4], [-1008.6, -348.4]]
-        }
-      ],
-      "source": "osm/172769173"
-    },
-    {
-      "id": "skyline/block-172769185",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1023.0, -361.2], [-1028.2, -358.2], [-1019.1, -342.4], [-1013.8, -345.4]]
-        }
-      ],
-      "source": "osm/172769185"
-    },
-    {
       "id": "skyline/block-172769188",
       "type": "tower",
       "area": "west",
@@ -25769,44 +23071,6 @@
         }
       ],
       "source": "osm/172769188"
-    },
-    {
-      "id": "skyline/block-172769200",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1028.2, -358.2], [-1033.5, -355.2], [-1024.3, -339.4], [-1019.1, -342.4]]
-        }
-      ],
-      "source": "osm/172769200"
-    },
-    {
-      "id": "skyline/block-172769206",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1033.5, -355.2], [-1038.7, -352.2], [-1029.5, -336.4], [-1024.3, -339.4]]
-        }
-      ],
-      "source": "osm/172769206"
     },
     {
       "id": "skyline/block-172769211",
@@ -25828,44 +23092,6 @@
       "source": "osm/172769211"
     },
     {
-      "id": "skyline/block-172769216",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1038.7, -352.2], [-1043.9, -349.1], [-1034.7, -333.4], [-1029.5, -336.4]]
-        }
-      ],
-      "source": "osm/172769216"
-    },
-    {
-      "id": "skyline/block-172769222",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1043.9, -349.1], [-1049.1, -346.2], [-1039.9, -330.4], [-1034.7, -333.4]]
-        }
-      ],
-      "source": "osm/172769222"
-    },
-    {
       "id": "skyline/block-172769235",
       "type": "tower",
       "area": "west",
@@ -25883,25 +23109,6 @@
         }
       ],
       "source": "osm/172769235"
-    },
-    {
-      "id": "skyline/block-172769242",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1054.3, -343.1], [-1059.6, -340.1], [-1050.4, -324.4], [-1045.1, -327.4]]
-        }
-      ],
-      "source": "osm/172769242"
     },
     {
       "id": "skyline/block-172769257",
@@ -25923,63 +23130,6 @@
       "source": "osm/172769257"
     },
     {
-      "id": "skyline/block-172769261",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1059.6, -340.1], [-1064.8, -337.1], [-1055.6, -321.4], [-1050.4, -324.4]]
-        }
-      ],
-      "source": "osm/172769261"
-    },
-    {
-      "id": "skyline/block-172769276",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1164.4, -293.1], [-1160.7, -295.3], [-1173.1, -316.4], [-1176.8, -314.2]]
-        }
-      ],
-      "source": "osm/172769276"
-    },
-    {
-      "id": "skyline/block-172769283",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1064.8, -337.1], [-1069.9, -334.3], [-1060.9, -318.3], [-1055.6, -321.4]]
-        }
-      ],
-      "source": "osm/172769283"
-    },
-    {
       "id": "skyline/block-172769292",
       "type": "tower",
       "area": "west",
@@ -25999,25 +23149,6 @@
       "source": "osm/172769292"
     },
     {
-      "id": "skyline/coconut-chicken-hot-pot",
-      "type": "tower",
-      "area": "west",
-      "name": "Coconut Chicken Hot Pot",
-      "description": "Coconut Chicken Hot Pot, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1069.9, -334.3], [-1075.0, -331.4], [-1066.0, -315.5], [-1060.9, -318.3]]
-        }
-      ],
-      "source": "osm/172769297"
-    },
-    {
       "id": "skyline/block-172769305",
       "type": "tower",
       "area": "west",
@@ -26035,25 +23166,6 @@
         }
       ],
       "source": "osm/172769305"
-    },
-    {
-      "id": "skyline/block-172769309",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1201.0, -443.3], [-1196.5, -446.0], [-1206.5, -463.1], [-1211.1, -460.4]]
-        }
-      ],
-      "source": "osm/172769309"
     },
     {
       "id": "skyline/block-172769311",
@@ -26094,44 +23206,6 @@
       "source": "osm/172769321"
     },
     {
-      "id": "skyline/block-172769323",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1205.6, -440.7], [-1201.0, -443.3], [-1211.1, -460.4], [-1215.7, -457.8]]
-        }
-      ],
-      "source": "osm/172769323"
-    },
-    {
-      "id": "skyline/block-172769324",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1193.4, -381.4], [-1188.6, -384.2], [-1200.3, -403.4], [-1205.1, -400.6]]
-        }
-      ],
-      "source": "osm/172769324"
-    },
-    {
       "id": "skyline/block-172769325",
       "type": "tower",
       "area": "west",
@@ -26170,63 +23244,6 @@
       "source": "osm/172769338"
     },
     {
-      "id": "skyline/block-172769340",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1210.2, -438.0], [-1205.6, -440.7], [-1215.7, -457.8], [-1220.2, -455.1]]
-        }
-      ],
-      "source": "osm/172769340"
-    },
-    {
-      "id": "skyline/block-172769341",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1198.2, -378.5], [-1193.4, -381.4], [-1205.1, -400.6], [-1209.9, -397.7]]
-        }
-      ],
-      "source": "osm/172769341"
-    },
-    {
-      "id": "skyline/block-172769349",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1207.5, -411.6], [-1202.8, -414.4], [-1213.1, -431.7], [-1217.8, -428.9]]
-        }
-      ],
-      "source": "osm/172769349"
-    },
-    {
       "id": "skyline/block-172769356",
       "type": "tower",
       "area": "west",
@@ -26244,82 +23261,6 @@
         }
       ],
       "source": "osm/172769356"
-    },
-    {
-      "id": "skyline/block-172769358",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1214.7, -435.4], [-1210.2, -438.0], [-1220.2, -455.1], [-1224.8, -452.5]]
-        }
-      ],
-      "source": "osm/172769358"
-    },
-    {
-      "id": "skyline/block-172769359",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1203.4, -375.6], [-1198.2, -378.5], [-1209.9, -397.7], [-1214.8, -395.0]]
-        }
-      ],
-      "source": "osm/172769359"
-    },
-    {
-      "id": "skyline/block-172769385",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1212.3, -408.8], [-1207.5, -411.6], [-1217.8, -428.9], [-1222.6, -426.1]]
-        }
-      ],
-      "source": "osm/172769385"
-    },
-    {
-      "id": "skyline/block-172769402",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1160.7, -295.3], [-1156.4, -297.8], [-1168.8, -318.9], [-1173.1, -316.4]]
-        }
-      ],
-      "source": "osm/172769402"
     },
     {
       "id": "skyline/block-172769405",
@@ -26358,424 +23299,6 @@
         }
       ],
       "source": "osm/172769425"
-    },
-    {
-      "id": "skyline/block-172769429",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1219.3, -432.7], [-1214.7, -435.4], [-1224.8, -452.5], [-1229.3, -449.8]]
-        }
-      ],
-      "source": "osm/172769429"
-    },
-    {
-      "id": "skyline/block-172769430",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1208.2, -372.7], [-1203.4, -375.6], [-1214.8, -395.0], [-1219.6, -392.1]]
-        }
-      ],
-      "source": "osm/172769430"
-    },
-    {
-      "id": "skyline/block-172769436",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1217.0, -406.0], [-1212.3, -408.8], [-1222.6, -426.1], [-1227.3, -423.3]]
-        }
-      ],
-      "source": "osm/172769436"
-    },
-    {
-      "id": "skyline/block-172769439",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1223.8, -430.1], [-1219.3, -432.7], [-1229.3, -449.8], [-1233.9, -447.2]]
-        }
-      ],
-      "source": "osm/172769439"
-    },
-    {
-      "id": "skyline/block-172769440",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1212.1, -370.5], [-1208.2, -372.7], [-1219.6, -392.1], [-1223.8, -389.7]]
-        }
-      ],
-      "source": "osm/172769440"
-    },
-    {
-      "id": "skyline/block-172769444",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1221.8, -403.2], [-1217.0, -406.0], [-1227.3, -423.3], [-1232.1, -420.5]]
-        }
-      ],
-      "source": "osm/172769444"
-    },
-    {
-      "id": "skyline/block-172769446",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1228.4, -427.4], [-1223.8, -430.1], [-1233.9, -447.2], [-1238.5, -444.5]]
-        }
-      ],
-      "source": "osm/172769446"
-    },
-    {
-      "id": "skyline/block-172769447",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1216.6, -367.8], [-1212.1, -370.5], [-1223.8, -389.7], [-1228.4, -387.1]]
-        }
-      ],
-      "source": "osm/172769447"
-    },
-    {
-      "id": "skyline/block-172769458",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1226.5, -400.4], [-1221.8, -403.2], [-1232.1, -420.5], [-1236.8, -417.7]]
-        }
-      ],
-      "source": "osm/172769458"
-    },
-    {
-      "id": "skyline/block-172769461",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1233.0, -424.8], [-1228.4, -427.4], [-1238.5, -444.5], [-1243.0, -441.9]]
-        }
-      ],
-      "source": "osm/172769461"
-    },
-    {
-      "id": "skyline/huda-restaurant",
-      "type": "tower",
-      "area": "west",
-      "name": "Huda Restaurant 胡大饭店",
-      "description": "Huda Restaurant 胡大饭店, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1221.4, -365.0], [-1216.6, -367.8], [-1228.4, -387.1], [-1232.7, -384.6]]
-        }
-      ],
-      "source": "osm/172769462"
-    },
-    {
-      "id": "skyline/block-172769470",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1231.3, -397.6], [-1226.5, -400.4], [-1236.8, -417.7], [-1241.6, -414.9]]
-        }
-      ],
-      "source": "osm/172769470"
-    },
-    {
-      "id": "skyline/block-172769476",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1237.5, -422.1], [-1233.0, -424.8], [-1243.0, -441.9], [-1247.6, -439.2]]
-        }
-      ],
-      "source": "osm/172769476"
-    },
-    {
-      "id": "skyline/block-172769477",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1226.2, -362.1], [-1221.4, -365.0], [-1232.7, -384.6], [-1237.5, -381.7]]
-        }
-      ],
-      "source": "osm/172769477"
-    },
-    {
-      "id": "skyline/block-172769482",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1236.0, -394.8], [-1231.3, -397.6], [-1241.6, -414.9], [-1246.4, -412.1]]
-        }
-      ],
-      "source": "osm/172769482"
-    },
-    {
-      "id": "skyline/block-172769493",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1156.4, -297.8], [-1152.4, -300.1], [-1164.8, -321.2], [-1168.8, -318.9]]
-        }
-      ],
-      "source": "osm/172769493"
-    },
-    {
-      "id": "skyline/block-172769497",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-980.6, -338.5], [-975.2, -341.5], [-984.4, -357.6], [-989.8, -354.5]]
-        }
-      ],
-      "source": "osm/172769497"
-    },
-    {
-      "id": "skyline/block-172769503",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1242.1, -419.5], [-1237.5, -422.1], [-1247.6, -439.2], [-1252.1, -436.6]]
-        }
-      ],
-      "source": "osm/172769503"
-    },
-    {
-      "id": "skyline/block-172769505",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1229.0, -360.2], [-1226.2, -362.1], [-1237.5, -381.7], [-1240.7, -380.1]]
-        }
-      ],
-      "source": "osm/172769505"
-    },
-    {
-      "id": "skyline/block-172769511",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1240.8, -392.0], [-1236.0, -394.8], [-1246.4, -412.1], [-1251.1, -409.3]]
-        }
-      ],
-      "source": "osm/172769511"
-    },
-    {
-      "id": "skyline/block-172769513",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1246.6, -416.8], [-1242.1, -419.5], [-1252.1, -436.6], [-1256.7, -433.9]]
-        }
-      ],
-      "source": "osm/172769513"
-    },
-    {
-      "id": "skyline/block-172769524",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1245.6, -389.2], [-1240.8, -392.0], [-1251.1, -409.3], [-1255.9, -406.5]]
-        }
-      ],
-      "source": "osm/172769524"
     },
     {
       "id": "skyline/block-172769533",
@@ -26852,25 +23375,6 @@
         }
       ],
       "source": "osm/172769543"
-    },
-    {
-      "id": "skyline/block-172769556",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1152.4, -300.1], [-1148.1, -302.6], [-1160.5, -323.7], [-1164.8, -321.2]]
-        }
-      ],
-      "source": "osm/172769556"
     },
     {
       "id": "skyline/block-172769557",
@@ -26968,44 +23472,6 @@
       "source": "osm/172769582"
     },
     {
-      "id": "skyline/block-172769592",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1205.7, -343.5], [-1201.3, -346.1], [-1212.3, -365.2], [-1216.7, -362.7]]
-        }
-      ],
-      "source": "osm/172769592"
-    },
-    {
-      "id": "skyline/block-172769597",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1203.8, -329.9], [-1190.8, -307.8], [-1186.8, -310.1], [-1199.8, -332.2]]
-        }
-      ],
-      "source": "osm/172769597"
-    },
-    {
       "id": "skyline/block-172769598",
       "type": "tower",
       "area": "west",
@@ -27023,177 +23489,6 @@
         }
       ],
       "source": "osm/172769598"
-    },
-    {
-      "id": "skyline/block-172769602",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1210.1, -340.9], [-1205.7, -343.5], [-1216.7, -362.7], [-1221.1, -360.3]]
-        }
-      ],
-      "source": "osm/172769602"
-    },
-    {
-      "id": "skyline/block-172769612",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1148.1, -302.6], [-1143.9, -305.0], [-1156.3, -326.1], [-1160.5, -323.7]]
-        }
-      ],
-      "source": "osm/172769612"
-    },
-    {
-      "id": "skyline/block-172769617",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-986.0, -335.4], [-980.6, -338.5], [-989.8, -354.5], [-995.1, -351.5]]
-        }
-      ],
-      "source": "osm/172769617"
-    },
-    {
-      "id": "skyline/block-172769619",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1207.9, -327.5], [-1194.9, -305.4], [-1190.8, -307.8], [-1203.8, -329.9]]
-        }
-      ],
-      "source": "osm/172769619"
-    },
-    {
-      "id": "skyline/block-172769621",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1214.5, -338.3], [-1210.1, -340.9], [-1221.1, -360.3], [-1225.6, -357.8]]
-        }
-      ],
-      "source": "osm/172769621"
-    },
-    {
-      "id": "skyline/block-172769623",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1212.4, -324.2], [-1205.9, -313.6], [-1201.3, -316.3], [-1207.9, -327.5]]
-        }
-      ],
-      "source": "osm/172769623"
-    },
-    {
-      "id": "skyline/block-172769624",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1218.9, -335.7], [-1214.5, -338.3], [-1225.6, -357.8], [-1228.0, -356.5], [-1228.7, -353.1]]
-        }
-      ],
-      "source": "osm/172769624"
-    },
-    {
-      "id": "skyline/block-172769626",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1216.5, -322.0], [-1209.6, -311.8], [-1205.9, -313.6], [-1212.4, -324.2]]
-        }
-      ],
-      "source": "osm/172769626"
-    },
-    {
-      "id": "skyline/block-172769634",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1143.9, -305.0], [-1139.6, -307.5], [-1152.0, -328.6], [-1156.3, -326.1]]
-        }
-      ],
-      "source": "osm/172769634"
     },
     {
       "id": "skyline/block-172769635",
@@ -27251,500 +23546,6 @@
         }
       ],
       "source": "osm/172769650"
-    },
-    {
-      "id": "skyline/block-172782333",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1011.8, -570.2], [-1007.6, -573.1], [-1013.4, -583.2], [-1018.5, -581.8]]
-        }
-      ],
-      "source": "osm/172782333"
-    },
-    {
-      "id": "skyline/block-172782334",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1020.1, -617.1], [-1004.7, -593.8], [-999.8, -595.3], [-1016.1, -620.5]]
-        }
-      ],
-      "source": "osm/172782334"
-    },
-    {
-      "id": "skyline/block-172782339",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1013.4, -583.2], [-1007.6, -573.1], [-998.0, -579.5], [-1001.1, -584.7], [-1004.9, -585.9]]
-        }
-      ],
-      "source": "osm/172782339"
-    },
-    {
-      "id": "skyline/block-172782340",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-960.2, -479.8], [-957.7, -475.3], [-936.5, -489.1], [-939.7, -493.1]]
-        }
-      ],
-      "source": "osm/172782340"
-    },
-    {
-      "id": "skyline/block-172782341",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1030.7, -607.8], [-1030.5, -603.9], [-1021.0, -588.9], [-1015.7, -590.5], [-1028.0, -610.3]]
-        }
-      ],
-      "source": "osm/172782341"
-    },
-    {
-      "id": "skyline/block-172782343",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-962.8, -484.4], [-960.2, -479.8], [-939.7, -493.1], [-942.6, -497.6]]
-        }
-      ],
-      "source": "osm/172782343"
-    },
-    {
-      "id": "skyline/block-172782345",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-965.4, -488.3], [-962.8, -484.4], [-942.6, -497.6], [-945.2, -501.1]]
-        }
-      ],
-      "source": "osm/172782345"
-    },
-    {
-      "id": "skyline/block-172782352",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-967.7, -491.9], [-965.4, -488.3], [-945.2, -501.1], [-948.5, -505.2]]
-        }
-      ],
-      "source": "osm/172782352"
-    },
-    {
-      "id": "skyline/block-172782354",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-970.5, -496.3], [-967.7, -491.9], [-948.5, -505.2], [-951.8, -509.2]]
-        }
-      ],
-      "source": "osm/172782354"
-    },
-    {
-      "id": "skyline/block-172782356",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-973.6, -501.7], [-970.5, -496.3], [-951.8, -509.2], [-954.7, -513.8]]
-        }
-      ],
-      "source": "osm/172782356"
-    },
-    {
-      "id": "skyline/block-172782358",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-976.0, -506.6], [-973.6, -501.7], [-954.7, -513.8], [-957.6, -518.1]]
-        }
-      ],
-      "source": "osm/172782358"
-    },
-    {
-      "id": "skyline/block-172782364",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-978.8, -511.2], [-976.0, -506.6], [-957.6, -518.1], [-960.5, -522.5]]
-        }
-      ],
-      "source": "osm/172782364"
-    },
-    {
-      "id": "skyline/block-172782366",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-981.0, -514.7], [-978.8, -511.2], [-960.5, -522.5], [-963.2, -526.5]]
-        }
-      ],
-      "source": "osm/172782366"
-    },
-    {
-      "id": "skyline/block-172782369",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-983.4, -519.3], [-981.0, -514.7], [-963.2, -526.5], [-966.2, -530.7]]
-        }
-      ],
-      "source": "osm/172782369"
-    },
-    {
-      "id": "skyline/block-172782371",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-985.2, -523.5], [-983.4, -519.3], [-966.2, -530.7], [-968.7, -534.3]]
-        }
-      ],
-      "source": "osm/172782371"
-    },
-    {
-      "id": "skyline/block-172782373",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1028.0, -610.3], [-1015.7, -590.5], [-1010.4, -592.3], [-1024.0, -613.7]]
-        }
-      ],
-      "source": "osm/172782373"
-    },
-    {
-      "id": "skyline/gold-diamond-and-jewllery-employees",
-      "type": "tower",
-      "area": "south-west",
-      "name": "Gold, Diamond and Jewllery Employees",
-      "description": "Gold, Diamond and Jewllery Employees, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-987.8, -528.4], [-985.2, -523.5], [-968.7, -534.3], [-971.6, -539.1]]
-        }
-      ],
-      "source": "osm/172782379"
-    },
-    {
-      "id": "skyline/block-172782381",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1024.0, -613.7], [-1010.4, -592.3], [-1004.7, -593.8], [-1020.1, -617.1]]
-        }
-      ],
-      "source": "osm/172782381"
-    },
-    {
-      "id": "skyline/block-172782383",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-990.1, -532.1], [-987.8, -528.4], [-971.6, -539.1], [-974.5, -543.1]]
-        }
-      ],
-      "source": "osm/172782383"
-    },
-    {
-      "id": "skyline/block-172782384",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-992.5, -536.6], [-990.1, -532.1], [-974.5, -543.1], [-976.8, -547.0]]
-        }
-      ],
-      "source": "osm/172782384"
-    },
-    {
-      "id": "skyline/block-172782389",
-      "type": "tower",
-      "area": "south-west",
-      "name": "南顺会馆",
-      "description": "南顺会馆, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-994.5, -540.5], [-992.5, -536.6], [-976.8, -547.0], [-979.4, -550.3]]
-        }
-      ],
-      "source": "osm/172782389"
-    },
-    {
-      "id": "skyline/block-172782391",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-996.8, -544.5], [-994.5, -540.5], [-979.4, -550.3], [-981.7, -554.7]]
-        }
-      ],
-      "source": "osm/172782391"
-    },
-    {
-      "id": "skyline/block-172782393",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1000.3, -550.5], [-996.8, -544.5], [-981.7, -554.7], [-984.7, -559.7]]
-        }
-      ],
-      "source": "osm/172782393"
-    },
-    {
-      "id": "skyline/block-172782396",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1006.6, -561.2], [-1003.0, -555.4], [-988.3, -565.1], [-992.3, -570.8]]
-        }
-      ],
-      "source": "osm/172782396"
-    },
-    {
-      "id": "skyline/block-172782400",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1009.2, -565.7], [-1006.6, -561.2], [-992.3, -570.8], [-995.1, -575.2]]
-        }
-      ],
-      "source": "osm/172782400"
-    },
-    {
-      "id": "skyline/block-172782403",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1011.8, -570.2], [-1009.2, -565.7], [-995.1, -575.2], [-998.0, -579.5]]
-        }
-      ],
-      "source": "osm/172782403"
     },
     {
       "id": "skyline/jinrikisha-station",
@@ -28187,25 +23988,6 @@
       "source": "osm/172892214"
     },
     {
-      "id": "skyline/block-172892215",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1004.8, -648.3], [-1026.2, -658.9], [-1028.6, -654.3], [-1006.8, -644.2]]
-        }
-      ],
-      "source": "osm/172892215"
-    },
-    {
       "id": "skyline/block-172892216",
       "type": "tower",
       "area": "south-west",
@@ -28242,25 +24024,6 @@
         }
       ],
       "source": "osm/172892218"
-    },
-    {
-      "id": "skyline/block-172892219",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1006.8, -644.2], [-1028.6, -654.3], [-1031.2, -649.8], [-1009.1, -639.5]]
-        }
-      ],
-      "source": "osm/172892219"
     },
     {
       "id": "skyline/block-172892220",
@@ -28301,25 +24064,6 @@
       "source": "osm/172892222"
     },
     {
-      "id": "skyline/block-172892223",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1009.1, -639.5], [-1031.2, -649.8], [-1033.6, -646.3], [-1019.2, -625.9]]
-        }
-      ],
-      "source": "osm/172892223"
-    },
-    {
       "id": "skyline/block-172892225",
       "type": "tower",
       "area": "south-west",
@@ -28337,25 +24081,6 @@
         }
       ],
       "source": "osm/172892225"
-    },
-    {
-      "id": "skyline/block-172892226",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1019.2, -625.9], [-1033.6, -646.3], [-1036.3, -642.3], [-1023.4, -622.5]]
-        }
-      ],
-      "source": "osm/172892226"
     },
     {
       "id": "skyline/block-172892227",
@@ -28377,25 +24102,6 @@
       "source": "osm/172892227"
     },
     {
-      "id": "skyline/block-172892228",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-1023.4, -622.5], [-1036.3, -642.3], [-1039.5, -637.9], [-1027.6, -618.7]]
-        }
-      ],
-      "source": "osm/172892228"
-    },
-    {
       "id": "skyline/block-172892230",
       "type": "tower",
       "area": "south-west",
@@ -28413,44 +24119,6 @@
         }
       ],
       "source": "osm/172892230"
-    },
-    {
-      "id": "skyline/block-172892231",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1027.6, -618.7], [-1039.5, -637.9], [-1042.9, -633.3], [-1031.8, -615.2]]
-        }
-      ],
-      "source": "osm/172892231"
-    },
-    {
-      "id": "skyline/block-172892234",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-1031.8, -615.2], [-1042.9, -633.3], [-1046.1, -628.5], [-1036.4, -611.5]]
-        }
-      ],
-      "source": "osm/172892234"
     },
     {
       "id": "skyline/block-172892264",
@@ -28663,25 +24331,6 @@
         }
       ],
       "source": "osm/172904430"
-    },
-    {
-      "id": "skyline/block-172904435",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-956.4, -474.7], [-959.7, -472.9], [-951.3, -457.6], [-948.0, -459.4]]
-        }
-      ],
-      "source": "osm/172904435"
     },
     {
       "id": "skyline/block-172904438",
@@ -29064,63 +24713,6 @@
       "source": "osm/172904534"
     },
     {
-      "id": "skyline/yim",
-      "type": "tower",
-      "area": "south-west",
-      "name": "Yim",
-      "description": "Yim, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-984.2, -573.4], [-970.9, -585.9], [-972.3, -590.1], [-986.6, -577.4]]
-        }
-      ],
-      "source": "osm/172904545"
-    },
-    {
-      "id": "skyline/block-172904548",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-986.6, -577.4], [-972.3, -590.1], [-973.5, -593.7], [-988.5, -580.6]]
-        }
-      ],
-      "source": "osm/172904548"
-    },
-    {
-      "id": "skyline/block-172904551",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-988.5, -580.6], [-973.5, -593.7], [-973.9, -595.0], [-992.7, -587.3]]
-        }
-      ],
-      "source": "osm/172904551"
-    },
-    {
       "id": "skyline/block-172904573",
       "type": "tower",
       "area": "west",
@@ -29159,25 +24751,6 @@
       "source": "osm/172904584"
     },
     {
-      "id": "skyline/block-172904586",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-845.1, -275.3], [-840.1, -278.2], [-850.1, -296.3], [-855.1, -293.5]]
-        }
-      ],
-      "source": "osm/172904586"
-    },
-    {
       "id": "skyline/block-172904590",
       "type": "tower",
       "area": "south-west",
@@ -29195,25 +24768,6 @@
         }
       ],
       "source": "osm/172904590"
-    },
-    {
-      "id": "skyline/block-172904591",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-858.0, -321.5], [-862.8, -318.7], [-850.1, -296.3], [-845.1, -299.2]]
-        }
-      ],
-      "source": "osm/172904591"
     },
     {
       "id": "skyline/block-172904601",
@@ -29254,25 +24808,6 @@
       "source": "osm/172904612"
     },
     {
-      "id": "skyline/block-172904613",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "flats",
-          "outline": [[-873.2, -312.8], [-878.6, -309.2], [-869.5, -293.5], [-863.6, -296.9]]
-        }
-      ],
-      "source": "osm/172904613"
-    },
-    {
       "id": "skyline/block-172904625",
       "type": "tower",
       "area": "south-west",
@@ -29292,25 +24827,6 @@
       "source": "osm/172904625"
     },
     {
-      "id": "skyline/block-172904627",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-840.1, -278.2], [-834.9, -281.1], [-845.1, -299.2], [-850.1, -296.3]]
-        }
-      ],
-      "source": "osm/172904627"
-    },
-    {
       "id": "skyline/block-172904633",
       "type": "tower",
       "area": "south-west",
@@ -29328,25 +24844,6 @@
         }
       ],
       "source": "osm/172904633"
-    },
-    {
-      "id": "skyline/block-172904634",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "white grid",
-          "outline": [[-862.8, -318.7], [-867.9, -315.9], [-855.1, -293.5], [-850.1, -296.3]]
-        }
-      ],
-      "source": "osm/172904634"
     },
     {
       "id": "skyline/block-172904643",
@@ -29423,25 +24920,6 @@
         }
       ],
       "source": "osm/172904655"
-    },
-    {
-      "id": "skyline/block-172904656",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-867.9, -315.9], [-873.2, -312.8], [-860.1, -290.4], [-855.1, -293.5]]
-        }
-      ],
-      "source": "osm/172904656"
     },
     {
       "id": "skyline/block-172904662",
@@ -29691,28 +25169,6 @@
       "source": "osm/372352478"
     },
     {
-      "id": "skyline/block-504560585",
-      "type": "tower",
-      "area": "west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [
-            [-1043.3, -366.7], [-1030.1, -369.8], [-1031.2, -374.0], [-1028.4, -374.6], [-1030.2, -382.3],
-            [-1035.4, -381.1], [-1036.3, -384.8], [-1047.0, -382.1]
-          ]
-        }
-      ],
-      "source": "osm/504560585"
-    },
-    {
       "id": "skyline/block-504562059",
       "type": "tower",
       "area": "south-west",
@@ -29733,25 +25189,6 @@
         }
       ],
       "source": "osm/504562059"
-    },
-    {
-      "id": "skyline/block-504562060",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "concrete bands",
-          "outline": [[-1043.2, -668.8], [-1035.4, -676.0], [-1040.6, -681.6], [-1048.4, -674.5]]
-        }
-      ],
-      "source": "osm/504562060"
     },
     {
       "id": "skyline/capri-by-fraser",
@@ -29794,47 +25231,6 @@
         }
       ],
       "source": "osm/692228306"
-    },
-    {
-      "id": "skyline/block-692228328",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [[-1069.5, -447.8], [-1064.0, -436.7], [-1055.7, -440.8], [-1061.3, -451.9]]
-        }
-      ],
-      "source": "osm/692228328"
-    },
-    {
-      "id": "skyline/block-692228329",
-      "type": "tower",
-      "area": "south-west",
-      "name": "office block",
-      "description": "Block, 10 m, seen from afar",
-      "height": 10.0,
-      "height_source": "osm height",
-      "detail": "far",
-      "parts": [
-        {
-          "from": 0,
-          "to": 10.0,
-          "facade": "pale stone bands",
-          "outline": [
-            [-1068.6, -458.3], [-1061.9, -461.2], [-1064.9, -468.1], [-1071.6, -465.2], [-1071.1, -464.0],
-            [-1073.2, -462.9], [-1072.6, -460.5], [-1070.8, -460.2], [-1069.8, -461.0]
-          ]
-        }
-      ],
-      "source": "osm/692228329"
     },
     {
       "id": "skyline/block-746734821",
@@ -42419,5 +37815,6 @@
       "description": "rain tree, seen from afar"
     }
   ],
-  "always": true
+  "always": true,
+  "distant": true
 }

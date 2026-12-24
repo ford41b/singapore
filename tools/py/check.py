@@ -1,5 +1,5 @@
 """npm run world:check   Looks for mistakes: invalid files, overlaps, floating objects, gaps in the ground, blocked paths, missing materials.
-   --district boat-quay checks one district.  Exits with 1 when something is wrong. Accepted oddities go in city/world/check-ignore.json with a reason."""
+   --district boat-quay checks one district.  --dress fills in the suggested "open_side" and "back" of shophouses.  Exits with 1 when something is wrong. Accepted oddities go in city/world/check-ignore.json with a reason."""
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -25,6 +25,7 @@ def free_spot(parts, at, room=.8):
     from shapely.ops import nearest_points
     q = unary_union([p.buffer(-room) for p in parts[:3]]); n = nearest_points(q, Point(at))[0]; return [round(n.x, 1), round(n.y, 1)]
 def main():
+    import signs; signs.main()                                               # a shop that was just added may not have its sign yet
     t0 = time.time(); only = sys.argv[sys.argv.index('--district') + 1] if '--district' in sys.argv else None; out = [(m.split(', ')[1].split(':')[0] if ', ' in m else m, m) for m in schema.check()]
     if out: return report(out, t0)
     D = {d: worldio.read(d) for d in worldio.districts()}; obs = [o for d in D.values() for o in d['objects'] if not o.get('hidden')]; mine = lambda o: only is None or o['id'].startswith(only + '/'); add = lambda o, t: out.append((o['id'], f"{o['id']}: {t}")) if mine(o) else None
@@ -45,7 +46,7 @@ def main():
             if rt is not None and o['type'] != 'prop':
                 for j in rt.query(p):
                     if R[j][1].buffer(-.5).contains(p): add(o, f'stands on the carriageway of {R[j][0]["id"]}'); break
-        q = o.get('at') if np.ndim(o.get('at')) == 1 else None
+        q = np.mean(np.array(o['front'], float)[:, :2], 0) if o['type'] == 'shophouse' else o.get('at') if np.ndim(o.get('at')) == 1 else None
         if q is not None and 'ground' in o and o['type'] not in ('sands tower', 'sky park'):
             z = float(terrain.height(*q[:2]))
             if abs(o['ground'] - z) > .3 and not any(foot(w) is not None and foot(w).contains(Point(q[:2])) for w in obs if w['type'] in GROUND and 'ground' in w): add(o, f'{"floats" if o["ground"] > z else "is sunk"} {abs(o["ground"] - z):.1f} m {"above" if o["ground"] > z else "below"} the ground there. Remove "ground" to let it follow the terrain')
@@ -57,7 +58,12 @@ def main():
         gap = mineg.buffer(1.6).buffer(-1.6).difference(G).buffer(-.06).buffer(.06)
         for p in (gap.geoms if hasattr(gap, 'geoms') else [gap]):
             if p.area > .6: c = p.representative_point(); out.append((d, f'{d}: hole in the ground of {p.area:.1f} m2 at [{c.x:.1f}, {c.y:.1f}]. Extend a "paving" object over it'))
-    covered(D, only, out); paths(D, obs, only, out); report(out, t0)
+    for o in obs:                                                           # a railing across the end of a bridge
+        if o['type'] in BRIDGE and mine(o):
+            P = np.array(o['path'], float)[:, :2]; u, v = P[0] - P[1], P[-1] - P[-2]; g = LineString([P[0] + u / np.linalg.norm(u) * 3, *P, P[-1] + v / np.linalg.norm(v) * 3]).buffer(o.get('width', 6) / 2 - .1, cap_style=2); low = np.min(o.get('deck', 3))
+            for r in obs:
+                if r['type'] == 'railing' and (c := LineString(np.array(r['path'])[:, :2]).intersection(g)).length > .4 and low - terrain_at([c.centroid.coords[0]]) < 1.6: add(r, f'crosses the way onto {o["id"]} for {c.length:.1f} m. Split its path so people can walk through')
+    covered(D, only, out); paths(D, obs, only, out); walls(D, obs, only); report(out, t0)
 def covered(D, only, out):
     """floodlights that something lies on top of shine at nothing"""
     import compile as comp, build
@@ -74,6 +80,15 @@ def covered(D, only, out):
             for i, g in L:
                 f = g['F'][g['M'][g['F'][:, 0]] == k][::2]; c = g['P'][f].mean(1); n = g['N'][f[:, 0]]; n = np.where(n[:, 2:] > .3, [[0, 0, 1.]], n); h = s.run((c + n * .01).astype(np.float32), n.astype(np.float32), dists=np.full(len(c), .35, np.float32), query='OCCLUDED') >= 0
                 if h.mean() > .1: out.append((i, f'{i}: {int(h.sum())} of its {len(h)} floodlights are covered, the first near [{c[h][0][0]:.1f}, {c[h][0][1]:.1f}, {c[h][0][2]:.1f}]. Check the height of the building and of the ground there'))
+def walls(D, obs, only):
+    """suggestions, not mistakes: walls that came into view, for example after a neighbour was removed"""
+    import sides; B = [(o, n) for o, n in sides.bare(obs, foot, BUILDING) if only is None or o['id'].startswith(only + '/')]; go = '--dress' in sys.argv
+    if go:
+        for o, n in B: o.update(n)
+        for d in {o['id'].split('/')[0] for o, _ in B}: worldio.write(d, D[d])
+    for o, n in B[:12]: print(f"{'set' if go else 'suggestion'}  {o['id']}: " + ' and '.join(f'"{k}": "{v}"' for k, v in n.items()) + ('' if go else f", because {'a side wall' if 'open_side' in n else 'the back wall'} can be seen and is blank"))
+    if len(B) > 12: print(f'... and {len(B) - 12} more')
+    if B and not go: print('npm run world:check -- --dress fills these in')
 def _front(o): return foot(dict(o, depth=.35))
 def _in_walkway(o, at): a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); y = np.array([-d[1], d[0]]) @ (np.array(at[:2]) - a); return y < o.get('five_foot_way', {}).get('depth', 2.3)
 def paths(D, obs, only, out, cell=.4):

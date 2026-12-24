@@ -13,19 +13,37 @@ def where(o):
     P = [o['at']] if 'at' in o and np.ndim(o['at']) == 1 else o.get('at') or o.get('front') or o.get('outline') or o.get('path') or (o['parts'][0]['outline'] if o.get('parts') else None)
     return None if P is None else np.mean([p[:2] for p in P], 0)
 def texts(o):
-    head = f"{o['id']} {o['type']} {o.get('name', '')} {(o.get('shop') or {}).get('name', '')}".lower(); body = f"{o.get('description', '')} {o.get('area', '')} {o.get('species', '')} {o.get('kind', '')} {o.get('style', '')}".lower(); return head, body, str(o.get('colour', '')).lower(), json.dumps({k: v for k, v in o.items() if k not in ('outline', 'path', 'front', 'holes', 'parts')}).lower()
+    head = f"{o['type']} {o.get('name', '')} {(o.get('shop') or {}).get('name', '')}".lower(); body = f"{o.get('description', '')} {o.get('area', '')} {o.get('species', '')} {o.get('kind', '')} {o.get('style', '')}".lower(); return head, body, str(o.get('colour', '')).lower(), json.dumps({k: v for k, v in o.items() if k not in ('outline', 'path', 'front', 'holes', 'parts')}).lower()
 def score(o, words):
     head, body, col, rest = texts(o); s = 0
     for w in words:
         w = SAME.get(w, w)
         if w in FAMILY: s += 4 if col in FAMILY[w] or col == w else 2.5 if col in CLOSE.get(w, []) else 1 if any(c in rest for c in FAMILY[w]) else -2; continue
-        if re.search(rf'\b{re.escape(w)}', head): s += 4
+        d, i = o['id'].split('/'); word = rf'\b{re.escape(w)}'
+        if re.search(word, o['type']): s += 6 if o['type'] == w or o['type'].endswith(w) else 5
+        elif re.search(word, head): s += 4
+        elif re.search(word, i.replace('-', ' ')): s += 3.5
+        elif re.search(word, d): s += 1.5
         elif re.search(rf'\b{re.escape(w)}', body): s += 3
         elif w in rest: s += 1
         else: s -= 2
     return s
+STREET = re.compile(r'([a-z]+(?:-[a-z]+)?-(?:street|road|quay|lane|hill))(?:-|$)')
+def streets(obs):
+    """streets and districts by name, with the places of what stands there"""
+    S = {}
+    for o in obs:
+        p = where(o)
+        if p is None: continue
+        if (m := STREET.match(o['id'].split('/')[1])) and o['type'] == 'shophouse': S.setdefault(m[1].replace('-', ' '), []).append(p)
+    return S
 def search(q, obs):
-    parts = SPLIT.split(q.lower()); W = lambda t: [w for w in re.findall(r"[a-z0-9&'-]+", t) if w not in STOP]; first = [(score(o, W(parts[0])), 0.0, o) for o in obs]; top = max((s for s, _, _ in first), default=0); hits = [h for h in first if h[0] > 0 and h[0] >= top - (1 if len(W(parts[0])) > 1 else 0)]
+    """[(score, metres from what was named, object)], best first"""
+    q = q.lower(); S = streets(obs); named = next((k for k in sorted(S, key=len, reverse=True) if re.search(rf'\b(?:on|in|along|of)\s+(?:the\s+)?{k}\b', q)), None)
+    if named:                                                                # "street lamps on Pagoda Street": only what stands in that street
+        A = np.array(S[named]); obs = [o for o in obs if (p := where(o)) is not None and (named in o['id'].replace('-', ' ') or named in o.get('description', '').lower() or (o['type'] != 'shophouse' and np.linalg.norm(A - p, axis=1).min() < 13))]; q = re.sub(rf'\b(?:on|in|along|of)\s+(?:the\s+)?{named}\b', ' ', q)
+        if not re.findall(r'[a-z]', q): return [(1, 0.0, o) for o in obs]
+    parts = SPLIT.split(q); W = lambda t: [w for w in re.findall(r"[a-z0-9&'-]+", t) if w not in STOP]; first = [(score(o, W(parts[0])), 0.0, o) for o in obs]; top = max((s for s, _, _ in first), default=0); hits = [h for h in first if h[0] > 0 and h[0] >= top - (1 if len(W(parts[0])) > 1 else 0)]
     if len(parts) > 1 and W(parts[1]):
         a = [(score(o, W(parts[1])), o) for o in obs]; m = max(s for s, _ in a); A = [where(o) for s, o in a if s == m and s > 0 and where(o) is not None]
         if A: hits = [(s, float(min(np.linalg.norm(where(o) - p) for p in A)), o) for s, _, o in hits if where(o) is not None]

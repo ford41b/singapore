@@ -150,6 +150,17 @@ def _shirt(b, x, y, top, w, tint, c):
     b.poly(P, mat='canvas', tint=tint, light='vert', detail=1); b.poly([(a, e + .012, z) for a, e, z in P[::-1]], mat='canvas', tint=tint, light='vert', detail=1); s = .17 * w; b.quad((x - s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w + 2 * s), (x - s, y - .004, top - .06 - .85 * w + 2 * s), uv=_cell(c, .08, .08, .92, .92), detail=1, **PRINT)
     b.tube([(x - .2 * w, y + .006, top - .075), (x, y + .006, top - .04), (x + .2 * w, y + .006, top - .075)], .004, 4, mat='painted timber', tint=(.5, .35, .2), light='vert', detail=2); b.tube([(x, y + .006, top - .04), (x, y + .006, top)], .0025, 4, mat='bare metal', tint=(.6, .6, .6), light='vert', detail=2)
 GOODS = {'souvenirs': [(.75, .15, .12), (.9, .72, .2), (.15, .4, .65), (.9, .88, .82), (.2, .5, .35), (.85, .4, .55)], 'fruit': [(.85, .45, .1), (.8, .7, .15), (.6, .12, .1), (.35, .5, .15), (.75, .25, .3)], 'cloth': [(.7, .12, .2), (.15, .3, .5), (.85, .75, .5), (.1, .4, .35), (.5, .2, .45)], 'snacks': [(.65, .45, .22), (.8, .65, .4), (.55, .3, .15), (.85, .8, .7)]}
+def fruit(b, kind, q, tint, r):
+    """one piece of fruit, round enough to look at from a hand's width; q is half its thickness"""
+    long = {0: .95, 1: 1.45, 2: .92, 3: .97, 4: 1.3}.get(kind, 1.0) * float(r.uniform(.94, 1.06)); a = np.linspace(-90, 90, 7); fat = 1 + (.10 if kind == 1 else 0) * np.sin(np.radians(a)); P = [(max(q * math.cos(math.radians(t)) * w, .0012), q * long * math.sin(math.radians(t))) for t, w in zip(a, fat)]
+    if kind in (0, 2, 3): P[-1] = (.001, q * long * .93); P[-2] = (P[-2][0], P[-2][1] * 1.01)              # dimple at the stalk
+    k = dict(light='vert', detail=3); b.lathe(P, 12, mat='plastic', tint=tint, crease=60, **k); top = q * long * .93
+    if kind in (0, 3): b.lathe([(q * .13, top - .001), (q * .10, top + .002), (.001, top + .0025)], 6, mat='plastic', tint=(.22, .30, .10), **k)
+    elif kind in (1, 2): b.lathe([(q * .06, top - .002), (q * .045, top + q * .28), (.001, top + q * .30)], 5, mat='plastic', tint=(.25, .17, .09), **k)
+    elif kind == 4:                                                             # dragon fruit: green-tipped scales standing off the skin
+        for i in range(11):
+            t = i * 2.4; z = q * long * (-.62 + 1.45 * i / 10); w = q * math.sqrt(max(.05, 1 - (z / (q * long)) ** 2)); u, v = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0]); c = u * w * .97 + [0, 0, z]; tip = u * (w + q * .42) + [0, 0, z + q * .62]; s = q * .26
+            b.quad(c - v * s, c + v * s, tip + v * .001, tip - v * .001, mat='plastic', tint=(.45, .55, .2), **k); b.quad(c + v * s, c - v * s, tip - v * .001, tip + v * .001, mat='plastic', tint=(.6, .4, .3), **k)
 def market_stall(b, o):
     """a street market stall: canvas roof on poles, a table and shelves crowded with goods, one bright lamp"""
     L, D, H = o.get('length', 2.6), o.get('depth', 1.7), o.get('height', 2.5); x, y = o['at']; r = b.rng; c1, c2 = colour(o.get('colour'), 'chinese red'), colour(o.get('stripe'), 'cream'); pal = GOODS[o.get('goods', 'souvenirs')]; pick = lambda: pal[int(r.integers(len(pal)))]
@@ -175,11 +186,16 @@ def market_stall(b, o):
                         z = .82; x0, x1 = X + i * w / n + .015, X + (i + 1) * w / n - .015
                         for q in range(int(r.integers(3, 8))): h = float(r.uniform(.018, .03)); e = float(r.uniform(0, .012)); _pack(b, x0 + e, y0 + .02 + j * .34, z, x1 - e, y0 + .32 + j * .34, z + h, 32 + int(r.integers(8)), top=True); z += h + .002
             elif kind == 'heap':
-                q = float(r.uniform(.034, .05)); c = pick(); b.box(X, y0, .82, X + w - .02, y1, .87, bevel=.004, mat='timber boards', tint=(.75, .62, .45), light='vert', detail=1); nx, ny = max(1, int((w - .05) / q / 2)), max(1, int((y1 - y0 - .04) / q / 2)); tall = float(r.uniform(.4, 1)); squash = float(r.uniform(.8, 1.15))
+                j = int(r.integers(len(pal))); c = pal[j]; q = float(r.uniform(.034, .05)) * ([1, .9, .85, .78, 1.15][j] if k == 'fruit' else 1); b.box(X, y0, .82, X + w - .02, y1, .87, bevel=.004, mat='timber boards', tint=(.75, .62, .45), light='vert', detail=1)
+                with b.using(mat='timber boards', tint=(.78, .64, .46)): b.boxes([(X + .006, (y0 + y1) / 2, .885), (X + w - .026, (y0 + y1) / 2, .885), (X + w / 2 - .01, y0 + .006, .885), (X + w / 2 - .01, y1 - .006, .885)], [(.012, y1 - y0, .07), (.012, y1 - y0, .07), (w - .02, .012, .07), (w - .02, .012, .07)], bevel=.002, light='vert', detail=1)          # crate
+                nx, ny = max(1, int((w - .05) / q / 2)), max(1, int((y1 - y0 - .04) / q / 2)); tall = float(r.uniform(.4, 1)); squash = float(r.uniform(.8, 1.15))
                 for a in range(nx):
                     for e in range(ny):
                         u, v = (a + .5) / nx * 2 - 1, (e + .5) / ny * 2 - 1; z = .87 + q * .6 + tall * .16 * max(0, 1 - u * u) * max(0, 1 - v * v) + float(r.uniform(0, .008))
-                        with b.at(X + .02 + (a + .5 + .25 * (e % 2)) * 2 * q, y0 + .02 + (e + .5) * 2 * q, z, rx=float(r.uniform(-25, 25)), ry=float(r.uniform(-25, 25))): b.lathe([(q * .6, -q * .8 * squash), (q, 0), (q * .72, q * .7 * squash), (.001, q * .92 * squash)], 6, mat='plastic', tint=shade(c, float(r.uniform(.82, 1.12))), light='vert', detail=2)
+                        with b.at(X + .02 + (a + .5 + .25 * (e % 2)) * 2 * q, y0 + .02 + (e + .5) * 2 * q, z, rx=float(r.uniform(-25, 25)), ry=float(r.uniform(-25, 25))):
+                            t = shade(c, float(r.uniform(.82, 1.12))); b.lathe([(q * .6, -q * .8 * squash), (q, 0), (q * .72, q * .7 * squash), (.001, q * .92 * squash)], 6, mat='plastic', tint=t, light='vert', detail=4 if k == 'fruit' else 2)
+                            if k == 'fruit':
+                                with b.at(0, 0, 0, rx=float(r.uniform(60, 120)) if j in (1, 4) else float(r.uniform(-50, 50)), ry=float(r.uniform(-50, 50))): fruit(b, j, q, t, r)
             else:
                 c = [int(r.integers(32)) for _ in range(3)] if kind == 'packets' else [56 + int(r.integers(8)) for _ in range(3)]; q = float(r.uniform(.085, .13))
                 for row in range(3):

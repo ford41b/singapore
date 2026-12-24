@@ -8,3 +8,4 @@ city/build/cache/
 city/build/looks/
 .DS_Store
 *.new
+.before/

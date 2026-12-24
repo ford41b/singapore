@@ -38,7 +38,27 @@
         [-71.98, -16.68], [-72.62, -16.23], [-73.13, -15.71], [-73.33, -15.6], [-86.02, -13.16], [-87.78, 38.73],
         [-82.1, 34.41]
       ],
-      "holes": [[[0.91, -29.08], [-3.02, -40.76], [0.51, -41.93], [4.44, -30.25]]]
+      "holes": [[[0.91, -29.08], [-3.02, -40.76], [0.51, -41.93], [4.44, -30.25]]],
+      "colour": "#b4aa9f",
+      "border": {"surface": "grey setts", "width": 0.7},
+      "bands": [
+        {"path": [[-40.76, -64.09], [-68.81, 12.99]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-34.75, -61.91], [-62.79, 15.17]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-28.73, -59.72], [-56.78, 17.36]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-22.72, -57.53], [-50.76, 19.55]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-16.7, -55.34], [-44.74, 21.74]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-10.68, -53.15], [-38.73, 23.93]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-4.67, -50.96], [-32.71, 26.12]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[1.35, -48.77], [-26.7, 28.31]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[7.36, -46.58], [-20.68, 30.5]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[13.38, -44.39], [-14.66, 32.69]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[19.4, -42.21], [-8.65, 34.87]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[25.41, -40.02], [-2.63, 37.06]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[31.43, -37.83], [3.38, 39.25]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[37.44, -35.64], [9.4, 41.44]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[43.46, -33.45], [15.42, 43.63]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[49.48, -31.26], [21.43, 45.82]], "width": 0.6, "surface": "grey setts"}
+      ]
     },
     {
       "id": "merlion-park/paving-north-2",
@@ -129,7 +149,8 @@
       "area": "middle",
       "surface": "granite slabs",
       "description": "footpath paving",
-      "outline": [[-34.12, -130.0], [-48.62, -130.0], [-20.11, -52.0], [-6.19, -52.0]]
+      "outline": [[-34.12, -130.0], [-48.62, -130.0], [-20.11, -52.0], [-6.19, -52.0]],
+      "colour": "#b4aa9f"
     },
     {
       "id": "merlion-park/paving-middle-2",
@@ -242,7 +263,8 @@
         [-61.59, -206.73], [-70.91, -207.8], [-96.3, -210.88], [-96.83, -218.44], [-101.16, -218.66],
         [-101.51, -228.22], [-90.07, -228.93], [-90.19, -230.0], [-128.85, -230.0], [-121.17, -213.08],
         [-121.66, -212.99], [-118.31, -213.6], [-113.68, -200.71]
-      ]
+      ],
+      "colour": "#b4aa9f"
     },
     {
       "id": "merlion-park/kerb-south-1",
@@ -694,7 +716,10 @@
       "height_source": "published",
       "floodlights": "#f4f6ff",
       "floodlight_strength": 1.0,
-      "floodlights_at": [[2.6, 3.6, 0.07], [3.4, -2.6, 0.05], [2.4, 8.4, 0.34], [4.0, -8.2, 0.2], [-4.6, 2.2, 0.05], [-3.4, -4.4, 0.05], [-9.0, 6.0, 0.2], [-7.5, -8.0, 0.2]]
+      "floodlights_at": [
+        [2.6, 3.6, 0.07], [3.4, -2.6, 0.05], [2.4, 8.4, 0.34], [4.0, -8.2, 0.2], [-4.6, 2.2, 0.05], [-3.4, -4.4, 0.05],
+        [-9.0, 6.0, 0.2], [-7.5, -8.0, 0.2]
+      ]
     },
     {
       "id": "merlion-park/merlion-cub",
@@ -1604,6 +1629,591 @@
       "at": [-69.43, -195.71],
       "heading": 19.7,
       "area": "south"
+    },
+    {
+      "id": "merlion-park/palm-1",
+      "type": "tree",
+      "area": "north",
+      "at": [-42.12, -26.5],
+      "species": "palm",
+      "height": 9.8,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-light-1",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-40.52, -27.5],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-2",
+      "type": "tree",
+      "area": "north",
+      "at": [-34.38, -26.5],
+      "species": "palm",
+      "height": 10.3,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-3",
+      "type": "tree",
+      "area": "north",
+      "at": [-26.62, -26.5],
+      "species": "palm",
+      "height": 11.8,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-light-2",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-25.02, -27.5],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-4",
+      "type": "tree",
+      "area": "north",
+      "at": [-18.88, -26.5],
+      "species": "palm",
+      "height": 11.2,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-5",
+      "type": "tree",
+      "area": "north",
+      "at": [-34.0, 2.62],
+      "species": "palm",
+      "height": 9.9,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-light-3",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-32.4, 1.62],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-6",
+      "type": "tree",
+      "area": "north",
+      "at": [-26.0, 5.48],
+      "species": "palm",
+      "height": 10.8,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-7",
+      "type": "tree",
+      "area": "north",
+      "at": [-18.0, 8.32],
+      "species": "palm",
+      "height": 10.9,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-light-4",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-16.4, 7.32],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-8",
+      "type": "tree",
+      "area": "north",
+      "at": [-10.0, 11.17],
+      "species": "palm",
+      "height": 10.0,
+      "grate": true,
+      "description": "palm in Merlion Park"
+    },
+    {
+      "id": "merlion-park/palm-9",
+      "type": "tree",
+      "area": "middle",
+      "at": [-15.03, -54.33],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-5",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-13.43, -55.33],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-10",
+      "type": "tree",
+      "area": "middle",
+      "at": [-18.08, -63.0],
+      "species": "palm",
+      "height": 9.9,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-11",
+      "type": "tree",
+      "area": "middle",
+      "at": [-21.14, -71.67],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-6",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-19.54, -72.67],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-12",
+      "type": "tree",
+      "area": "middle",
+      "at": [-24.19, -80.33],
+      "species": "palm",
+      "height": 11.0,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-13",
+      "type": "tree",
+      "area": "middle",
+      "at": [-27.25, -89.0],
+      "species": "palm",
+      "height": 10.8,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-7",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-25.65, -90.0],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-14",
+      "type": "tree",
+      "area": "middle",
+      "at": [-30.31, -97.67],
+      "species": "palm",
+      "height": 11.2,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-15",
+      "type": "tree",
+      "area": "middle",
+      "at": [-33.36, -106.33],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-8",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-31.76, -107.33],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-16",
+      "type": "tree",
+      "area": "middle",
+      "at": [-36.42, -115.0],
+      "species": "palm",
+      "height": 12.3,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-17",
+      "type": "tree",
+      "area": "middle",
+      "at": [-39.47, -123.67],
+      "species": "palm",
+      "height": 10.4,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-9",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-37.87, -124.67],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-18",
+      "type": "tree",
+      "area": "south",
+      "at": [-50.95, -142.0],
+      "species": "palm",
+      "height": 11.4,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-10",
+      "type": "lamp post",
+      "area": "south",
+      "at": [-49.35, -143.0],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/palm-19",
+      "type": "tree",
+      "area": "south",
+      "at": [-82.23, -206.0],
+      "species": "palm",
+      "height": 11.2,
+      "grate": true,
+      "description": "palm on the waterfront promenade"
+    },
+    {
+      "id": "merlion-park/palm-light-11",
+      "type": "lamp post",
+      "area": "south",
+      "at": [-80.63, -207.0],
+      "kind": "uplight",
+      "heading": 0,
+      "description": "uplight at a palm"
+    },
+    {
+      "id": "merlion-park/tree-1",
+      "type": "tree",
+      "area": "north",
+      "at": [-35.0, -13.0],
+      "species": "rain tree",
+      "height": 11.5,
+      "description": "rain tree on the plaza"
+    },
+    {
+      "id": "merlion-park/tree-2",
+      "type": "tree",
+      "area": "north",
+      "at": [-50.0, -8.0],
+      "species": "broadleaf",
+      "height": 8.0,
+      "description": "tree by the steps"
+    },
+    {
+      "id": "merlion-park/bench-1",
+      "type": "bench",
+      "area": "north",
+      "at": [-7.93, -12.43],
+      "kind": "stone",
+      "heading": 33,
+      "length": 2.6,
+      "description": "stone bench facing the Merlion"
+    },
+    {
+      "id": "merlion-park/bench-2",
+      "type": "bench",
+      "area": "north",
+      "at": [-12.03, -7.36],
+      "kind": "stone",
+      "heading": 59,
+      "length": 2.6,
+      "description": "stone bench facing the Merlion"
+    },
+    {
+      "id": "merlion-park/bench-3",
+      "type": "bench",
+      "area": "north",
+      "at": [-13.5, -1.0],
+      "kind": "stone",
+      "heading": 86,
+      "length": 2.6,
+      "description": "stone bench facing the Merlion"
+    },
+    {
+      "id": "merlion-park/bench-4",
+      "type": "bench",
+      "area": "north",
+      "at": [-12.03, 5.36],
+      "kind": "stone",
+      "heading": 114,
+      "length": 2.6,
+      "description": "stone bench facing the Merlion"
+    },
+    {
+      "id": "merlion-park/lamp-1",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-15.65, -62.86],
+      "kind": "promenade",
+      "heading": 199,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-2",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-19.85, -74.86],
+      "kind": "promenade",
+      "heading": 199,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/bench-5",
+      "type": "bench",
+      "area": "middle",
+      "at": [-22.49, -78.17],
+      "kind": "stone",
+      "heading": 109,
+      "length": 2.4,
+      "description": "stone bench facing the bay"
+    },
+    {
+      "id": "merlion-park/lamp-3",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-24.05, -86.86],
+      "kind": "promenade",
+      "heading": 199,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-4",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-28.25, -98.86],
+      "kind": "promenade",
+      "heading": 199,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/bench-6",
+      "type": "bench",
+      "area": "middle",
+      "at": [-30.89, -102.17],
+      "kind": "stone",
+      "heading": 109,
+      "length": 2.4,
+      "description": "stone bench facing the bay"
+    },
+    {
+      "id": "merlion-park/lamp-5",
+      "type": "lamp post",
+      "area": "middle",
+      "at": [-32.45, -110.86],
+      "kind": "promenade",
+      "heading": 199,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-6",
+      "type": "lamp post",
+      "area": "south",
+      "at": [-52.53, -147.94],
+      "kind": "promenade",
+      "heading": 206,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-7",
+      "type": "lamp post",
+      "area": "south",
+      "at": [-58.24, -159.51],
+      "kind": "promenade",
+      "heading": 206,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-8",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-28.0, -21.0],
+      "kind": "promenade",
+      "heading": 110,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-9",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-10.0, -20.0],
+      "kind": "promenade",
+      "heading": 110,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-10",
+      "type": "lamp post",
+      "area": "north",
+      "at": [-30.0, 4.5],
+      "kind": "promenade",
+      "heading": 110,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-11",
+      "type": "lamp post",
+      "area": "north",
+      "at": [8.0, 20.5],
+      "kind": "promenade",
+      "heading": 110,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/lamp-12",
+      "type": "lamp post",
+      "area": "north",
+      "at": [27.0, 15.0],
+      "kind": "promenade",
+      "heading": 110,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "merlion-park/planter-1",
+      "type": "planter",
+      "area": "north",
+      "at": [-44.0, -31.2],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 90,
+      "plants": "hedge",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/planter-2",
+      "type": "planter",
+      "area": "north",
+      "at": [-36.5, -30.9],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 90,
+      "plants": "shrub_03",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/planter-3",
+      "type": "planter",
+      "area": "north",
+      "at": [-31.0, -30.9],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 90,
+      "plants": "fern_02",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/planter-4",
+      "type": "planter",
+      "area": "north",
+      "at": [-24.0, -30.2],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 130,
+      "plants": "hedge",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/planter-5",
+      "type": "planter",
+      "area": "north",
+      "at": [-17.5, -36.0],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 165,
+      "plants": "shrub_03",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/planter-6",
+      "type": "planter",
+      "area": "north",
+      "at": [-15.8, -44.0],
+      "kind": "stone",
+      "size": [2.8, 0.95],
+      "heading": 165,
+      "plants": "fern_02",
+      "growth": 0.8,
+      "description": "stone planter in front of One Fullerton"
+    },
+    {
+      "id": "merlion-park/bin-1",
+      "type": "bin",
+      "area": "north",
+      "at": [-25.0, -16.0],
+      "heading": 100,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "merlion-park/bin-2",
+      "type": "bin",
+      "area": "middle",
+      "at": [-35.0, -110.0],
+      "heading": 100,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "merlion-park/railing-pier",
+      "type": "railing",
+      "area": "north",
+      "kind": "rails",
+      "colour": "steel",
+      "height": 1.05,
+      "description": "steel railing round the viewing pier",
+      "path": [[2.98, 14.9], [13.17, 17.9], [28.7, 4.45], [36.3, 12.02], [19.2, 27.45], [-4.98, 18.85]]
+    },
+    {
+      "id": "merlion-park/railing-pierb",
+      "type": "railing",
+      "area": "north",
+      "kind": "rails",
+      "colour": "steel",
+      "height": 1.05,
+      "description": "steel railing round the viewing pier",
+      "path": [[-11.11, 16.67], [-41.5, 5.85]]
     }
   ]
 }

@@ -70,7 +70,8 @@
      "max": 60,
      "about": "height of the ground here in metres above the river; leave out to follow the terrain"
     },
-    "floors": {
+    "detail": {"is": "one of", "options": ["full", "far"], "about": "far = a light version without interior, louvres and small fittings, for houses nobody can walk up to; leave out for a full house"},
+      "floors": {
      "is": "whole number",
      "min": 1,
      "max": 5,
@@ -354,6 +355,23 @@
       }
      },
      "about": "roof"
+    },
+    "back": {
+     "is": "one of",
+     "options": [
+      "lane",
+      "plain"
+     ],
+     "about": "lane = people can walk behind the house, so the back wall gets a door, pipes, ducts and aircon units"
+    },
+    "open_side": {
+     "is": "one of",
+     "options": [
+      "left",
+      "right",
+      "both"
+     ],
+     "about": "a side wall no neighbour covers, as at a street corner: it gets shuttered windows, pipes, vents and aircon units. Left and right as seen from the street, facing the house"
     },
     "extras": {
      "is": "anything",

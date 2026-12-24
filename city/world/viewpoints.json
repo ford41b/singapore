@@ -4,14 +4,23 @@
   {"id": "boat-quay-street", "name": "Boat Quay, towers behind", "eye": [-514, -62, 3.4], "look": [-484, -103, 5.5], "fov": 62},
   {"id": "river-and-bridge", "name": "The river from Boat Quay", "eye": [-478, -88, 3.45], "look": [-300, -40, 6], "fov": 58},
   {"id": "cavenagh-bridge", "name": "Cavenagh Bridge and the Fullerton Hotel", "eye": [-262.5, 17.5, 4.4], "look": [-214, -50, 9], "fov": 66},
-  {"id": "merlion", "name": "Merlion Park", "eye": [17.5, 8.5, 3.25], "look": [-9, -4.5, 8.6], "fov": 66},
-  {"id": "bay", "name": "Marina Bay Sands across the bay", "eye": [23.2, 12.4, 3.5], "look": [600, -180, 60], "fov": 55},
+  {"id": "merlion", "name": "Merlion Park", "eye": [20.8, 13.4, 3.7], "look": [-9, -4.0, 7.6], "fov": 66},
+  {"id": "bay", "name": "Marina Bay Sands across the bay", "eye": [23.2, 12.4, 3.71], "look": [600, -180, 60], "fov": 55},
   {"id": "close-column", "name": "Close-up: a shophouse column", "eye": [-503.2, -83.6, 3.3], "look": [-504.6, -84.5, 3.0], "fov": 50},
   {"id": "close-paving", "name": "Close-up: wet paving", "eye": [-503, -80, 2.75], "look": [-502, -81, 1.8], "fov": 55},
-  {"id": "close-stall", "name": "Close-up: a market stall in Chinatown", "eye": [-1138.5, -418.6, 3.8], "look": [-1141.5, -424, 3.3], "fov": 55},
+  {"id": "close-stall", "name": "Close-up: a market stall in Chinatown", "eye": [-1150.3, -426.5, 3.84], "look": [-1152.9, -427.2, 3.15], "fov": 55},
   {"id": "side-street-pagoda", "name": "Side street: Pagoda Street", "eye": [-1082.5, -404.5, 3.85], "look": [-1134.5, -374.5, 5.2], "fov": 62},
-  {"id": "side-street-temple", "name": "Side street: Temple Street", "eye": [-1101, -497, 3.85], "look": [-1153, -467, 5.2], "fov": 62},
+  {"id": "side-street-temple", "name": "Side street: Temple Street", "eye": [-1095.4, -468.7, 3.85], "look": [-1147.7, -439.4, 5.2], "fov": 62},
   {"id": "side-street-trengganu", "name": "Side street: Trengganu Street", "eye": [-1138, -407.5, 3.85], "look": [-1168, -459.5, 5.2], "fov": 62},
   {"id": "helix-bridge", "name": "Helix Bridge and Marina Bay Sands", "eye": [679.4, 121, 9.15], "look": [684, -100, 30], "fov": 70}
+ ],
+ "benchmark_about": "The fixed route of the speed test (?benchmark): straight stretches walked in every lighting state. from and to are [east, north] in metres.",
+ "benchmark": [
+  {"name": "Boat Quay, towards the towers", "from": [-556, -22], "to": [-514, -62], "seconds": 12},
+  {"name": "Cavenagh Bridge", "from": [-262, 17], "to": [-226, -36], "seconds": 12},
+  {"name": "Merlion Park and the bay", "from": [-22, -20], "to": [14, 9], "seconds": 12},
+  {"name": "Pagoda Street", "from": [-1082.5, -404.5], "to": [-1125, -380], "seconds": 12},
+  {"name": "South Bridge Road", "from": [-985, -440], "to": [-960, -398], "seconds": 12},
+  {"name": "Helix Bridge", "from": [679.4, 121], "to": [672, 60], "seconds": 12}
  ]
 }

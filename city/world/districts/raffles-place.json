@@ -346,7 +346,7 @@
       "type": "tower",
       "area": "far",
       "name": "Buddha Tooth Relic Temple",
-      "description": "Buddha Tooth Relic Temple, 30 m, aluminium curtain",
+      "description": "plain stand-in from the map; the real one is chinatown/buddha-tooth-relic-temple",
       "height": 30.0,
       "height_source": "osm height",
       "parts": [
@@ -381,7 +381,8 @@
         }
       ],
       "source": "osm/47298635",
-      "detail": "far"
+      "detail": "far",
+      "hidden": true
     },
     {
       "id": "raffles-place/chinatown-complex",
@@ -521,8 +522,7 @@
           ]
         }
       ],
-      "source": "osm/47299042",
-      "detail": "far"
+      "source": "osm/47299042"
     },
     {
       "id": "raffles-place/great-eastern-centre",
@@ -585,8 +585,7 @@
           "outline": [[-851.97, -335.43], [-875.42, -373.87], [-913.29, -352.72], [-915.25, -346.19], [-894.63, -310.61]]
         }
       ],
-      "source": "osm/47300929",
-      "detail": "far"
+      "source": "osm/47300929"
     },
     {
       "id": "raffles-place/one-george-street",
@@ -1751,8 +1750,7 @@
           ]
         }
       ],
-      "source": "osm/171985727",
-      "detail": "far"
+      "source": "osm/171985727"
     },
     {
       "id": "raffles-place/block-171985729",
@@ -3311,8 +3309,7 @@
           "outline": [[-917.75, -148.61], [-901.71, -119.32], [-886.55, -127.59], [-902.9, -156.76]]
         }
       ],
-      "source": "osm/172271707",
-      "detail": "far"
+      "source": "osm/172271707"
     },
     {
       "id": "raffles-place/tanjong-pagar-plaza",
@@ -3707,8 +3704,7 @@
           ]
         }
       ],
-      "source": "osm/326926571",
-      "detail": "far"
+      "source": "osm/326926571"
     },
     {
       "id": "raffles-place/block-326926572",
@@ -3754,8 +3750,7 @@
           ]
         }
       ],
-      "source": "osm/326926573",
-      "detail": "far"
+      "source": "osm/326926573"
     },
     {
       "id": "raffles-place/block-326926574",

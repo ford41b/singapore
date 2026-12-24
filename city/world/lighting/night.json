@@ -5,7 +5,7 @@
  "sky": {
   "photo": "kloppenheim_07_puresky",
   "turn": 0,
-  "lux": 0.55,
+  "lux": 0.42,
   "clip": 99.2,
   "saturation": 0.35,
   "contrast": 1.0,
@@ -22,10 +22,10 @@
   "glow": {
    "colour": [
     1.0,
-    0.62,
-    0.36
+    0.78,
+    0.6
    ],
-   "nits": 0.22,
+   "nits": 0.11,
    "height": 14
   }
  },
@@ -47,6 +47,15 @@
  "exposure": {
   "ev": 2.2,
   "auto": 0.35
+ },
+ "grade": {
+  "contrast": 1.25,
+  "saturation": 0.95,
+  "tint": [
+   0.9,
+   1.0,
+   1.2
+  ]
  },
  "wind": 0.25,
  "traffic": 0.45,

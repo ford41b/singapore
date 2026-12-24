@@ -12,8 +12,8 @@ class Names:
         self.schema = _load('schema/objects.json'); self.colours = _load('materials/colours.json')['colours']; self.surfaces = _load('materials/surfaces.json')['surfaces']; self.facades = _load('materials/facades.json')['facades']; self.rooms = _load('materials/rooms.json')['rooms']; self.models = set(os.listdir(os.path.join(CITY, 'source/models')))
 def near(v, options): m = difflib.get_close_matches(str(v), [str(o) for o in options], 1, .55); return f' Did you mean "{m[0]}"?' if m else ''
 def some(options): o = list(options); return ', '.join(o[:12]) + (f' and {len(o) - 12} more' if len(o) > 12 else '')
-# always: loaded wherever you are. always_areas: the same for some areas. seen_from: from how far away its areas are loaded (260 m if left out). probe_spacing: metres between reflection points
-DISTRICT = dict(district='text', name='text', description='text', objects='list', places='list', always='yes or no', always_areas='list', seen_from='number', probe_spacing='number')
+# always: loaded wherever you are. distant: never seen from close by, so its light is made in one pass instead of four. always_areas: the same for some areas. seen_from: from how far away its areas are loaded (260 m if left out). probe_spacing: metres between reflection points
+DISTRICT = dict(district='text', name='text', description='text', objects='list', places='list', always='yes or no', always_areas='list', distant='yes or no', seen_from='number', probe_spacing='number')
 num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
 def check_value(v, r, n):
     """returns a list of problems, each (path, text)"""
@@ -82,6 +82,11 @@ def check(only=None):
         for k in ('id', 'name', 'sky', 'glow', 'wetness', 'puddles', 'haze', 'exposure', 'wind'): k in L or out.append(f'{f}: "{k}" is missing')
         for k, lo, hi in (('wetness', 0, 1), ('puddles', 0, 1), ('wind', 0, 3), ('office_lit', 0, 1)):
             if k in L and not (num(L[k]) and lo <= L[k] <= hi): out.append(f'{f}: "{k}" is {L[k]}, but should be between {lo} and {hi}')
+        for k, v in (L.get('grade') or {}).items():
+            if k == 'tint':
+                if not (isinstance(v, list) and len(v) == 3 and all(num(x) and .3 <= x <= 3 for x in v)): out.append(f'{f}: "grade.tint" is {v}, but should be three numbers for red, green and blue around 1')
+            elif k not in ('contrast', 'saturation'): out.append(f'{f}: "grade" has "{k}", but only "contrast", "saturation" and "tint" exist')
+            elif not (num(v) and 0 <= v <= 3): out.append(f'{f}: "grade.{k}" is {v}, but should be between 0 and 3 (1 = neutral)')
         if L.get('id') != l[:-5]: out.append(f'{f}: "id" must be "{l[:-5]}"')
     return out
 if __name__ == '__main__':

@@ -420,7 +420,7 @@
       "height": 1.05,
       "raised": 0.08,
       "description": "railing along the water",
-      "path": [[-224.76, 25.59], [-190.18, 65.79]]
+      "path": [[-224.76, 25.59], [-196.82, 58.07]]
     },
     {
       "id": "empress-place/river-wall-east-2",
@@ -439,7 +439,7 @@
       "height": 1.05,
       "raised": 0.08,
       "description": "railing along the water",
-      "path": [[-290.1, -26.33], [-283.11, -23.78], [-257.23, -8.01], [-249.74, -2.91]]
+      "path": [[-290.1, -26.33], [-283.11, -23.78], [-257.23, -8.01], [-256.89, -7.78]]
     },
     {
       "id": "empress-place/river-wall-east-3",
@@ -2623,6 +2623,613 @@
       "area": "east",
       "description": "row of bollards where the road ends at the bridge approach",
       "at": [[-265.3, 65.75], [-266.18, 64.56], [-267.05, 63.38], [-267.93, 62.19], [-268.8, 61.0]]
+    },
+    {
+      "id": "empress-place/quay-bench-1",
+      "type": "bench",
+      "at": [-484.39, 173.18],
+      "kind": "stone",
+      "heading": 235,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-1",
+      "type": "tree",
+      "at": [-479.49, 168.69],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-1",
+      "type": "planter",
+      "at": [-475.72, 163.39],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 235,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-1",
+      "type": "lamp post",
+      "at": [-474.56, 156.24],
+      "kind": "heritage",
+      "heading": 145,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-tree-1",
+      "type": "tree",
+      "at": [-464.41, 147.5],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-2",
+      "type": "planter",
+      "at": [-460.65, 142.21],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 235,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-2",
+      "type": "lamp post",
+      "at": [-459.48, 135.06],
+      "kind": "heritage",
+      "heading": 145,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-2",
+      "type": "tree",
+      "at": [-451.27, 133.44],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bin-1",
+      "type": "bin",
+      "at": [-448.57, 125.8],
+      "heading": 247,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-2",
+      "type": "bench",
+      "at": [-451.6, 121.74],
+      "kind": "stone",
+      "heading": 230,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-3",
+      "type": "tree",
+      "at": [-446.33, 117.69],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-3",
+      "type": "planter",
+      "at": [-442.13, 112.73],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-3",
+      "type": "lamp post",
+      "at": [-440.36, 105.71],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-3",
+      "type": "bench",
+      "at": [-434.78, 101.92],
+      "kind": "stone",
+      "heading": 230,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-tree-2",
+      "type": "tree",
+      "at": [-429.51, 97.86],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-4",
+      "type": "planter",
+      "at": [-425.3, 92.91],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-4",
+      "type": "lamp post",
+      "at": [-423.54, 85.88],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-4",
+      "type": "tree",
+      "at": [-416.89, 83.0],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bin-2",
+      "type": "bin",
+      "at": [-412.69, 78.04],
+      "heading": 230,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-4",
+      "type": "bench",
+      "at": [-409.55, 72.18],
+      "kind": "stone",
+      "heading": 230,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-5",
+      "type": "tree",
+      "at": [-404.89, 67.61],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-5",
+      "type": "planter",
+      "at": [-400.07, 63.17],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-5",
+      "type": "lamp post",
+      "at": [-398.31, 56.14],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-5",
+      "type": "bench",
+      "at": [-389.82, 48.43],
+      "kind": "stone",
+      "heading": 234,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-3",
+      "type": "tree",
+      "at": [-384.87, 44.0],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-6",
+      "type": "planter",
+      "at": [-381.05, 38.74],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 234,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-6",
+      "type": "lamp post",
+      "at": [-379.82, 31.6],
+      "kind": "heritage",
+      "heading": 144,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-6",
+      "type": "tree",
+      "at": [-373.41, 28.22],
+      "species": "palm",
+      "height": 10.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bin-3",
+      "type": "bin",
+      "at": [-369.59, 22.96],
+      "heading": 234,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-6",
+      "type": "bench",
+      "at": [-366.9, 16.88],
+      "kind": "stone",
+      "heading": 234,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-7",
+      "type": "tree",
+      "at": [-361.95, 12.44],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-7",
+      "type": "planter",
+      "at": [-358.13, 7.18],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 234,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-7",
+      "type": "lamp post",
+      "at": [-356.9, 0.04],
+      "kind": "heritage",
+      "heading": 144,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-7",
+      "type": "bench",
+      "at": [-351.62, -4.16],
+      "kind": "stone",
+      "heading": 234,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-4",
+      "type": "tree",
+      "at": [-346.79, -7.85],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-8",
+      "type": "planter",
+      "at": [-342.27, -12.52],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 226,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-8",
+      "type": "lamp post",
+      "at": [-340.05, -19.42],
+      "kind": "heritage",
+      "heading": 136,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-8",
+      "type": "tree",
+      "at": [-335.25, -20.27],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bin-4",
+      "type": "bin",
+      "at": [-328.94, -21.83],
+      "heading": 194,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-8",
+      "type": "bench",
+      "at": [-322.96, -24.75],
+      "kind": "stone",
+      "heading": 194,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-9",
+      "type": "tree",
+      "at": [-316.32, -24.95],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-9",
+      "type": "planter",
+      "at": [-310.75, -25.23],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 182,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-9",
+      "type": "bench",
+      "at": [-299.23, -26.26],
+      "kind": "stone",
+      "heading": 160,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-5",
+      "type": "tree",
+      "at": [-293.6, -22.71],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-10",
+      "type": "planter",
+      "at": [-225.03, 31.1],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 131,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-9",
+      "type": "lamp post",
+      "at": [-218.97, 34.46],
+      "kind": "heritage",
+      "heading": 41,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-10",
+      "type": "tree",
+      "at": [-217.16, 41.48],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bin-5",
+      "type": "bin",
+      "at": [-213.68, 47.06],
+      "heading": 131,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bench-10",
+      "type": "bench",
+      "at": [-207.62, 50.42],
+      "kind": "stone",
+      "heading": 131,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-11",
+      "type": "tree",
+      "at": [-204.44, 56.26],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-planter-11",
+      "type": "planter",
+      "at": [-287.92, -20.64],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 160,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-10",
+      "type": "lamp post",
+      "at": [-281.23, -20.99],
+      "kind": "heritage",
+      "heading": 59,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bench-11",
+      "type": "bench",
+      "at": [-276.61, -16.07],
+      "kind": "stone",
+      "heading": 149,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-tree-6",
+      "type": "tree",
+      "at": [-271.79, -11.5],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-planter-12",
+      "type": "planter",
+      "at": [-266.24, -8.11],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 149,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-11",
+      "type": "lamp post",
+      "at": [-277.52, 139.73],
+      "kind": "heritage",
+      "heading": 217,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-12",
+      "type": "tree",
+      "at": [-279.6, 132.14],
+      "species": "palm",
+      "height": 10.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bin-6",
+      "type": "bin",
+      "at": [-291.99, 137.62],
+      "heading": 95,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-12",
+      "type": "bench",
+      "at": [-286.59, 144.66],
+      "kind": "stone",
+      "heading": 128,
+      "length": 2.4,
+      "description": "stone bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-13",
+      "type": "tree",
+      "at": [-281.55, 151.65],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
     }
   ]
 }

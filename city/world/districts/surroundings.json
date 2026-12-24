@@ -184,6 +184,42 @@
       "height": 165,
       "height_source": "landmark table, published 165 m",
       "source": "way/230082125"
+    },
+    {
+      "id": "surroundings/ground-west",
+      "type": "paving",
+      "area": "ground",
+      "surface": "distant ground",
+      "colour": "warm grey",
+      "raised": -0.35,
+      "light_density": 0.12,
+      "piece": 60,
+      "description": "plain ground under the distant city",
+      "outline": [[-1199.8, -1499.9], [-1199.8, 1199.8], [-2600.0, 1199.8], [-2600.0, -1499.9]]
+    },
+    {
+      "id": "surroundings/ground-north",
+      "type": "paving",
+      "area": "ground",
+      "surface": "distant ground",
+      "colour": "warm grey",
+      "raised": -0.35,
+      "light_density": 0.12,
+      "piece": 60,
+      "description": "plain ground under the distant city",
+      "outline": [[1500.0, 1199.6], [1500.0, 2400.0], [-2600.0, 2400.0], [-2600.0, 1199.6]]
+    },
+    {
+      "id": "surroundings/ground-south-west",
+      "type": "paving",
+      "area": "ground",
+      "surface": "distant ground",
+      "colour": "warm grey",
+      "raised": -0.35,
+      "light_density": 0.12,
+      "piece": 60,
+      "description": "plain ground under the distant city",
+      "outline": [[-600.0, -2600.0], [-600.0, -1499.8], [-2600.0, -1499.8], [-2600.0, -2600.0]]
     }
   ],
   "always": true

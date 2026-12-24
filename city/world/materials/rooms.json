@@ -1,0 +1,13 @@
+{
+ "about": "What is seen behind windows. size: room width, height, depth in metres. lit: share of rooms with the light on (multiplied by office_lit of the lighting state). light: colour of the lamps. strips: 1 = rows of office light panels, 0 = one lamp. glass: tint of the pane, f0: how mirror-like it is (0.08 plain, 0.3 coated). blind: share of windows with a blind.",
+ "rooms": {
+  "shop interior": {"size": [4.5, 3.6, 5], "wall": [0.55, 0.45, 0.35], "light": [1.0, 0.66, 0.36], "strips": 0, "lit": 1, "glass": [0.95, 0.97, 0.95], "f0": 0.06, "blind": 0},
+  "upstairs room": {"size": [3.2, 3.4, 4], "wall": [0.6, 0.52, 0.42], "light": [1.0, 0.7, 0.42], "strips": 0, "lit": 0.5, "glass": [0.93, 0.96, 0.93], "f0": 0.07, "blind": 0.35},
+  "back office": {"size": [3.6, 3.2, 5], "wall": [0.62, 0.62, 0.58], "light": [1.0, 0.86, 0.7], "strips": 0, "lit": 0.5, "glass": [0.92, 0.96, 0.95], "f0": 0.07, "blind": 0.5},
+  "office": {"size": [6, 3.9, 8], "wall": [0.62, 0.62, 0.6], "light": [1.0, 0.89, 0.72], "strips": 1, "lit": 0.62, "glass": [0.72, 0.82, 0.8], "f0": 0.14, "blind": 0.25},
+  "coated office": {"size": [7.5, 4.0, 9], "wall": [0.6, 0.6, 0.6], "light": [0.96, 0.93, 0.82], "strips": 1, "lit": 0.6, "glass": [0.5, 0.62, 0.66], "f0": 0.24, "blind": 0.15},
+  "dark office": {"size": [6, 3.9, 8], "wall": [0.55, 0.55, 0.55], "light": [1.0, 0.86, 0.66], "strips": 1, "lit": 0.5, "glass": [0.42, 0.45, 0.45], "f0": 0.18, "blind": 0.2},
+  "hotel room": {"size": [4, 3.2, 6], "wall": [0.6, 0.5, 0.4], "light": [1.0, 0.72, 0.42], "strips": 0, "lit": 0.45, "glass": [0.8, 0.86, 0.86], "f0": 0.12, "blind": 0.55},
+  "lobby": {"size": [9, 7, 12], "wall": [0.62, 0.55, 0.45], "light": [1.0, 0.8, 0.56], "strips": 0, "lit": 1.6, "glass": [0.9, 0.95, 0.94], "f0": 0.08, "blind": 0}
+ }
+}

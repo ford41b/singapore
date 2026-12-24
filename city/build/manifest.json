@@ -1,0 +1,2142 @@
+{
+ "chunks": {
+  "boat-quay/south": {
+   "tris": 562307,
+   "verts": 588763,
+   "bytes": 2569005,
+   "groups": [
+    [
+     0,
+     0,
+     0,
+     416925
+    ],
+    [
+     0,
+     1,
+     416925,
+     922050
+    ],
+    [
+     0,
+     2,
+     1338975,
+     285030
+    ],
+    [
+     1,
+     0,
+     1624005,
+     3483
+    ],
+    [
+     2,
+     1,
+     1627488,
+     59433
+    ]
+   ],
+   "lo": [
+    -554.58,
+    -118.54,
+    1.5
+   ],
+   "hi": [
+    -490.57,
+    -43.61,
+    18.86
+   ],
+   "file": "chunks/boat-quay.south.geo.gz",
+   "geometry": "dd2679e016ebed",
+   "sheet": [
+    1024,
+    1024
+   ],
+   "light": {
+    "blue-hour": {
+     "hash": "fd7b32fa75d7c1",
+     "map": "light/blue-hour/boat-quay.south.map.ktx2",
+     "dir": "light/blue-hour/boat-quay.south.dir.ktx2",
+     "vert": "light/blue-hour/boat-quay.south.light.gz"
+    }
+   },
+   "colliders": [
+    {
+     "id": "boat-quay/shophouse-26",
+     "poly": [
+      [
+       -492.76,
+       -104.79
+      ],
+      [
+       -496.79,
+       -100.65
+      ],
+      [
+       -510.9,
+       -114.4
+      ],
+      [
+       -506.87,
+       -118.54
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-26",
+     "poly": [
+      [
+       -490.94,
+       -103.37
+      ],
+      [
+       -491.28,
+       -103.01
+      ],
+      [
+       -491.61,
+       -103.33
+      ],
+      [
+       -491.27,
+       -103.69
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-26",
+     "poly": [
+      [
+       -494.97,
+       -99.23
+      ],
+      [
+       -495.31,
+       -98.87
+      ],
+      [
+       -495.64,
+       -99.19
+      ],
+      [
+       -495.3,
+       -99.55
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-27",
+     "poly": [
+      [
+       -497.09,
+       -100.27
+      ],
+      [
+       -500.07,
+       -95.52
+      ],
+      [
+       -516.76,
+       -105.99
+      ],
+      [
+       -513.78,
+       -110.74
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-27",
+     "poly": [
+      [
+       -495.01,
+       -99.26
+      ],
+      [
+       -495.27,
+       -98.84
+      ],
+      [
+       -495.66,
+       -99.08
+      ],
+      [
+       -495.4,
+       -99.51
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-27",
+     "poly": [
+      [
+       -497.99,
+       -94.51
+      ],
+      [
+       -498.25,
+       -94.09
+      ],
+      [
+       -498.64,
+       -94.33
+      ],
+      [
+       -498.38,
+       -94.76
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-28",
+     "poly": [
+      [
+       -499.81,
+       -95.86
+      ],
+      [
+       -506.23,
+       -88.9
+      ],
+      [
+       -520.71,
+       -102.26
+      ],
+      [
+       -514.29,
+       -109.22
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-28",
+     "poly": [
+      [
+       -497.98,
+       -94.45
+      ],
+      [
+       -498.26,
+       -94.15
+      ],
+      [
+       -498.6,
+       -94.46
+      ],
+      [
+       -498.32,
+       -94.77
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-28",
+     "poly": [
+      [
+       -504.4,
+       -87.49
+      ],
+      [
+       -504.68,
+       -87.19
+      ],
+      [
+       -505.02,
+       -87.5
+      ],
+      [
+       -504.74,
+       -87.81
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-29",
+     "poly": [
+      [
+       -506.24,
+       -88.88
+      ],
+      [
+       -510.02,
+       -84.71
+      ],
+      [
+       -524.47,
+       -97.81
+      ],
+      [
+       -520.69,
+       -101.98
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-29",
+     "poly": [
+      [
+       -504.4,
+       -87.5
+      ],
+      [
+       -504.68,
+       -87.18
+      ],
+      [
+       -505.02,
+       -87.49
+      ],
+      [
+       -504.74,
+       -87.8
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-29",
+     "poly": [
+      [
+       -508.18,
+       -83.33
+      ],
+      [
+       -508.46,
+       -83.01
+      ],
+      [
+       -508.8,
+       -83.32
+      ],
+      [
+       -508.52,
+       -83.63
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-30",
+     "poly": [
+      [
+       -510.16,
+       -84.54
+      ],
+      [
+       -513.76,
+       -79.71
+      ],
+      [
+       -529.4,
+       -91.37
+      ],
+      [
+       -525.8,
+       -96.2
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-30",
+     "poly": [
+      [
+       -508.17,
+       -83.37
+      ],
+      [
+       -508.47,
+       -82.97
+      ],
+      [
+       -508.84,
+       -83.24
+      ],
+      [
+       -508.54,
+       -83.65
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-30",
+     "poly": [
+      [
+       -511.77,
+       -78.54
+      ],
+      [
+       -512.07,
+       -78.14
+      ],
+      [
+       -512.44,
+       -78.41
+      ],
+      [
+       -512.14,
+       -78.82
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-31",
+     "poly": [
+      [
+       -513.77,
+       -79.71
+      ],
+      [
+       -517.37,
+       -74.86
+      ],
+      [
+       -533.02,
+       -86.48
+      ],
+      [
+       -529.42,
+       -91.33
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 9.3
+    },
+    {
+     "id": "boat-quay/shophouse-31",
+     "poly": [
+      [
+       -511.79,
+       -78.51
+      ],
+      [
+       -512.05,
+       -78.17
+      ],
+      [
+       -512.41,
+       -78.45
+      ],
+      [
+       -512.16,
+       -78.78
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-31",
+     "poly": [
+      [
+       -515.39,
+       -73.66
+      ],
+      [
+       -515.65,
+       -73.32
+      ],
+      [
+       -516.01,
+       -73.6
+      ],
+      [
+       -515.76,
+       -73.93
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-32",
+     "poly": [
+      [
+       -517.36,
+       -74.86
+      ],
+      [
+       -520.96,
+       -70.03
+      ],
+      [
+       -536.6,
+       -81.69
+      ],
+      [
+       -533.0,
+       -86.52
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-32",
+     "poly": [
+      [
+       -515.37,
+       -73.69
+      ],
+      [
+       -515.67,
+       -73.29
+      ],
+      [
+       -516.04,
+       -73.56
+      ],
+      [
+       -515.74,
+       -73.97
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-32",
+     "poly": [
+      [
+       -518.97,
+       -68.86
+      ],
+      [
+       -519.27,
+       -68.46
+      ],
+      [
+       -519.64,
+       -68.73
+      ],
+      [
+       -519.34,
+       -69.14
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-33",
+     "poly": [
+      [
+       -520.97,
+       -70.03
+      ],
+      [
+       -524.56,
+       -65.19
+      ],
+      [
+       -540.22,
+       -76.81
+      ],
+      [
+       -536.63,
+       -81.65
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-33",
+     "poly": [
+      [
+       -518.97,
+       -68.86
+      ],
+      [
+       -519.27,
+       -68.46
+      ],
+      [
+       -519.64,
+       -68.73
+      ],
+      [
+       -519.34,
+       -69.13
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-33",
+     "poly": [
+      [
+       -522.56,
+       -64.02
+      ],
+      [
+       -522.86,
+       -63.62
+      ],
+      [
+       -523.23,
+       -63.89
+      ],
+      [
+       -522.93,
+       -64.29
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-34",
+     "poly": [
+      [
+       -524.55,
+       -65.2
+      ],
+      [
+       -528.16,
+       -60.36
+      ],
+      [
+       -543.79,
+       -72.01
+      ],
+      [
+       -540.18,
+       -76.85
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-34",
+     "poly": [
+      [
+       -522.58,
+       -63.99
+      ],
+      [
+       -522.84,
+       -63.65
+      ],
+      [
+       -523.2,
+       -63.93
+      ],
+      [
+       -522.95,
+       -64.26
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-34",
+     "poly": [
+      [
+       -526.19,
+       -59.15
+      ],
+      [
+       -526.45,
+       -58.81
+      ],
+      [
+       -526.81,
+       -59.09
+      ],
+      [
+       -526.56,
+       -59.42
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-35",
+     "poly": [
+      [
+       -528.17,
+       -60.35
+      ],
+      [
+       -531.76,
+       -55.51
+      ],
+      [
+       -547.42,
+       -67.13
+      ],
+      [
+       -543.83,
+       -71.97
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 9.3
+    },
+    {
+     "id": "boat-quay/shophouse-35",
+     "poly": [
+      [
+       -526.19,
+       -59.15
+      ],
+      [
+       -526.45,
+       -58.81
+      ],
+      [
+       -526.81,
+       -59.09
+      ],
+      [
+       -526.56,
+       -59.42
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-35",
+     "poly": [
+      [
+       -529.78,
+       -54.31
+      ],
+      [
+       -530.04,
+       -53.97
+      ],
+      [
+       -530.4,
+       -54.25
+      ],
+      [
+       -530.15,
+       -54.58
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-36",
+     "poly": [
+      [
+       -531.76,
+       -55.51
+      ],
+      [
+       -535.36,
+       -50.67
+      ],
+      [
+       -551.0,
+       -62.31
+      ],
+      [
+       -547.4,
+       -67.15
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 12.73
+    },
+    {
+     "id": "boat-quay/shophouse-36",
+     "poly": [
+      [
+       -529.78,
+       -54.31
+      ],
+      [
+       -530.04,
+       -53.97
+      ],
+      [
+       -530.4,
+       -54.25
+      ],
+      [
+       -530.15,
+       -54.58
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-36",
+     "poly": [
+      [
+       -533.38,
+       -49.47
+      ],
+      [
+       -533.64,
+       -49.13
+      ],
+      [
+       -534.0,
+       -49.41
+      ],
+      [
+       -533.75,
+       -49.74
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-37",
+     "poly": [
+      [
+       -535.35,
+       -50.68
+      ],
+      [
+       -538.96,
+       -45.85
+      ],
+      [
+       -554.58,
+       -57.52
+      ],
+      [
+       -550.97,
+       -62.35
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 9.3
+    },
+    {
+     "id": "boat-quay/shophouse-37",
+     "poly": [
+      [
+       -533.36,
+       -49.5
+      ],
+      [
+       -533.66,
+       -49.1
+      ],
+      [
+       -534.03,
+       -49.38
+      ],
+      [
+       -533.73,
+       -49.78
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    },
+    {
+     "id": "boat-quay/shophouse-37",
+     "poly": [
+      [
+       -536.97,
+       -44.67
+      ],
+      [
+       -537.27,
+       -44.27
+      ],
+      [
+       -537.64,
+       -44.55
+      ],
+      [
+       -537.34,
+       -44.95
+      ]
+     ],
+     "z0": 1.75,
+     "z1": 5.75
+    }
+   ]
+  }
+ },
+ "states": {
+  "blue-hour": {
+   "id": "blue-hour",
+   "name": "Blue hour, just after rain",
+   "description": "About 7.25 pm. The rain has moved off, everything drips, shop lights are on and the sky is deep blue with a last glow in the west.",
+   "sky": {
+    "photo": "industrial_sunset_puresky",
+    "turn": 0,
+    "lux": 16,
+    "clip": 99.6,
+    "saturation": 0.95,
+    "contrast": 1.05,
+    "tint": [
+     0.62,
+     0.86,
+     1.5
+    ],
+    "zenith_tint": [
+     0.62,
+     0.78,
+     1.05
+    ],
+    "glow": {
+     "colour": [
+      1.0,
+      0.62,
+      0.36
+     ],
+     "nits": 0.55,
+     "height": 9
+    }
+   },
+   "glow": {
+    "lamps": 5200,
+    "street": 3400,
+    "signs": 170,
+    "neon": 900,
+    "flood": 9000,
+    "windows": 26
+   },
+   "office_lit": 0.55,
+   "wetness": 1.0,
+   "puddles": 0.75,
+   "haze": {
+    "visibility_m": 5200,
+    "colour_from": "sky"
+   },
+   "exposure": {
+    "ev": 3.2,
+    "auto": 0.35
+   },
+   "wind": 0.35,
+   "sky_file": "sky/blue-hour.ktx2",
+   "sky_cover": 0.5625,
+   "probes": [
+    "probes/blue-hour.sky.ktx2"
+   ],
+   "probe_light": [
+    5.126957416534424
+   ]
+  }
+ },
+ "surfaces": [
+  {
+   "name": "plaster",
+   "layer": 0,
+   "tile": 1.6,
+   "paint": 1,
+   "rough": [
+    0.62,
+    0.95
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.75,
+   "streaks": 0.8,
+   "variation": 0.55,
+   "wet": 0.55,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "worn plaster",
+   "layer": 1,
+   "tile": 2.2,
+   "paint": 1,
+   "rough": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.95,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 0.6,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "smooth plaster",
+   "layer": 2,
+   "tile": 1.4,
+   "paint": 1,
+   "rough": [
+    0.5,
+    0.85
+   ],
+   "bump": 0.6,
+   "metal": 0,
+   "grime": 0.55,
+   "streaks": 0.7,
+   "variation": 0.4,
+   "wet": 0.45,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "roof tiles",
+   "layer": 3,
+   "tile": 1.9,
+   "paint": 0,
+   "rough": [
+    0.6,
+    0.95
+   ],
+   "bump": 1.3,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.9,
+   "wet": 0.7,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "granite slabs",
+   "layer": 4,
+   "tile": 2.4,
+   "paint": 0,
+   "rough": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.5,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "pale granite",
+   "layer": 5,
+   "tile": 2.0,
+   "paint": 0,
+   "rough": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.5,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "clay pavers",
+   "layer": 6,
+   "tile": 1.7,
+   "paint": 0,
+   "rough": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.1,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "grey setts",
+   "layer": 7,
+   "tile": 1.6,
+   "paint": 0,
+   "rough": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.1,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "buff setts",
+   "layer": 8,
+   "tile": 1.6,
+   "paint": 0,
+   "rough": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "asphalt",
+   "layer": 9,
+   "tile": 2.6,
+   "paint": 0,
+   "rough": [
+    0.6,
+    0.95
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "concrete",
+   "layer": 10,
+   "tile": 2.4,
+   "paint": 0,
+   "rough": [
+    0.55,
+    0.9
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.7,
+   "streaks": 0.9,
+   "variation": 0.6,
+   "wet": 0.8,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "painted concrete",
+   "layer": 10,
+   "tile": 2.4,
+   "paint": 1,
+   "rough": [
+    0.5,
+    0.85
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.55,
+   "streaks": 0.8,
+   "variation": 0.4,
+   "wet": 0.6,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "worn concrete",
+   "layer": 11,
+   "tile": 2.4,
+   "paint": 0,
+   "rough": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.9,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 0.9,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "concrete floor",
+   "layer": 12,
+   "tile": 2.4,
+   "paint": 0,
+   "rough": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "terracotta floor",
+   "layer": 13,
+   "tile": 1.3,
+   "paint": 0,
+   "rough": [
+    0.35,
+    0.75
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "terrazzo",
+   "layer": 14,
+   "tile": 1.8,
+   "paint": 0,
+   "rough": [
+    0.2,
+    0.5
+   ],
+   "bump": 0.5,
+   "metal": 0,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.3,
+   "wet": 0.5,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "star tiles",
+   "layer": 15,
+   "tile": 1.2,
+   "paint": 0,
+   "rough": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.7,
+   "metal": 0,
+   "grime": 0.55,
+   "streaks": 0.0,
+   "variation": 0.5,
+   "wet": 0.6,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "flower tiles",
+   "layer": 16,
+   "tile": 1.2,
+   "paint": 0,
+   "rough": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.7,
+   "metal": 0,
+   "grime": 0.55,
+   "streaks": 0.0,
+   "variation": 0.5,
+   "wet": 0.6,
+   "ground": 1,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "glazed tiles",
+   "layer": 17,
+   "tile": 0.6,
+   "paint": 0,
+   "rough": [
+    0.08,
+    0.3
+   ],
+   "bump": 0.6,
+   "metal": 0,
+   "grime": 0.35,
+   "streaks": 0.4,
+   "variation": 0.3,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "painted timber",
+   "layer": 18,
+   "tile": 0.9,
+   "paint": 1,
+   "rough": [
+    0.35,
+    0.75
+   ],
+   "bump": 0.7,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 0.4,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "dark timber",
+   "layer": 19,
+   "tile": 1.2,
+   "paint": 0,
+   "rough": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.6,
+   "metal": 0,
+   "grime": 0.4,
+   "streaks": 0.2,
+   "variation": 0.5,
+   "wet": 0.4,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "timber boards",
+   "layer": 20,
+   "tile": 1.6,
+   "paint": 1,
+   "rough": [
+    0.5,
+    0.9
+   ],
+   "bump": 1.0,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 0.5,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "painted metal",
+   "layer": 21,
+   "tile": 1.4,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.6,
+   "metal": 0,
+   "grime": 0.6,
+   "streaks": 0.7,
+   "variation": 0.5,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "bare metal",
+   "layer": 21,
+   "tile": 1.4,
+   "paint": 1,
+   "rough": [
+    0.18,
+    0.45
+   ],
+   "bump": 0.4,
+   "metal": 1.0,
+   "grime": 0.3,
+   "streaks": 0.3,
+   "variation": 0.3,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "roller shutter",
+   "layer": 22,
+   "tile": 1.6,
+   "paint": 1,
+   "rough": [
+    0.35,
+    0.7
+   ],
+   "bump": 1.2,
+   "metal": 0.3,
+   "grime": 0.7,
+   "streaks": 0.8,
+   "variation": 0.5,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "corrugated metal",
+   "layer": 23,
+   "tile": 1.4,
+   "paint": 1,
+   "rough": [
+    0.35,
+    0.8
+   ],
+   "bump": 1.3,
+   "metal": 0.3,
+   "grime": 0.7,
+   "streaks": 0.8,
+   "variation": 0.6,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "canvas",
+   "layer": 24,
+   "tile": 0.7,
+   "paint": 1,
+   "rough": [
+    0.75,
+    0.98
+   ],
+   "bump": 0.5,
+   "metal": 0,
+   "grime": 0.5,
+   "streaks": 0.5,
+   "variation": 0.4,
+   "wet": 0.6,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "plastic",
+   "layer": 2,
+   "tile": 0.8,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.6
+   ],
+   "bump": 0.25,
+   "metal": 0,
+   "grime": 0.4,
+   "streaks": 0.3,
+   "variation": 0.2,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "rain tree bark",
+   "layer": 25,
+   "tile": 1.1,
+   "paint": 0,
+   "rough": [
+    0.75,
+    1.0
+   ],
+   "bump": 1.4,
+   "metal": 0,
+   "grime": 0.3,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "palm bark",
+   "layer": 26,
+   "tile": 1.0,
+   "paint": 0,
+   "rough": [
+    0.75,
+    1.0
+   ],
+   "bump": 1.2,
+   "metal": 0,
+   "grime": 0.3,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "lawn",
+   "layer": 27,
+   "tile": 2.0,
+   "paint": 0,
+   "rough": [
+    0.8,
+    1.0
+   ],
+   "bump": 1.2,
+   "metal": 0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 1.0,
+   "wet": 0.3,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "river wall",
+   "layer": 28,
+   "tile": 2.8,
+   "paint": 0,
+   "rough": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.3,
+   "metal": 0,
+   "grime": 0.9,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "stone blocks",
+   "layer": 29,
+   "tile": 2.4,
+   "paint": 1,
+   "rough": [
+    0.55,
+    0.9
+   ],
+   "bump": 0.8,
+   "metal": 0,
+   "grime": 0.7,
+   "streaks": 0.9,
+   "variation": 0.5,
+   "wet": 0.6,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "marble",
+   "layer": 30,
+   "tile": 2.4,
+   "paint": 0,
+   "rough": [
+    0.12,
+    0.4
+   ],
+   "bump": 0.3,
+   "metal": 0,
+   "grime": 0.2,
+   "streaks": 0.2,
+   "variation": 0.4,
+   "wet": 0.3,
+   "ground": 0,
+   "atlas": 0,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "neon",
+   "layer": 2,
+   "tile": 1.0,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": "neon",
+   "leaf": 0
+  },
+  {
+   "name": "lamp",
+   "layer": 2,
+   "tile": 1.0,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": "lamps",
+   "leaf": 0
+  },
+  {
+   "name": "street lamp",
+   "layer": 2,
+   "tile": 1.0,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": "street",
+   "leaf": 0
+  },
+  {
+   "name": "floodlight",
+   "layer": 2,
+   "tile": 1.0,
+   "paint": 1,
+   "rough": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": "flood",
+   "leaf": 0
+  },
+  {
+   "name": "window",
+   "layer": 2,
+   "tile": 1.0,
+   "paint": 1,
+   "rough": [
+    0.03,
+    0.08
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.2,
+   "streaks": 0.3,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 0,
+   "glow": "windows",
+   "leaf": 0
+  },
+  {
+   "name": "propsheet 0",
+   "layer": 31,
+   "tile": 1,
+   "paint": 0,
+   "rough": [
+    0,
+    1
+   ],
+   "bump": 1,
+   "metal": 0,
+   "grime": 0.35,
+   "streaks": 0.3,
+   "variation": 0.1,
+   "wet": 0.2,
+   "ground": 0,
+   "atlas": 1,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "propsheet 1",
+   "layer": 32,
+   "tile": 1,
+   "paint": 0,
+   "rough": [
+    0,
+    1
+   ],
+   "bump": 1,
+   "metal": 0,
+   "grime": 0.35,
+   "streaks": 0.3,
+   "variation": 0.1,
+   "wet": 0.2,
+   "ground": 0,
+   "atlas": 1,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "leafsheet 0",
+   "layer": 33,
+   "tile": 1,
+   "paint": 0,
+   "rough": [
+    0,
+    1
+   ],
+   "bump": 1,
+   "metal": 0,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.2,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 1,
+   "glow": null,
+   "leaf": 1
+  },
+  {
+   "name": "signs 0",
+   "layer": 34,
+   "tile": 1.0,
+   "paint": 0,
+   "rough": [
+    0.35,
+    0.5
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.3,
+   "streaks": 0.4,
+   "variation": 0.0,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 1,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "signs 1",
+   "layer": 35,
+   "tile": 1.0,
+   "paint": 0,
+   "rough": [
+    0.35,
+    0.5
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.3,
+   "streaks": 0.4,
+   "variation": 0.0,
+   "wet": 0.1,
+   "ground": 0,
+   "atlas": 1,
+   "glow": null,
+   "leaf": 0
+  },
+  {
+   "name": "lit sign 0",
+   "layer": 34,
+   "tile": 1.0,
+   "paint": 0,
+   "rough": [
+    0.25,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.1,
+   "streaks": 0.1,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 1,
+   "glow": "signs",
+   "leaf": 0
+  },
+  {
+   "name": "lit sign 1",
+   "layer": 35,
+   "tile": 1.0,
+   "paint": 0,
+   "rough": [
+    0.25,
+    0.4
+   ],
+   "bump": 0.0,
+   "metal": 0,
+   "grime": 0.1,
+   "streaks": 0.1,
+   "variation": 0.0,
+   "wet": 0.0,
+   "ground": 0,
+   "atlas": 1,
+   "glow": "signs",
+   "leaf": 0
+  }
+ ],
+ "districts": {
+  "boat-quay": {
+   "district": "boat-quay",
+   "name": "Boat Quay",
+   "description": "The curved row of shophouses on the south bank of the Singapore River, from UOB Plaza to Elgin Bridge."
+  }
+ },
+ "textures": [
+  "painted_plaster_wall",
+  "white_plaster_02",
+  "plastered_wall_04",
+  "clay_roof_tiles_02",
+  "granite_tile_03",
+  "granite_tile_04",
+  "pavement_06",
+  "pavement_04",
+  "pavement_05",
+  "asphalt_02",
+  "concrete_wall_008",
+  "concrete_wall_006",
+  "concrete_floor_worn_001",
+  "terracotta_floor_tiles",
+  "terrazzo_tiles",
+  "made_star_tiles",
+  "made_flower_tiles",
+  "made_glazed_tiles",
+  "fine_grained_wood",
+  "dark_wood",
+  "distressed_painted_planks",
+  "green_metal_rust",
+  "painted_metal_shutter",
+  "corrugated_iron",
+  "denim_fabric_05",
+  "japanese_camphor_bark",
+  "palm_tree_bark",
+  "leafy_grass",
+  "large_sandstone_blocks_01",
+  "stone_block_wall",
+  "marble_01",
+  "sheet_props_0",
+  "sheet_props_1",
+  "sheet_leaves_0",
+  "sheet_signs_0",
+  "sheet_signs_1"
+ ],
+ "rooms": [
+  {
+   "size": [
+    4.5,
+    3.6,
+    5
+   ],
+   "wall": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "light": [
+    1.0,
+    0.66,
+    0.36
+   ],
+   "strips": 0,
+   "lit": 1,
+   "glass": [
+    0.95,
+    0.97,
+    0.95
+   ],
+   "f0": 0.06,
+   "blind": 0,
+   "name": "shop interior"
+  },
+  {
+   "size": [
+    3.2,
+    3.4,
+    4
+   ],
+   "wall": [
+    0.6,
+    0.52,
+    0.42
+   ],
+   "light": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strips": 0,
+   "lit": 0.5,
+   "glass": [
+    0.93,
+    0.96,
+    0.93
+   ],
+   "f0": 0.07,
+   "blind": 0.35,
+   "name": "upstairs room"
+  },
+  {
+   "size": [
+    3.6,
+    3.2,
+    5
+   ],
+   "wall": [
+    0.62,
+    0.62,
+    0.58
+   ],
+   "light": [
+    1.0,
+    0.86,
+    0.7
+   ],
+   "strips": 0,
+   "lit": 0.5,
+   "glass": [
+    0.92,
+    0.96,
+    0.95
+   ],
+   "f0": 0.07,
+   "blind": 0.5,
+   "name": "back office"
+  },
+  {
+   "size": [
+    6,
+    3.9,
+    8
+   ],
+   "wall": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "light": [
+    1.0,
+    0.89,
+    0.72
+   ],
+   "strips": 1,
+   "lit": 0.62,
+   "glass": [
+    0.72,
+    0.82,
+    0.8
+   ],
+   "f0": 0.14,
+   "blind": 0.25,
+   "name": "office"
+  },
+  {
+   "size": [
+    7.5,
+    4.0,
+    9
+   ],
+   "wall": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "light": [
+    0.96,
+    0.93,
+    0.82
+   ],
+   "strips": 1,
+   "lit": 0.6,
+   "glass": [
+    0.5,
+    0.62,
+    0.66
+   ],
+   "f0": 0.24,
+   "blind": 0.15,
+   "name": "coated office"
+  },
+  {
+   "size": [
+    6,
+    3.9,
+    8
+   ],
+   "wall": [
+    0.55,
+    0.55,
+    0.55
+   ],
+   "light": [
+    1.0,
+    0.86,
+    0.66
+   ],
+   "strips": 1,
+   "lit": 0.5,
+   "glass": [
+    0.42,
+    0.45,
+    0.45
+   ],
+   "f0": 0.18,
+   "blind": 0.2,
+   "name": "dark office"
+  },
+  {
+   "size": [
+    4,
+    3.2,
+    6
+   ],
+   "wall": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "light": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "strips": 0,
+   "lit": 0.45,
+   "glass": [
+    0.8,
+    0.86,
+    0.86
+   ],
+   "f0": 0.12,
+   "blind": 0.55,
+   "name": "hotel room"
+  },
+  {
+   "size": [
+    9,
+    7,
+    12
+   ],
+   "wall": [
+    0.62,
+    0.55,
+    0.45
+   ],
+   "light": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "strips": 0,
+   "lit": 1.6,
+   "glass": [
+    0.9,
+    0.95,
+    0.94
+   ],
+   "f0": 0.08,
+   "blind": 0,
+   "name": "lobby"
+  }
+ ]
+}

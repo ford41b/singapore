@@ -1,0 +1,182 @@
+{
+"plastered_wall_04": {
+"layer": 2,
+"file": "plastered_wall_04",
+"hash": "15519df73e1d"
+},
+"white_plaster_02": {
+"layer": 1,
+"file": "white_plaster_02",
+"hash": "b4ee3f33cd44"
+},
+"painted_plaster_wall": {
+"layer": 0,
+"file": "painted_plaster_wall",
+"hash": "8150787c7c43"
+},
+"clay_roof_tiles_02": {
+"layer": 3,
+"file": "clay_roof_tiles_02",
+"hash": "b2ef9c6b2184"
+},
+"granite_tile_03": {
+"layer": 4,
+"file": "granite_tile_03",
+"hash": "a6cfd98d3ee3"
+},
+"granite_tile_04": {
+"layer": 5,
+"file": "granite_tile_04",
+"hash": "9bc6256d41ca"
+},
+"pavement_06": {
+"layer": 6,
+"file": "pavement_06",
+"hash": "ae9baed639de"
+},
+"pavement_04": {
+"layer": 7,
+"file": "pavement_04",
+"hash": "c2c6dea6f785"
+},
+"pavement_05": {
+"layer": 8,
+"file": "pavement_05",
+"hash": "845dc7885221"
+},
+"asphalt_02": {
+"layer": 9,
+"file": "asphalt_02",
+"hash": "f01b55cea771"
+},
+"concrete_wall_008": {
+"layer": 10,
+"file": "concrete_wall_008",
+"hash": "2c131b56d4ab"
+},
+"concrete_wall_006": {
+"layer": 11,
+"file": "concrete_wall_006",
+"hash": "b9a07ab1a845"
+},
+"concrete_floor_worn_001": {
+"layer": 12,
+"file": "concrete_floor_worn_001",
+"hash": "a85d11281f56"
+},
+"terracotta_floor_tiles": {
+"layer": 13,
+"file": "terracotta_floor_tiles",
+"hash": "8f368bce87e1"
+},
+"terrazzo_tiles": {
+"layer": 14,
+"file": "terrazzo_tiles",
+"hash": "061af32946f5"
+},
+"made:star_tiles": {
+"layer": 15,
+"file": "made_star_tiles",
+"hash": "f898fa546155"
+},
+"made:flower_tiles": {
+"layer": 16,
+"file": "made_flower_tiles",
+"hash": "a51504edc287"
+},
+"made:glazed_tiles": {
+"layer": 17,
+"file": "made_glazed_tiles",
+"hash": "cef18a2bbaac"
+},
+"fine_grained_wood": {
+"layer": 18,
+"file": "fine_grained_wood",
+"hash": "e2c2eefda8c4"
+},
+"dark_wood": {
+"layer": 19,
+"file": "dark_wood",
+"hash": "1ff4b7f89890"
+},
+"distressed_painted_planks": {
+"layer": 20,
+"file": "distressed_painted_planks",
+"hash": "4d02dce5140f"
+},
+"green_metal_rust": {
+"layer": 21,
+"file": "green_metal_rust",
+"hash": "caebe12cfaf3"
+},
+"painted_metal_shutter": {
+"layer": 22,
+"file": "painted_metal_shutter",
+"hash": "7ba6c13c63d7"
+},
+"corrugated_iron": {
+"layer": 23,
+"file": "corrugated_iron",
+"hash": "2dfad85cc01c"
+},
+"denim_fabric_05": {
+"layer": 24,
+"file": "denim_fabric_05",
+"hash": "8d420ddf984c"
+},
+"japanese_camphor_bark": {
+"layer": 25,
+"file": "japanese_camphor_bark",
+"hash": "610ad3ff59b5"
+},
+"palm_tree_bark": {
+"layer": 26,
+"file": "palm_tree_bark",
+"hash": "d9c9cb059e1a"
+},
+"leafy_grass": {
+"layer": 27,
+"file": "leafy_grass",
+"hash": "add9e98a7d6a"
+},
+"large_sandstone_blocks_01": {
+"layer": 28,
+"file": "large_sandstone_blocks_01",
+"hash": "09c04ce94d70"
+},
+"stone_block_wall": {
+"layer": 29,
+"file": "stone_block_wall",
+"hash": "f6612a31588d"
+},
+"marble_01": {
+"layer": 30,
+"file": "marble_01",
+"hash": "b7779bd4e0ce"
+},
+"sheet:props_0": {
+"layer": 31,
+"file": "sheet_props_0",
+"hash": "fe467f3f8f81"
+},
+"sheet:props_1": {
+"layer": 32,
+"file": "sheet_props_1",
+"hash": "7add1c5601e5"
+},
+"sheet:leaves_0": {
+"layer": 33,
+"file": "sheet_leaves_0",
+"hash": "6dd2639f29f7"
+},
+"sheet:signs_0": {
+"layer": 34,
+"file": "sheet_signs_0",
+"hash": "fc35c80142ca"
+},
+"sheet:signs_1": {
+"layer": 35,
+"file": "sheet_signs_1",
+"hash": "74bf13d1606f"
+}
+}

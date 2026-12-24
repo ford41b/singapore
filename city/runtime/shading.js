@@ -1,0 +1,184 @@
+// The surface shader. Every solid surface in the city runs through solidMaterial(); windows and leaves have their own.
+// Units: light is in cd/m2, lengths in metres. "zu" vectors are z-up as in the world files; the scene itself is y-up.
+import * as THREE from 'three/webgpu';
+import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, vec2, vec3, vec4, float, int, uint, uvec4, mix, step, smoothstep, clamp, max, min, abs, sign, dot, cross, normalize, reflect, exp, exp2, pow, sqrt, fract, floor, sin, cos, select, cameraPosition, positionLocal, positionWorld, modelWorldMatrix, unpackHalf2x16, unpackSnorm4x8, unpackUnorm4x8, unpackUnorm2x16, dFdx, dFdy, screenCoordinate, interleavedGradientNoise, luminance, log2, time, frameId, ivec2, Loop, Break, cameraNear, uv as uvNode, frontFacing, mrt, output, velocity } from 'three/tsl';
+import { pixel, noiseTexture } from './textures.js';
+
+export const GLOW = [ 'lamps', 'street', 'signs', 'neon', 'flood', 'windows' ];
+export const DETAIL = [ 1e6, 160, 75, 32 ];
+const S13 = 1 / Math.sqrt( 3 ), S23 = Math.sqrt( 2 / 3 ), S16 = 1 / Math.sqrt( 6 ), S12 = Math.SQRT1_2;
+export const toScene = v => vec3( v.x, v.z, v.y.negate() );
+export const toWorld = v => vec3( v.x, v.z.negate(), v.y );
+
+export class Shared {
+	/** tex: { color, normal: surface arrays, probeA, probeB: reflection probe arrays, probeInfo, probeGrid } */
+	constructor( table, rooms, tex ) {
+		this.table = table; const a = [], b = [], c = [];
+		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) ) ); }
+		this.mA = uniformArray( a ); this.mB = uniformArray( b ); this.mC = uniformArray( c ); this.rooms = uniformArray( rooms.flatMap( r => [ new THREE.Vector4( ...r.size, r.f0 ), new THREE.Vector4( ...r.wall, r.lit ), new THREE.Vector4( ...r.light, r.strips ), new THREE.Vector4( ...r.glass, r.blind ) ] ) );
+		this.glow = uniformArray( GLOW.map( () => 0 ), 'float' );
+		const U = { mixAB: 0, wet: 1, puddles: .7, detail: 1, haze: 1 / 5000, exposure: 1, officeLit: .5, wind: .3, mirror: 0, jitter: 1, ssr: 1, water: 0, time: 0, darkRoom: 1 };
+		for ( const k in U ) this[ k ] = uniform( U[ k ] );
+		this.hazeTint = uniform( new THREE.Color( 1, 1, 1 ) ); this.prevViewProj = uniform( new THREE.Matrix4() ); this.prevCam = uniform( new THREE.Vector3() ); this.prevDir = uniform( new THREE.Vector3() );
+		this.color = texture( tex.color ); this.normal = texture( tex.normal ); this.noise = texture( noiseTexture() ); this.probeA = texture( tex.probeA ); this.probeB = texture( tex.probeB ); this.probeInfo = texture( tex.probeInfo ); this.probeGrid = texture( tex.probeGrid ); this.gridBox = uniform( new THREE.Vector4( 0, 0, 1, 1 ) );
+		this.black = pixel( 0, 0, 0 ); this.neutral = pixel( 1 / 3, 1 / 3, 1 ); this.previous = null; // set by the look pipeline: { color, depth } of the last frame
+	}
+	// per-chunk textures follow the mesh being drawn, so the whole city shares one compiled shader
+	chunkTexture( key, fallback ) { return texture( this[ fallback ] ).onObjectUpdate( ( { object }, self ) => { self.value = object.userData.light?.[ key ] || this[ fallback ]; } ); }
+	probe( layer, dir, rough ) { return mix( sampleProbe( this.probeA, layer, dir, rough ), sampleProbe( this.probeB, layer, dir, rough ), this.mixAB ); }
+	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account */
+	reflect( P, R, rough, E ) {
+		return Fn( () => {
+			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 7.13 ).mul( this.jitter ) ) ), id = int( select( n.lessThan( g.z.div( 255 ) ), g.y, g.x ).add( .5 ) ).toVar();
+			const info = k => this.probeInfo.load( ivec2( id, k ) ), c = info( 0 ).toVar(), lo = info( 1 ).toVar(), hi = info( 2 ).toVar(), d = normalize( R ).toVar(), dir = d.toVar();
+			If( id.greaterThan( int( 0 ) ), () => { const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t = max( lo.xyz.sub( P ).mul( inv ), hi.xyz.sub( P ).mul( inv ) ), k = max( min( min( t.x, t.y ), t.z ), 0 ); dir.assign( P.add( d.mul( k ) ).sub( c.xyz ) ); } );
+			const s = this.probe( id, dir, rough ).toVar(); const here = luminance( E ), there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 );
+			return s.mul( clamp( here.div( there ), .12, mix( float( 1.15 ), float( 2 ), rough ) ) );
+		} )();
+	}
+}
+
+// ---- reflections -----------------------------------------------------------------------------
+// A probe is a square ("octahedral") picture of everything around a point, with blurrier copies beside it.
+export const PROBE = { w: 384, h: 256, tiles: [ [ 0, 0, 256 ], [ 256, 0, 128 ], [ 256, 128, 64 ], [ 320, 128, 32 ], [ 320, 160, 16 ], [ 320, 176, 8 ] ] };
+const tileU = uniformArray( PROBE.tiles.map( t => new THREE.Vector4( ...t, 0 ) ) );
+const octa = Fn( ( [ d ] ) => { const n = d.div( abs( d.x ).add( abs( d.y ) ).add( abs( d.z ) ) ).toVar(); const s = vec2( select( n.x.greaterThanEqual( 0 ), 1, - 1 ), select( n.z.greaterThanEqual( 0 ), 1, - 1 ) ); const w = select( n.y.lessThan( 0 ), vec2( float( 1 ).sub( abs( n.z ) ), float( 1 ).sub( abs( n.x ) ) ).mul( s ), n.xz ); return w.mul( .5 ).add( .5 ); } );
+const probeTile = ( tex, layer, uv, level ) => { const t = tileU.element( level ), p = t.xy.add( 2 ).add( uv.mul( t.z.sub( 4 ) ) ); return tex.sample( p.div( vec2( PROBE.w, PROBE.h ) ) ).depth( layer ).level( 0 ).rgb; };
+export const sampleProbe = ( tex, layer, dir, rough ) => { const uv = octa( normalize( dir ) ).toVar(), l = clamp( rough.mul( 5 ), 0, 5 ).toVar(), i = floor( l ).min( 4 ); return mix( probeTile( tex, layer, uv, int( i ) ), probeTile( tex, layer, uv, int( i ).add( 1 ) ), l.sub( i ) ); };
+const envBRDF = Fn( ( [ f0, rough, nv ] ) => { const r = rough.mul( vec4( - 1, - .0275, - .572, .022 ) ).add( vec4( 1, .0425, 1.04, - .04 ) ).toVar(); const a = min( r.x.mul( r.x ), exp2( nv.mul( - 9.28 ) ) ).mul( r.x ).add( r.y ); const q = vec2( - 1.04, 1.04 ).mul( a ).add( r.zw ); return f0.mul( q.x ).add( q.y ); } );
+
+// ---- vertex data -------------------------------------------------------------------------------
+export function vertexData( S, { dither = false } = {} ) {
+	const d = attribute( 'data', 'uvec4' ), u = attribute( 'uvm', 'vec3' ), f = attribute( 'flag', 'uvec4' ), la = attribute( 'lightA', 'uvec3' ), lb = attribute( 'lightB', 'uvec3' ), flat = v => varying( v ).setInterpolation( THREE.InterpolationSamplingType.FLAT );
+	const gs = unpackHalf2x16( d.w ), light = l => vec3( unpackHalf2x16( l.x ), unpackHalf2x16( l.y ).x );
+	const v = { nrm: varying( unpackSnorm4x8( d.x ).xyz ), tint: varying( unpackUnorm4x8( d.y ).xyz ), luv: varying( unpackUnorm2x16( d.z ) ), uv: varying( u.xy ), base: varying( u.z ), grime: varying( gs.x ), streak: varying( gs.y ), mat: flat( f.x ), mapped: flat( f.y ), vl: varying( mix( light( la ), light( lb ), S.mixAB ) ), vd: varying( mix( unpackUnorm4x8( la.z ), unpackUnorm4x8( lb.z ), S.mixAB ).xyz ) };
+	// small parts melt away with distance instead of popping
+	const wp = modelWorldMatrix.mul( vec4( positionLocal, 1 ) ).xyz, lim = select( f.z.equal( uint( 1 ) ), float( DETAIL[ 1 ] ), select( f.z.equal( uint( 2 ) ), float( DETAIL[ 2 ] ), select( f.z.equal( uint( 3 ) ), float( DETAIL[ 3 ] ), float( DETAIL[ 0 ] ) ) ) ).mul( S.detail ), dist = wp.distance( cameraPosition ).div( lim );
+	if ( dither ) { v.fade = varying( smoothstep( 1, .82, dist ) ); v.position = select( dist.greaterThan( 1 ), vec3( 0, - 1e4, 0 ), positionLocal ); }
+	return v;
+}
+export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( fade.lessThanEqual( n ) ); };
+
+// tangent frame built from the normal alone, the same way the light baker does it
+export const frameOf = n => { const flat = abs( n.z ).greaterThan( .92 ), up = select( flat, vec3( 0, 1, 0 ), vec3( 0, 0, 1 ) ), T = normalize( cross( up, n ) ).toVar(), B = cross( n, T ).toVar(); return { T, B }; };
+export const lightTextures = S => ( { mapA: S.chunkTexture( 'mapA', 'black' ), dirA: S.chunkTexture( 'dirA', 'neutral' ), mapB: S.chunkTexture( 'mapB', 'black' ), dirB: S.chunkTexture( 'dirB', 'neutral' ) } );
+export function bakedLight( S, v, L ) {
+	const E = v.vl.toVar(), D = v.vd.toVar();
+	If( v.mapped.greaterThan( uint( 0 ) ), () => { E.assign( mix( L.mapA.sample( v.luv ).level( 0 ).rgb, L.mapB.sample( v.luv ).level( 0 ).rgb, S.mixAB ) ); D.assign( mix( L.dirA.sample( v.luv ).level( 0 ).rgb, L.dirB.sample( v.luv ).level( 0 ).rgb, S.mixAB ) ); } );
+	return { E, r: vec3( D.xy, float( 1 ).sub( D.x ).sub( D.y ) ), rain: D.z };
+}
+// relight for a bumped normal n given in the tangent frame
+export const relight = ( r, n ) => dot( max( vec3( n.x.mul( S23 ).add( n.z.mul( S13 ) ), n.x.mul( - S16 ).add( n.y.mul( S12 ) ).add( n.z.mul( S13 ) ), n.x.mul( - S16 ).sub( n.y.mul( S12 ) ).add( n.z.mul( S13 ) ) ), 0 ), r ).mul( Math.sqrt( 3 ) );
+
+export function hazeOver( S, color, P ) { const d = P.sub( cameraPosition ), l = d.length(), dir = d.div( max( l, 1e-3 ) ), f = float( 1 ).sub( exp( l.mul( S.haze ).negate() ) ); return mix( color, S.probe( int( 0 ), vec3( dir.x, max( dir.y, .035 ), dir.z ), float( .6 ) ).mul( S.hazeTint ), f ); }
+/** last step of every surface: haze, then exposure, so later passes work on screen-like values */
+export const finish = ( S, color, P ) => vec4( min( hazeOver( S, color, P ).mul( S.exposure ), 90 ), 1 );
+
+export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: detail ? 'city detail' : 'city solid' } ), v = vertexData( S, { dither: detail } ), L = lightTextures( S ); if ( detail ) m.positionNode = v.position; m.fog = false; m.toneMapped = false;
+	m.colorNode = Fn( () => {
+		if ( detail ) ditherOut( S, v.fade );
+		const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = A.w;
+		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n = normalize( v.nrm ).toVar(), { T, B } = frameOf( n ), layer = int( A.x );
+		const uv = v.uv.mul( vec2( A.y, A.y.negate() ) ).toVar(), tex = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar();
+		// broad variation, dirt and streaks from one noise texture at several scales
+		const wall = v.uv, big = S.noise.sample( wall.mul( .043 ) ).toVar(), mid = S.noise.sample( wall.mul( .31 ) ).toVar(), fine = S.noise.sample( wall.mul( 1.7 ).add( .37 ) ).toVar();
+		const tint = pow( v.tint, vec3( 2.2 ) ).toVar(), base = mix( tex.rgb.mul( tint ), tint.mul( tex.rgb ).mul( 2 ), paint ).toVar(), lum = luminance( base ).toVar();
+		const patchy = big.r.mul( .6 ).add( mid.r.mul( .4 ) ).sub( .5 ).toVar(); base.mulAssign( patchy.mul( C.z ).mul( .7 ).add( 1 ) );
+		// paint fades to chalk and flakes where a wall is worn
+		const flake = smoothstep( .60, .72, mid.g.mul( .45 ).add( big.g.mul( .35 ) ).add( fine.r.mul( .2 ) ).add( v.grime.sub( .5 ).mul( .22 ) ) ).mul( paint ).mul( C.x ).mul( float( 1 ).sub( Bm.z ) ).toVar();
+		base.assign( mix( base, vec3( lum.mul( .55 ).add( .11 ) ).mul( vec3( 1.04, 1, .93 ) ), flake.mul( .5 ) ) );
+		const hag = P.y.sub( v.base ), foot = exp( max( hag, 0 ).div( - .32 ) ).mul( step( - 50, v.base ) ).mul( float( 1 ).sub( ground ) ), dirt = clamp( foot.mul( .85 ).add( v.grime.mul( .55 ) ).mul( mid.g.mul( 1.3 ).add( big.r.mul( .5 ) ) ).mul( C.x ), 0, 1 ).toVar();
+		base.mulAssign( mix( vec3( 1 ), vec3( .42, .38, .32 ), dirt.mul( .75 ) ) );
+		const run = S.noise.sample( wall.mul( vec2( .47, .045 ) ) ).b, run2 = S.noise.sample( wall.mul( vec2( 1.9, .11 ) ).add( .21 ) ).b, streak = clamp( smoothstep( .46, .8, run.mul( .62 ).add( run2.mul( .38 ) ) ).mul( v.streak ).mul( C.y ), 0, 1 ).toVar(); base.mulAssign( mix( vec3( 1 ), vec3( .45, .43, .40 ), streak.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( .72 ) ) ) ) );
+		const light = bakedLight( S, v, L );
+		// water: damp stone is darker, puddles sit in low spots and joints
+		const open = clamp( light.rain, 0, 1 ).mul( S.wet ).toVar(), height = tex.a, low = big.g.mul( .55 ).add( S.noise.sample( P.xz.mul( .11 ) ).r.mul( .45 ) ).toVar();
+		const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .5, .62, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
+		base.mulAssign( mix( float( 1 ), float( .55 ), damp ) );
+		const rough = mix( Bm.x, Bm.y, nr.z ).add( dirt.mul( .12 ) ).toVar(); rough.assign( mix( rough, nr.z, atlas.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ) ) ); rough.assign( mix( rough, rough.mul( .42 ), damp.mul( .85 ) ) ); rough.assign( mix( rough, .16, film.mul( .6 ) ) ); rough.assign( mix( rough, .025, pool ) );
+		const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .45 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
+		const N = normalize( T.mul( nt.x ).add( B.mul( nt.y ) ).add( n.mul( nt.z ) ) ).toVar(), Ns = toScene( N ).toVar(), nv = clamp( dot( Ns, V ), .02, 1 ).toVar(), ao = mix( nr.w, 1, pool );
+		const metal = Bm.z, diffuse = base.mul( float( 1 ).sub( metal ) ).mul( light.E ).mul( relight( light.r, nt ) ).mul( ao );
+		const f0 = mix( vec3( mix( float( .04 ), float( .022 ), pool ) ), base, metal ), R = reflect( V.negate(), Ns ).toVar(), Rl = vec3( R.x, abs( R.y ).mul( step( 0, n.z ) ).add( R.y.mul( float( 1 ).sub( step( 0, n.z ) ) ) ), R.z );
+		const spec = S.reflect( P, Rl, rough, light.E ).toVar(); if ( S.trace ) S.trace( { P, R: Rl, N: Ns, V, rough, ground, spec, wet: open } );
+		const F = envBRDF( f0, rough, nv ), out = diffuse.add( spec.mul( F ).mul( ao ) ).toVar();
+		// light sources
+		If( glow.greaterThan( int( 0 ) ), () => { const g = S.glow.element( glow.sub( 1 ) ).mul( v.streak ); out.assign( mix( tint, tex.rgb, atlas ).mul( g ).add( out.mul( .6 ) ) ); } );
+		return finish( S, out, P );
+	} )();
+	return m;
+}
+
+// ---- windows: a glass pane with a furnished room drawn behind it ---------------------------------
+const hash = p => fract( sin( dot( p, vec3( 127.1, 311.7, 74.7 ) ) ).mul( 43758.5453 ) );
+export function windowMaterial( S ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: 'city windows' } ), v = vertexData( S ); m.fog = false; m.toneMapped = false;
+	m.colorNode = Fn( () => {
+		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n = normalize( v.nrm ).toVar(), { T, B } = frameOf( n ), Vw = toWorld( V ).toVar();
+		const kind = int( v.tint.y.mul( 255 ).add( .5 ) ).mul( 4 ).toVar(), r0 = S.rooms.element( kind ).toVar(), r1 = S.rooms.element( kind.add( 1 ) ).toVar(), r2 = S.rooms.element( kind.add( 2 ) ).toVar(), r3 = S.rooms.element( kind.add( 3 ) ).toVar(), seed = v.tint.z;
+		// which room, and where the sight line leaves it
+		const uv = v.uv.toVar(), cell = floor( vec2( uv.x.div( r0.x ).add( seed ), uv.y.div( r0.y ) ) ).toVar(), h1 = hash( vec3( cell, seed ) ).toVar(), h2 = hash( vec3( cell.yx, seed.add( .37 ) ) ).toVar(), h3 = hash( vec3( cell.add( 7.7 ), seed.add( .71 ) ) ).toVar();
+		const p = vec3( fract( uv.x.div( r0.x ).add( seed ) ).mul( r0.x ), fract( uv.y.div( r0.y ) ).mul( r0.y ), 0 ).toVar(), d = vec3( dot( Vw, T ).negate(), dot( Vw, B ).negate(), max( dot( Vw, n ), .02 ) ).toVar();
+		const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t3 = max( p.negate().mul( inv ), vec3( r0.xyz ).sub( p ).mul( inv ) ).toVar(), t = min( min( t3.x, t3.y ), t3.z ).toVar(), q = p.add( d.mul( t ) ).toVar();
+		const lit = select( v.tint.x.greaterThan( .9 ), float( 1 ), select( v.tint.x.greaterThan( .1 ), step( h1, r1.w.mul( S.officeLit ) ), float( 0 ) ) ).toVar();
+		const back = step( t3.z, t ).toVar(), side = step( t3.x, t ).toVar(), ceil = float( 1 ).sub( back ).mul( float( 1 ).sub( side ) ).mul( step( 0, d.y ) ), flr = float( 1 ).sub( back ).mul( float( 1 ).sub( side ) ).mul( step( d.y, 0 ) );
+		const wall = r1.rgb.mul( mix( vec3( .8, .85, .9 ), vec3( 1.1, 1, .88 ), h2 ) ).toVar(); wall.assign( mix( wall, vec3( .62 ), ceil ) ); wall.assign( mix( wall, wall.mul( vec3( .42, .34, .28 ) ), flr ) );
+		// things against the back wall: shelves, cabinets, pictures
+		const bw = vec2( q.x, q.y ).toVar(), bc = floor( bw.div( vec2( .9, .62 ) ).add( h3.mul( 5 ) ) ), bh = hash( vec3( bc, h2 ) ); wall.mulAssign( mix( float( 1 ), mix( float( .35 ), float( 1.15 ), bh ), back.mul( step( .45, bh ) ).mul( step( bw.y, r0.y.mul( .75 ) ) ) ) );
+		// fall-off from the lamp or light strips on the ceiling
+		const L = vec3( r0.x.mul( .5 ), r0.y.mul( .93 ), r0.z.mul( .45 ) ).sub( q ), fall = float( 1 ).div( float( .55 ).add( dot( L, L ).mul( .16 ) ) ).toVar(), strips = r2.w, sx = abs( fract( q.x.div( 1.6 ) ).sub( .5 ) ).lessThan( .07 ), sz = fract( q.z.div( 1.5 ) ).lessThan( .8 ), panel = ceil.mul( select( sx.and( sz ), float( 1 ), float( 0 ) ) ).mul( strips );
+		const warm = mix( r2.rgb, r2.rgb.mul( vec3( .82, 1, 1.3 ) ), h2.mul( strips ) ).toVar(), room = wall.mul( warm ).mul( fall ).mul( mix( float( .5 ), float( 1.35 ), h3 ) ).add( warm.mul( panel ).mul( 9 ) ).toVar();
+		// furniture at mid depth, seen as soft dark shapes
+		const tm = r0.z.mul( .42 ).div( d.z ), qm = p.add( d.mul( tm ) ), fh = hash( vec3( floor( qm.x.div( .55 ) ), h1, h3 ) ), inFront = step( tm, t ); room.mulAssign( mix( float( 1 ), float( .22 ), inFront.mul( smoothstep( .03, 0, qm.y.sub( fh.mul( .55 ).add( .42 ) ) ) ) ) );
+		const daylight = light0( S, v ).toVar(), dim = wall.mul( daylight ).mul( exp( q.z.mul( - .55 ) ) ).mul( .16 );
+		const inside = mix( dim, room.mul( S.glow.element( 5 ) ), lit ).toVar();
+		// blinds or curtains in some rooms
+		const drop = r0.y.mul( mix( float( .15 ), float( 1 ), h3 ) ), hasBlind = step( h2, r3.w ).mul( step( r0.y.sub( drop ), p.y.add( d.y.mul( .06 ) ) ) ), slat = fract( p.y.mul( 28 ) ).mul( .35 ).add( .7 ); inside.assign( mix( inside, mix( daylight.mul( .3 ), warm.mul( S.glow.element( 5 ) ).mul( .55 ), lit ).mul( slat ), hasBlind.mul( .93 ) ) );
+		// the pane itself: slightly out of true, a little dirty
+		const pane = floor( uv.div( vec2( r0.x.min( 1.6 ), 1.8 ) ) ), tilt = vec2( hash( vec3( pane, seed ) ), hash( vec3( pane.yx, seed.add( .5 ) ) ) ).sub( .5 ).mul( .012 ), wob = S.noise.sample( uv.mul( .07 ).add( seed ) ).rg.sub( .5 ).mul( .016 );
+		const Ns = toScene( normalize( n.add( T.mul( tilt.x.add( wob.x ) ) ).add( B.mul( tilt.y.add( wob.y ) ) ) ) ).toVar(), nv = clamp( dot( Ns, V ), .02, 1 ), f = r0.w.add( float( 1 ).sub( r0.w ).mul( pow( float( 1 ).sub( nv ), 5 ) ) ).toVar();
+		const spec = S.reflect( P, reflect( V.negate(), Ns ), float( .03 ), daylight.mul( 1.6 ) ), dust = clamp( v.grime.add( v.streak.mul( .3 ) ).mul( S.noise.sample( uv.mul( .23 ).add( seed ) ).g.mul( .8 ).add( .1 ) ), 0, 1 ).mul( .16 ).toVar();
+		return finish( S, inside.mul( r3.rgb ).mul( float( 1 ).sub( f ) ).mul( float( 1 ).sub( dust ) ).add( spec.mul( f ) ).add( daylight.mul( dust ).mul( .5 ) ), P );
+	} )();
+	return m;
+}
+const light0 = ( S, v ) => { const L = S._lt || ( S._lt = lightTextures( S ) ); return bakedLight( S, v, L ).E; };
+
+// ---- leaves ---------------------------------------------------------------------------------------
+export function leafMaterial( S ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: 'city leaves', side: THREE.DoubleSide } ), v = vertexData( S ), wp = modelWorldMatrix.mul( vec4( positionLocal, 1 ) ).xyz; m.fog = false; m.toneMapped = false;
+	const sway = sin( S.time.mul( 1.1 ).add( wp.x.mul( .35 ) ).add( wp.z.mul( .27 ) ) ).mul( .035 ).add( sin( S.time.mul( 3.7 ).add( wp.x.mul( 1.9 ) ).add( wp.y.mul( 2.3 ) ) ).mul( .012 ) ).mul( S.wind ).mul( v.streak ); m.positionNode = positionLocal.add( vec3( sway, sway.mul( .4 ), sway.mul( .7 ) ) );
+	m.colorNode = Fn( () => {
+		const A = S.mA.element( v.mat ), layer = int( A.x ), uv = v.uv.mul( vec2( 1, - 1 ) ), c = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar(), aw = max( dFdx( c.a ).abs().add( dFdy( c.a ).abs() ), 1e-3 ), cov = clamp( c.a.sub( .42 ).div( aw ).add( .5 ), 0, 1 ); ditherOut( S, cov );
+		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n0 = normalize( v.nrm ), n = toScene( n0 ).toVar(), E = v.vl, tint = pow( v.tint, vec3( 2.2 ) ).mul( 2 ), base = c.rgb.mul( tint ).toVar();
+		const thin = base.mul( vec3( 1.15, 1.35, .45 ) ), diffuse = base.mul( E ).mul( .72 ).add( thin.mul( E ).mul( .42 ) ).mul( nr.w ), f = float( .04 ).add( pow( float( 1 ).sub( clamp( abs( dot( n, V ) ), 0, 1 ) ), 5 ).mul( .25 ) ), spec = S.probe( int( 0 ), reflect( V.negate(), select( dot( n, V ).lessThan( 0 ), n.negate(), n ) ), float( .45 ) ).mul( clamp( luminance( E ).mul( .3 ), .02, 1 ) ).mul( f ).mul( S.wet.mul( .8 ).add( .5 ) );
+		return finish( S, diffuse.add( spec ), P );
+	} )();
+	return m;
+}
+
+// ---- water ----------------------------------------------------------------------------------------
+export function waterMaterial( S, mirrorTexture, mirrorMatrix ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: 'city water' } ), v = vertexData( S ), mir = texture( mirrorTexture ); m.fog = false; m.toneMapped = false;
+	m.colorNode = Fn( () => {
+		const P = positionWorld.toVar(), to = cameraPosition.sub( P ), dist = to.length().toVar(), V = to.div( dist ).toVar(), t = S.time;
+		// three layers of ripples: slow swell, wind chop, fine shiver. Far away they turn into blur.
+		const g = ( sc, sp, dx, dz ) => { const q = P.xz.mul( sc ).add( vec2( dx, dz ).mul( t.mul( sp ) ) ), a = S.noise.sample( q ), b = S.noise.sample( q.mul( 1.37 ).add( vec2( .41, .13 ) ).sub( vec2( dz, dx ).mul( t.mul( sp * 1.3 ) ) ) ); return vec2( a.r.sub( b.r ), a.g.sub( b.g ) ); };
+		const calm = S.noise.sample( P.xz.mul( .0045 ).add( t.mul( .0006 ) ) ).r.mul( .7 ).add( .55 ), s = g( .021, .0045, 1, .4 ).mul( .030 ).add( g( .115, .017, .6, - .8 ).mul( .042 ) ).add( g( .62, .06, - .3, .9 ).mul( .030 ) ).mul( calm ).mul( S.wind.mul( .8 ).add( .72 ) ).toVar();
+		const N = normalize( vec3( s.x, 1, s.y ) ).toVar(), nv = clamp( dot( N, V ), .01, 1 ), F = float( .02 ).add( float( .98 ).mul( pow( float( 1 ).sub( nv ), 5 ) ) );
+		// the mirrored view, pulled apart vertically the way small ripples smear a reflection
+		const clip = mirrorMatrix.mul( vec4( P.add( vec3( s.x, 0, s.y ).mul( min( dist, 60 ).mul( .42 ) ) ), 1 ) ), base = clip.xy.div( clip.w ).toVar(), uv0 = vec2( base.x, float( 1 ).sub( base.y ) ), jit = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588 ).mul( S.jitter ) ) ).sub( .5 ), spread = clamp( float( .05 ).div( dist.mul( .05 ).add( 1 ) ).add( .012 ), 0, .06 ), acc = vec3( 0 ).toVar();
+		for ( let i = 0; i < 4; i ++ ) { const k = jit.add( i - 1.5 ).div( 2 ); acc.addAssign( min( mir.sample( clamp( uv0.add( vec2( k.mul( spread ).mul( .12 ), k.mul( spread ) ) ), .002, .998 ) ).level( 0 ).rgb, 60 ).mul( [ .17, .33, .33, .17 ][ i ] ) ); }
+		const E = bakedLight( S, v, S._lt || ( S._lt = lightTextures( S ) ) ).E, deep = vec3( .030, .040, .030 ).mul( E ).mul( S.exposure ), out = acc.mul( F ).add( deep.mul( float( 1 ).sub( F ) ) ).toVar();
+		const l = dist, f = float( 1 ).sub( exp( l.mul( S.haze ).negate() ) ); return vec4( mix( out, S.probe( int( 0 ), vec3( V.x.negate(), .035, V.z.negate() ), float( .6 ) ).mul( S.exposure ), f ), 1 );
+	} )();
+	return m;
+}
+
+// ---- sky --------------------------------------------------------------------------------------------
+export function skyMaterial( S, texA, texB, cover ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: 'city sky', side: THREE.BackSide, depthWrite: false } ), a = texture( texA ), b = texture( texB ); m.fog = false; m.toneMapped = false; m.userData = { a, b };
+	m.colorNode = Fn( () => { const d = normalize( positionWorld.sub( cameraPosition ) ), w = toWorld( d ), u = float( .5 ).sub( w.y.atan( w.x ).div( 2 * Math.PI ) ), vv = float( .5 ).sub( clamp( w.z, - 1, 1 ).asin().div( Math.PI ) ).div( cover ), uv = vec2( u, clamp( vv, 0, .998 ) ); return vec4( min( mix( a.sample( uv ).level( 0 ).rgb, b.sample( uv ).level( 0 ).rgb, S.mixAB ).mul( S.exposure ), 90 ), 1 ); } )();
+	return m;
+}

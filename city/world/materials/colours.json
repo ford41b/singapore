@@ -1,0 +1,11 @@
+{
+  "about": "Plain colour names used in the world files. Any value may also be written as #rrggbb.",
+  "colours": {
+    "white": "#e9e6de", "cream": "#e8dcc0", "ivory": "#e6dfcd", "off white": "#dcd8cd", "pale grey": "#b9b8b2", "grey": "#8b8b87", "dark grey": "#4b4c4c", "charcoal": "#2c2d2e", "black": "#161616",
+    "pale yellow": "#e6d49a", "butter yellow": "#e3c778", "ochre": "#c39347", "mustard": "#b98c33", "apricot": "#dfae80", "peach": "#e2b89b", "terracotta": "#b0603f", "rust": "#8c4a2f", "brick red": "#93402f", "oxblood": "#6b2522", "red": "#a92b26", "chinese red": "#b5231f",
+    "blush pink": "#dcb0a6", "rose": "#c98b86", "coral": "#cf7560", "plum": "#5d3547", "lavender": "#a9a2bd",
+    "pale mint": "#bcd4c2", "mint": "#9fc7b0", "sage": "#93a486", "jade": "#4f8a73", "bottle green": "#1f4a39", "dark green": "#27432f", "olive": "#686a3e", "leaf green": "#567a42",
+    "pale blue": "#b3c7d3", "sky blue": "#8bb0c8", "faded teal": "#5f8f90", "teal": "#2f6f73", "slate blue": "#54697d", "navy": "#24344b", "royal blue": "#2b4f8c", "turquoise": "#57a7a2",
+    "teak": "#7a5232", "dark brown": "#3f2b20", "chocolate": "#4a3022", "tan": "#b79568", "sand": "#cdb68f", "stone": "#bdb29b", "shanghai plaster": "#b8b0a0", "pale stone": "#cfc8b8", "warm grey": "#a49d92", "granite grey": "#8f8d8a", "steel": "#9aa0a3", "aluminium": "#b8bcbe", "bronze": "#6b5538", "brass": "#a8843f", "gold": "#b8902f", "glass green": "#6f8f88"
+  }
+}

@@ -1,0 +1,85 @@
+"""Builds the city: geometry, light and textures. Only what changed since last time is redone.
+
+    build.py [--draft|--final] [--district name] [--state name] [--no-light]"""
+import sys, os, json, time, glob, hashlib, argparse, shutil
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import worldio, compile as comp, atlas, export_bin as ex
+from world import CITY, WORLD, surfaces, load, colour, to_linear
+B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0
+Q = {'draft': dict(spp=20, dir=6, size=1024, tag='d'), 'final': dict(spp=160, dir=48, size=2048, tag='f')}
+def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
+def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
+def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else open(p, 'w').write(t))
+def chunks_of(d):
+    """objects grouped by their 'area' (default: one per district); each area is one download"""
+    out = {}
+    for o in worldio.read(d)['objects']: out.setdefault(d + '/' + o.get('area', 'main'), []).append(o)
+    return out
+def solid_shape(i, c):
+    kind, M, lo, hi = c; q = [M @ np.array([x, y, 0, 1.]) for x, y in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))]; z = float(q[0][2]); return dict(id=i, poly=[[round(float(p[0]), 2), round(float(p[1]), 2)] for p in q], z0=round(z + lo[2], 2), z1=round(z + hi[2], 2))
+def rain_exposure(P, tops, N=None):
+    """1 where rain can land: compares each point with a height map of everything above it"""
+    X0, Y0, cell, H = tops; o = np.zeros(len(P)); K = [(0, 0), (.25, 0), (-.25, 0), (0, .25), (0, -.25), (.5, .5), (-.5, .5), (.5, -.5), (-.5, -.5)]
+    for dx, dy in K: i = np.clip(((P[:, 1] + dy - Y0) / cell).astype(int), 0, H.shape[0] - 1); j = np.clip(((P[:, 0] + dx - X0) / cell).astype(int), 0, H.shape[1] - 1); o += H[i, j] <= P[:, 2] + .07
+    return (o / len(K)).astype(np.float32)
+def height_map(gs, lo, hi, cell=.1):
+    import bpy, bscene; s = bscene.reset(); s.render.engine = 'CYCLES'; s.cycles.samples = 1; s.cycles.use_denoising = False; m = bscene.material()
+    for i, g in enumerate(gs): bscene.mesh(f'h{i}', g['P'], g['F'], None, np.ones((len(g['P']), 3)) * .5, np.zeros((len(g['P']), 3)), mat=m)
+    W, H = [int(np.ceil((hi[k] - lo[k]) / cell)) for k in (0, 1)]; W, H = max(W, 4), max(H, 4); c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = max(W, H) * cell; c.clip_end = 2000; o = bpy.data.objects.new('c', c); s.collection.objects.link(o); o.location = (lo[0] + W * cell / 2, lo[1] + H * cell / 2, 900); s.camera = o; s.render.resolution_x, s.render.resolution_y = W, H; s.view_layers[0].use_pass_z = True
+    p = os.path.join(B, 'cache', 'top.exr'); s.render.image_settings.media_type = 'MULTI_LAYER_IMAGE'; s.render.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; s.render.image_settings.color_depth = '32'; s.render.filepath = p; bpy.ops.render.render(write_still=True)
+    sys.path += glob.glob(os.path.join(bpy.utils.resource_path('LOCAL'), 'python/lib/python3*/site-packages')) + glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(bpy.utils.script_paths()[0]))), '*/python/lib/python3*/site-packages')); import OpenImageIO as oiio  # ships inside bpy
+    i = oiio.ImageInput.open(p); a = None
+    while True:
+        n = i.spec().channelnames; z = [k for k, q in enumerate(n) if q.endswith('.Z') or q.endswith('Depth.V') or q == 'Z' or q.endswith('Depth.Z')]
+        if z: a = i.read_image(format='float')[..., z[0]]; break
+        if not i.seek_subimage(i.current_subimage() + 1, 0): break
+    if a is None: raise RuntimeError('no depth pass')
+    return (lo[0], lo[1], cell, (900 - a)[::-1])
+def texel_positions(g, sh):
+    """world position of every lightmap texel (raster of the charts), nan where empty"""
+    W, H = sh['w'], sh['h']; F = g['F'][g['C'][g['F'][:, 0]] >= 0]; out = np.full((H, W, 3), np.nan, np.float32)
+    for f in F:
+        u = g['LUV'][f] * [W, H]; p = g['P'][f]; a, b = np.maximum(np.floor(u.min(0)).astype(int) - 1, 0), np.minimum(np.ceil(u.max(0)).astype(int) + 1, [W, H]); X, Y = np.meshgrid(np.arange(a[0], b[0]) + .5, np.arange(a[1], b[1]) + .5); d = (u[1, 1] - u[2, 1]) * (u[0, 0] - u[2, 0]) + (u[2, 0] - u[1, 0]) * (u[0, 1] - u[2, 1])
+        if abs(d) < 1e-9: continue
+        l0 = ((u[1, 1] - u[2, 1]) * (X - u[2, 0]) + (u[2, 0] - u[1, 0]) * (Y - u[2, 1])) / d; l1 = ((u[2, 1] - u[0, 1]) * (X - u[2, 0]) + (u[0, 0] - u[2, 0]) * (Y - u[2, 1])) / d; l2 = 1 - l0 - l1; e = -.6 / max(1, np.sqrt(abs(d))); m = (l0 >= e) & (l1 >= e) & (l2 >= e); q = l0[..., None] * p[0] + l1[..., None] * p[1] + l2[..., None] * p[2]; v = out[a[1]:b[1], a[0]:b[0]]; v[m] = q[m]
+    return out
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--draft', action='store_true'); ap.add_argument('--final', action='store_true'); ap.add_argument('--district'); ap.add_argument('--area'); ap.add_argument('--state', action='append'); ap.add_argument('--no-light', action='store_true'); ap.add_argument('--spp', type=int); a = ap.parse_args(); q = dict(Q['final' if a.final else 'draft']); t0 = time.time()
+    if a.spp: q['spp'] = a.spp; q['dir'] = max(4, a.spp // 3)
+    import signs; signs.main(); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); G, info = {}, {}; geo_hash = {}
+    for d in worldio.districts():
+        for cid, obs in chunks_of(d).items():
+            rs = [comp.build_object(o) for o in obs]; h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
+            if g['P'] is None: continue
+            G[cid] = g; geo_hash[cid] = h; info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']])
+    for k in [k for k in man['chunks'] if k not in G]: del man['chunks'][k]
+    states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
+    from bscene import light_state, average_albedo; average_albedo()
+    for cid, g in G.items():
+        if (a.district and not cid.startswith(a.district + '/')) or (a.area and not cid.endswith('/' + a.area)): continue
+        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; near = [k for k in G if k != cid and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
+        perm, meta = ex.geometry(os.path.join(B, f + '.geo.gz'), g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, colliders=info[cid]['colliders'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
+        if a.no_light: continue
+        tops = None
+        for st in states:
+            S = light_state(st); lh = sha(geo_hash[cid], *[geo_hash[k] for k in sorted(near)], json.dumps(S, sort_keys=True), q['tag'], q['spp'], open(os.path.join(os.path.dirname(__file__), 'bake.py')).read())
+            if c['light'].get(st, {}).get('hash') == lh and os.path.exists(os.path.join(B, c['light'][st]['map'])): print(' ', st, 'unchanged'); continue
+            import bake
+            if tops is None: tops = height_map([g] + [G[k] for k in near], info[cid]['lo'], info[cid]['hi']); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops)
+            r = bake.bake(g, sh, S, [G[k] for k in near], q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv)
+            c['light'][st] = dict(hash=lh, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz'); save(os.path.join(B, 'manifest.json'), man); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
+    from textures import layers; man['textures'] = [t.replace(':', '_') for t in layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
+    man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
+    for st in states: man['states'][st] = state_table(light_state(st))
+    save(os.path.join(B, 'manifest.json'), man); print('built in', round(time.time() - t0), 's')
+def surface_table():
+    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf')))) for k, s in surfaces().items()]
+def probe_table(S):
+    """probe 0 is the sky; the rest come from the last run of tools/probes.mjs"""
+    import probes; f = f"probes/{S['id']}.sky.ktx2"; os.makedirs(os.path.join(B, 'probes'), exist_ok=True); m = probes.sky_probe(S, os.path.join(B, f)); local = J(os.path.join(B, 'probes', S['id'] + '.json'), dict(files=[], light=[])); return dict(probes=[f] + local['files'], probe_light=[m] + local['light'])
+def state_table(S):
+    import sky, bake; p = f"sky/{S['id']}.ktx2"; key = os.path.basename(sky.prepare(S)); mark = os.path.join(B, 'sky', S['id'] + '.key'); a = None
+    if not os.path.exists(os.path.join(B, p)) or not os.path.exists(mark) or open(mark).read() != key: a = sky.load_array(S); ex.ktx_hdr(a[:a.shape[0] * 9 // 16], os.path.join(B, p)); open(mark, 'w').write(key)
+    return dict({k: v for k, v in S.items() if k != 'about'}, sky_file=p, sky_cover=.5625, **probe_table(S))
+if __name__ == '__main__': main()

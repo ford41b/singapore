@@ -1,0 +1,87 @@
+"""Blender scene set-up shared by the light baker and the preview renders."""
+import bpy, json, math, os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import worldio
+from world import CITY, WORLD, surfaces, load, to_linear
+from PIL import Image
+_avg = {}
+def average_albedo():
+    """linear mean colour of each surface, used for light bouncing"""
+    if _avg: return _avg
+    p = os.path.join(CITY, 'build/cache/albedo.json'); c = json.load(open(p)) if os.path.exists(p) else {}
+    for i, (k, s) in enumerate(surfaces().items()):
+        t = s['texture']
+        if t not in c:
+            f = os.path.join(CITY, 'source/textures', t, 'color.jpg') if ':' not in t else os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')
+            if os.path.exists(f): a = np.asarray(Image.open(f).convert('RGB').resize((64, 64), Image.BOX), float) / 255; c[t] = np.mean(np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4), axis=(0, 1)).tolist()
+            else: c[t] = [.3, .3, .3]
+        _avg[k] = [1, 1, 1] if s.get('paint') else c[t]
+    json.dump(c, open(p, 'w')); return _avg
+def light_state(name): return json.load(open(os.path.join(WORLD, 'lighting', name + '.json')))
+def vertex_shading(g, state):
+    """linear albedo and emitted light (cd/m2) for every vertex"""
+    S = list(surfaces().items()); av = average_albedo(); T = np.where(g['T'] <= .04045, g['T'] / 12.92, ((g['T'] + .055) / 1.055) ** 2.4); base = np.array([av[k] for k, _ in S])[g['M']]
+    col = np.clip(base * T, .015, .86); wet = state.get('wetness', 0); ground = np.array([bool(s.get('ground')) for _, s in S])[g['M']]; col[ground] *= 1 - .45 * wet
+    emi = np.zeros_like(col); win = np.zeros(len(col), bool)
+    for i, (k, s) in enumerate(S):
+        m = g['M'] == i
+        if not m.any() or not s.get('glow'): continue
+        L = state['glow'].get(s['glow'], 0)
+        if s.get('window'):
+            lit = g['T'][m][:, 0]; w = np.array(to_linear([1, .74, .47])) if True else 0; emi[m] = (np.where(lit > .75, 1.0, np.where(lit > .25, state.get('office_lit', .4), 0)) * L)[:, None] * w; col[m] = .03; win |= m
+        elif s.get('atlas'): emi[m] = np.array(av[k]) * L * g['S'][m][:, None]
+        else: emi[m] = T[m] * L * g['S'][m][:, None]; col[m] = .5
+    return col, emi
+def reset(threads=0):
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'
+    c.max_bounces = 6; c.diffuse_bounces = 5; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; c.sample_clamp_indirect = 0; c.sample_clamp_direct = 0; c.use_adaptive_sampling = False
+    if threads: s.render.threads_mode = 'FIXED'; s.render.threads = threads
+    return s
+def material(glossy=False):
+    """one shader for everything: colour and emission come from vertex attributes. 'Tilt' picks the normal used while baking."""
+    m = bpy.data.materials.get('city') or bpy.data.materials.new('city'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear()
+    out = n.new('ShaderNodeOutputMaterial'); col = n.new('ShaderNodeAttribute'); col.attribute_name = 'col'; emi = n.new('ShaderNodeAttribute'); emi.attribute_name = 'emi'
+    d = n.new('ShaderNodeBsdfDiffuse'); d.name = 'diffuse'; e = n.new('ShaderNodeEmission'); e.inputs['Strength'].default_value = 1; a = n.new('ShaderNodeAddShader'); l.new(col.outputs['Color'], d.inputs['Color']); l.new(emi.outputs['Color'], e.inputs['Color']); l.new(d.outputs[0], a.inputs[0])
+    # light sources and windows only shine outwards
+    g = n.new('ShaderNodeNewGeometry'); mx = n.new('ShaderNodeMixShader'); blk = n.new('ShaderNodeBsdfDiffuse'); blk.inputs['Color'].default_value = (.05, .05, .05, 1); l.new(e.outputs[0], a.inputs[1]); l.new(g.outputs['Backfacing'], mx.inputs[0]); l.new(a.outputs[0], mx.inputs[1]); l.new(blk.outputs[0], mx.inputs[2]); l.new(mx.outputs[0], out.inputs['Surface'])
+    # baking basis: T, B, N built from the normal alone, exactly as in city/runtime (see axes() in kit/mesh.py)
+    def vm(op, a, b=None, v=None):
+        q = n.new('ShaderNodeVectorMath'); q.operation = op; l.new(a, q.inputs[0])
+        if b is not None: l.new(b, q.inputs[1])
+        if v is not None: q.inputs[1].default_value = v
+        return q.outputs[0]
+    def sc(vec, name, val): q = n.new('ShaderNodeVectorMath'); q.operation = 'SCALE'; l.new(vec, q.inputs[0]); w = n.new('ShaderNodeValue'); w.name = name; w.outputs[0].default_value = val; l.new(w.outputs[0], q.inputs['Scale']); return q.outputs[0]
+    N = g.outputs['Normal']; sp = n.new('ShaderNodeSeparateXYZ'); l.new(N, sp.inputs[0]); ab = n.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; l.new(sp.outputs[2], ab.inputs[0]); gt = n.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .92; l.new(ab.outputs[0], gt.inputs[0])
+    up = n.new('ShaderNodeCombineXYZ'); inv = n.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; l.new(gt.outputs[0], inv.inputs[1]); l.new(gt.outputs[0], up.inputs[1]); l.new(inv.outputs[0], up.inputs[2])
+    T = vm('NORMALIZE', vm('CROSS_PRODUCT', up.outputs[0], N)); B = vm('CROSS_PRODUCT', N, T); l.new(vm('ADD', vm('ADD', sc(T, 'ta', 0), sc(B, 'tb', 0)), sc(N, 'tn', 1)), d.inputs['Normal'])
+    return m
+def tilt(a, b, c):
+    nt = bpy.data.materials['city'].node_tree.nodes
+    for k, v in (('ta', a), ('tb', b), ('tn', c)): nt[k].outputs[0].default_value = v
+def leaf_material():
+    m = bpy.data.materials.get('leaf') or bpy.data.materials.new('leaf'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); out = n.new('ShaderNodeOutputMaterial'); col = n.new('ShaderNodeAttribute'); col.attribute_name = 'col'
+    d = n.new('ShaderNodeBsdfDiffuse'); t = n.new('ShaderNodeBsdfTranslucent'); a = n.new('ShaderNodeMixShader'); a.inputs[0].default_value = .4; l.new(col.outputs['Color'], d.inputs['Color']); l.new(col.outputs['Color'], t.inputs['Color']); l.new(d.outputs[0], a.inputs[1]); l.new(t.outputs[0], a.inputs[2]); l.new(a.outputs[0], out.inputs['Surface']); return m
+def mesh(name, P, F, N=None, col=None, emi=None, uv=None, mat=None):
+    me = bpy.data.meshes.new(name); me.vertices.add(len(P)); me.vertices.foreach_set('co', np.asarray(P, np.float32).ravel()); nf = len(F); me.loops.add(nf * 3); me.loops.foreach_set('vertex_index', np.asarray(F, np.int32).ravel()); me.polygons.add(nf); me.polygons.foreach_set('loop_start', np.arange(nf, dtype=np.int32) * 3)
+    me.polygons.foreach_set('use_smooth', np.ones(nf, bool))
+    if uv is not None: u = me.uv_layers.new(name='light'); u.data.foreach_set('uv', np.asarray(uv, np.float32)[np.asarray(F).ravel()].ravel())
+    for k, v in (('col', col), ('emi', emi)):
+        if v is not None: a = me.attributes.new(k, 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.hstack([v, np.ones((len(v), 1))]).astype(np.float32).ravel())
+    me.update(calc_edges=True)
+    if N is not None: me.normals_split_custom_set_from_vertices(np.asarray(N, np.float32).tolist() if len(P) < 1 else np.asarray(N, np.float32))
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    if mat: me.materials.append(mat)
+    return ob
+def set_colours(ob, col, emi):
+    for k, v in (('col', col), ('emi', emi)): ob.data.attributes[k].data.foreach_set('color', np.hstack([v, np.ones((len(v), 1))]).astype(np.float32).ravel())
+def world(state):
+    """photographed sky, turned and graded, plus an optional sun"""
+    s = state['sky']; w = bpy.data.worlds.get('sky') or bpy.data.worlds.new('sky'); bpy.context.scene.world = w; w.use_nodes = True; n, l = w.node_tree.nodes, w.node_tree.links; n.clear(); out = n.new('ShaderNodeOutputWorld')
+    p = sky_image(state); im = bpy.data.images.load(p, check_existing=False); t = n.new('ShaderNodeTexEnvironment'); t.image = im; im.colorspace_settings.name = 'Non-Color'; bg = n.new('ShaderNodeBackground'); l.new(t.outputs['Color'], bg.inputs['Color']); l.new(bg.outputs[0], out.inputs['Surface']); bg.inputs['Strength'].default_value = 1; w.cycles.sampling_method = 'AUTOMATIC'
+    sun = state.get('sun')
+    if sun: 
+        L = bpy.data.lights.new('sun', 'SUN'); L.energy = sun['lux'] ; L.color = to_linear(sun['colour_rgb']) if 'colour_rgb' in sun else (1, .8, .55); L.angle = math.radians(sun.get('size', 1.2)); o = bpy.data.objects.new('sun', L); bpy.context.scene.collection.objects.link(o); az, el = math.radians(sun['azimuth']), math.radians(sun['elevation'])
+        import mathutils; d = mathutils.Vector((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el))); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+def sky_image(state):
+    import sky; return sky.prepare(state)

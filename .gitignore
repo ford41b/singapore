@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+dist/
+__pycache__/
+*.pyc
+# working files the build can always make again
+city/build/cache/
+city/build/looks/
+.DS_Store

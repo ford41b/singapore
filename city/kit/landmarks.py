@@ -76,21 +76,35 @@ def sky_park(b, o, r):
             e = [m + ax * (ln / 2 + 1.5) * i + nr * (wd / 2 + 1.5) * j for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; e = ccw(e); lo, hi = np.column_stack([e, np.full(4, zt + ht)]), np.column_stack([e, np.full(4, zt + ht + .5)]); ringed(b, [lo, hi], 'facade metal', steel, step=30); b.poly(hi, mat='facade metal', tint=steel, light='vert'); b.poly(lo[::-1], mat='facade metal', tint=steel, light='vert')
 
 # ---- ArtScience Museum -----------------------------------------------------------------------------
+def grid_normals(G, out):
+    """smooth normals of a grid of points; out[i] says which side is outside for row i"""
+    n = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0)); n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9); mid = n.shape[1] // 2; return n * np.where((n[:, mid] * out).sum(1) < 0, -1, 1)[:, None, None]
+def skin(b, G, out, mat, tint):
+    """one smooth surface through a grid of points"""
+    m, k = G.shape[:2]; n = grid_normals(G, out); u = np.cumsum(np.r_[0, np.linalg.norm(np.diff(G[m // 2], axis=0), axis=1)]); v = np.cumsum(np.r_[0, np.linalg.norm(np.diff(G[:, k // 2], axis=0), axis=1)]); U, W = np.meshgrid(u, v); i = (np.arange(m - 1)[:, None] * k + np.arange(k - 1)).ravel(); F = np.concatenate([np.stack([i, i + 1, i + k + 1], 1), np.stack([i, i + k + 1, i + k], 1)]); P = G.reshape(-1, 3); N = n.reshape(-1, 3); flip = (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * N[F[:, 0]]).sum(1) < 0; F[flip] = F[flip][:, ::-1]
+    b.add(P, N, np.column_stack([U.ravel(), W.ravel()]), F, light='vert', mat=mat, tint=tint)
+def _under(b, x, y, z, turn, tint, glow):
+    import props
+    with b.at(x, y, z, rz=turn): props.uplight(b, 0, 0, 0, tint, glow, (1.3, .7), 14)
 def lotus(b, o, r):
     """ten curved fingers around a bowl, each cut off by a skylight"""
     c = np.array(o['at'], float); g = o.get('ground', 2.6); white = colour(o.get('colour'), 'white'); F = o.get('fingers')
     with b.at(c[0], c[1], g), b.using(base=-100, grime=.15, streak=.25, density=2):
         for az, R, H, w in F:
-            a = math.radians(90 - az); d = np.array([math.cos(a), math.sin(a), 0]); s = np.array([-d[1], d[0], 0]); m = 15; k = 11; t = np.linspace(0, 1, m); rad = 5 + (R - 5) * np.sin(t * math.pi / 2) ** .85; zc = 5.5 + H * (1 - np.cos(t * math.pi / 2)) ** 1.15; hw = w * (.42 + .58 * np.sin(np.clip(t * 1.25, 0, 1) * math.pi / 2)) * (1 - .22 * np.clip((t - .7) / .3, 0, 1)); dep = 1.6 + 5.6 * np.sin(t * math.pi) ** .8 + 1.6 * t
+            a = math.radians(90 - az); d = np.array([math.cos(a), math.sin(a), 0]); s = np.array([-d[1], d[0], 0]); m = 57; k = 37; t = np.linspace(0, 1, m); rad = 5 + (R - 5) * np.sin(t * math.pi / 2) ** .85; zc = 5.5 + H * (1 - np.cos(t * math.pi / 2)) ** 1.15; hw = w * (.42 + .58 * np.sin(np.clip(t * 1.25, 0, 1) * math.pi / 2)) * (1 - .22 * np.clip((t - .7) / .3, 0, 1)); dep = 1.6 + 5.6 * np.sin(t * math.pi) ** .8 + 1.6 * t
             cen = d * rad[:, None] + np.array([0, 0, 1]) * zc[:, None]; tan = np.gradient(cen, axis=0); tan /= np.linalg.norm(tan, axis=1, keepdims=True); up = np.cross(s, tan) * -1; up = np.where((up @ np.array([0, 0, 1]))[:, None] < 0, -up, up); th = np.linspace(-1, 1, k); G = np.zeros((m, k, 3))
             for j, q in enumerate(th): G[:, j] = cen + s * (hw * math.sin(q * math.pi / 2))[:, None] - up * (dep * math.cos(q * math.pi / 2) ** .75)[:, None]
             G[-1] += tan[-1] * 0
-            for i in range(m - 1):
-                for j in range(k - 1): b.quad(G[i, j], G[i, j + 1], G[i + 1, j + 1], G[i + 1, j], mat='facade metal', tint=white, light='vert', step=4) if np.dot(np.cross(G[i, j + 1] - G[i, j], G[i + 1, j] - G[i, j]), -up[i]) > 0 else b.quad(G[i + 1, j], G[i + 1, j + 1], G[i, j + 1], G[i, j], mat='facade metal', tint=white, light='vert', step=4)
-                l0, l1, r0, r1 = G[i, 0], G[i + 1, 0], G[i, -1], G[i + 1, -1]; q = [l0, r0, r1, l1]; q = q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), up[i]) > 0 else q[::-1]; b.quad(*q, mat='facade metal', tint=white, light='vert', step=5)
-            tip = [G[-1, j] for j in range(k)]; nrm = np.cross(np.array(tip[3]) - tip[0], np.array(tip[-1]) - tip[0]); tip = tip if np.dot(nrm, tan[-1]) > 0 else tip[::-1]; b.poly([p + tan[-1] * .02 for p in tip], mat='window', tint=room('lobby', 1, .3), light='vert')
+            skin(b, G, -up, 'facade metal', white); inner = np.stack([G[:, 0] * (1 - q) + G[:, -1] * q for q in np.linspace(0, 1, 7)], 1); skin(b, inner, up, 'facade metal', white)
+            seam = dict(mat='painted metal', tint=(.55, .56, .57), light='vert', grime=.4, detail=1)                                   # joints between the panels
+            n = grid_normals(G, -up)
+            for i in range(4, m - 1, 4): L0, L1 = G[i] + n[i] * .022, G[i] + n[i] * .022 + tan[i] * .05; [b.quad(*(q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), n[i, e]) > 0 else q[::-1]), **seam) for e in range(k - 1) for q in [[L0[e], L0[e + 1], L1[e + 1], L1[e]]]]
+            for e in (6, 12, 18, 24, 30): L0, L1 = G[:, e] + n[:, e] * .022 - s * .025, G[:, e] + n[:, e] * .022 + s * .025; [b.quad(*(q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), n[i, e]) > 0 else q[::-1]), **seam) for i in range(m - 1) for q in [[L0[i], L0[i + 1], L1[i + 1], L1[i]]]]
+            tip = [G[-1, j] for j in range(k)]; nrm = np.cross(np.array(tip[k // 3]) - tip[0], np.array(tip[-1]) - tip[0]); tip = tip if np.dot(nrm, tan[-1]) > 0 else tip[::-1]; b.poly([p + tan[-1] * .02 for p in tip], mat='window', tint=room('lobby', 1, .3), light='vert')
             for j in (0, k - 1): b.tube(G[:, j], .16, 5, mat='facade metal', tint=white)
         for i in range(10): a = 2 * math.pi * i / 10; b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a + .32), 7 * math.sin(a + .32), 7.5)], .32, 8, mat='facade metal', tint=white); b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a - .32), 7 * math.sin(a - .32), 7.5)], .32, 8, mat='facade metal', tint=white)
+        if o.get('floodlights'):
+            for i in range(10): a = 2 * math.pi * (i + .5) / 10; _under(b, 25.5 * math.cos(a), 25.5 * math.sin(a), .32, math.degrees(a) + 90, colour(o['floodlights']), o.get('floodlight_strength', 1.0))
         b.lathe([(9.2, 0), (9.2, 5.2)], 40, mat='window', tint=room('lobby', 1, .6)); b.lathe([(0.01, 5.2), (13, 5.4), (15, 7.5)], 40, mat='facade metal', tint=white); b.lathe([(24, -.35), (24, .3), (24.6, .3), (24.6, -.6)], 60, mat='pale granite')
     b.colliders.append(('poly', [(c[0] + 11.4 * math.cos(a), c[1] + 11.4 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)[:-1]], g - 1, g + 5))
 
@@ -116,13 +130,23 @@ def _capsule(b, i):
     b.tube([(-3.3, 0, 0), (-2.8, 0, 0), (-1.5, 0, 0), (1.5, 0, 0), (2.8, 0, 0), (3.3, 0, 0)], np.array([.9, 1.6, 2.0, 2.0, 1.6, .9]), 12, mat='window', tint=room('shop interior', .5, i / 28)); [b.tube([(x - .06, 0, 0), (x + .06, 0, 0)], 2.06, 12) for x in (-1.5, 0, 1.5)]
 
 # ---- Esplanade -------------------------------------------------------------------------------------
+def unit_rows(v): return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
 def spiked_dome(b, o, r):
     """a glass shell under thousands of folded aluminium sunshades"""
-    q = ccw(resample(o['outline'], 200)); c = q.mean(0); g = o.get('ground', 3.0); H = o.get('height', 35.0) - g; base = o.get('base', 6.0); alu = colour(o.get('colour'), 'aluminium'); U = o.get('around', 64); V = o.get('up', 15); q = ccw(resample(q, U)); push = o.get('lean', [0, 0])
+    q = ccw(resample(o['outline'], 200)); c = q.mean(0); g = o.get('ground', float(terrain.height(*c)) + .35); H = o.get('height', 35.0) - g; base = o.get('base', 6.5); alu = colour(o.get('colour'), 'aluminium'); U = o.get('around', 64); V = o.get('up', 15); q = ccw(resample(q, U)); push = o.get('lean', [0, 0])
     def at(u, v): a = v * math.pi / 2 * .97; e = u % U; i = int(e); f = e - i; p = q[i] * (1 - f) + q[(i + 1) % U] * f; k = math.cos(a) ** .72; return np.array([*(c + (p - c) * k + np.array(push) * math.sin(a)), g + base + (H - base) * math.sin(a) ** .92])
     with b.using(base=-100, grime=.15, streak=.1, density=2):
         low = np.column_stack([c + (q - c) * .985, np.full(U, g)]); top = np.column_stack([c + (q - c) * .985, np.full(U, g + base)])
         for i in range(U): j = (i + 1) % U; W = np.linalg.norm(q[j] - q[i]); b.quad(low[i], low[j], top[j], top[i], mat='window', tint=room('lobby', 1, .5), light='vert', step=20, uvoff=False, uv=[(i * W, 0), ((i + 1) * W, 0), ((i + 1) * W, 7.4), (i * W, 7.4)])
+        cx = lambda k, z: np.column_stack([c + (q - c) * k, np.full(U, z)]); dark = dict(mat='painted metal', tint=(.13, .13, .14), light='vert', base=-100)      # glazed foyer: plinth, mullions, transoms and a deep canopy
+        ringed(b, [cx(1.03, g - .8), cx(1.03, g), cx(.98, g)], 'pale granite', (.5, .48, .46), step=3)
+        fine = ccw(resample(q, int(np.linalg.norm(np.roll(q, -1, 0) - q, axis=1).sum() / 1.5)))
+        for k, m in enumerate(c + (fine - c) * .987):
+            n = unit(m - c); a_ = math.degrees(math.atan2(n[1], n[0])) - 90
+            with b.at(*m, g, rz=a_ + 180): b.boxes([(0, -.04, base / 2)], [(.06, .16, base)], bevel=0, skip='z+ z-', **dark); k % 6 == 0 and b.cylinder(.22, 0, base, 12, caps=False, mat='painted concrete', tint=(.8, .8, .78), light='vert', base=0)
+        for z in (.12, 2.6, base * .72): ringed(b, [cx(.99, g + z - .05), cx(.99, g + z + .05)], 'painted metal', (.13, .13, .14), step=20)
+        ringed(b, [cx(.98, g + base - .75), cx(1.075, g + base - .6)], 'painted timber', (.62, .5, .38), step=6); ringed(b, [cx(1.075, g + base - .6), cx(1.075, g + base - .2), cx(.98, g + base)], 'facade metal', alu, step=6)
+        lit = cx(1.03, g + base - .72); ringed(b, [lit, lit * [1, 1, 1] + np.column_stack([unit_rows(q - c) * .12, np.zeros(U)])], 'lamp', (1, .82, .6), step=20, glow=.16)
         ringed(b, [top + [0, 0, -.35], top + [0, 0, .35]], 'facade metal', alu, step=20)
         for j in range(V):
             for i in range(U): A, B, C, D = at(i, j / V), at(i + 1, j / V), at(i + 1, (j + 1) / V), at(i, (j + 1) / V); b.quad(A, B, C, D, mat='window', tint=room('concert foyer', .5, (i * .01) % 1), light='vert', step=20, uvoff=False, uv=[(i * 3, j * 3), (i * 3 + 3, j * 3), (i * 3 + 3, j * 3 + 3), (i * 3, j * 3 + 3)])

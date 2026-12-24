@@ -48,7 +48,7 @@ def main():
         q = o.get('at') if np.ndim(o.get('at')) == 1 else None
         if q is not None and 'ground' in o and o['type'] not in ('sands tower', 'sky park'):
             z = float(terrain.height(*q[:2]))
-            if abs(o['ground'] - z) > .6 and not any(foot(w) is not None and foot(w).contains(Point(q[:2])) for w in obs if w['type'] in GROUND and 'ground' in w): add(o, f'{"floats" if o["ground"] > z else "is sunk"} {abs(o["ground"] - z):.1f} m {"above" if o["ground"] > z else "below"} the ground there. Remove "ground" to let it follow the terrain')
+            if abs(o['ground'] - z) > .3 and not any(foot(w) is not None and foot(w).contains(Point(q[:2])) for w in obs if w['type'] in GROUND and 'ground' in w): add(o, f'{"floats" if o["ground"] > z else "is sunk"} {abs(o["ground"] - z):.1f} m {"above" if o["ground"] > z else "below"} the ground there. Remove "ground" to let it follow the terrain')
     G = unary_union([foot(o).buffer(.02) for o in obs if o['type'] in GROUND + ('water',) + BUILDING and foot(o) is not None] + [LineString(o['path']).buffer(o.get('width', 9) / 2 + .1, cap_style=2) for o in obs if o['type'] in BRIDGE])
     for d in D:                                                             # holes in the ground inside each district
         if (only and d != only) or D[d].get('always'): continue
@@ -57,7 +57,23 @@ def main():
         gap = mineg.buffer(1.6).buffer(-1.6).difference(G).buffer(-.06).buffer(.06)
         for p in (gap.geoms if hasattr(gap, 'geoms') else [gap]):
             if p.area > .6: c = p.representative_point(); out.append((d, f'{d}: hole in the ground of {p.area:.1f} m2 at [{c.x:.1f}, {c.y:.1f}]. Extend a "paving" object over it'))
-    paths(D, obs, only, out); report(out, t0)
+    covered(D, only, out); paths(D, obs, only, out); report(out, t0)
+def covered(D, only, out):
+    """floodlights that something lies on top of shine at nothing"""
+    import compile as comp, build
+    from world import surfaces
+    from embreex import rtcore_scene as rs
+    from embreex.mesh_construction import TriangleMesh
+    k = list(surfaces()).index('floodlight')
+    for d in D:
+        if only and d != only: continue
+        for cid, obs in build.chunks_of(d).items():
+            rs_ = comp.build_all(obs); L = [(r['id'], r['geo']) for r in rs_ if r['geo'] is not None and (r['geo']['M'] == k).any()]
+            if not L: continue
+            s = rs.EmbreeScene(); keep = [TriangleMesh(s, r['geo']['P'][r['geo']['F']].astype(np.float32)) for r in rs_ if r['geo'] is not None]
+            for i, g in L:
+                f = g['F'][g['M'][g['F'][:, 0]] == k][::2]; c = g['P'][f].mean(1); n = g['N'][f[:, 0]]; n = np.where(n[:, 2:] > .3, [[0, 0, 1.]], n); h = s.run((c + n * .01).astype(np.float32), n.astype(np.float32), dists=np.full(len(c), .35, np.float32), query='OCCLUDED') >= 0
+                if h.mean() > .1: out.append((i, f'{i}: {int(h.sum())} of its {len(h)} floodlights are covered, the first near [{c[h][0][0]:.1f}, {c[h][0][1]:.1f}, {c[h][0][2]:.1f}]. Check the height of the building and of the ground there'))
 def _front(o): return foot(dict(o, depth=.35))
 def _in_walkway(o, at): a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); y = np.array([-d[1], d[0]]) @ (np.array(at[:2]) - a); return y < o.get('five_foot_way', {}).get('depth', 2.3)
 def paths(D, obs, only, out, cell=.4):

@@ -63,6 +63,8 @@
     },
     {
       "id": "marina-bay-sands/artscience-museum",
+      "floodlights": "#efe9ff",
+      "floodlight_strength": 0.8,
       "type": "lotus museum",
       "area": "landmarks",
       "name": "ArtScience Museum",
@@ -2374,6 +2376,7 @@
     }
   ],
   "always_areas": ["landmarks"],
+  "seen_from": 760,
   "probe_spacing": 26,
   "places": [
     {"id": "helix-bridge", "name": "Helix Bridge", "at": [644.5, -51], "heading": 20},

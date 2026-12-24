@@ -62,8 +62,7 @@ def main():
     import schema; problems = schema.check()
     if problems: print('\n'.join(problems)); print(f'\n{len(problems)} mistake(s) in the world files. Nothing was built.'); sys.exit(1)
     import signs, textures; signs.main(); textures.main((1024,)); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); C = man['chunks']; where = J(os.path.join(B, 'objects.json'), {})
-    names, before = list(surfaces()), [x['name'] for x in man.get('surfaces', [])]
-    if names[:len(before)] != before: print('surfaces.json: new surfaces must be added at the end, and existing ones may not move or be renamed, because built areas refer to them by number.'); sys.exit(1)
+    save(os.path.join(B, 'surface-order.json'), list(surfaces()))
     areas = {cid: obs for d in worldio.districts() for cid, obs in chunks_of(d).items()}; code = sha(FORMAT, open(atlas.__file__).read(), open(ex.__file__).read()); defs = {cid: sha(code, *[comp.object_hash(o) for o in obs]) for cid, obs in areas.items()}
     for k in [k for k in C if k not in areas]: del C[k]
     where = {k: v for k, v in where.items() if v[0] in areas}; states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
@@ -95,6 +94,8 @@ def main():
         g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
         perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up triangles, {meta['bytes'] / 1e6:.1f} MB", flush=True)
         entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
+        jets = [j for r in rs for j in r.get('extra', {}).get('jets', [])]
+        if jets: entry['jets'] = jets
         if moving(cid): entry.update(route=areas[cid][0]['route'], speed=areas[cid][0].get('speed', 1.6))
         if meta2: entry['close'] = dict(file=f + '.close.geo.gz', bytes=meta2['bytes'], tris=meta2['tris'])
         for r in rs:
@@ -116,7 +117,7 @@ def main():
             light[st] = dict(note, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {})); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
         put()
     man['textures'] = [t.replace(':', '_') for t in textures.layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
-    man['probes'] = J(os.path.join(B, 'probes/layout.json'), dict(list=[], grid=None)); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
+    man.pop('probes', None); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     json.dump(where, open(os.path.join(B, 'objects.json'), 'w'), separators=(',', ':')); save_manifest(man, set(todo)); sweep(man)
@@ -147,10 +148,10 @@ def always(cid):
 def terrain_table():
     import terrain, base64; x0, y0, c, Z = terrain.grid(); return dict(x=x0, y=y0, cell=c, w=Z.shape[1], h=Z.shape[0], data=base64.b64encode(np.round(Z * 100).astype(np.int16).tobytes()).decode())
 def surface_table():
-    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], bright=s.get('brightness', 1), metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf')))) for k, s in surfaces().items()]
+    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], bright=s.get('brightness', 1), metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf'))), blades=s.get('blades', 0)) for k, s in surfaces().items()]
 def probe_table(S):
     """probe 0 is the sky; the rest come from the last run of tools/probes.mjs"""
-    import probes; f = f"probes/{S['id']}.sky.ktx2"; os.makedirs(os.path.join(B, 'probes'), exist_ok=True); m = probes.sky_probe(S, os.path.join(B, f)); local = J(os.path.join(B, 'probes', S['id'] + '.json'), dict(files=[], light=[])); return dict(probes=[f] + local['files'], probe_light=[m] + local['light'])
+    import probes; f = f"probes/{S['id']}.sky.ktx2"; os.makedirs(os.path.join(B, 'probes'), exist_ok=True); m = probes.sky_probe(S, os.path.join(B, f)); return dict(probes=dict(sky=f, sky_light=round(m, 4), local=J(os.path.join(B, 'probes', S['id'] + '.json'), {}).get('probes', [])))
 def state_table(S):
     import sky, bake; p = f"sky/{S['id']}.ktx2"; key = os.path.basename(sky.prepare(S)); mark = os.path.join(B, 'sky', S['id'] + '.key'); a = None
     if not os.path.exists(os.path.join(B, p)) or not os.path.exists(mark) or open(mark).read() != key: a = sky.load_array(S); ex.ktx_hdr(a[:a.shape[0] * 9 // 16], os.path.join(B, p)); open(mark, 'w').write(key)

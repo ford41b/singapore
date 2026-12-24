@@ -12,6 +12,8 @@ class Names:
         self.schema = _load('schema/objects.json'); self.colours = _load('materials/colours.json')['colours']; self.surfaces = _load('materials/surfaces.json')['surfaces']; self.facades = _load('materials/facades.json')['facades']; self.rooms = _load('materials/rooms.json')['rooms']; self.models = set(os.listdir(os.path.join(CITY, 'source/models')))
 def near(v, options): m = difflib.get_close_matches(str(v), [str(o) for o in options], 1, .55); return f' Did you mean "{m[0]}"?' if m else ''
 def some(options): o = list(options); return ', '.join(o[:12]) + (f' and {len(o) - 12} more' if len(o) > 12 else '')
+# always: loaded wherever you are. always_areas: the same for some areas. seen_from: from how far away its areas are loaded (260 m if left out). probe_spacing: metres between reflection points
+DISTRICT = dict(district='text', name='text', description='text', objects='list', places='list', always='yes or no', always_areas='list', seen_from='number', probe_spacing='number')
 num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
 def check_value(v, r, n):
     """returns a list of problems, each (path, text)"""
@@ -61,6 +63,9 @@ def check(only=None):
     for d in worldio.districts():
         f = f'city/world/districts/{d}.json'; D = _load(f'districts/{d}.json')
         for k in ('district', 'name', 'description', 'objects'): k in D or out.append(f'{f}: "{k}" is missing')
+        for k, v in D.items():                                             # settings of the district itself
+            if k not in DISTRICT: out.append(f'{f}: "{k}" is not a setting of a district.{near(k, DISTRICT)} Known: {", ".join(DISTRICT)}')
+            elif DISTRICT[k] == 'number' and not (num(v) and 1 <= v <= 5000): out.append(f'{f}: "{k}" should be a number of metres between 1 and 5000, not {json.dumps(v)[:40]}')
         if D.get('district') != d: out.append(f'{f}: "district" is "{D.get("district")}" but the file is called {d}.json. They must match')
         for i, o in enumerate(D.get('objects', [])):
             q = o.get('id')

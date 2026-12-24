@@ -23,6 +23,7 @@
     "world:find": "node tools/py.mjs find.py",
     "world:check": "node tools/py.mjs check.py",
     "world:export": "node tools/py.mjs export.py",
+    "world:try": "node tools/try.mjs",
     "world:probes": "node tools/probes.mjs",
     "world:new-district": "node tools/py.mjs layout.py"
   }

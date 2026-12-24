@@ -35,17 +35,20 @@ npm run setup     # only needed to change the city: private Python with Blender,
 |---|---|
 | `npm start` | Open the viewer. Address is printed |
 | `npm run world:find "teal shophouse near the bridge"` | Lists matching object IDs |
-| `npm run world:build -- --draft` | Rebuilds what changed, rough light. **Use this while working** |
+| `npm run world:build -- --draft` | Rebuilds what changed, rough light. **Use this while working**. It tells you which neighbours it did not relight |
 | `npm run world:build -- --final` | The same with clean light. Use before committing a finished change |
 | `npm run world:look -- --at merlion --state blue-hour` | Takes a picture (path is printed). `--object <id>` frames one object, `--before` puts the last commit next to it |
-| `npm run world:check` | Finds overlaps, floating objects, gaps, blocked paths, missing materials |
+| `npm run world:check` | Finds overlaps, floating objects, gaps, blocked paths, missing materials, covered floodlights |
+| `npm run world:try` | Walks through the viewer by itself and tests keys, movement, places and errors. Run it after changing `viewer/` or `city/runtime/` |
 | `npm run world:probes -- --district boat-quay --state blue-hour` | Takes reflections again after big changes, then run `world:build` |
 | `npm run world:export -- --district boat-quay` | GLB files for other programs |
 | `npm run world:new-district -- --id clarke-quay --name "Clarke Quay" --box=-900,300,-650,520 --buildings` | Starts a district from the saved map |
 
 Useful build options: `--district boat-quay --area south` (only this part), `--state blue-hour` (only this light), `--no-light` (shape only, seconds instead of minutes).
 
-**How long it takes.** Shape and colour: seconds. Light: about 1 to 5 minutes for each area and state on 4 cores. A change also re-lights the neighbouring areas, because light bounces. When you only want to see a shape, use `--no-light` with `--district` and `--area`.
+Useful picture options: `--at all` (every fixed view) or `--at merlion,bay`, `--eye x,y,z --look x,y,z`, `--views "a:x,y,z:x,y,z:60; b:..."` (several free views at once: name, eye, target, lens angle), `--show light` / `reflections` / `colour` (only that part, to find where a fault comes from).
+
+**How long it takes.** Areas whose text did not change are skipped. Shape and colour: seconds. Light: about 1 to 5 minutes for each changed area and state on 4 cores. `--final` also re-lights the neighbours, because light bounces. When you only want to see a shape, use `--no-light`.
 
 ## Rules
 
@@ -53,7 +56,7 @@ Useful build options: `--district boat-quay --area south` (only this part), `--s
 2. Positions are metres: `[east, north]` from Merlion Park. Heights are metres above the river. Headings are compass degrees (0 north, 90 east).
 3. Leave `ground` out and an object stands on the terrain.
 4. `area` decides which download an object belongs to. Copy it from a neighbour.
-5. Colours are names from `colours.json` or `#rrggbb`.
+5. Colours are names from `colours.json` or `#rrggbb`. A new surface goes into `surfaces.json` like any other entry; built areas keep working.
 6. A mistake in a file stops the build and says what is wrong and where. Fix the file, not the check.
 7. Traffic keeps left. Shop names are invented. No company logos. No data from Google or OneMap 3D, nothing limited to non-commercial use.
 8. After every change: `world:build -- --draft`, then `world:look`, and **look at the picture**. Then `world:check`.
@@ -99,6 +102,9 @@ Edit `city/world/lighting/<state>.json`:
 
 Changes that need no new light are ready after `npm run world:build -- --draft --no-light`. A new state is a new file in that folder with its own `id`; it then appears in the viewer under `T`.
 
+### Light a building after dark
+Give it `"floodlights": "#ffb84d"` and `"floodlight_strength": 0.75` (`world/schema/objects.json` lists which types take them; the Merlion's lamps are placed one by one in `floodlights_at`). The lamps are real objects that shine on whatever stands there, so build before judging. `world:check` reports lamps that something covers.
+
 ### Add a street
 In the district file add, along the same path: one `paving` with `"surface": "asphalt", "raised": -0.13` (the road), `kerb` on each side, `lines` (`"kind": "double yellow"`), `paving` for the footpaths, then `lamp post`, `tree`, `street sign`. Paving pieces must meet without overlapping. `world:check` reports gaps.
 
@@ -118,7 +124,11 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 
 ## Good to know
 
+- A district can say `"seen_from": 760`: its areas then load from that many metres away (260 if left out). Used for waterfronts seen across the bay. `"always_areas"` never unload.
 - Pictures from `world:look` use a slow software renderer when there is no graphics card. They show how it looks, **never how fast it runs**. Speed: open `/?benchmark` on a real computer.
+- The city behind the walk (district `skyline`: towers, the civic buildings, parks and trees nobody walks up to) uses `"detail": "far"` or `"distant"`: few triangles, always loaded. When a new street brings walkers near one of them, take `detail` out and it becomes a full object.
+- Grass blades appear by themselves on any surface that has `"blades"` (height in metres) in `surfaces.json`.
+- Reflections keep their old pictures until `world:probes` is run again for that district.
 - Fine detail (`detail` 2 and 3) only loads within about 60 m, so far views do not need it.
 - `P` in the viewer copies the position, direction and name of the object in the middle of the screen. Paste that into a request like "make this one green".
 - Commit `city/build` together with `city/world`, so the viewer works without a build.

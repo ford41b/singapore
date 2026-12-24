@@ -392,7 +392,16 @@
       "smooth": false,
       "area": "east",
       "description": "double yellow line, no parking",
-      "path": [[-290.0, 83.34], [-266.11, 66.43], [-266.03, 66.15], [-269.1, 61.8], [-269.38, 61.72], [-290.0, 76.31]]
+      "path": [[-290.0, 83.34], [-267.6, 67.5]]
+    },
+    {
+      "id": "empress-place/double-yellow-east-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [[-270.8, 62.75], [-290.0, 76.31]]
     },
     {
       "id": "empress-place/river-wall-east-1",
@@ -2607,6 +2616,13 @@
       "at": [-285.32, 163.36],
       "heading": 0.0,
       "area": "east"
+    },
+    {
+      "id": "empress-place/bollards-road-end",
+      "type": "bollards",
+      "area": "east",
+      "description": "row of bollards where the road ends at the bridge approach",
+      "at": [[-265.3, 65.75], [-266.18, 64.56], [-267.05, 63.38], [-267.93, 62.19], [-268.8, 61.0]]
     }
   ]
 }

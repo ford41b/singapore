@@ -35,7 +35,11 @@ def leaf_proxy(g):
     from world import surfaces
     S = list(surfaces().values()); isc = np.array([bool(s.get('cards')) for s in S])[g['M']]
     if not isc.any(): return g
-    F = g['F'][isc[g['F'][:, 0]]]; f = F.reshape(-1, 4, 3) if len(F) % 4 == 0 else F[:0].reshape(-1, 4, 3); lo = f.min((1, 2)); ok = (f.max((1, 2)) - lo) == 5; ok &= (f - lo[:, None, None] == np.array([[0, 1, 3], [0, 3, 2], [2, 3, 5], [2, 5, 4]])).all((1, 2)); lo = lo[ok]
+    F = g['F'][isc[g['F'][:, 0]]]
+    if len(F) % 2 == 0:                                                       # the flat cards of distant trees: shrink each towards its middle
+        f = F.reshape(-1, 2, 3); lo = f.min((1, 2)); ok = (f - lo[:, None, None] == np.array([[0, 1, 3], [0, 3, 2]])).all((1, 2))
+        if ok.mean() > .95: lo = lo[ok]; P = g['P'].copy(); i = lo[:, None] + np.arange(4); c = P[i].mean(1, keepdims=True); P[i] = c + (P[i] - c) * .6; return dict(g, P=P)
+    f = F.reshape(-1, 4, 3) if len(F) % 4 == 0 else F[:0].reshape(-1, 4, 3); lo = f.min((1, 2)); ok = (f.max((1, 2)) - lo) == 5; ok &= (f - lo[:, None, None] == np.array([[0, 1, 3], [0, 3, 2], [2, 3, 5], [2, 5, 4]])).all((1, 2)); lo = lo[ok]
     if len(lo) == 0: return g
     P = g['P'].copy(); Q = P[lo[:, None] + np.arange(6)]; c = Q.mean(1); size = np.linalg.norm(Q[:, 1] - Q[:, 0], axis=1); n = g['N'][lo]; up = np.where(np.abs(n[:, 2:3]) > .9, [[0, 1, 0]], [[0, 0, 1]]); T = np.cross(up, n); T /= np.linalg.norm(T, axis=1, keepdims=True); B = np.cross(n, T); h = (size * .30)[:, None]
     for k, (u, v) in enumerate(((-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1))): P[lo + k] = c + T * h * u + B * h * v

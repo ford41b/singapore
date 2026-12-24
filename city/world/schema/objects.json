@@ -416,10 +416,11 @@
     "detail": {
      "is": "one of",
      "options": [
+      "distant",
       "far",
       "near"
      ],
-     "about": "far = simplified, for buildings nobody can walk up to"
+     "about": "distant = plainest, for the skyline; far = simplified, for buildings nobody can walk up to"
     },
     "strips": {
      "is": "anything",
@@ -428,6 +429,57 @@
     "lobby_lit": {
      "is": "yes or no",
      "about": "lit lobby"
+    },
+    "crowns": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "properties": {
+       "kind": {
+        "is": "one of",
+        "options": [
+         "dome",
+         "spire",
+         "disc"
+        ],
+        "about": "shape"
+       },
+       "at": {
+        "is": "point",
+        "about": "middle [east, north]"
+       },
+       "from": {
+        "is": "number",
+        "min": 0,
+        "max": 300,
+        "about": "height where it starts, metres above the ground"
+       },
+       "height": {
+        "is": "number",
+        "min": 0.5,
+        "max": 120,
+        "about": "metres"
+       },
+       "radius": {
+        "is": "number",
+        "min": 0.3,
+        "max": 60,
+        "about": "metres"
+       },
+       "colour": {
+        "is": "colour",
+        "about": "colour"
+       },
+       "drum": {
+        "is": "number",
+        "min": 0,
+        "max": 30,
+        "about": "height of the round wall with columns under a dome"
+       }
+      },
+      "about": "one crown"
+     },
+     "about": "domes, spires and discs on the roof"
     }
    }
   },
@@ -650,6 +702,57 @@
      "min": 0,
      "max": 4,
      "about": "1 is a strong floodlight"
+    },
+    "crowns": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "properties": {
+       "kind": {
+        "is": "one of",
+        "options": [
+         "dome",
+         "spire",
+         "disc"
+        ],
+        "about": "shape"
+       },
+       "at": {
+        "is": "point",
+        "about": "middle [east, north]"
+       },
+       "from": {
+        "is": "number",
+        "min": 0,
+        "max": 300,
+        "about": "height where it starts, metres above the ground"
+       },
+       "height": {
+        "is": "number",
+        "min": 0.5,
+        "max": 120,
+        "about": "metres"
+       },
+       "radius": {
+        "is": "number",
+        "min": 0.3,
+        "max": 60,
+        "about": "metres"
+       },
+       "colour": {
+        "is": "colour",
+        "about": "colour"
+       },
+       "drum": {
+        "is": "number",
+        "min": 0,
+        "max": 30,
+        "about": "height of the round wall with columns under a dome"
+       }
+      },
+      "about": "one crown"
+     },
+     "about": "domes, spires and discs on the roof"
     }
    }
   },
@@ -834,6 +937,10 @@
      "min": 0,
      "max": 4,
      "about": "1 is a strong floodlight"
+    },
+    "floodlights_at": {
+     "is": "anything",
+     "about": "where the floodlights stand: list of [east, north, strength 0..1]; leave out for four close to the foot"
     }
    }
   },
@@ -1037,6 +1144,16 @@
     "fingers": {
      "is": "anything",
      "about": "list of [heading, reach, height, half width]"
+    },
+    "floodlights": {
+     "is": "colour",
+     "about": "colour of the floodlights under the fingers; leave out for none"
+    },
+    "floodlight_strength": {
+     "is": "number",
+     "min": 0,
+     "max": 4,
+     "about": "1 = normal"
     }
    }
   },
@@ -1277,6 +1394,14 @@
      "min": 0.2,
      "max": 2,
      "about": "leaf density compared with usual"
+    },
+    "detail": {
+     "is": "one of",
+     "options": [
+      "near",
+      "distant"
+     ],
+     "about": "distant = plainest, for trees that nobody can walk up to"
     }
    }
   },

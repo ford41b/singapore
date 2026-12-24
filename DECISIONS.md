@@ -23,6 +23,8 @@ Written as they were made. Newest at the bottom of each section.
 - **Denoised with OIDN**, as bundled with Blender.
 - **Bright specks are cut off.** Indirect light is limited to a value that follows the exposure of each lighting state. Without it, lamps reflected in polished stone left blotches on nearby walls.
 - **Pale stone was measured too dark.** Several photographed textures were taken in shade, so their average brightness is corrected per surface (`brightness` in `surfaces.json`), and the baker uses the same value.
+- **Lamps are lit exactly, not by chance.** Cycles picks lamps at random for each ray, and in a street full of small rooms most of the lamps it picks are behind a wall. At 24 samples the typical error was 73%, seen as pale blotches on walls. Cycles still does the sky, sun, lit windows and every bounce. What a lamp sends straight to a point is now worked out in `tools/py/lamps.py` with one shadow ray per nearby lamp. Checked against a 512-sample Cycles bake of the same street: median light 2.45 against 2.44, typical difference 5%, in 93 seconds instead of 457.
+- **A build only touches areas whose text changed.** Each area remembers the text of its objects, the generators they use and the light around them. The memory is part of `city/build`, so it also holds on another computer.
 - **Draft and final light.** `--draft` lights only what changed. `--final` also lights the neighbours. Light that is already final is never replaced by a draft unless the object itself changed.
 
 ## Browser
@@ -50,3 +52,20 @@ Written as they were made. Newest at the bottom of each section.
 - **Traffic is light only.** Distant cars are pairs of lamps moving on the mapped roads, on the left. There are no car models to look at up close.
 - **Chinatown houses come from the map, their dress does not.** Position, width, depth and storeys follow the mapped outlines. Colours, shutters, wear and shop names are invented, drawn from lists so that neighbours never match.
 - **Jubilee Bridge has its own type** (`footbridge`), because it is a thin curved deck that no road bridge generator could draw.
+- **The Merlion's water jet is drawn moving**, as thousands of short streaks on one arc, worked out on the graphics card. A modelled jet looked like threads.
+- **The Float at Marina Bay is shown with its stage and grandstand**, as it stood until 2022. The setting is the early 2020s.
+- **Surfaces keep their number for good** (`city/build/surface-order.json`), so a new surface never forces a rebuild of the city.
+- **Floodlights are real lamps** standing on the ground or on a ledge. The Merlion's positions are written in its world entry, because the deck around it is narrow.
+- **Waterfronts load from far away** (`seen_from`), so the Marina Bay Sands shore is there when seen from Merlion Park without making the first download at Boat Quay bigger.
+
+- **The city behind the walk is mapped, not painted.** About 1,250 buildings from the saved map stand around the walk as very plain towers with few triangles, split by compass quarter so that what is behind you is not drawn. Heights: published figures for the well-known ones, then map heights, then floors. Buildings finished after the early 2020s are kept in the file but hidden.
+- **The Padang side has its own hand-made buildings:** the two halves of the National Gallery, the Supreme Court with its disc and Saint Andrew's Cathedral. The dome, disc and spire heights are estimates.
+- **Rain trees are pads of fine leaves on long ribs with sky between them.** The first version was a closed dome that went black from below. The leaf picture is drawn leaflet by leaflet.
+- **Far leaves let light through.** Beyond a few metres a leaf card is drawn as see-through as it really is, instead of as a solid shape with a hard outline.
+- **Grass is strewn at run time** over the lawn's own triangles within 13 m. It costs no download and borrows the lawn's baked light.
+- **Reflection points stream in near the walker.** There are more than 400, each with its own picture. 64 at a time are kept on the graphics card.
+- **The market goods are one drawn sheet** of invented fruit, boxes and cloth, so the stalls hold no brands.
+- **The Esplanade foyer is a glazed drum with a lit hall behind it,** because the domes stand on a dark plinth otherwise.
+
+## Look test
+- The 60 m of Boat Quay passed in blue hour: the brick paving, shop rooms and wet reflections hold up. Main faults found and fixed on the way: blotchy lamp light, pale stone too dark, reflections of lamps too soft.

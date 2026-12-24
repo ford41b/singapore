@@ -2,10 +2,12 @@
 import * as THREE from 'three/webgpu';
 import { readPacked } from './files.js';
 import { Life } from './life.js';
+import { ProbeSet } from './probes.js';
 import { TextureStore, pixel } from './textures.js';
+import { Grass } from './grass.js';
 import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, GLOW, DETAIL, PROBE } from './shading.js';
 
-const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped beyond FAR (skyline areas are always kept)
+const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped beyond FAR (skyline areas are always kept; a district can say "seen_from": 700)
 const CLOSE = [ 62, 100 ]; // the same for small parts: chairs, leaves, door handles
 const smooth = t => t * t * ( 3 - 2 * t );
 
@@ -22,15 +24,16 @@ class City {
 	}
 	async start( state ) {
 		const M = this.manifest, layer = k => M.textures.map( t => `textures/${t}.${k}.${this.size}.ktx2` ); let n = 0; const tick = () => this.onProgress( ++ n / ( 2 * M.textures.length + 6 ) );
-		const [ color, normal, sky, probes ] = await Promise.all( [ this.store.array( layer( 'c' ), { aniso: 8 }, tick ), this.store.array( layer( 'n' ), { aniso: 4 }, tick ), this.store.ktx( M.states[ state ].sky_file ), this.probes( state ) ] );
-		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, ...this.probeTables() } ); S.show = this.show; S.gridBox.value.set( ...this.gridBox );
-		this.skyTexture = { [ state ]: sky }; this.probeTexture = { [ state ]: probes };
+		const [ color, normal, sky, probes ] = await Promise.all( [ this.store.array( layer( 'c' ), { aniso: 8 }, tick ), this.store.array( layer( 'n' ), { aniso: 4 }, tick ), this.store.ktx( M.states[ state ].sky_file ), ( this.probes = new ProbeSet( this.store, M.states, this.renderer ) ).start( state ) ] );
+		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, probeInfo: this.probes.info, probeGrid: this.probes.grid } ); S.show = this.show; S.gridBox.value = this.probes.box;
+		this.skyTexture = { [ state ]: sky };
 		const sm = this.skyMat = skyMaterial( S, sky, sky, M.states[ state ].sky_cover ); this.sky = new THREE.Mesh( new THREE.SphereGeometry( 3000, 48, 24 ), sm ); this.sky.frustumCulled = false; this.sky.renderOrder = 10; this.sky.name = 'sky'; this.group.add( this.sky );
 		// the river and bay act as one mirror, drawn from below the surface at half size
 		this.waterLevel = 0; this.mirror = new THREE.RenderTarget( 8, 8, { type: THREE.HalfFloatType, depthBuffer: true } ); this.mirrorCamera = new THREE.PerspectiveCamera(); this.mirrorMatrix = new THREE.Matrix4();
 		const { uniform } = await import( 'three/tsl' ); this.mirrorUniform = uniform( this.mirrorMatrix );
 		this.materials = { solid: solidMaterial( S ), detail: solidMaterial( S, { detail: true } ), window: windowMaterial( S ), arriving: windowMaterial( S, { arriving: true } ), leaf: leafMaterial( S ), water: waterMaterial( S, this.mirror.texture, this.mirrorUniform ) };
 		if ( M.traffic ) { this.life = new Life( this, M.traffic ); this.group.add( this.life.group ); }
+		this.grass = new Grass( this ); this.group.add( this.grass.group );
 		this.state = this.from = this.to = state; this.applied = this.numbers( state ); this.apply( this.applied );
 	}
 	// ---- lighting states
@@ -40,25 +43,14 @@ class City {
 	async setState( id, seconds = 4 ) {
 		if ( ! this.manifest.states[ id ] ) throw new Error( `No lighting state "${id}". Available: ${Object.keys( this.manifest.states ).join( ', ' )}` );
 		if ( id === this.state || this.changing ) return; this.changing = true; const S = this.shared;
-		this.skyTexture[ id ] ||= await this.store.ktx( this.manifest.states[ id ].sky_file ); this.probeTexture[ id ] ||= await this.probes( id );
+		this.skyTexture[ id ] ||= await this.store.ktx( this.manifest.states[ id ].sky_file ); const probes = await this.probes.prepare( id );
 		await Promise.all( [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).map( c => this.light( c, id, 'B' ) ) );
-		this.to = id; this.skyMat.userData.b.value = this.skyTexture[ id ]; S.probeB.value = this.probeTexture[ id ]; this.probeLight( 'B', id );
+		this.to = id; this.skyMat.userData.b.value = this.skyTexture[ id ]; S.probeB.value = probes;
 		const a = this.numbers( this.from ), b = this.numbers( id ); await new Promise( done => { this.fade = { t: 0, seconds, a, b, done }; } );
 		// the new state becomes state A
 		for ( const c of this.chunks.values() ) if ( c.status === 'ready' ) this.swap( c );
-		this.skyMat.userData.a.value = this.skyTexture[ id ]; S.probeA.value = this.probeTexture[ id ]; this.probeLight( 'A', id ); S.mixAB.value = 0; this.from = this.state = id; this.apply( b ); this.changing = false;
+		this.skyMat.userData.a.value = this.skyTexture[ id ]; S.probeA.value = probes; S.mixAB.value = 0; this.probes.swap(); this.from = this.state = id; this.apply( b ); this.changing = false;
 	}
-	// ---- reflection probes
-	async probes( state ) { const s = this.manifest.states[ state ]; return this.store.array( s.probes, {}, () => {} ).then( t => { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearFilter; return t; } ); }
-	probeTables() {
-		const P = this.manifest.probes || { list: [], grid: null }, n = P.list.length + 1, d = new Float32Array( n * 3 * 4 ); this.probeData = d; d.set( [ 0, 0, 0, 0 ], 0 );
-		P.list.forEach( ( p, i ) => { const put = ( row, v, w ) => d.set( [ v[ 0 ], v[ 2 ], - v[ 1 ], w ], ( row * n + i + 1 ) * 4 ); put( 0, p.at, 0 ); const lo = [ p.lo[ 0 ], p.hi[ 1 ], p.lo[ 2 ] ], hi = [ p.hi[ 0 ], p.lo[ 1 ], p.hi[ 2 ] ]; put( 1, lo, 1 ); put( 2, hi, 1 ); } );
-		const info = this.probeInfoTexture = new THREE.DataTexture( d, n, 3, THREE.RGBAFormat, THREE.FloatType ); info.needsUpdate = true; this.probeLight( 'A', Object.keys( this.manifest.states )[ 0 ] ); this.probeLight( 'B', Object.keys( this.manifest.states )[ 0 ] );
-		const g = P.grid, w = g ? g.w : 1, h = g ? g.h : 1, px = new Uint8Array( w * h * 4 ); if ( g ) { const raw = Uint8Array.from( atob( g.data ), c => c.charCodeAt( 0 ) ); for ( let i = 0; i < w * h; i ++ ) { px[ i * 4 ] = raw[ i * 3 ]; px[ i * 4 + 1 ] = raw[ i * 3 + 1 ]; px[ i * 4 + 2 ] = raw[ i * 3 + 2 ]; } }
-		const grid = new THREE.DataTexture( px, w, h, THREE.RGBAFormat ); grid.minFilter = grid.magFilter = THREE.NearestFilter; grid.needsUpdate = true;
-		this.gridBox = g ? [ g.x, - g.y - g.h * g.cell, 1 / ( g.w * g.cell ), 1 / ( g.h * g.cell ) ] : [ 0, 0, 1, 1 ]; return { probeInfo: info, probeGrid: grid };
-	}
-	probeLight( slot, state ) { const n = this.probeInfoTexture.image.width, L = this.manifest.states[ state ].probe_light || [ 3 ]; for ( let i = 0; i < n; i ++ ) this.probeData[ ( ( slot === 'A' ? 1 : 2 ) * n + i ) * 4 + 3 ] = L[ i ] ?? L[ 0 ]; this.probeInfoTexture.needsUpdate = true; }
 	// ---- areas
 	async load( c ) {
 		c.status = 'loading';
@@ -90,8 +82,8 @@ class City {
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */
 	async stream( p ) {
-		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), [ near, far ] = c.parent ? CLOSE : [ NEAR, FAR ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
-		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } ); return this.queue;
+		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), seen = this.manifest.districts[ c.id.split( '/' )[ 0 ] ].seen_from || NEAR, [ near, far ] = c.parent ? CLOSE : [ seen, Math.max( FAR, seen * 1.25 ) ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
+		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } ); return Promise.all( [ this.queue, this.probes.stream( p ) ] );
 	}
 	/** boats and other things with a route: once round takes length / speed seconds */
 	move( c ) {
@@ -106,10 +98,12 @@ class City {
 		for ( const c of this.arrivals ) { c.light.born = Math.min( 1, ( c.light.born ?? 0 ) + dt / 1.4 ); if ( c.light.born >= 1 || c.status !== 'ready' ) { for ( const m of c.meshes ) if ( m.userData.after ) { m.material = m.userData.after; m.userData.after = null; } this.arrivals.delete( c ); } }
 		for ( const c of this.chunks.values() ) if ( c.curve && c.status === 'ready' ) this.move( c );
 		for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.detail ) m.visible = m.userData.box.distanceToPoint( camera.position ) < DETAIL[ m.userData.detail ] * S.detail.value;
-		this.life?.update( camera, dt ); this.drawMirror( camera );
+		this.life?.update( camera, dt ); this.grass.update( camera ); this.drawMirror( camera );
 	}
 	/** roof edges that drip after rain: [ x0, y0, x1, y1, height, ground ] */
 	get eaves() { const n = [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).length; if ( this._en !== n ) { this._en = n; this._eaves = [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).flatMap( c => c.info.eaves || [] ); } return this._eaves; }
+	/** water jets of the areas that are loaded: [ x, y, height, speed east, speed north, speed up, seconds in the air, half width ] */
+	get jets() { return [ ...this.chunks.values() ].filter( c => c.status === 'ready' ).flatMap( c => c.info.jets || [] ); }
 	drawMirror( camera ) {
 		const r = this.renderer, S = this.shared; let water = false; for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.userData.kind === 3 ) water = true; if ( ! water ) return;
 		const size = r.getDrawingBufferSize( new THREE.Vector2() ), k = this.mirrorScale || .5, w = Math.max( 8, Math.round( size.x * k ) ), h = Math.max( 8, Math.round( size.y * k ) ); if ( this.mirror.width !== w || this.mirror.height !== h ) this.mirror.setSize( w, h );
@@ -117,7 +111,7 @@ class City {
 		v.position.set( pos.x, 2 * y - pos.y, pos.z ); v.up.set( up.x, - up.y, up.z ); v.lookAt( pos.x + d.x, 2 * y - pos.y - d.y, pos.z + d.z ); v.projectionMatrix.copy( camera.projectionMatrix ); v.projectionMatrixInverse.copy( camera.projectionMatrixInverse ); v.near = camera.near; v.far = camera.far; v.updateMatrixWorld();
 		this.mirrorMatrix.set( .5, 0, 0, .5, 0, .5, 0, .5, 0, 0, 1, 0, 0, 0, 0, 1 ).multiply( v.projectionMatrix ).multiply( v.matrixWorldInverse ); this.mirrorUniform.value = this.mirrorMatrix;
 		const hidden = []; for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.visible && ( m.userData.kind === 3 || ( m.userData.detail > 1 && m.userData.detail < 4 ) ) ) { m.visible = false; hidden.push( m ); }
-		const keep = { rt: r.getRenderTarget(), mrt: r.getMRT(), ssr: S.ssr.value }; S.ssr.value = 0; S.mirror.value = 1; r.setMRT( null ); r.setRenderTarget( this.mirror ); r.render( this.scene || this.group, v ); r.setRenderTarget( keep.rt ); r.setMRT( keep.mrt ); S.ssr.value = keep.ssr; S.mirror.value = 0; for ( const m of hidden ) m.visible = true;
+		const keep = { rt: r.getRenderTarget(), mrt: r.getMRT(), ssr: S.ssr.value }; S.ssr.value = 0; S.mirror.value = 1; this.grass.group.visible = false; r.setMRT( null ); r.setRenderTarget( this.mirror ); r.render( this.scene || this.group, v ); r.setRenderTarget( keep.rt ); r.setMRT( keep.mrt ); S.ssr.value = keep.ssr; S.mirror.value = 0; this.grass.group.visible = true; for ( const m of hidden ) m.visible = true;
 	}
 	/** the object in the middle of the view (or along any ray): { id, point, distance } */
 	pick( raycaster ) {

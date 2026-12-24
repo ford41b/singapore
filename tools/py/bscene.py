@@ -80,7 +80,7 @@ def mesh(name, P, F, N=None, col=None, emi=None, uv=None, mat=None, pane=None):
     for k, v in (('col', col), ('emi', emi)):
         if v is not None: a = me.attributes.new(k, 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.hstack([v, np.ones((len(v), 1))]).astype(np.float32).ravel())
     me.update(calc_edges=True)
-    if N is not None: me.normals_split_custom_set_from_vertices(np.asarray(N, np.float32).tolist() if len(P) < 1 else np.asarray(N, np.float32))
+    if N is not None: me.attributes.new('custom_normal', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.asarray(N, np.float32).ravel()); me.update()       # normals_split_custom_set_from_vertices crashes on some road meshes
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     if mat: me.materials.append(mat)
     if emi is not None and mat and mat.name == 'city':

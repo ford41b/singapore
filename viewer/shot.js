@@ -1,11 +1,11 @@
 // Used by tools/look.mjs: renders a view until it has settled, then says so. Not part of the normal viewer.
 // The picture goes to an off-screen target and is read back, because software WebGPU has no window surface to draw to.
 export async function run( { renderer, camera, city, look, THREE }, q ) {
-	const W = innerWidth, H = innerHeight, target = new THREE.RenderTarget( W, H, { type: THREE.UnsignedByteType, depthBuffer: false } ), points = city.manifest.viewpoints || [];
+	const W = innerWidth, H = innerHeight, target = new THREE.RenderTarget( W, H, { type: THREE.UnsignedByteType, depthBuffer: false } ), points = window.viewpoints || city.manifest.viewpoints || [];
 	const frames = +( q.get( 'frames' ) || 24 ), xyz = s => s.split( ',' ).map( Number ), place = ( e, t ) => { camera.position.set( e[ 0 ], e[ 2 ], - e[ 1 ] ); camera.lookAt( t[ 0 ], t[ 2 ], - t[ 1 ] ); }, lens = f => { camera.fov = f; camera.updateProjectionMatrix(); };
 	look.setScale( +( q.get( 'scale' ) || 1 ) ); look.grain.value = q.has( 'grain' ) ? .5 : .25; if ( q.has( 'raw' ) ) window.raw = true; window.pictures = {};
 	// several views in one go: --at all, or --at boat-quay-street,merlion
-	const at = q.get( 'at' ), many = at === 'all' ? points : at?.includes( ',' ) ? at.split( ',' ).map( find ) : null;
+	const at = q.get( 'at' ), many = at === 'all' ? points : at?.includes( ',' ) ? at.split( ',' ).filter( Boolean ).map( find ) : null;
 	if ( many ) { for ( const v of many ) { place( v.eye, v.look ); lens( v.fov || 62 ); await shoot( v.id ); console.log( 'picture ' + v.id ); } document.title = 'ready'; return; }
 	if ( at && ! city.places.some( p => p.id === at ) ) { const v = find( at ); place( v.eye, v.look ); lens( v.fov || 62 ); }
 	if ( q.has( 'eye' ) ) place( xyz( q.get( 'eye' ) ), xyz( q.get( 'look' ) ) );

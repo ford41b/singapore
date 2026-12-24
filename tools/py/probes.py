@@ -64,28 +64,44 @@ def positions():
     keep = []
     for q in out:
         if all((q[1] - k[1]) ** 2 + (q[2] - k[2]) ** 2 > 36 for k in keep): keep.append(q)
-    return keep[:254]
+    return keep
+def boxes(at, reach=70.0):
+    """how far it is to the nearest wall east, west, up, down, south and north of each point: the middle one of five rays"""
+    if not len(at): return []
+    import worldio, build, compile as comp; from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh
+    X = np.array(at, float); s = rs.EmbreeScene(); hold = []; D = np.array([[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, 1, 0]], float); U = np.array([[0, 0, 1], [0, 0, 1], [0, -1, 0], [0, 1, 0], [0, 0, 1], [0, 0, 1]], float); S = np.cross(D, U)
+    for d in worldio.districts():
+        for cid, obs in build.chunks_of(d).items():
+            if '/moving-' in cid: continue
+            for r in comp.build_all(obs):
+                g = r['geo']
+                if g is None: continue
+                lo, hi = g['P'].min(0)[:2] - reach, g['P'].max(0)[:2] + reach
+                if ((X[:, :2] > lo) & (X[:, :2] < hi)).all(1).any(): hold.append(TriangleMesh(s, g['P'][g['F']].astype(np.float32)))
+    R = np.stack([D + U * b + S * a for a, b in ((0, 0), (.3, .1), (-.3, .1), (.1, .3), (-.1, -.25))], 1); R /= np.linalg.norm(R, axis=-1, keepdims=True); V = np.broadcast_to(R[None], (len(X), 6, 5, 3)).reshape(-1, 3); O = np.repeat(X, 30, 0)
+    h = np.minimum(s.run(O.astype(np.float32), V.astype(np.float32), query='DISTANCE'), 400).reshape(len(X), 6, 5); return np.round(np.sort(h, -1)[..., 2], 2).tolist()
 def key(p, man, state): 
     c = [m['light'].get(state, {}).get('hash', '') for k, m in sorted(man['chunks'].items()) if m['lo'][0] - 25 < p[1] < m['hi'][0] + 25 and m['lo'][1] - 25 < p[2] < m['hi'][1] + 25]; return hashlib.sha1(json.dumps([[round(v, 1) for v in p[1:]], c]).encode()).hexdigest()[:12]
 def run(mode, state, only='', near=''):
     import export_bin as ex; from world import CITY; from bscene import light_state; B = os.path.join(CITY, 'build'); man = json.load(open(B + '/manifest.json')); C = f'{B}/cache/probes/{state}'; P = positions(); K = [key(p, man, state) for p in P]
-    if mode == 'place': os.makedirs(C, exist_ok=True); json.dump([dict(key=k, at=list(p[1:])) for p, k in zip(P, K) if not os.path.exists(f'{C}/{k}.bin') and (not only or p[0] == only) and (not near or np.hypot(p[1] - float(near.split(',')[0]), p[2] - float(near.split(',')[1])) < float(near.split(',')[2]))], open(C + '/todo.json', 'w')); return
-    os.makedirs(B + '/probes', exist_ok=True); files, light, listed = [], [], []; have = [(p, k) for p, k in zip(P, K) if os.path.exists(f'{C}/{k}.bin')]
+    if mode == 'place':
+        os.makedirs(C, exist_ok=True); T = [dict(key=k, at=list(p[1:])) for p, k in zip(P, K) if not os.path.exists(f'{C}/{k}.bin') and (not only or p[0] in only.split(',')) and (not near or np.hypot(p[1] - float(near.split(',')[0]), p[2] - float(near.split(',')[1])) < float(near.split(',')[2]))]
+        for t, b in zip(T, boxes([t['at'] for t in T])): t['box'] = b
+        json.dump(T, open(C + '/todo.json', 'w')); return
+    # A point without a new picture keeps its old one, so a small change never leaves a hole in the reflections.
+    os.makedirs(B + '/probes', exist_ok=True); f = f'{B}/probes/{state}.json'; old = json.load(open(f)).get('probes', []) if os.path.exists(f) else []; have = [(p, k) for p, k in zip(P, K) if os.path.exists(f'{C}/{k}.bin')]; new = {k: None for _, k in have}; listed = []
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(4) as pool: sheets = list(pool.map(_filter, [f'{C}/{k}' for _, k in have]))
-    for (p, k), (s, m, box) in zip(have, sheets):
-        f = f'probes/{state}.{k}.ktx2'; full = f'{B}/{f}'; os.path.exists(full) or ex.ktx_hdr(s, full); files.append(f); light.append(round(m, 4)); x, y, z = p[1:]; e, w, u, dn, so, n = box; listed.append(dict(at=[x, y, z], lo=[x - w, y - so, z - dn], hi=[x + e, y + n, z + u]))
-    for f in glob.glob(f'{B}/probes/{state}.*.ktx2'):
-        if 'probes/' + os.path.basename(f) not in files and not f.endswith('.sky.ktx2'): os.remove(f)
-    json.dump(dict(files=files, light=light), open(f'{B}/probes/{state}.json', 'w')); json.dump(dict(list=[{a: [round(v, 2) for v in b] for a, b in q.items()} for q in listed], grid=grid(listed)), open(f'{B}/probes/layout.json', 'w')); print(len(files), 'probes for', state)
+    todo = [k for k in new if not os.path.exists(f'{B}/probes/{state}.{k}.ktx2') or not any(q['file'].endswith(f'.{k}.ktx2') for q in old)]
+    with ProcessPoolExecutor(4) as pool: made = dict(zip(todo, pool.map(_filter, [f'{C}/{k}' for k in todo])))
+    for p, k in zip(P, K):
+        name = f'probes/{state}.{k}.ktx2'; x, y, z = p[1:]
+        if k in made: s, m, box = made[k]; ex.ktx_hdr(s, f'{B}/{name}'); e, w, u, dn, so, n = box; listed.append(dict(at=[round(v, 2) for v in (x, y, z)], lo=[round(v, 2) for v in (x - w, y - so, z - dn)], hi=[round(v, 2) for v in (x + e, y + n, z + u)], file=name, light=round(m, 4))); continue
+        q = next((q for q in old if math.dist(q['at'], (x, y, z)) < .6 and os.path.exists(f'{B}/{q["file"]}')), None)
+        if q: listed.append(q)
+    keep = {q['file'] for q in listed}
+    for g in glob.glob(f'{B}/probes/{state}.*.ktx2'):
+        if 'probes/' + os.path.basename(g) not in keep and not g.endswith('.sky.ktx2'): os.remove(g)
+    json.dump(dict(probes=listed), open(f, 'w'), separators=(',', ':')); print(f'{len(todo)} new, {len(listed)} of {len(P)} points for {state}')
 def _filter(p):
     a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; j['box'] = [max(v, 2.0) for v in j['box']]; s = prefilter(cube_sampler(np.minimum(a, 3000))); return s, mean_light(s), j['box']
-def grid(L, cell=2.0):
-    import base64
-    from scipy.spatial import cKDTree
-    if not L: return None
-    P = np.array([q['at'] for q in L]); x0, y0 = P[:, :2].min(0) - 16; x1, y1 = P[:, :2].max(0) + 16; w, h = int((x1 - x0) / cell) + 1, int((y1 - y0) / cell) + 1; X, Y = np.meshgrid(x0 + (np.arange(w) + .5) * cell, y0 + (np.arange(h) + .5) * cell); t = cKDTree(P[:, :2]); d, i = t.query(np.stack([X, Y], -1).reshape(-1, 2), k=min(2, len(P))); d, i = d.reshape(len(X.ravel()), -1), i.reshape(len(X.ravel()), -1)
-    if i.shape[1] == 1: d, i = np.hstack([d, d * 9]), np.hstack([i, i])
-    a, b = i[:, 0] + 1, i[:, 1] + 1; f = np.clip(d[:, 0] ** 2 / np.maximum(d[:, 0] ** 2 + d[:, 1] ** 2, 1e-6), 0, .5); out = d[:, 0] > 22; E = np.ones((h, w), bool); E[1:-1, 1:-1] = False; out |= E.ravel(); a[out] = b[out] = 0                                                        # the rim stays 'sky': lookups outside the grid read the rim
-    q = np.stack([a, b, f * 255], 1).astype(np.uint8).reshape(h, w, 3)[::-1]; return dict(x=float(x0), y=float(y0), w=w, h=h, cell=cell, data=base64.b64encode(q.tobytes()).decode())
 if __name__ == '__main__': run(*sys.argv[1:])

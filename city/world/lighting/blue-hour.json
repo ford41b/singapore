@@ -41,7 +41,7 @@
  "wetness": 1.0,
  "puddles": 0.85,
  "haze": {
-  "visibility_m": 5200,
+  "visibility_m": 9000,
   "colour_from": "sky"
  },
  "exposure": {

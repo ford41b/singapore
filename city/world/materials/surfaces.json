@@ -64,7 +64,8 @@
   "granite slabs": {
    "texture": "granite_tile_03",
    "tile": 2.4,
-   "brightness": 1.7, "paint": false,
+   "brightness": 1.7,
+   "paint": false,
    "roughness": [
     0.45,
     0.85
@@ -80,7 +81,8 @@
   "pale granite": {
    "texture": "granite_tile_04",
    "tile": 2.0,
-   "brightness": 2.3, "paint": false,
+   "brightness": 2.3,
+   "paint": false,
    "roughness": [
     0.45,
     0.85
@@ -96,7 +98,8 @@
   "clay pavers": {
    "texture": "pavement_06",
    "tile": 1.7,
-   "brightness": 1.5, "paint": false,
+   "brightness": 1.5,
+   "paint": false,
    "roughness": [
     0.55,
     0.9
@@ -112,7 +115,8 @@
   "grey setts": {
    "texture": "pavement_04",
    "tile": 1.6,
-   "brightness": 1.9, "paint": false,
+   "brightness": 1.9,
+   "paint": false,
    "roughness": [
     0.55,
     0.9
@@ -128,7 +132,8 @@
   "buff setts": {
    "texture": "pavement_05",
    "tile": 1.6,
-   "brightness": 1.25, "paint": false,
+   "brightness": 1.25,
+   "paint": false,
    "roughness": [
     0.55,
     0.9
@@ -190,7 +195,8 @@
   "worn concrete": {
    "texture": "concrete_wall_006",
    "tile": 2.4,
-   "brightness": 1.8, "paint": false,
+   "brightness": 1.8,
+   "paint": false,
    "roughness": [
     0.7,
     1.0
@@ -205,7 +211,8 @@
   "concrete floor": {
    "texture": "concrete_floor_worn_001",
    "tile": 2.4,
-   "brightness": 2.3, "paint": false,
+   "brightness": 2.3,
+   "paint": false,
    "roughness": [
     0.45,
     0.85
@@ -221,7 +228,8 @@
   "terracotta floor": {
    "texture": "terracotta_floor_tiles",
    "tile": 1.3,
-   "brightness": 3.0, "paint": false,
+   "brightness": 3.0,
+   "paint": false,
    "roughness": [
     0.35,
     0.75
@@ -315,7 +323,8 @@
   "dark timber": {
    "texture": "dark_wood",
    "tile": 1.2,
-   "brightness": 1.3, "paint": false,
+   "brightness": 1.3,
+   "paint": false,
    "roughness": [
     0.3,
     0.7
@@ -478,7 +487,8 @@
    "streaks": 0.0,
    "variation": 1.0,
    "wet": 0.3,
-   "description": "cow grass turf"
+   "description": "cow grass turf; blades is how high the grass stands near the walker, in metres",
+   "blades": 0.06
   },
   "river wall": {
    "texture": "large_sandstone_blocks_01",
@@ -788,6 +798,38 @@
    "streaks": 0,
    "variation": 0.2,
    "wet": 0
+  },
+  "goods": {
+   "texture": "made:goods",
+   "tile": 1.0,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.6
+   ],
+   "bump": 0.0,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.0,
+   "wet": 0,
+   "atlas": true,
+   "description": "printed packets, tins, magnets, postcards and cloth on market stalls"
+  },
+  "distant ground": {
+   "texture": "asphalt_02",
+   "tile": 2.6,
+   "paint": false,
+   "roughness": [
+    0.85,
+    1.0
+   ],
+   "bump": 1.0,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 0.3,
+   "ground": true,
+   "description": "plain damp ground under the distant city, never walked on"
   }
  }
 }

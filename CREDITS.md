@@ -12,6 +12,7 @@ Everything in this project is either self-made, public domain (CC0), or open dat
 | Encaustic, flower and majolica tiles, shop signs, noise, sounds | Drawn or synthesised by code in this repository | Part of this project |
 | Rendering | [three.js](https://threejs.org) r188 | MIT |
 | Baking | [Blender](https://www.blender.org) 5.3 as the `bpy` module | GPL. It is a build tool only; its output is not covered by the GPL. |
+| Lamp light, screen tests | [Embree](https://www.embree.org) through `embreex`, [Playwright](https://playwright.dev) | Apache 2.0, BSD 3-Clause / Apache 2.0. Build tools only |
 | Texture encoding | [Basis Universal](https://github.com/BinomialLLC/basis_universal) | Apache 2.0 |
 
 ## Things to know before commercial use

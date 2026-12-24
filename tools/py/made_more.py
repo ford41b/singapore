@@ -24,19 +24,37 @@ def _twigs(r, S, n, spread=1.0):
     out.append(main)
     for i in range(n): k = 1 + i * 5 / n; b = main[int(k)] * (1 - k % 1) + main[int(k) + 1] * (k % 1); side = 1 if i % 2 else -1; aa = -90 + side * r.uniform(38, 68) * spread; p = [b]; L = S * r.uniform(.24, .4) * (1 - .4 * abs(k - 2.4) / 4); [p.append(p[-1] + L / 3 * np.array([math.cos(math.radians(aa + j * side * -5)), math.sin(math.radians(aa + j * side * -5))])) for j in range(3)]; out.append(p)
     return out
+def _rain_spray(C):
+    r = np.random.default_rng(77); K = C * 2; im = Image.new('RGBA', (K, K), (0, 0, 0, 0)); d = ImageDraw.Draw(im); mm = K / 900                       # the picture is 0.9 m wide
+    rot = lambda a: np.array([math.cos(a), math.sin(a)]); q = lambda c: tuple(int(255 * min(1, max(0, v))) for v in c) + (255,)
+    main = [np.array([K * .5, K * .985])]; a = -math.pi / 2
+    for i in range(9): a += r.uniform(-.2, .2) - (a + math.pi / 2) * .25; main.append(main[-1] + rot(a) * K * .078)
+    stalks = []; twigs = []
+    for i in range(46):                                                       # leaves point every way, so that the outline is ragged rather than shaped like one big leaf
+        a0 = 2.399963 * i; q0 = math.sqrt((i + .5) / 46); p = np.array([K * .5, K * .49]) + rot(a0) * [K * .325, K * .335] * q0; k = int(np.argmin([np.linalg.norm(p - v + [0, -K * .05]) for v in main])); twigs.append((main[k], p)); stalks.append((p, a0 + r.normal(0, 1.0), r.uniform(120, 200), r.random()))
+    for u, v in twigs: d.line([tuple(u), tuple((u + v) / 2 + r.normal(0, K * .008, 2)), tuple(v)], fill=q((.17, .14, .09)), width=max(2, int(2.4 * mm)))
+    order = np.argsort([s[3] for s in stalks])
+    for n, o in enumerate(order):
+        p, a, L, _ = stalks[o]; shade = .58 + .42 * n / len(order); hue = np.array([r.uniform(.20, .28), r.uniform(.33, .41), r.uniform(.09, .14)]) * shade; droop = r.uniform(-.25, .25); pts = [p]; aa = a
+        for i in range(10): aa += droop / 10; pts.append(pts[-1] + rot(aa) * L * mm / 10)
+        d.line([tuple(v) for v in pts], fill=q((.24 * shade, .22 * shade, .10 * shade)), width=max(2, int(2.6 * mm)))
+        for j in range(5):
+            t = 1.6 + 8.2 * j / 4; k = min(int(t), 9); c = pts[k] * (1 - t % 1) + pts[min(k + 1, 10)] * (t % 1) if k < 10 else pts[10]; base = math.atan2(*(pts[min(k + 1, 10)] - pts[max(k - 1, 0)])[::-1])
+            for side in (-1, 1):
+                if r.random() < .06: continue
+                l = L * (.33 + .16 * math.sin(math.pi * (j + 1) / 6)) * r.uniform(.85, 1.1) * mm; e = base + side * r.uniform(.8, 1.05); m = 6; tip = c + rot(e) * l; d.line([tuple(c), tuple(tip)], fill=q((.24 * shade, .24 * shade, .10 * shade)), width=max(1, int(1.4 * mm)))
+                for h in range(m):
+                    b = c + rot(e) * l * (h + .8) / m; size = (11 + 8 * h / m) * mm * r.uniform(.88, 1.1)
+                    for s2 in (-1, 1):
+                        g = e + s2 * r.uniform(.72, 1.0); u, v = rot(g), rot(g + math.pi / 2); w = size * r.uniform(.24, .31); th = np.linspace(0, 2 * math.pi, 11)[:-1]; col = hue * r.uniform(.82, 1.16) * (1.0 if s2 > 0 else .9); d.polygon([tuple(b + u * size * (.5 - .5 * math.cos(x)) + v * w * math.sin(x) * (1 + .25 * math.cos(x))) for x in th], fill=q(col)); d.line([tuple(b), tuple(b + u * size * .9)], fill=q(col * 1.22), width=1)
+    d.line([tuple(v) for v in main], fill=q((.2, .16, .11)), width=int(7 * mm)); x = np.asarray(im.resize((C, C), Image.BOX), np.float32) / 255; c = np.zeros((C, C, 5), np.float32); pre = np.asarray(Image.fromarray((np.asarray(im, np.float32)[..., :3] * (np.asarray(im)[..., 3:4] > 0)).astype(np.uint8)).resize((C, C), Image.BOX), np.float32) / 255
+    c[..., :3] = pre / np.maximum(x[..., 3:4], .02); c[..., 3] = x[..., 3]; c[..., 4] = .7 + .3 * np.asarray(im.resize((C, C), Image.BOX), np.float32)[..., 1] / 110; return c
 def foliage(S=2048):
-    C = S // 2; r = np.random.default_rng(41); jac = _im('jacaranda_tree/textures/jacaranda_tree_leaves_diff_1k.jpg'); isl = _im('island_tree_01/textures/island_tree_01_leaves_diff_1k.jpg')
+    C = S // 2; cells = []; r = np.random.default_rng(41); jac = _im('jacaranda_tree/textures/jacaranda_tree_leaves_diff_1k.jpg'); isl = _im('island_tree_01/textures/island_tree_01_leaves_diff_1k.jpg')
     fr = [_cut(jac, (102, 12, 632, 302)), _cut(jac, (0, 205, 274, 446)), _cut(jac, (155, 375, 640, 636), flip=True)]; lv = [_cut(isl, b, turn=-90) for b in ((10, 10, 95, 262), (105, 10, 217, 254), (230, 18, 310, 235), (330, 28, 417, 235), (446, 10, 524, 268), (10, 400, 120, 625), (137, 368, 228, 640), (270, 385, 362, 632))]
-    can = np.zeros((S, S, 5), np.float32); cells = []
-    # 0 rain tree: fine, flat sprays of fronds
-    C0 = C; C = int(C0 * 1.32); c = np.zeros((C, C, 5), np.float32); tw = [[q * .76 + [C * .12, C * .2] for q in t] for t in _twigs(r, C, 9)]
-    for layer, sh in ((0, .5), (1, .72), (2, 1.0)):
-        if layer == 1: [_line(c, t, 5 if i else 9, (.25, .2, .14)) for i, t in enumerate(tw)]
-        for i, t in enumerate(tw):
-            d = np.degrees(np.arctan2(t[-1][1] - t[0][1], t[-1][0] - t[0][0]))
-            for k in np.linspace(.15, 1, 4 if i else 7):
-                j = min(int(k * (len(t) - 1)), len(t) - 2); f = k * (len(t) - 1) - j; p = t[j] * (1 - f) + t[j + 1] * f; side = r.choice([-1, 1]); a = d + side * r.uniform(15, 70) if k < .97 else d + r.uniform(-15, 15); _stamp(c, fr[r.integers(3)], p, -a, C * r.uniform(.19, .26), sh * r.uniform(.88, 1.08), np.array([r.uniform(.8, 1.05), 1, r.uniform(.7, .95)]), r.uniform(.65, 1))
-    C = C0; c = np.dstack([np.asarray(Image.fromarray(c[..., i]).resize((C, C), Image.BOX)) for i in range(5)]); c[..., :3] = np.where(c[..., 3:4] > .02, c[..., :3], 0); cells.append(c)
+    can = np.zeros((S, S, 5), np.float32)
+    # 0 rain tree: small oval leaflets in pairs on ribs, the ribs in pairs on a stalk, the stalks around a twig, with sky between them
+    cells.append(_rain_spray(C))
     # 1 broad leaves on twigs
     c = np.zeros((C, C, 5), np.float32); tw = _twigs(r, C, 10)
     for layer, sh in ((0, .45), (1, .7), (2, 1.0)):
@@ -76,6 +94,61 @@ def tactile(S=2048, bars=False):
     if bars: d = np.abs(((fu * 4) % 1) - .5); h = np.clip((.2 - d) / .05, 0, 1) * (np.abs(fv - .5) < .43)
     else: a, b = (fu * 6) % 1 - .5, (fv * 6) % 1 - .5; h = np.clip((.27 - np.hypot(a, b)) / .07, 0, 1)
     e = np.minimum(np.minimum(fu, 1 - fu), np.minimum(fv, 1 - fv)); g = np.clip((e - .008) / .006, 0, 1); n = _noise(S, 7, 5); f = _noise(S, 60, 6); col = np.array([.70, .52, .10]) * (.7 + .5 * n)[..., None]; wear = np.clip((n - .55) * 3, 0, 1)[..., None] * .5; col = col * (1 - wear) + np.array([.42, .39, .33]) * wear; col = col * (.85 + .3 * f)[..., None] * (.35 + .65 * g)[..., None]; H = g * .4 + h * .5 + f * .04; return col, H, _nh(H, 3.5), .55 + .3 * n, .5 + .5 * g
-MADE = dict(foliage=foliage, drain_grate=drain_grate, tactile=tactile, tactile_bars=lambda: tactile(bars=True))
+def goods(S=2048):
+    """64 invented things for market stalls: packets, tins, magnets, postcards, printed cloth. Rows 0-3 packets, 4 cloth, 5 magnets, 6 postcards, 7 tins"""
+    from PIL import ImageFont; F = os.path.join(CITY, 'source/fonts/'); K = 512; r = np.random.default_rng(77); out = Image.new('RGB', (S, S)); rough = np.zeros((S, S), np.float32); q = S // 8
+    PAL = [((176, 28, 30), (236, 190, 92), (250, 238, 214)), ((22, 74, 64), (214, 172, 88), (244, 236, 216)), ((24, 48, 96), (230, 96, 60), (246, 240, 226)), ((238, 178, 44), (150, 26, 34), (255, 250, 236)), ((226, 120, 138), (120, 30, 60), (255, 244, 240)), ((70, 120, 70), (240, 214, 120), (250, 248, 232)), ((90, 44, 92), (232, 176, 88), (246, 236, 240)), ((240, 234, 216), (176, 36, 34), (30, 30, 34)), ((36, 128, 150), (250, 214, 90), (250, 250, 244)), ((206, 84, 34), (38, 44, 60), (252, 238, 214))]
+    ZH = ['茶', '福', '香', '糖', '餅', '花', '月', '喜', '囍', '春', '金', '果', '蜜', '龍', '竹', '米']; EN = ['ORCHID TEA', 'Lucky Sweets', 'KAYA', 'Pandan', 'Old Street', 'LOTUS', 'Golden Lime', 'RIVERSIDE', 'Jasmine', 'Little Tiger', 'PINEAPPLE', 'Spice Row', 'MOONCAKE', 'Harbour', 'White Crane', 'Ginger Moon']
+    font = lambda n, z: ImageFont.truetype(F + n, z); zh = ['TCSerif.ttf', 'MaShan.ttf', 'XiaoWei.ttf', 'HuangYou.ttf']; la = ['Abril.ttf', 'Lobster.ttf', 'Righteous.ttf', 'Cinzel.ttf', 'Limelight.ttf', 'Pacifico.ttf', 'Josefin.ttf']
+    def text(d, xy, t, fn, z, col, w=None):
+        f = font(fn, z); f = font('TCSerif.ttf', z) if bytes(f.getmask(t[0])) == bytes(f.getmask('\U000e0fff')) else f          # not every font has every character
+        while w and d.textlength(t, font=f) > w and z > 14: z = int(z * .92); f = font(fn, z)
+        d.text(xy, t, font=f, fill=col, anchor='mm')
+    def mix(a, b, t): return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
+    def pattern(d, k, c, e):
+        if k == 0:
+            for i in range(24): a0 = i * 15; (i % 2) and d.pieslice((-K, -K * .9, 2 * K, 2 * K * 1.05), a0, a0 + 7.5, fill=e)
+        elif k == 1: [d.line((x, 0, x - K, K), fill=e, width=16) for x in range(0, 2 * K, 46)]
+        elif k == 2:
+            for y in range(-1, 12):
+                for x in range(-1, 9):
+                    X, Y = x * 72 + (y % 2) * 36, y * 48
+                    for z in (36, 26, 16, 6): d.ellipse((X - z, Y - z, X + z, Y + z), fill=e if z in (36, 16) else c)
+        elif k == 3: [d.rectangle((x, y, x + 32, y + 32), fill=e) for x in range(0, K, 64) for y in range(0, K, 64)]; [d.rectangle((x + 32, y + 32, x + 64, y + 64), fill=e) for x in range(0, K, 64) for y in range(0, K, 64)]
+        elif k == 4:
+            for _ in range(16): X, Y, z = r.uniform(0, K), r.uniform(0, K), r.uniform(20, 52); [d.ellipse((X + z * math.cos(t) - z * .62, Y + z * math.sin(t) - z * .62, X + z * math.cos(t) + z * .62, Y + z * math.sin(t) + z * .62), fill=e) for t in np.arange(5) * 1.2566]; d.ellipse((X - z * .35, Y - z * .35, X + z * .35, Y + z * .35), fill=c)
+        elif k == 5: [d.arc((K / 2 - z, K / 2 - z, K / 2 + z, K / 2 + z), 0, 360, fill=e, width=9) for z in range(20, 420, 26)]
+    def scene(d, c, e, w, sky):
+        for y in range(K): d.line((0, y, K, y), fill=mix(sky, w, y / K * .8))
+        d.ellipse((K * .6, K * .12, K * .82, K * .34), fill=e); k = int(r.integers(4)); hz = int(K * .68)
+        if k == 0: x = 0; [(d.rectangle((X, hz - H, X + W, hz), fill=mix(c, sky, float(r.uniform(.1, .5))))) for X, W, H in [(i * 34 + r.integers(8), int(r.integers(22, 40)), int(r.integers(60, 270))) for i in range(16)]]
+        elif k == 1: [d.polygon([(X, hz), (X, hz - 150), (X + 30, hz - 190), (X + 60, hz - 150), (X + 60, hz)], fill=m) or d.rectangle((X + 18, hz - 120, X + 42, hz - 70), fill=c) for X, m in [(i * 64, mix(PAL[int(r.integers(10))][0], w, .35)) for i in range(8)]]
+        elif k == 2: [d.rectangle((X, hz - 240, X + 44, hz), fill=c) for X in (150, 235, 320)]; d.polygon([(110, hz - 240), (430, hz - 240), (410, hz - 262), (120, hz - 262)], fill=c)
+        else: [d.line((X, hz + 30, X + 14, hz - 190), fill=mix(c, (60, 40, 20), .5), width=10) or [d.line((X + 14, hz - 190, X + 14 + 90 * math.cos(t), hz - 190 + 60 * math.sin(t) + 14), fill=(40, 90, 50), width=11) for t in np.arange(0, 6.28, .7)] for X in (90, 300, 410)]
+        d.rectangle((0, hz, K, K), fill=mix(c, sky, .35)); [d.line((r.uniform(0, K), y, r.uniform(0, K), y), fill=mix(w, sky, .4), width=3) for y in range(hz + 8, K, 13)]
+    for i in range(64):
+        row, col = divmod(i, 8); c, e, w = PAL[int(r.integers(10))]; im = Image.new('RGB', (K, K), c); d = ImageDraw.Draw(im); g = .45
+        if row < 4:
+            pattern(d, int(r.integers(6)), c, mix(c, e, float(r.uniform(.18, .55)))); st = int(r.integers(4)); z = str(r.choice(ZH)) if r.random() < .6 else None; name = str(r.choice(EN)); fn = str(r.choice(la))
+            if st == 0: d.rectangle((60, 90, K - 60, K - 110), fill=w); d.rectangle((74, 104, K - 74, K - 124), outline=e, width=6); z and text(d, (K / 2, 210), z, str(r.choice(zh)), 170, e); text(d, (K / 2, 330 if z else 250), name, fn, 74, c if sum(c) < 560 else (40, 30, 30), 330)
+            elif st == 1: d.ellipse((70, 60, K - 70, K - 80), fill=w); d.ellipse((90, 80, K - 90, K - 100), outline=e, width=9); z and text(d, (K / 2, 190), z, str(r.choice(zh)), 180, c if sum(c) < 560 else e); text(d, (K / 2, 320 if z else 245), name, fn, 70, e, 290)
+            elif st == 2: d.rectangle((0, 150, K, 330), fill=e); text(d, (K / 2, 240), name, fn, 110, w, 460); z and text(d, (K / 2, 78), z, str(r.choice(zh)), 120, w)
+            else: d.rectangle((0, 0, 130, K), fill=w); text(d, (65, 120), z or '香', str(r.choice(zh)), 110, c if sum(c) < 560 else e); text(d, (320, 220), name, fn, 92, w, 340); d.ellipse((230, 300, 420, 470), fill=e)
+            text(d, (K / 2, K - 60), 'NET %d g' % (int(r.integers(4, 40)) * 10), 'Overpass.ttf', 30, w); g = float(r.uniform(.2, .5))
+        elif row == 4:
+            pattern(d, col % 6, c, mix(c, e, .8)); pattern(d, 4, c, mix(w, e, .4)) if col > 3 else None; [d.rectangle((0, y, K, y + 22), fill=e) for y in (14, K - 36)]; g = .9
+        elif row == 5:
+            d.rectangle((0, 0, K, K), fill=(226, 222, 214))
+            for y in range(6):
+                for x in range(6):
+                    X, Y = 42 + x * 85 + r.uniform(-5, 5), 42 + y * 85 + r.uniform(-5, 5); a, b_, w2 = PAL[int(r.integers(10))]; d.ellipse((X - 34, Y - 30, X + 38, Y + 42), fill=(150, 146, 140)); k = int(r.integers(3)); [d.ellipse, d.rectangle, lambda B, fill: d.rounded_rectangle(B, 14, fill=fill)][k]((X - 35, Y - 35, X + 33, Y + 33), fill=a); d.ellipse((X - 22, Y - 22, X + 20, Y + 20), fill=b_); text(d, (X, Y), str(r.choice(ZH)), 'TCSerif.ttf', 34, w2)
+            g = .3
+        elif row == 6:
+            scene(d, mix(c, (20, 26, 40), .5), e, w, [(120, 170, 205), (232, 150, 110), (60, 70, 120), (200, 214, 214)][int(r.integers(4))]); d.rectangle((0, 0, K - 1, K - 1), outline=(248, 246, 240), width=16); text(d, (K / 2, 70), str(r.choice(['Singapore', 'Hello Singapore', 'Chinatown', 'Lion City'])), str(r.choice(la)), 72, (252, 250, 244), 430); g = .25
+        else:
+            pattern(d, int(r.integers(6)), c, mix(c, e, .3)); [d.rectangle((0, y, K, y + 30), fill=e) for y in (0, 58, K - 88, K - 30)]; [text(d, (x, K / 2), str(r.choice(ZH)), 'MaShan.ttf', 190, w) for x in (128, 384)]; g = .18
+        im = im.resize((q, q), Image.LANCZOS); out.paste(im, (col * q, row * q)); rough[row * q:row * q + q, col * q:col * q + q] = g
+    C = np.asarray(out, np.float32) / 255; C = C * .86 + .02; h = np.full((S, S), .5, np.float32); return C, h, np.dstack([np.full((S, S), .5)] * 2 + [np.ones((S, S))]), rough, np.ones((S, S))
+MADE = dict(goods=goods, foliage=foliage, drain_grate=drain_grate, tactile=tactile, tactile_bars=lambda: tactile(bars=True))
 if __name__ == '__main__':
     import sys; c, h, n, r, a = MADE[sys.argv[1]](); k = h[..., None] if sys.argv[1] == 'foliage' else 1; Image.fromarray((np.clip(c * k + (1 - k) * .5, 0, 1) * 255).astype(np.uint8)).resize((1200, 1200)).save(sys.argv[2])

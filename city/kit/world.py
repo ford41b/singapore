@@ -17,7 +17,8 @@ def surfaces():
     for k in ('signs', 'lit sign'):
         t = d.pop(k)
         for i in range(n): d[f'{k} {i}'] = dict(t, texture=f'sheet:signs_{i}')
-    return d
+    # built areas refer to surfaces by number, so a surface keeps its number for good; new ones go to the end, wherever they stand in the file
+    p = os.path.join(CITY, 'build/surface-order.json'); old = json.load(open(p)) if os.path.exists(p) else []; return {**{k: d.get(k, d['plaster']) for k in old}, **{k: v for k, v in d.items() if k not in old}}
 def surface_index(): return {k: i for i, k in enumerate(surfaces())}
 def colour(name, fallback=None):
     """plain colour name or #hex -> sRGB 0..1"""

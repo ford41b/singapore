@@ -9,13 +9,13 @@ bands, from the ground up, each {kind, height, ...}:
   parapet    solid | balustrade"""
 import math
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, Point
 from mesh import Builder, unit
-from world import colour, room, shade
+from world import colour, room, shade, load
 import terrain, ground, tower, props
 def window(b, x, z0, z1, w, y, seed, lit, col, panes=(2, 4), kind='hotel room', sill=True, arch='flat', stone=None):
     """sash window set at depth y inside an opening"""
-    f = .07; x0, x1 = x - w / 2, x + w / 2; b.quad((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), mat='window', tint=room(kind, lit, seed), light='vert', step=9, uvoff=False, uv=[(x0, 0.8), (x1, .8), (x1, .8 + z1 - z0), (x0, .8 + z1 - z0)], grime=.25)
+    f = .07; x0, x1 = x - w / 2, x + w / 2; ux = load('materials/rooms.json')['rooms'][kind]['size'][0] * (.5 - round(seed * 255) / 255); b.quad((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), mat='window', tint=room(kind, lit, seed), light='vert', step=9, uvoff=False, uv=[(ux - w / 2, 0.8), (ux + w / 2, .8), (ux + w / 2, .8 + z1 - z0), (ux - w / 2, .8 + z1 - z0)], grime=.25)
     X = np.linspace(x0, x1, panes[0] + 1); Z = np.linspace(z0, z1, panes[1] + 1); d = y - .06; k = dict(mat='painted metal', tint=col, light='vert', step=9)
     for i, q in enumerate(X):                                              # bars: a front and two sides, nothing behind
         e = f / 2 if i in (0, panes[0]) else .018; t = 0 if e > .02 else 1; b.quad((q - e, d, z0), (q + e, d, z0), (q + e, d, z1), (q - e, d, z1), detail=t, **k); b.quad((q - e, y, z0), (q - e, d, z0), (q - e, d, z1), (q - e, y, z1), detail=2, **k); b.quad((q + e, d, z0), (q + e, y, z0), (q + e, y, z1), (q + e, d, z1), detail=2, **k)
@@ -65,13 +65,17 @@ def build(o, ctx=None):
             if fc is not None and L > 2.4 and k != 'parapet':                              # floodlights: on the pavement below, and on the ledge under each upper storey
                 led = o['bands'][bi - 1].get('out', .9) if bi and o['bands'][bi - 1]['kind'] == 'cornice' else 0; nf = max(1, round(L / (bay if k == 'base' else bay * 1.0)))
                 if k == 'base' or led > .3:
-                    with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): [props.uplight(b, (q + .5) * L / nf + (bay / 2 if nf > 2 and q < nf - 1 else 0), -1.35 if k == 'base' else -led * .72, 0 if k != 'base' else .02, fc, fs * (1.0 if k == 'base' else .6)) for q in range(nf)]
+                    with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): 
+                        for q in range(nf):
+                            u = (q + .5) * L / nf + (bay / 2 if nf > 2 and q < nf - 1 else 0); w = b.world([[u, -1.35 if k == 'base' else -led * .72, 0]])[0]
+                            if Polygon(ring).buffer(.2).contains(Point(w[0], w[1])): continue                    # the wing next door stands here
+                            props.uplight(b, u, -1.35 if k == 'base' else -led * .72, .03 if k != 'base' else (.12 if o['id'].endswith('/upper') else float(terrain.height(w[0], w[1])) - z + .03), fc, fs * (1.0 if k == 'base' else .6))
             with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))), b.using(mat=mat, tint=col, grime=.25, streak=.35, base=z if bi == 0 else -100):
                 m = max(1, round(L / bay)) if L > 2.4 else 0; X = [(q + .5) * L / m for q in range(m)] if m else []
                 if k == 'base':
                     w, s0, s1, ar = bd.get('width', 2.1), bd.get('sill', .9), bd.get('head', h - 1.3), bd.get('opening', 'arch'); door = bd.get('doors', 0); ops = []
                     for q, x in enumerate(X): dr = door and L > 18 and abs(q - (m - 1) / 2) < door / 2; ops.append(dict(x0=x - w / 2, x1=x + w / 2, z0=.02 if dr else s0, z1=s1, arch='semi' if ar == 'arch' else 'flat'))
-                    b.wall(0, L, 0, h, ops, depth=.55); [window(b, x, p['z0'], p['z1'], w, .4, r.random(), 1 if r.random() < lit else 0, fr, (3, 4), bd.get('rooms', 'lobby')) for x, p in zip(X, ops)]
+                    b.wall(0, L, 0, h, ops, depth=.39); [window(b, x, p['z0'], p['z1'], w, .4, r.random(), 1 if r.random() < lit else 0, fr, (3, 4), bd.get('rooms', 'lobby')) for x, p in zip(X, ops)]
                     gr = np.arange(.62, h - .3, .62)                                   # deep horizontal joints
                     for zz in gr:
                         cuts = [0.] + [v for p in ops if p['z0'] < zz < p['z1'] - (w / 2 if ar == 'arch' else 0) for v in (p['x0'], p['x1'])] + [L]
@@ -80,13 +84,13 @@ def build(o, ctx=None):
                 else:
                     fl = bd.get('floors', 1); fh = h / fl; w = bd.get('width', 1.7); giant = k == 'columns' and L > bd.get('min_edge', 14); rec = bd.get('recess', 2.4) if giant else 0; ops = [dict(x0=x - w / 2, x1=x + w / 2, z0=q * fh + bd.get('sill', .8), z1=(q + 1) * fh - bd.get('head', .7), arch='flat') for q in range(fl) for x in X]
                     if giant:
-                        cap = 1.2; b.wall(0, L, 0, h, ops, y=rec, depth=.35); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, rec + .25, r.random(), 1 if r.random() < lit else 0, fr, (2, 4), rk) for p in ops]; rad = bd.get('radius', .62); e = bd.get('end', 1.9)
+                        cap = 1.2; b.wall(0, L, 0, h, ops, y=rec, depth=.24); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, rec + .25, r.random(), 1 if r.random() < lit else 0, fr, (2, 4), rk) for p in ops]; rad = bd.get('radius', .62); e = bd.get('end', 1.9)
                         b.quad((0, 0, 0), (L, 0, 0), (L, rec, 0), (0, rec, 0), tint=shade(col, .8)); b.quad((0, rec, h - cap), (L, rec, h - cap), (L, 0, h - cap), (0, 0, h - cap)); b.box(0, 0, h - cap, L, .05, h, bevel=0, skip='y+ z+'); b.quad((0, 0, h - cap), (L, 0, h - cap), (L, 0, h), (0, 0, h))
                         for x0, x1 in ((0, e), (L - e, L)): b.quad((x0, 0, 0), (x1, 0, 0), (x1, 0, h - cap), (x0, 0, h - cap)); b.quad((x1, 0, 0), (x1, rec, 0), (x1, rec, h - cap), (x1, 0, h - cap)) if x0 == 0 else b.quad((x0, rec, 0), (x0, 0, 0), (x0, 0, h - cap), (x0, rec, h - cap))
                         nc = max(1, round((L - 2 * e) / bay)) ; [column(b, e + q * (L - 2 * e) / nc, rad * .9, 0, h - cap, rad, mat, col) for q in range(1, nc)]
                         b.box(0, .02, 0, L, .22, .9, bevel=.01, light='vert', detail=1) if bd.get('rail') else None
                     else:
-                        b.wall(0, L, 0, h, ops, depth=.4); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, .28, r.random(), 1 if r.random() < lit else 0, fr, (2, 4 if fh > 3.4 else 3), rk) for p in ops]
+                        b.wall(0, L, 0, h, ops, depth=.27); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, .28, r.random(), 1 if r.random() < lit else 0, fr, (2, 4 if fh > 3.4 else 3), rk) for p in ops]
                         for p in ops: b.box(p['x0'] - .15, -.14, p['z0'] - .16, p['x1'] + .15, .02, p['z0'], bevel=.01, light='vert', skip='y+')
                         if (bd.get('pilasters', k == 'columns')) and m > 1 or (k == 'columns' and m): [b.box(x - .42, -.2, 0, x + .42, .02, h, bevel=.012, light='vert', skip='y+ z-') for x in [q * L / m for q in range(m + 1)] if .5 < x < L - .5]
                         if bd.get('surround'):
@@ -95,4 +99,5 @@ def build(o, ctx=None):
     R = o.get('roof')
     if R: import pavilion; pavilion.hipped(b, ring, z, R.get('slope', 24), R.get('overhang', .9), tint=colour(R.get('colour'), 'white'), top=R.get('top'))
     for q in o.get('upper', []): c = build(dict({**o, 'base_steps': False, 'roof': None, 'upper': [], 'id': o['id'] + '/upper', **q}, ground=z + q.get('lift', 0))); b.merge(c)
+    tower.crowns(b, o, g)
     b.colliders.append(('poly', ring.tolist(), g - 1, g + 8)); return b

@@ -50,7 +50,7 @@ def build_object(o, ctx=None):
     m = importlib.import_module(module_for(o['type'])); b = m.build(o, ctx); g = flatten(b); r = dict(id=o['id'], hash=h, light_key=light_key(g), geo=g, colliders=b.colliders, lamps=b.lamps, extra=getattr(b, 'extra', {}))
     for old in glob.glob(os.path.join(CACHE, o['id'].replace('/', '__') + '.*.pkl')):
         try:
-            if time.time() - os.path.getmtime(old) > 6 * 3600: os.remove(old)      # another build may still be reading a recent one
+            if time.time() - os.path.getmtime(old) > 1.5 * 3600: os.remove(old)      # another build may still be reading a recent one
         except OSError: pass
     t = f + f'.{os.getpid()}.new'; pickle.dump(r, open(t, 'wb')); os.replace(t, f); return r
 def light_key(g):

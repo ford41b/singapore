@@ -128,6 +128,27 @@ def lantern_string(b, o):
                 b.lathe([(.16 * k, -.42 * k), (.36 * k, -.3 * k), (.5 * k, -.02 * k), (.46 * k, .18 * k), (.3 * k, .36 * k), (.16 * k, .42 * k)], 12, mat='lamp', tint=col, glow=.075 * float(o.get('glow', 1.0)), light='vert')
                 for z in (-.45, .42): b.lathe([(.001, (z - .03) * k), (.18 * k, (z - .03) * k), (.18 * k, (z + .05) * k), (.001, (z + .05) * k)], 10, mat='painted metal', tint=(.8, .58, .2), light='vert', detail=1)
                 b.tube([(0, 0, -.48 * k), (0, 0, -.95 * k)], .022 * k, 5, mat='canvas', tint=(.75, .1, .08), light='vert', detail=1); b.tube([(0, 0, .45 * k), (0, 0, .1 + .42 * k)], .006, 3, mat='plastic', tint=(.03, .03, .03), light='vert', detail=2)
+def _cell(c, u0=0, v0=0, u1=1, v1=1): m = .004; x, y = c % 8 / 8 + m / 8, 1 - (c // 8 + 1) / 8 + m / 8; k = (1 - 2 * m) / 8; return [(x + u0 * k, y + v0 * k), (x + u1 * k, y + v0 * k), (x + u1 * k, y + v1 * k), (x + u0 * k, y + v1 * k)]
+PRINT = dict(mat='goods', tint=(1, 1, 1), light='vert', uvoff=False, grime=0, streak=0)
+def _pack(b, x0, y0, z0, x1, y1, z1, c, top=False):
+    """a printed packet, front towards -y; c is the picture's place on the sheet of goods (0-63, row by row). top: the picture lies on top, as on folded cloth"""
+    e = _cell(c, 0, 0, 1, .12) if top else _cell(c); s = _cell(c, 0, .1, .1, .9); b.quad((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1), uv=e, detail=1, **PRINT)
+    b.quad((x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1), uv=s, detail=1, **PRINT); b.quad((x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1), uv=s, detail=1, **PRINT); b.quad((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1), uv=_cell(c) if top else _cell(c, .05, .9, .95, 1), detail=1, **PRINT)
+def _tin(b, x0, y0, z0, x1, y1, z1, c):
+    r = (x1 - x0) / 2; cx, cy = x0 + r, y0 + r; n = 10
+    for i in range(n):
+        a, e = math.pi * (1 + 1.2 * (i / n) - .1), math.pi * (1 + 1.2 * ((i + 1) / n) - .1); p, q = (cx + r * math.cos(a), cy + r * math.sin(a)), (cx + r * math.cos(e), cy + r * math.sin(e)); b.quad((*p, z0), (*q, z0), (*q, z1), (*p, z1), uv=_cell(c, i / n, 0, (i + 1) / n, 1), detail=1, **PRINT)
+    b.poly([(cx + r * math.cos(t), cy + r * math.sin(t), z1) for t in np.linspace(0, 2 * math.pi, 11)[:-1]], mat='bare metal', tint=(.7, .68, .6), light='vert', detail=1)
+def _card(b, x0, x1, y, z, h, lean, c): t = math.radians(lean); dy, dz = h * math.cos(t), h * math.sin(t); b.quad((x0, y, z), (x1, y, z), (x1, y + dy, z + dz), (x0, y + dy, z + dz), uv=_cell(c), detail=1, **PRINT); b.quad((x1, y + .004, z - .004), (x0, y + .004, z - .004), (x0, y + dy + .004, z + dz - .004), (x1, y + dy + .004, z + dz - .004), mat='canvas', tint=(.5, .47, .42), light='vert', detail=1)
+def _cloth(b, x0, x1, y, top, h, c, r):
+    """a length of printed cloth in soft folds"""
+    n = 5; X = np.linspace(x0, x1, n + 1); Y = y + np.array([0 if i % 2 else .028 for i in range(n + 1)]) + r.uniform(-.006, .006, n + 1)
+    for i in range(n): p, q = (X[i], Y[i]), (X[i + 1], Y[i + 1]); b.quad((*p, top - h), (*q, top - h), (*q, top), (*p, top), uv=_cell(c, i / n, 0, (i + 1) / n, 1), detail=1, **PRINT); b.quad((q[0], q[1] + .003, top - h), (p[0], p[1] + .003, top - h), (p[0], p[1] + .003, top), (q[0], q[1] + .003, top), uv=_cell(c, i / n, 0, (i + 1) / n, 1), detail=1, **PRINT)
+def _shirt(b, x, y, top, w, tint, c):
+    """a T-shirt on a hanger with a printed front"""
+    q = [(-.3, -1.35), (.3, -1.35), (.3, -.36), (.47, -.5), (.5, -.3), (.22, -.03), (.09, 0), (0, -.06), (-.09, 0), (-.22, -.03), (-.5, -.3), (-.47, -.5), (-.3, -.36)]; P = [(x + a * w, y + .02 * math.cos(a * 9), top - .06 + z * w) for a, z in q]
+    b.poly(P, mat='canvas', tint=tint, light='vert', detail=1); b.poly([(a, e + .012, z) for a, e, z in P[::-1]], mat='canvas', tint=tint, light='vert', detail=1); s = .17 * w; b.quad((x - s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w + 2 * s), (x - s, y - .004, top - .06 - .85 * w + 2 * s), uv=_cell(c, .08, .08, .92, .92), detail=1, **PRINT)
+    b.tube([(x - .2 * w, y + .006, top - .075), (x, y + .006, top - .04), (x + .2 * w, y + .006, top - .075)], .004, 4, mat='painted timber', tint=(.5, .35, .2), light='vert', detail=2); b.tube([(x, y + .006, top - .04), (x, y + .006, top)], .0025, 4, mat='bare metal', tint=(.6, .6, .6), light='vert', detail=2)
 GOODS = {'souvenirs': [(.75, .15, .12), (.9, .72, .2), (.15, .4, .65), (.9, .88, .82), (.2, .5, .35), (.85, .4, .55)], 'fruit': [(.85, .45, .1), (.8, .7, .15), (.6, .12, .1), (.35, .5, .15), (.75, .25, .3)], 'cloth': [(.7, .12, .2), (.15, .3, .5), (.85, .75, .5), (.1, .4, .35), (.5, .2, .45)], 'snacks': [(.65, .45, .22), (.8, .65, .4), (.55, .3, .15), (.85, .8, .7)]}
 def market_stall(b, o):
     """a street market stall: canvas roof on poles, a table and shelves crowded with goods, one bright lamp"""
@@ -141,24 +162,50 @@ def market_stall(b, o):
             for v0, v1 in ((0, .33), (.33, .66), (.66, 1)): (y0, z0), (y1, z1) = f(v0), f(v1); sg = -.03; b.quad((a, y0, z0 + (sg if v0 else 0)), (e, y0, z0 + (sg if v0 else 0)), (e, y1, z1 + (sg if v1 < 1 else 0)), (a, y1, z1 + (sg if v1 < 1 else 0)), mat='canvas', tint=c, light='vert'); b.quad((a, y1, z1 - .012), (e, y1, z1 - .012), (e, y0, z0 - .012), (a, y0, z0 - .012), mat='canvas', tint=c, light='vert')
             y0, z0 = f(0); w = .17 if i % 2 else .21; b.quad((a, y0 - .01, z0 - w), (e, y0 - .01, z0 - w), (e, y0, z0), (a, y0, z0), mat='canvas', tint=c, light='vert'); b.quad((e, y0 + .004, z0 - w), (a, y0 + .004, z0 - w), (a, y0 + .006, z0), (e, y0 + .006, z0), mat='canvas', tint=c, light='vert')
         b.box(-L / 2, -D / 2, .78, L / 2, D / 2 - .5, .82, bevel=.005, mat='timber boards', tint=(.8, .7, .55), light='vert'); b.box(-L / 2 + .01, -D / 2 - .005, .12, L / 2 - .01, -D / 2 + .01, .8, bevel=0, mat='canvas', tint=shade(c1, .7), light='vert')
-        k = o.get('goods', 'souvenirs'); X = -L / 2 + .08
-        while X < L / 2 - .1:                                                   # goods on the table, in shallow trays
-            w = float(r.uniform(.26, .42)); w = min(w, L / 2 - .05 - X)
-            for row in range(3):
-                Y = -D / 2 + .06 + row * .36; z = .83 + row * .11; b.box(X, Y, z - .012, X + w - .03, Y + .32, z + .05, bevel=.004, mat='timber boards', tint=(.75, .62, .45), light='vert', detail=1); m = 3
-                for i in range(m):
+        k = o.get('goods', 'souvenirs'); shelf = lambda z: b.box(-L / 2 + .05, D / 2 - .34, z, L / 2 - .05, D / 2 - .06, z + .02, bevel=0, mat='timber boards', tint=(.7, .6, .45), light='vert')
+        X = -L / 2 + .06; y0, y1 = -D / 2 + .05, D / 2 - .56                      # the table, bay by bay; each bay sells one thing
+        while X < L / 2 - .25:
+            w = min(float(r.uniform(.5, .8)), L / 2 - .05 - X); kind = {'souvenirs': ['magnets', 'packets', 'tins', 'cards', 'cloth', 'packets'], 'cloth': ['cloth', 'cloth', 'cloth', 'packets'], 'snacks': ['packets', 'tins', 'packets', 'heap'], 'fruit': ['heap', 'heap', 'heap', 'heap', 'packets']}[k][int(r.integers(4 if k != 'fruit' else 5)) if k != 'souvenirs' else int(r.integers(6))]
+            if kind == 'magnets': n = max(1, round(w / .33)); [_card(b, X + i * w / n + .01, X + (i + 1) * w / n - .01, y0 + .02 + j * .36, .84 + j * .1, .36, 24, 40 + int(r.integers(8))) for i in range(n) for j in range(2)]
+            elif kind == 'cards': n = max(2, round(w / .15)); [_card(b, X + i * w / n + .008, X + (i + 1) * w / n - .008, y0 + .04 + j * .17, .84 + j * .07, .13, 68, 48 + int(r.integers(8))) for i in range(n) for j in range(4)]
+            elif kind == 'cloth':
+                n = max(1, round(w / .3))
+                for i in range(n):
                     for j in range(2):
-                        cx, cy = X + (i + .5) * (w - .03) / m, Y + .08 + j * .15; h = float(r.uniform(.05, .13)); q = (w - .05) / m / 2.3
-                        if k in ('fruit', 'snacks'):
-                            with b.at(cx, cy, z + .04 + q * .8): b.lathe([(.001, -q), (q * .8, -q * .6), (q, 0), (q * .75, q * .65), (.001, q)], 7, mat='plastic', tint=shade(pick(), float(r.uniform(.8, 1.15))), light='vert', detail=2)
-                        else: b.box(cx - q, cy - .055, z + .03, cx + q, cy + .055, z + .04 + h, bevel=.006, mat='plastic', tint=shade(pick(), float(r.uniform(.8, 1.2))), light='vert', detail=2)
-            X += w
-        for z in (1.35, 1.75): b.box(-L / 2 + .05, D / 2 - .32, z, L / 2 - .05, D / 2 - .06, z + .02, bevel=0, mat='timber boards', tint=(.7, .6, .45), light='vert')
-        for z in (.84, 1.37, 1.77):
-            X = -L / 2 + .1
-            while X < L / 2 - .15: w = float(r.uniform(.1, .26)); h = float(r.uniform(.14, .32)); b.box(X, D / 2 - .3, z, X + w, D / 2 - .1, z + h, bevel=.006, mat='plastic', tint=shade(pick(), float(r.uniform(.7, 1.2))), light='vert', detail=1); X += w + float(r.uniform(.01, .05))
-        for i in range(int(L / .22)):                                           # things hanging from the front rail
-            if r.random() < .75: X = -L / 2 + .12 + i * .22; h = float(r.uniform(.18, .5)); w = float(r.uniform(.05, .09)); b.box(X - w, -D / 2 + .02, H - .22 - h, X + w, -D / 2 + .045, H - .2, bevel=.003, mat='canvas', tint=shade(pick(), float(r.uniform(.8, 1.2))), light='vert', detail=1)
+                        z = .82; x0, x1 = X + i * w / n + .015, X + (i + 1) * w / n - .015
+                        for q in range(int(r.integers(3, 8))): h = float(r.uniform(.018, .03)); e = float(r.uniform(0, .012)); _pack(b, x0 + e, y0 + .02 + j * .34, z, x1 - e, y0 + .32 + j * .34, z + h, 32 + int(r.integers(8)), top=True); z += h + .002
+            elif kind == 'heap':
+                q = float(r.uniform(.034, .05)); c = pick(); b.box(X, y0, .82, X + w - .02, y1, .87, bevel=.004, mat='timber boards', tint=(.75, .62, .45), light='vert', detail=1); nx, ny = max(1, int((w - .05) / q / 2)), max(1, int((y1 - y0 - .04) / q / 2)); tall = float(r.uniform(.4, 1)); squash = float(r.uniform(.8, 1.15))
+                for a in range(nx):
+                    for e in range(ny):
+                        u, v = (a + .5) / nx * 2 - 1, (e + .5) / ny * 2 - 1; z = .87 + q * .6 + tall * .16 * max(0, 1 - u * u) * max(0, 1 - v * v) + float(r.uniform(0, .008))
+                        with b.at(X + .02 + (a + .5 + .25 * (e % 2)) * 2 * q, y0 + .02 + (e + .5) * 2 * q, z, rx=float(r.uniform(-25, 25)), ry=float(r.uniform(-25, 25))): b.lathe([(q * .6, -q * .8 * squash), (q, 0), (q * .72, q * .7 * squash), (.001, q * .92 * squash)], 6, mat='plastic', tint=shade(c, float(r.uniform(.82, 1.12))), light='vert', detail=2)
+            else:
+                c = [int(r.integers(32)) for _ in range(3)] if kind == 'packets' else [56 + int(r.integers(8)) for _ in range(3)]; q = float(r.uniform(.085, .13))
+                for row in range(3):
+                    n = max(1, int((w - .03) / q)); h = q * float(r.uniform(1.1, 1.7)) if kind == 'packets' else q * 1.25; Y = y0 + .03 + row * .26; z = .82 + row * .1
+                    if row: b.box(X, Y - .02, .82, X + w - .02, Y + .24, z, bevel=0, mat='canvas', tint=shade(c1, .6), light='vert')
+                    for i in range(n):
+                        if r.random() < .07: continue
+                        x = X + (i + .5) * (w - .03) / n; e = float(r.uniform(-.006, .006)); [(_pack if kind == 'packets' else _tin)(b, x - q * .46, Y + e + t * q * .62, z, x + q * .46, Y + e + q * .55 + t * q * .62, z + h, c[row]) for t in range(2 if row < 2 else 3)]
+            X += w + .015
+        for z in (1.35, 1.75): shelf(z)
+        for z in (.84, 1.37, 1.77):                                             # shelves behind: runs of the same thing, some gaps
+            X = -L / 2 + .08
+            while X < L / 2 - .2:
+                q = float(r.uniform(.09, .2)); n = int(r.integers(2, 6)); c = int(r.integers(32)) if k != 'cloth' or r.random() < .3 else 32 + int(r.integers(8)); h = min(.33, q * float(r.uniform(1.0, 1.8))); tin = r.random() < .25
+                for i in range(n):
+                    if X + q > L / 2 - .06: break
+                    if r.random() < .93: (_tin if tin else _pack)(b, X, D / 2 - .31, z, X + q * .96, D / 2 - .31 + min(.2, q), z + h * (.8 if tin else 1), c if not tin else 56 + c % 8)
+                    X += q
+                X += float(r.uniform(.02, .09))
+        X = -L / 2 + .1                                                          # things hanging from the front rail and the side
+        while X < L / 2 - .15:
+            t = r.random(); y = -D / 2 + .03; top = H - .2
+            if t < (.6 if k == 'cloth' else .22): w = .5 * float(r.uniform(.8, 1)); _shirt(b, X + w / 2, y, top, w, pick() if r.random() < .6 else (.92, .91, .88), 48 + int(r.integers(8)) if r.random() < .7 else 40 + int(r.integers(8))); X += w + .02
+            elif t < .62: w = float(r.uniform(.1, .22)); h = float(r.uniform(.45, .95)); _cloth(b, X, X + w, y, top, h, 32 + int(r.integers(8)), r); X += w + .02
+            elif t < .85: w = float(r.uniform(.12, .2)); _pack(b, X, y, top - .09 - w * 1.3, X + w, y + .035, top - .09, int(r.integers(32))); b.tube([(X + w / 2, y + .02, top - .09), (X + w / 2, y + .02, top)], .002, 3, mat='plastic', tint=(.1, .1, .1), light='vert', detail=2); X += w + .03
+            else: X += float(r.uniform(.1, .3))
         for sx in ((-.28, .28) if L > 2.2 else (0,)):
             b.tube([(sx * L, -.1, H + .1), (sx * L, -.1, H - .22)], .005, 4, mat='plastic', tint=(.03, .03, .03), light='vert', detail=1)
             with b.at(sx * L, -.1, H - .32): b.lathe([(.001, -.075), (.05, -.05), (.06, 0), (.035, .06), (.018, .09)], 9, mat='lamp', tint=colour(o.get('light'), '#fff0d2'), glow=1.6, light='vert')

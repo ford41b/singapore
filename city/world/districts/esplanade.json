@@ -2039,6 +2039,7 @@
     }
   ],
   "always_areas": ["landmarks"],
+  "seen_from": 560,
   "probe_spacing": 26,
   "places": [
     {"id": "esplanade", "name": "Esplanade promenade", "at": [60, 236], "heading": 20},

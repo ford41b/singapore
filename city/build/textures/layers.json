@@ -39,25 +39,25 @@
 "file": "pavement_04",
 "hash": "722e926e5c2f"
 },
-"concrete_wall_008": {
-"layer": 10,
-"file": "concrete_wall_008",
-"hash": "c74e76642a62"
-},
 "pavement_05": {
 "layer": 8,
 "file": "pavement_05",
 "hash": "ad0c7df2739b"
 },
-"asphalt_02": {
-"layer": 9,
-"file": "asphalt_02",
-"hash": "da3223ae86f6"
+"concrete_wall_008": {
+"layer": 10,
+"file": "concrete_wall_008",
+"hash": "c74e76642a62"
 },
 "concrete_floor_worn_001": {
 "layer": 12,
 "file": "concrete_floor_worn_001",
 "hash": "c1ddf40eb498"
+},
+"asphalt_02": {
+"layer": 9,
+"file": "asphalt_02",
+"hash": "da3223ae86f6"
 },
 "terracotta_floor_tiles": {
 "layer": 13,
@@ -139,40 +139,35 @@
 "file": "leafy_grass",
 "hash": "ac1d44d3976e"
 },
-"palm_tree_bark": {
-"layer": 26,
-"file": "palm_tree_bark",
-"hash": "5d9a87863721"
-},
-"made:drain_grate": {
-"layer": 31,
-"file": "made_drain_grate",
-"hash": "55e799b184fd"
-},
-"made:tactile": {
-"layer": 32,
-"file": "made_tactile",
-"hash": "d79df658c4f1"
-},
-"made:tactile_bars": {
-"layer": 33,
-"file": "made_tactile_bars",
-"hash": "1784fe744b20"
-},
-"made:foliage": {
-"layer": 34,
-"file": "made_foliage",
-"hash": "49f8ed9f3496"
-},
 "marble_01": {
 "layer": 30,
 "file": "marble_01",
 "hash": "a25012ef0e60"
 },
-"stone_block_wall": {
-"layer": 29,
-"file": "stone_block_wall",
-"hash": "11f86d2a629e"
+"made:drain_grate": {
+"layer": 31,
+"file": "made_drain_grate",
+"hash": "71e023ba4295"
+},
+"made:tactile": {
+"layer": 32,
+"file": "made_tactile",
+"hash": "a64661b58fa2"
+},
+"made:tactile_bars": {
+"layer": 33,
+"file": "made_tactile_bars",
+"hash": "e44fe15ca0a1"
+},
+"made:foliage": {
+"layer": 34,
+"file": "made_foliage",
+"hash": "f9ce55b66da5"
+},
+"palm_tree_bark": {
+"layer": 26,
+"file": "palm_tree_bark",
+"hash": "5d9a87863721"
 },
 "sheet:props_1": {
 "layer": 36,
@@ -184,15 +179,20 @@
 "file": "sheet_props_0",
 "hash": "6dffda1a0d17"
 },
-"sheet:signs_0": {
-"layer": 38,
-"file": "sheet_signs_0",
-"hash": "cc1fff96efa3"
+"stone_block_wall": {
+"layer": 29,
+"file": "stone_block_wall",
+"hash": "11f86d2a629e"
 },
 "sheet:leaves_0": {
 "layer": 37,
 "file": "sheet_leaves_0",
 "hash": "c72b61497102"
+},
+"sheet:signs_0": {
+"layer": 38,
+"file": "sheet_signs_0",
+"hash": "cc1fff96efa3"
 },
 "sheet:signs_1": {
 "layer": 39,
@@ -213,6 +213,11 @@
 "layer": 42,
 "file": "sheet_signs_4",
 "hash": "83b334196779"
+},
+"made:goods": {
+"layer": 44,
+"file": "made_goods",
+"hash": "ba295ba10f6c"
 },
 "sheet:signs_5": {
 "layer": 43,

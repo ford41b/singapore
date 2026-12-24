@@ -79,13 +79,11 @@ def build(o, ctx=None):
         b.add(P * s, N, np.column_stack([a * 1.1, P[:, 2]]), F, light='vert', mat='smooth plaster', tint=col, grime=.35, streak=.45, uvoff=False, base=-100)
         if o.get('fountain', True): _jet(b, np.array([0, -1.25, 6.85]) * s, o.get('reach', 9.0), z)
     if o.get('floodlights'):
-        for a, rr, k in ((-38, 4.6, 1.0), (38, 4.6, 1.0), (118, 4.2, .6), (-118, 4.2, .6)): t = math.radians(a + 180 - o.get('heading', 0) - 90); X, Y = x + rr * math.cos(t), y + rr * math.sin(t); _flood(b, X, Y, z, math.degrees(math.atan2(y - Y, x - X)), colour(o['floodlights'], 'cool white'), o.get('floodlight_strength', 1.0) * k)
+        for X, Y, k in o.get('floodlights_at') or [[x + 4.2 * math.cos(t), y + 4.2 * math.sin(t), .3] for t in np.linspace(0, 2 * math.pi, 5)[:-1]]: _flood(b, X, Y, float(terrain.height(X, Y)) + .01, math.degrees(math.atan2(y - Y, x - X)), colour(o['floodlights'], 'cool white'), o.get('floodlight_strength', 1.0) * k)
     b.colliders.append(('poly', [(x + 1.8 * math.cos(t), y + 1.8 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 9)[:-1]], z - 1, z + 8)); return b
 def _flood(b, x, y, z, to, tint, glow):
     import props
     with b.at(x, y, z, rz=to - 90): props.uplight(b, 0, 0, 0, tint, glow, (.5, .36), 42)
 def _jet(b, p, reach, ground):
-    """the water jet: a bundle of streams that breaks up as it falls"""
-    v = 5.6; T = (math.sqrt(2 * 9.8 * (p[2] + ground))) / 9.8; r = np.random.default_rng(3)
-    for i in range(22):
-        s = r.normal(0, 1, 3) * [.10, .10, .05]; vy = -reach / T * r.uniform(.93, 1.05); t = np.linspace(0, T * 1.02, 16)[:, None]; off = np.array([s[0] * .5, 0, s[2]]); q = p + off + np.column_stack([s[0] * 2.2 * t[:, 0], vy * t[:, 0], .35 * t[:, 0] - 4.9 * t[:, 0] ** 2]); b.tube(q, np.linspace(.028, .012, 16) * r.uniform(.7, 1.3), 5, mat='water jet', tint=(.86, .92, .95), base=-100, uvoff=False)
+    """the water jet is drawn moving by the viewer (city/runtime/life.js); here only where it leaves the mouth, how fast, and where it lands"""
+    up = .55; T = (up + math.sqrt(up * up + 2 * 9.8 * (p[2] + ground))) / 9.8; a, c = b.world([p, p + np.array([0, -1.0, 0])]); d = c - a; b.extra = dict(jets=[[round(float(v), 3) for v in (*a, d[0] * reach / T, d[1] * reach / T, up, T, .085)]])

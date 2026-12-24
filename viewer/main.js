@@ -32,6 +32,7 @@ else {
 	} );
 	for ( const p of city.places ) { const b = document.createElement( 'button' ); b.textContent = p.name; b.onclick = () => { $( 'places' ).hidden = true; look.fade.value = 0; walker.place( p ); city.stream( camera.position ).then( () => { look.fade.value = 1; } ); }; $( 'places' ).append( b ); }
 	// frame pacing: lower the drawn resolution when frames run long, raise it when there is room, refine when still
+	if ( q.has( 'offscreen' ) ) renderer.setRenderTarget( new THREE.RenderTarget( innerWidth, innerHeight ) );      // for tools/try.mjs: software drawing has no window to draw to
 	let last = performance.now(), slow = 16.7, moving = .6; const LOW = .42, HIGH = .8;
 	const pace = ms => { slow += ( ms - slow ) * .04; if ( slow > 18.5 ) moving = Math.max( LOW, moving - .0025 ); else if ( slow < 17.2 ) moving = Math.min( HIGH, moving + .0008 ); look.setScale( Math.round( moving * 50 ) / 50 ); };
 	if ( q.has( 'benchmark' ) ) { $( 'start' ).classList.add( 'gone' ); ( await import( './benchmark.js' ) ).run( window.app, pace ); } else

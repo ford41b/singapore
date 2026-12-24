@@ -1,4 +1,7 @@
 {
  "about": "Findings of npm run world:check that are accepted, each with the reason.",
- "ignore": {}
+ "ignore": {
+  "hole in the ground of 1.6 m2 at [-1200.9, -414.8]": "outer edge of Chinatown, behind a building where nobody can walk",
+  "hole in the ground of 0.9 m2 at [-1200.5, -346.0]": "outer edge of Chinatown, behind a building where nobody can walk"
+ }
 }

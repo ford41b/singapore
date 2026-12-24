@@ -100,7 +100,9 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 		const light = bakedLight( S, v, L );
 		// water: damp stone is darker, puddles sit in low spots and joints
 		const open = clamp( light.rain, 0, 1 ).mul( S.wet ).toVar(), height = tex.a, low = big.g.mul( .55 ).add( S.noise.sample( P.xz.mul( .11 ) ).r.mul( .45 ) ).toVar();
-		const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .47, .6, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
+		// grass swallows water: no puddles, little gloss, and it stays green in blue light
+		const turf = float( 1 ).sub( step( .79, Bm.x ).mul( step( .99, Bm.y ) ) ).toVar(); base.mulAssign( mix( vec3( .82, 1.18, .55 ), vec3( 1 ), turf ) );
+		const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .47, .6, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).mul( turf ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
 		base.mulAssign( mix( float( 1 ), mix( float( .55 ), float( .36 ), ground ), damp ) );
 		const rough = mix( Bm.x, Bm.y, nr.z ).add( dirt.mul( .12 ) ).toVar(); rough.assign( mix( rough, nr.z, atlas.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ) ) ); rough.assign( mix( rough, rough.mul( .42 ), damp.mul( .85 ) ) ); rough.assign( mix( rough, .13, film.mul( .8 ) ) ); rough.assign( mix( rough, .025, pool ) );
 		const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .3 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
@@ -108,7 +110,7 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 		const metal = Bm.z, diffuse = base.mul( float( 1 ).sub( metal ) ).mul( light.E ).mul( relight( light.r, nt ) ).mul( ao );
 		const f0 = mix( vec3( mix( float( .04 ), float( .022 ), pool ) ), base, metal ), R = reflect( V.negate(), Ns ).toVar(), Rl = vec3( R.x, abs( R.y ).mul( step( 0, n.z ) ).add( R.y.mul( float( 1 ).sub( step( 0, n.z ) ) ) ), R.z );
 		const spec = S.reflect( P, Rl, rough, light.E ).toVar(); if ( S.trace ) S.trace( { P, R: Rl, N: Ns, V, rough, ground, spec, wet: open } );
-		const F = envBRDF( f0, rough, nv ), out = ( S.show === 'light' ? light.E.mul( .3 ) : S.show === 'reflections' ? spec.mul( F ).mul( ao ).mul( 2 ) : S.show === 'colour' ? base.mul( 60 ) : diffuse.add( spec.mul( F ).mul( ao ) ) ).toVar();
+		const F = envBRDF( f0, rough, nv ).mul( turf.mul( .75 ).add( .25 ) ), out = ( S.show === 'light' ? light.E.mul( .3 ) : S.show === 'reflections' ? spec.mul( F ).mul( ao ).mul( 2 ) : S.show === 'colour' ? base.mul( 60 ) : diffuse.add( spec.mul( F ).mul( ao ) ) ).toVar();
 		// light sources
 		If( glow.greaterThan( int( 0 ) ), () => { const tube = hash( floor( vec3( P.x, P.z, P.y ).div( vec3( 4, 4, 2.5 ) ) ) ), tick = hash( vec3( floor( S.time.mul( 11 ) ), tube, 2.2 ) ), flicker = select( glow.equal( int( GLOW.indexOf( 'neon' ) + 1 ) ).and( tube.greaterThan( .8 ) ), mix( float( 1 ), mix( float( .35 ), float( 1 ), step( .3, tick ) ), step( .72, fract( S.time.mul( .13 ).add( tube.mul( 9 ) ) ) ) ), float( 1 ) ), g = S.glow.element( glow.sub( 1 ) ).mul( v.streak ).mul( flicker ); out.assign( mix( tint, tex.rgb, atlas ).mul( g ).add( out.mul( .6 ) ) ); } );
 		return finish( S, out, P );
@@ -144,10 +146,16 @@ export function windowMaterial( S, { arriving = false } = {} ) {
 		room.assign( mix( room, warm.mul( select( upright.greaterThan( .5 ), feature.mul( slab.mul( .28 ).add( .82 ) ).mul( joint.mul( .6 ).add( .4 ) ).mul( wash ), select( ceil.greaterThan( .5 ), vec3( .16 ).add( lampDot.mul( 14 ) ), vec3( .2, .17, .14 ).mul( fall.add( .25 ) ) ) ) ).mul( .8 ), hall ) );
 		// furniture at mid depth, seen as soft dark shapes
 		const tm = r0.z.mul( .42 ).div( d.z ), qm = p.add( d.mul( tm ) ), fh = hash( vec3( floor( qm.x.div( .55 ) ), h1, h3 ) ), inFront = step( tm, t ).mul( mix( float( 1 ), step( .5, hash( vec3( floor( qm.x.div( 2.2 ) ), h3, 4.4 ) ) ).mul( .7 ), hall ) ); room.mulAssign( mix( float( 1 ), float( .22 ), inFront.mul( smoothstep( .03, 0, qm.y.sub( fh.mul( .55 ).add( .42 ) ) ) ) ) );
+		// a table lamp in most lived-in rooms, and its glow on the wall behind
+		const homely = float( 1 ).sub( strips ).mul( float( 1 ).sub( hall ) ).toVar(), tl = r0.z.mul( .62 ).div( d.z ), ql = p.add( d.mul( tl ) ).sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.28, 0 ) ), shadeUp = smoothstep( .02, 0, abs( ql.y ).sub( .15 ) ).mul( smoothstep( .02, 0, abs( ql.x ).sub( float( .19 ).sub( ql.y.mul( .22 ) ) ) ) ), halo = exp( dot( q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ), q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ) ).mul( - .55 ) );
+		room.mulAssign( mix( float( 1 ), halo.mul( 2.2 ).add( .55 ), homely ) ); room.addAssign( warm.mul( shadeUp ).mul( step( tl, t ) ).mul( homely ).mul( 3.4 ) );
 		const daylight = light0( S, v ).toVar(), dim = wall.mul( daylight ).mul( exp( q.z.mul( - .55 ) ) ).mul( .16 );
 		const inside = mix( dim, room.mul( S.glow.element( 5 ) ), lit ).toVar();
 		// blinds or curtains in some rooms
 		const drop = r0.y.mul( mix( float( .15 ), float( 1 ), h3 ) ), hasBlind = step( h2, r3.w ).mul( step( r0.y.sub( drop ), p.y.add( d.y.mul( .06 ) ) ) ), slat = fract( p.y.mul( 28 ) ).mul( .35 ).add( .7 ); inside.assign( mix( inside, mix( daylight.mul( .3 ), warm.mul( S.glow.element( 5 ) ).mul( .55 ), lit ).mul( slat ), hasBlind.mul( .93 ) ) );
+		// hotel rooms: a sheer curtain across some windows, heavy drapes gathered at both sides
+		const dressed = step( r2.w, - .5 ).toVar(), fx = p.x.add( d.x.mul( .1 ) ), dx = abs( fx.sub( r0.x.mul( .5 ) ) ), fold = sin( fx.mul( 46 ).add( sin( fx.mul( 17 ).add( h1.mul( 9 ) ) ).mul( 1.6 ) ) ).mul( .5 ).add( .5 ).toVar(), sheer = step( h1, .55 ).mul( dressed ), drape = smoothstep( 0, .02, dx.sub( h3.mul( .45 ).add( .42 ) ) ).mul( dressed ), behind = mix( daylight.mul( .3 ), warm.mul( S.glow.element( 5 ) ), lit ).toVar();
+		inside.assign( mix( inside, inside.mul( .35 ).add( behind.mul( fold.mul( .16 ).add( .3 ) ) ), sheer ) ); inside.assign( mix( inside, behind.mul( vec3( .8, .62, .42 ) ).mul( fold.mul( fold ).mul( .3 ).add( .07 ) ), drape ) );
 		// the pane itself: slightly out of true, a little dirty
 		const pane = floor( uv.div( vec2( r0.x.min( 1.6 ), 1.8 ) ) ), tilt = vec2( hash( vec3( pane, seed ) ), hash( vec3( pane.yx, seed.add( .5 ) ) ) ).sub( .5 ).mul( .012 ), wob = S.noise.sample( uv.mul( .07 ).add( seed ) ).rg.sub( .5 ).mul( .016 );
 		const Ns = toScene( normalize( n.add( T.mul( tilt.x.add( wob.x ) ) ).add( B.mul( tilt.y.add( wob.y ) ) ) ) ).toVar(), nv = clamp( dot( Ns, V ), .02, 1 ), f = r0.w.add( float( 1 ).sub( r0.w ).mul( pow( float( 1 ).sub( nv ), 5 ) ) ).toVar();
@@ -165,7 +173,9 @@ export function leafMaterial( S ) {
 	// tell the upscaler how far the wind moved each leaf, so leaves stay crisp
 	const c1 = varying( S.viewProj.mul( vec4( wp.add( now ), 1 ) ) ), c0 = varying( S.prevViewProj.mul( vec4( wp.add( before ), 1 ) ) ); m.mrtNode = mrt( { velocity: vec4( c1.xy.div( c1.w ).sub( c0.xy.div( c0.w ) ), c1.w, 1 ) } );
 	m.colorNode = Fn( () => {
-		const A = S.mA.element( v.mat ), layer = int( A.x ), uv = v.uv.mul( vec2( 1, - 1 ) ), c = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar(), q = uv.mul( 1024 ), mip = clamp( log2( max( max( dot( dFdx( q ), dFdx( q ) ), dot( dFdy( q ), dFdy( q ) ) ), 1 ) ).mul( .5 ), 0, 7 ), al = c.a.mul( mip.mul( .22 ).add( 1 ) ).toVar(), aw = max( dFdx( al ).abs().add( dFdy( al ).abs() ), 1e-3 ), cov = clamp( al.sub( .42 ).div( aw ).add( .5 ), 0, 1 ); ditherOut( S, cov.mul( v.fade ) );
+		// far off, a spray is lace: let through what it lets through
+		const A = S.mA.element( v.mat ), layer = int( A.x ), uv = v.uv.mul( vec2( 1, - 1 ) ), c = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar(), q = uv.mul( 1024 ), mip = clamp( log2( max( max( dot( dFdx( q ), dFdx( q ) ), dot( dFdy( q ), dFdy( q ) ) ), 1 ) ).mul( .5 ), 0, 7 ), al = c.a.mul( mip.mul( .22 ).add( 1 ) ).toVar(), aw = max( dFdx( al ).abs().add( dFdy( al ).abs() ), 1e-3 ), cov = mix( clamp( al.sub( .42 ).div( aw ).add( .5 ), 0, 1 ), clamp( c.a.mul( 1.12 ).sub( .04 ), 0, 1 ), smoothstep( 1, 3, mip ) );
+			 ditherOut( S, cov.mul( v.fade ) );
 		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n0 = normalize( v.nrm ), n = toScene( n0 ).toVar(), E = v.vl, tint = pow( v.tint, vec3( 2.2 ) ).mul( 2 ), turn = clamp( nr.x.sub( .5 ).mul( 1.3 ).add( nr.y.sub( .5 ).mul( 1.6 ) ).add( 1 ), .35, 1.9 ), base = c.rgb.mul( tint ).mul( turn ).toVar();
 		const thin = base.mul( vec3( 1.15, 1.35, .45 ) ), diffuse = base.mul( E ).mul( .72 ).add( thin.mul( E ).mul( .42 ) ).mul( nr.w.mul( nr.w ).mul( .8 ).add( .2 ) ), f = float( .04 ).add( pow( float( 1 ).sub( clamp( abs( dot( n, V ) ), 0, 1 ) ), 5 ).mul( .05 ) ), spec = S.probe( int( 0 ), reflect( V.negate(), select( dot( n, V ).lessThan( 0 ), n.negate(), n ) ), float( .45 ) ).mul( clamp( luminance( E ).mul( .3 ), .02, 1 ) ).mul( f ).mul( nr.w ).mul( S.wet.mul( .5 ).add( .35 ) );
 		return finish( S, diffuse.add( spec ), P );
@@ -184,7 +194,7 @@ export function waterMaterial( S, mirrorTexture, mirrorMatrix ) {
 		const N = normalize( vec3( s.x, 1, s.y ) ).toVar(), nv = clamp( dot( N, V ), .01, 1 ), F = float( .02 ).add( float( .98 ).mul( pow( float( 1 ).sub( nv ), 5 ) ) );
 		// the mirrored view, pulled apart vertically the way small ripples smear a reflection
 		const clip = mirrorMatrix.mul( vec4( P.add( vec3( s.x, 0, s.y ).mul( min( dist, 60 ).mul( .42 ) ) ), 1 ) ), base = clip.xy.div( clip.w ).toVar(), uv0 = vec2( base.x, float( 1 ).sub( base.y ) ), jit = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588 ).mul( S.jitter ) ) ).sub( .5 ), spread = clamp( float( .05 ).div( dist.mul( .05 ).add( 1 ) ).add( .012 ), 0, .06 ), acc = vec3( 0 ).toVar();
-		for ( let i = 0; i < 4; i ++ ) { const k = jit.add( i - 1.5 ).div( 2 ); acc.addAssign( min( mir.sample( clamp( uv0.add( vec2( k.mul( spread ).mul( .12 ), k.mul( spread ) ) ), .002, .998 ) ).level( 0 ).rgb, 60 ).mul( [ .17, .33, .33, .17 ][ i ] ) ); }
+		for ( let i = 0; i < 8; i ++ ) { const k = jit.add( i - 3.5 ).div( 4 ); acc.addAssign( min( mir.sample( clamp( uv0.add( vec2( k.mul( spread ).mul( .12 ), k.mul( spread ) ) ), .002, .998 ) ).level( 0 ).rgb, 60 ).mul( [ .055, .105, .155, .185, .185, .155, .105, .055 ][ i ] ) ); }
 		const E = bakedLight( S, v, S._lt || ( S._lt = lightTextures( S ) ) ).E, deep = vec3( .030, .040, .030 ).mul( E ).mul( S.exposure ), out = acc.mul( F ).add( deep.mul( float( 1 ).sub( F ) ) ).toVar();
 		const l = dist, f = float( 1 ).sub( exp( l.mul( S.haze ).negate() ) ); return vec4( mix( out, S.probe( int( 0 ), vec3( V.x.negate(), .035, V.z.negate() ), float( .6 ) ).mul( S.exposure ), f ), 1 );
 	} )();

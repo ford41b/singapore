@@ -1,0 +1,717 @@
+{
+  "district": "uob-riverside",
+  "name": "UOB Plaza riverside",
+  "description": "The open bank between Boat Quay and Cavenagh Bridge, under the towers.",
+  "probe_spacing": 18,
+  "objects": [
+    {
+      "id": "uob-riverside/road-west",
+      "type": "paving",
+      "area": "west",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-475.02, -186.86], [-473.89, -186.52], [-473.22, -186.11], [-467.04, -181.58], [-465.79, -181.32],
+        [-465.0, -181.02], [-437.31, -184.29], [-437.08, -184.36], [-436.14, -184.99], [-435.3, -185.37],
+        [-431.22, -190.37], [-430.97, -190.79], [-430.4, -192.12], [-429.93, -192.77], [-429.62, -193.08],
+        [-428.99, -193.53], [-428.61, -193.73], [-427.87, -193.98], [-380.67, -200.0], [-435.44, -200.0],
+        [-445.33, -198.76], [-446.1, -198.81], [-446.83, -199.0], [-447.52, -199.34], [-448.34, -200.0],
+        [-456.08, -200.0], [-456.37, -199.01], [-456.77, -198.3], [-457.57, -197.47], [-458.26, -197.04],
+        [-459.36, -196.68], [-464.85, -195.76]
+      ]
+    },
+    {
+      "id": "uob-riverside/road-west-2",
+      "type": "paving",
+      "area": "west",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-495.18, -159.25], [-494.92, -159.38], [-494.76, -159.6], [-495.22, -163.97], [-495.36, -164.29],
+        [-495.6, -164.46], [-495.83, -164.5], [-499.71, -164.04], [-498.15, -158.88]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-west",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-375.0, -137.62], [-381.3, -142.84], [-385.97, -141.83], [-385.81, -137.08], [-450.74, -131.75],
+        [-452.12, -143.61], [-455.08, -143.25], [-457.53, -140.81], [-460.18, -142.79], [-459.44, -134.51],
+        [-467.52, -133.79], [-465.09, -131.36], [-467.12, -128.79], [-474.18, -128.34], [-475.54, -126.46],
+        [-477.48, -127.99], [-484.14, -127.35], [-486.66, -129.43], [-484.8, -132.25], [-489.96, -131.79],
+        [-487.0, -122.0], [-484.74, -118.01], [-482.99, -118.01], [-472.59, -97.2], [-472.81, -96.95],
+        [-472.58, -96.56], [-468.72, -100.87], [-433.48, -111.76], [-375.0, -120.99]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-west-2",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-380.67, -200.0], [-427.87, -193.98], [-428.61, -193.73], [-428.99, -193.53], [-429.62, -193.08],
+        [-429.93, -192.77], [-430.4, -192.12], [-430.97, -190.79], [-431.22, -190.37], [-435.3, -185.37],
+        [-436.14, -184.99], [-437.08, -184.36], [-437.31, -184.29], [-465.0, -181.02], [-465.79, -181.32],
+        [-467.04, -181.58], [-473.53, -186.33], [-474.26, -186.67], [-475.02, -186.86], [-500.0, -165.0],
+        [-499.71, -164.04], [-495.89, -164.5], [-495.5, -164.41], [-495.33, -164.25], [-495.23, -164.03],
+        [-494.97, -161.94], [-495.22, -164.7], [-487.3, -165.4], [-489.66, -167.64], [-487.13, -170.41],
+        [-480.75, -171.1], [-479.91, -172.12], [-478.76, -171.26], [-470.6, -171.88], [-468.08, -170.01],
+        [-470.02, -166.95], [-462.44, -167.62], [-461.75, -159.87], [-459.34, -162.36], [-456.64, -160.33],
+        [-453.88, -160.6], [-456.17, -181.74], [-391.04, -188.38], [-381.54, -195.01], [-375.0, -195.77],
+        [-375.0, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-west-3",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-459.37, -196.68], [-458.62, -196.88], [-458.23, -197.05], [-457.59, -197.45], [-457.27, -197.73],
+        [-456.77, -198.3], [-456.55, -198.66], [-456.24, -199.35], [-456.08, -200.0], [-460.0, -200.0],
+        [-464.85, -195.76]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-west-4",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-448.34, -200.0], [-447.52, -199.34], [-446.83, -199.0], [-446.1, -198.81], [-445.33, -198.76],
+        [-435.44, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-west-5",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-494.52, -157.0], [-494.97, -161.94], [-494.76, -159.6], [-494.88, -159.42], [-495.24, -159.24],
+        [-498.15, -158.88], [-497.99, -158.37], [-497.58, -158.91]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-west-1",
+      "type": "kerb",
+      "area": "west",
+      "description": "granite kerb",
+      "path": [
+        [-474.97, -186.9], [-475.02, -186.86], [-473.92, -186.53], [-473.22, -186.11], [-467.04, -181.58],
+        [-465.79, -181.32], [-465.0, -181.02], [-437.31, -184.29], [-437.08, -184.36], [-436.14, -184.99],
+        [-435.3, -185.37], [-431.22, -190.37], [-430.97, -190.79], [-430.4, -192.12], [-429.93, -192.77],
+        [-428.99, -193.53], [-427.87, -193.98], [-380.67, -200.0], [-381.07, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-west-2",
+      "type": "kerb",
+      "area": "west",
+      "description": "granite kerb",
+      "path": [
+        [-435.39, -200.0], [-445.33, -198.76], [-446.1, -198.81], [-446.83, -199.0], [-447.52, -199.34],
+        [-448.39, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-west-3",
+      "type": "kerb",
+      "area": "west",
+      "description": "granite kerb",
+      "path": [
+        [-498.16, -158.92], [-495.18, -159.25], [-494.97, -159.34], [-494.78, -159.56], [-494.97, -161.94],
+        [-495.25, -164.09], [-495.5, -164.41], [-495.83, -164.5], [-499.71, -164.04], [-499.7, -163.99]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-west-4",
+      "type": "kerb",
+      "area": "west",
+      "description": "granite kerb",
+      "path": [
+        [-456.03, -200.0], [-456.37, -199.01], [-456.77, -198.3], [-457.57, -197.47], [-458.26, -197.04],
+        [-459.36, -196.68], [-464.89, -195.72]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-west-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "west",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-474.14, -187.03], [-473.0, -186.42], [-466.85, -181.9], [-465.69, -181.68], [-464.97, -181.4],
+        [-437.36, -184.66], [-436.33, -185.32], [-435.57, -185.64], [-431.53, -190.59], [-430.74, -192.3],
+        [-430.22, -193.01], [-429.51, -193.65], [-428.34, -194.25], [-427.5, -194.44], [-387.23, -199.55]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-west-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "west",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-435.97, -199.55], [-445.34, -198.38], [-446.16, -198.43], [-446.96, -198.65], [-447.72, -199.01],
+        [-448.43, -199.55]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-west-3",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "west",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-455.79, -199.55], [-456.21, -198.48], [-456.7, -197.78], [-457.34, -197.17], [-458.09, -196.7],
+        [-459.29, -196.31], [-464.55, -195.42]
+      ]
+    },
+    {
+      "id": "uob-riverside/river-wall-west-1",
+      "type": "river wall",
+      "area": "west",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-375.0, -120.99], [-433.48, -111.76], [-468.72, -100.87], [-472.62, -96.52]],
+      "solid": false
+    },
+    {
+      "id": "uob-riverside/railing-west-1",
+      "type": "railing",
+      "area": "west",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-375.05, -121.29], [-433.55, -112.05], [-468.88, -101.13], [-472.84, -96.72]]
+    },
+    {
+      "id": "uob-riverside/road-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-326.86, -200.0], [-301.25, -186.94], [-300.64, -186.46], [-299.95, -185.56], [-299.62, -184.83],
+        [-296.55, -175.51], [-296.32, -175.06], [-295.98, -174.63], [-295.57, -174.29], [-295.16, -174.06],
+        [-273.58, -164.04], [-273.1, -163.86], [-272.57, -163.78], [-271.91, -163.81], [-260.94, -165.69],
+        [-260.2, -165.68], [-259.46, -165.53], [-258.78, -165.26], [-241.55, -156.46], [-233.69, -153.81],
+        [-231.53, -153.44], [-230.73, -153.16], [-231.35, -160.4], [-232.2, -160.59], [-238.53, -162.71],
+        [-239.09, -162.94], [-311.64, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/road-east-2",
+      "type": "paving",
+      "area": "east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-349.77, -200.0], [-345.11, -164.51], [-340.49, -132.41], [-340.27, -132.07], [-339.88, -131.95],
+        [-334.32, -132.75], [-333.98, -132.98], [-333.88, -133.19], [-333.87, -133.42], [-338.47, -165.44],
+        [-342.99, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/road-east-3",
+      "type": "paving",
+      "area": "east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-241.22, -100.12], [-241.22, -99.72], [-240.96, -99.41], [-235.89, -97.11], [-235.66, -97.06],
+        [-235.43, -97.1], [-235.23, -97.22], [-235.1, -97.41], [-227.41, -114.42], [-228.53, -127.46],
+        [-232.28, -119.91]
+      ]
+    },
+    {
+      "id": "uob-riverside/grass-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-240.05, -170.87], [-240.25, -170.84], [-244.2, -168.38], [-244.31, -168.23], [-244.28, -168.04],
+        [-235.27, -162.82], [-231.82, -162.55], [-231.63, -162.63], [-231.56, -162.82], [-231.94, -167.25],
+        [-232.01, -167.4]
+      ]
+    },
+    {
+      "id": "uob-riverside/grass-east-2",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-249.08, -171.12], [-248.87, -171.13], [-248.74, -171.31], [-248.55, -173.98], [-248.65, -174.19],
+        [-256.16, -177.79], [-262.27, -180.41], [-262.44, -180.42], [-262.58, -180.32], [-263.34, -178.43],
+        [-263.33, -178.26], [-263.23, -178.15]
+      ]
+    },
+    {
+      "id": "uob-riverside/grass-east-3",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-258.51, -159.64], [-258.32, -159.65], [-258.21, -159.77], [-256.9, -162.6], [-256.91, -162.83],
+        [-262.1, -165.46], [-262.26, -165.48], [-268.67, -164.37], [-268.85, -164.23], [-268.86, -164.03],
+        [-268.72, -163.9]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-317.09, -119.1], [-285.57, -102.3], [-284.64, -104.44], [-245.3, -82.56], [-245.92, -80.04],
+        [-235.88, -74.29], [-231.47, -84.88], [-238.65, -88.32], [-227.19, -111.94], [-228.53, -127.46],
+        [-234.4, -115.63], [-236.94, -110.12], [-243.1, -97.45], [-273.58, -112.07], [-253.86, -152.64],
+        [-243.17, -147.41], [-242.17, -149.43], [-229.89, -143.41], [-230.97, -156.02], [-230.73, -153.16],
+        [-231.53, -153.44], [-233.15, -153.69], [-233.78, -153.84], [-241.57, -156.47], [-258.78, -165.26],
+        [-259.84, -165.63], [-260.91, -165.69], [-262.26, -165.48], [-262.1, -165.46], [-256.92, -162.85],
+        [-256.9, -162.6], [-258.21, -159.77], [-258.36, -159.63], [-258.53, -159.64], [-268.72, -163.9],
+        [-268.86, -164.06], [-268.84, -164.25], [-268.69, -164.37], [-265.75, -164.88], [-272.11, -163.79],
+        [-272.67, -163.78], [-273.38, -163.96], [-295.15, -174.05], [-295.76, -174.43], [-296.28, -175.0],
+        [-296.58, -175.6], [-299.77, -185.21], [-300.15, -185.89], [-300.64, -186.46], [-300.96, -186.73],
+        [-301.61, -187.15], [-326.86, -200.0], [-342.99, -200.0], [-338.47, -165.44], [-333.87, -133.36],
+        [-333.98, -132.98], [-334.32, -132.75], [-339.82, -131.96], [-340.06, -131.97], [-340.36, -132.15],
+        [-340.5, -132.47], [-345.11, -164.51], [-349.77, -200.0], [-375.0, -200.0], [-375.0, -195.77],
+        [-360.95, -197.39], [-356.53, -194.48], [-352.17, -164.48], [-351.66, -158.05], [-350.81, -157.37],
+        [-351.54, -156.49], [-351.05, -150.31], [-360.28, -138.92], [-365.89, -138.34], [-367.65, -136.18],
+        [-369.75, -137.94], [-374.77, -137.44], [-375.0, -137.62], [-375.0, -120.99], [-342.53, -126.11],
+        [-342.67, -123.3]
+      ],
+      "holes": [
+        [[-227.41, -114.42], [-235.19, -97.27], [-235.49, -97.08], [-235.84, -97.09], [-241.05, -99.48], [-241.25, -99.83], [-241.2, -100.17], [-232.28, -119.91], [-228.53, -127.46]],
+        [[-332.73, -136.02], [-336.39, -186.56], [-331.14, -189.12], [-254.76, -154.81], [-275.19, -109.29]]
+      ]
+    },
+    {
+      "id": "uob-riverside/paving-east-2",
+      "type": "paving",
+      "area": "east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-311.64, -200.0], [-239.09, -162.94], [-238.53, -162.71], [-232.2, -160.59], [-231.35, -160.4],
+        [-232.0, -168.0], [-300.0, -200.0]
+      ],
+      "holes": [
+        [[-232.06, -167.44], [-231.94, -167.25], [-231.56, -162.82], [-231.61, -162.64], [-231.8, -162.55], [-235.27, -162.82], [-244.19, -167.96], [-244.31, -168.18], [-244.2, -168.38], [-240.12, -170.88]],
+        [[-263.23, -178.15], [-263.33, -178.26], [-263.34, -178.43], [-262.6, -180.27], [-262.46, -180.41], [-262.29, -180.42], [-256.15, -177.79], [-248.69, -174.22], [-248.58, -174.12], [-248.55, -173.98], [-248.77, -171.24], [-248.91, -171.11], [-249.1, -171.13]]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-east-1",
+      "type": "kerb",
+      "area": "east",
+      "description": "granite kerb",
+      "path": [
+        [-349.72, -200.0], [-349.77, -200.0], [-345.11, -164.51], [-340.5, -132.47], [-340.27, -132.07],
+        [-339.88, -131.95], [-334.32, -132.75], [-333.98, -132.98], [-333.87, -133.36], [-338.47, -165.44],
+        [-343.04, -200.0]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-east-2",
+      "type": "kerb",
+      "area": "east",
+      "description": "granite kerb",
+      "path": [
+        [-326.75, -200.0], [-326.86, -200.0], [-301.61, -187.15], [-300.94, -186.71], [-300.15, -185.89],
+        [-299.76, -185.18], [-296.58, -175.6], [-296.16, -174.84], [-295.57, -174.29], [-273.58, -164.04],
+        [-272.87, -163.81], [-272.11, -163.79], [-261.29, -165.64], [-260.57, -165.7], [-259.84, -165.63],
+        [-258.78, -165.26], [-241.57, -156.47], [-233.78, -153.84], [-231.53, -153.44], [-230.73, -153.16],
+        [-230.98, -156.07]
+      ]
+    },
+    {
+      "id": "uob-riverside/kerb-east-3",
+      "type": "kerb",
+      "area": "east",
+      "description": "granite kerb",
+      "path": [[-231.34, -160.35], [-239.09, -162.94], [-311.69, -200.0]]
+    },
+    {
+      "id": "uob-riverside/kerb-east-4",
+      "type": "kerb",
+      "area": "east",
+      "description": "granite kerb",
+      "path": [
+        [-241.2, -100.17], [-241.22, -99.72], [-240.9, -99.38], [-235.84, -97.09], [-235.38, -97.12], [-235.1, -97.41],
+        [-227.41, -114.42], [-228.53, -127.46], [-232.28, -119.91], [-241.2, -100.17]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-east-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-349.32, -199.55], [-344.73, -164.57], [-340.13, -132.53], [-339.9, -132.33], [-334.44, -133.12],
+        [-334.25, -133.34], [-338.85, -165.38], [-343.33, -199.55]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-east-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-325.13, -199.55], [-301.44, -187.49], [-300.69, -187.0], [-299.85, -186.12], [-299.4, -185.32],
+        [-296.12, -175.48], [-295.68, -174.86], [-295.0, -174.4], [-273.07, -164.25], [-272.56, -164.16],
+        [-271.97, -164.19], [-260.98, -166.07], [-260.16, -166.06], [-259.39, -165.91], [-258.61, -165.6],
+        [-241.4, -156.81], [-233.58, -154.18], [-231.23, -153.75]
+      ]
+    },
+    {
+      "id": "uob-riverside/double-yellow-east-3",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [[-231.77, -160.09], [-239.25, -162.6], [-311.59, -199.55]]
+    },
+    {
+      "id": "uob-riverside/double-yellow-east-4",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-232.73, -117.98], [-240.85, -100.03], [-240.78, -99.75], [-235.74, -97.46], [-235.48, -97.52],
+        [-227.85, -114.35]
+      ]
+    },
+    {
+      "id": "uob-riverside/river-wall-east-1",
+      "type": "river wall",
+      "area": "east",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [-235.83, -74.27], [-245.92, -80.04], [-245.3, -82.56], [-284.64, -104.44], [-285.57, -102.3],
+        [-317.09, -119.1], [-342.67, -123.3], [-342.53, -126.11], [-375.0, -120.99]
+      ],
+      "solid": false
+    },
+    {
+      "id": "uob-riverside/railing-east-1",
+      "type": "railing",
+      "area": "east",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [-235.69, -74.53], [-245.57, -80.18], [-244.95, -82.71], [-284.78, -104.86], [-285.72, -102.71],
+        [-316.99, -119.39], [-342.35, -123.56], [-342.22, -126.47], [-375.05, -121.29]
+      ]
+    },
+    {
+      "id": "uob-riverside/lane-line-23132150-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Flint Street",
+      "path": [[-238.4, -98.25], [-227.99, -121.25]]
+    },
+    {
+      "id": "uob-riverside/lane-line-23132204-1-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "west",
+      "description": "lane marking on Chulia Street",
+      "path": [[-426.17, -197.7], [-447.38, -195.0]]
+    },
+    {
+      "id": "uob-riverside/lane-line-479332226-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Battery Road",
+      "path": [[-231.05, -156.88], [-232.63, -157.1], [-240.15, -159.62], [-319.25, -200.0]]
+    },
+    {
+      "id": "uob-riverside/lane-line-670354712-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Bonham Street",
+      "path": [[-344.77, -187.65], [-341.79, -164.96]]
+    },
+    {
+      "id": "uob-riverside/lane-line-670354713-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Bonham Street",
+      "path": [[-341.79, -164.96], [-337.1, -132.35]]
+    },
+    {
+      "id": "uob-riverside/lane-line-747798873-1-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "west",
+      "description": "lane marking on Chulia Street",
+      "path": [[-452.2, -194.38], [-469.8, -191.43]]
+    },
+    {
+      "id": "uob-riverside/lane-line-836658892-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Bonham Street",
+      "path": [[-346.39, -200.0], [-344.77, -187.65]]
+    },
+    {
+      "id": "uob-riverside/lane-line-1200991649-1-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "west",
+      "description": "lane marking on Chulia Street",
+      "path": [[-408.06, -200.0], [-426.17, -197.7]]
+    },
+    {
+      "id": "uob-riverside/tree-11195271618",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-402.96, -121.56],
+      "height": 7.1,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271619",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-395.37, -122.11],
+      "height": 9.5,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271620",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-444.33, -116.86],
+      "height": 7.4,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271621",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-453.68, -115.44],
+      "height": 9.5,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271622",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-468.43, -106.04],
+      "height": 8.6,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271623",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-460.39, -107.57],
+      "height": 9.4,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/tree-11195271626",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "west",
+      "at": [-435.44, -117.88],
+      "height": 8.7,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "uob-riverside/street-lamp-west-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "west",
+      "at": [-468.05, -181.38],
+      "heading": 144,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-west-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "west",
+      "at": [-430.4, -190.27],
+      "heading": 241,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-west-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "west",
+      "at": [-404.12, -196.27],
+      "heading": 187,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-349.34, -190.98],
+      "heading": 97,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-345.68, -163.22],
+      "heading": 98,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-341.7, -135.5],
+      "heading": 98,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-335.27, -148.46],
+      "heading": 278,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-5",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-339.13, -176.19],
+      "heading": 277,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-6",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-319.82, -195.58],
+      "heading": 153,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-7",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-298.65, -179.46],
+      "heading": 108,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-8",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-239.97, -164.24],
+      "heading": 333,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-9",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-264.9, -176.98],
+      "heading": 333,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-10",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-289.83, -189.72],
+      "heading": 333,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-11",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-252.69, -161.31],
+      "heading": 153,
+      "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/street-lamp-east-12",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-229.49, -108.0],
+      "heading": 246,
+      "description": "street lamp"
+    }
+  ]
+}

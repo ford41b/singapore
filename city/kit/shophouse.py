@@ -335,7 +335,7 @@ class House:
         with b.using(mat=side, tint=mix(self.wall, (.82, .8, .76), .7), density=5, streak=.9, grime=.6):
             ty = -.12 if kind == 'pitched' else .2
             for x, s in ((0, -1), (W, 1)):
-                pts = [(x, .02, 0), (x, D, 0), (x, D, zr - (D - ridge) * pitch * .8 + .3), (x, ridge, zr + .34), (x, ty, f0(ty) + .3), (x, .02, zt - .3)]
+                zw = self.gh - .28; yf = self.ffw; pts = [(x, yf, 0), (x, D, 0), (x, D, zr - (D - ridge) * pitch * .8 + .3), (x, ridge, zr + .34), (x, ty, f0(ty) + .3), (x, .02, zt - .3), (x, .02, zw), (x, yf, zw)]      # the covered walkway stays open from house to house
                 b.poly(pts[::-1] if s < 0 else pts)
                 xi = x + (pw / 2 if s < 0 else -pw / 2); q = [(ty, f0(ty) + .3), (ridge, zr + .34), (D, zr - (D - ridge) * pitch * .8 + .3)]
                 for (ya, za), (yb, zb) in zip(q, q[1:]):

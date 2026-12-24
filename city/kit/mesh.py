@@ -97,7 +97,7 @@ class Builder:
 
     # --- raw --------------------------------------------------------------------------------
     def add(self, P, N, UV, F, light='vert', mat=None, tint=None, detail=None, grime=None, streak=None,
-            chart=None, world=False, uvoff=True, double=False, density=None, glow=1.0, base=None):
+            chart=None, world=False, uvoff=True, double=False, density=None, glow=1.0, base=None, sheet=None):
         if (mat or self.mat) in GLOWS: streak = glow; grime = 0.0          # for light sources the streak channel is brightness
         P = np.asarray(P, float); N = np.asarray(N, float); UV = np.asarray(UV, float); F = np.asarray(F, np.int64)
         if not world:
@@ -117,8 +117,13 @@ class Builder:
         L = np.zeros((n, 2)); cid = np.full(n, -1)
         if light == 'map':
             if chart is None: raise ValueError('map light needs chart coordinates')
-            L = np.asarray(chart, float); mn = L.min(0); L = L - mn; w, h = L.max(0)
-            cid[:] = len(self.charts); self.charts.append((w, h, density or self.density))
+            L = np.asarray(chart, float)
+            if sheet:                                                        # neighbouring pieces share one light chart: sheet = (key, x0, y0, w, h)
+                self.sheets = getattr(self, 'sheets', {}); L = L - sheet[1:3]; w, h = sheet[3:5]
+                if sheet[0] not in self.sheets: self.sheets[sheet[0]] = len(self.charts); self.charts.append((w, h, density or self.density))
+                cid[:] = self.sheets[sheet[0]]
+            else:
+                mn = L.min(0); L = L - mn; w, h = L.max(0); cid[:] = len(self.charts); self.charts.append((w, h, density or self.density))
         self.parts.append(dict(P=P, N=N, UV=UV + (self.uvoff if uvoff else 0), F=F + self.nv, T=arr(tint, self.tint, 3),
                                G=arr(grime, self.grime, 1), S=arr(streak, self.streak, 1), B=np.full((n, 1), self.base if base is None else base),
                                D=np.full(n, self.detail if detail is None else detail), L=L, C=cid,

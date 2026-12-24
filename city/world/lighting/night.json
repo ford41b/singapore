@@ -1,0 +1,52 @@
+{
+ "id": "night",
+ "name": "Night",
+ "description": "About 10 pm. The sky glows faintly from the city below; street lamps, signs and windows do the work. The stone is still damp in places.",
+ "sky": {
+  "photo": "kloppenheim_07_puresky",
+  "turn": 0,
+  "lux": 0.55,
+  "clip": 99.2,
+  "saturation": 0.35,
+  "contrast": 1.0,
+  "tint": [
+   1.05,
+   0.86,
+   0.8
+  ],
+  "zenith_tint": [
+   0.8,
+   0.82,
+   1.0
+  ],
+  "glow": {
+   "colour": [
+    1.0,
+    0.62,
+    0.36
+   ],
+   "nits": 0.22,
+   "height": 14
+  }
+ },
+ "glow": {
+  "lamps": 5200,
+  "street": 5200,
+  "signs": 62,
+  "neon": 300,
+  "flood": 11000,
+  "windows": 26
+ },
+ "office_lit": 0.32,
+ "wetness": 0.55,
+ "puddles": 0.35,
+ "haze": {
+  "visibility_m": 9000,
+  "colour_from": "sky"
+ },
+ "exposure": {
+  "ev": 2.2,
+  "auto": 0.35
+ },
+ "wind": 0.25
+}

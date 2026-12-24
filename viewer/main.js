@@ -5,7 +5,7 @@ import { Walker } from './walk.js';
 const $ = id => document.getElementById( id ), q = new URLSearchParams( location.search ), canvas = $( 'view' ), NAMES = { 'blue-hour': 'Boat Quay, just after rain', afternoon: 'Late afternoon', night: 'Night' };
 let noteTimer; const note = t => { const n = $( 'note' ); n.textContent = t; n.classList.add( 'on' ); clearTimeout( noteTimer ); noteTimer = setTimeout( () => n.classList.remove( 'on' ), 2600 ); };
 if ( ! navigator.gpu || ! await navigator.gpu.requestAdapter().catch( () => null ) ) { $( 'go' ).remove(); $( 'where' ).textContent = 'This browser cannot show the city because it has no WebGPU. It works in current Chrome or Edge on Mac and Windows, and in Safari 26 or later on Mac.'; throw new Error( 'WebGPU is not available' ); }
-const renderer = new THREE.WebGPURenderer( { canvas, antialias: false, powerPreference: 'high-performance' } ); await renderer.init();
+const renderer = new THREE.WebGPURenderer( { canvas, antialias: false, reversedDepthBuffer: true, powerPreference: 'high-performance' } ); await renderer.init();
 const ratio = q.has( 'ratio' ) ? +q.get( 'ratio' ) : Math.min( devicePixelRatio, 1.6 ); renderer.setPixelRatio( ratio ); renderer.setSize( innerWidth, innerHeight, false );
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera( 62, innerWidth / innerHeight, .08, 4000 ); renderer.setClearColor( 0x000000, 1 );
 const state = q.get( 'state' ) || 'blue-hour';
@@ -15,7 +15,8 @@ const start = city.places.find( p => p.id === ( q.get( 'at' ) || 'boat-quay' ) )
 addEventListener( 'resize', () => { renderer.setSize( innerWidth, innerHeight, false ); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); } );
 await city.stream( camera.position ); $( 'bar' ).style.width = '100%';
 window.app = { renderer, scene, camera, city, look, walker, THREE };
-if ( q.has( 'shot' ) ) { document.body.classList.add( 'bare' ); ( await import( './shot.js' ) ).run( window.app, q ); }
+if ( q.has( 'probes' ) ) { document.body.classList.add( 'bare' ); ( await import( './probes.js' ) ).run( window.app, q ); }
+else if ( q.has( 'shot' ) ) { document.body.classList.add( 'bare' ); ( await import( './shot.js' ) ).run( window.app, q ); }
 else {
 	const go = $( 'go' ); go.disabled = false; go.textContent = 'Start walking'; go.focus();
 	go.onclick = () => { $( 'start' ).classList.add( 'gone' ); walker.enabled = true; canvas.requestPointerLock?.()?.catch?.( () => { walker.drag = true; } ); };

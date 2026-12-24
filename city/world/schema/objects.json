@@ -1,0 +1,1808 @@
+{
+ "about": "What every object in city/world/districts may contain. Used by world:build and world:check. Add a type here when you add a generator to city/kit.",
+ "common": {
+  "id": {
+   "is": "text",
+   "about": "district/name, never changes"
+  },
+  "type": {
+   "is": "text",
+   "about": "what it is"
+  },
+  "area": {
+   "is": "text",
+   "about": "part of the district it loads with"
+  },
+  "description": {
+   "is": "text",
+   "about": "one short plain sentence"
+  },
+  "name": {
+   "is": "text",
+   "about": "real name"
+  },
+  "source": {
+   "is": "text",
+   "about": "where the shape came from"
+  },
+  "height_source": {
+   "is": "text",
+   "about": "where the height came from"
+  },
+  "note": {
+   "is": "text",
+   "about": "anything worth knowing"
+  },
+  "height": {
+   "is": "number",
+   "min": 0.1,
+   "max": 400,
+   "about": "metres"
+  },
+  "hidden": {
+   "is": "yes or no",
+   "about": "true = keep the record but leave it out of the city"
+  }
+ },
+ "types": {
+  "shophouse": {
+   "about": "A terraced shophouse with a covered five-foot way.",
+   "required": [
+    "front",
+    "depth",
+    "floors",
+    "colour"
+   ],
+   "properties": {
+    "front": {
+     "is": "line",
+     "about": "the two ends of the street front, house on the left when walking from the first to the second"
+    },
+    "depth": {
+     "is": "number",
+     "min": 4,
+     "max": 60,
+     "about": "metres front to back"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "floors": {
+     "is": "whole number",
+     "min": 1,
+     "max": 5,
+     "about": "storeys"
+    },
+    "style": {
+     "is": "one of",
+     "options": [
+      "early",
+      "first transitional",
+      "late",
+      "second transitional",
+      "art deco"
+     ],
+     "about": "period"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "wall colour"
+    },
+    "trim": {
+     "is": "colour",
+     "about": "mouldings"
+    },
+    "frames": {
+     "is": "colour",
+     "about": "window and door frames"
+    },
+    "wear": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "0 = freshly painted, 1 = badly worn"
+    },
+    "shutters": {
+     "is": "group",
+     "properties": {
+      "colour": {
+       "is": "colour",
+       "about": "shutter colour"
+      },
+      "kind": {
+       "is": "one of",
+       "options": [
+        "louvred",
+        "panelled",
+        "none"
+       ],
+       "about": "kind"
+      },
+      "default": {
+       "is": "one of",
+       "options": [
+        "open",
+        "closed",
+        "ajar"
+       ],
+       "about": "usual position"
+      },
+      "state": {
+       "is": "anything",
+       "about": "exceptions, \"floor-bay\": \"open\" or \"closed\""
+      },
+      "wear": {
+       "is": "number",
+       "min": 0,
+       "max": 1,
+       "about": "0 to 1"
+      }
+     },
+     "about": "window shutters"
+    },
+    "windows": {
+     "is": "group",
+     "properties": {
+      "bays": {
+       "is": "whole number",
+       "min": 1,
+       "max": 6,
+       "about": "windows per floor"
+      },
+      "lit": {
+       "is": "anything",
+       "about": "which are lit, [floor, bay]"
+      },
+      "balustrade": {
+       "is": "text",
+       "about": "ceramic, iron or none"
+      },
+      "baluster_colour": {
+       "is": "colour",
+       "about": "balustrade colour"
+      },
+      "arch": {
+       "is": "text",
+       "about": "arch shape"
+      }
+     },
+     "about": "upstairs windows"
+    },
+    "five_foot_way": {
+     "is": "group",
+     "properties": {
+      "depth": {
+       "is": "number",
+       "min": 1,
+       "max": 5,
+       "about": "metres"
+      },
+      "tiles": {
+       "is": "one of",
+       "options": [
+        "clay pavers",
+        "concrete floor",
+        "flower tiles",
+        "star tiles",
+        "terracotta floor",
+        "terrazzo",
+        "granite slabs"
+       ],
+       "about": "floor tiles"
+      },
+      "light": {
+       "is": "one of",
+       "options": [
+        "lantern",
+        "downlights",
+        "tube",
+        "globe",
+        "none"
+       ],
+       "about": "lamp"
+      }
+     },
+     "about": "covered walkway"
+    },
+    "shop": {
+     "is": "group",
+     "properties": {
+      "name": {
+       "is": "text",
+       "about": "invented shop name"
+      },
+      "kind": {
+       "is": "one of",
+       "options": [
+        "bar",
+        "pub",
+        "restaurant",
+        "cafe",
+        "closed",
+        "shop"
+       ],
+       "about": "kind"
+      },
+      "front": {
+       "is": "text",
+       "about": "traditional, open or glass"
+      },
+      "walls": {
+       "is": "colour",
+       "about": "inside walls"
+      },
+      "ceiling": {
+       "is": "colour",
+       "about": "ceiling"
+      },
+      "accent": {
+       "is": "colour",
+       "about": "counter and wood"
+      },
+      "floor": {
+       "is": "surface",
+       "about": "floor surface"
+      },
+      "light_colour": {
+       "is": "colour",
+       "about": "lamp colour"
+      },
+      "chairs": {
+       "is": "text",
+       "about": "chair model"
+      },
+      "sign": {
+       "is": "group",
+       "properties": {
+        "ground": {
+         "is": "colour",
+         "about": "background"
+        },
+        "ink": {
+         "is": "colour",
+         "about": "letters"
+        },
+        "font": {
+         "is": "text",
+         "about": "roman, sans, script..."
+        },
+        "lit": {
+         "is": "yes or no",
+         "about": "lit from inside"
+        },
+        "place": {
+         "is": "text",
+         "about": "fascia or inner"
+        },
+        "aspect": {
+         "is": "number",
+         "min": 0.05,
+         "max": 1,
+         "about": "height divided by width"
+        },
+        "width": {
+         "is": "number",
+         "min": 0.4,
+         "max": 8,
+         "about": "metres"
+        },
+        "chinese": {
+         "is": "text",
+         "about": "Chinese name"
+        },
+        "chinese_font": {
+         "is": "text",
+         "about": "font"
+        },
+        "blade": {
+         "is": "yes or no",
+         "about": "also a sign sticking out"
+        },
+        "text": {
+         "is": "text",
+         "about": "override the words"
+        }
+       },
+       "about": "shop sign"
+      }
+     },
+     "about": "ground floor"
+    },
+    "roof": {
+     "is": "group",
+     "properties": {
+      "type": {
+       "is": "one of",
+       "options": [
+        "pitched",
+        "parapet"
+       ],
+       "about": "shape"
+      },
+      "year": {
+       "is": "text",
+       "about": "year on the parapet"
+      },
+      "jack": {
+       "is": "yes or no",
+       "about": "raised middle roof"
+      },
+      "steps": {
+       "is": "whole number",
+       "min": 0,
+       "max": 9,
+       "about": "steps in the parapet"
+      },
+      "height": {
+       "is": "number",
+       "min": 0.2,
+       "max": 6,
+       "about": "parapet height, metres"
+      },
+      "slope": {
+       "is": "number",
+       "min": 5,
+       "max": 60,
+       "about": "degrees"
+      },
+      "colour": {
+       "is": "colour",
+       "about": "tile tint"
+      }
+     },
+     "about": "roof"
+    },
+    "extras": {
+     "is": "anything",
+     "about": "list: \"downpipe\", \"wall lamps\" or {\"kind\": \"aircon\" | \"awning\" | \"cables\" | \"plants\", ...}"
+    }
+   }
+  },
+  "tower": {
+   "about": "A tall or plain building made of one or more stacked parts.",
+   "required": [
+    "parts"
+   ],
+   "properties": {
+    "parts": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "properties": {
+       "from": {
+        "is": "number",
+        "min": -20,
+        "max": 400,
+        "about": "bottom in metres"
+       },
+       "to": {
+        "is": "number",
+        "min": 0,
+        "max": 400,
+        "about": "top in metres"
+       },
+       "facade": {
+        "is": "facade",
+        "about": "name from materials/facades.json"
+       },
+       "outline": {
+        "is": "outline",
+        "about": "footprint"
+       },
+       "colour": {
+        "is": "colour",
+        "about": "tint"
+       },
+       "lit": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "share of lit rooms"
+       }
+      },
+      "about": "part"
+     },
+     "about": "stacked parts"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "detail": {
+     "is": "one of",
+     "options": [
+      "far",
+      "near"
+     ],
+     "about": "far = simplified, for buildings nobody can walk up to"
+    },
+    "strips": {
+     "is": "anything",
+     "about": "lines of light on the crown"
+    },
+    "lobby_lit": {
+     "is": "yes or no",
+     "about": "lit lobby"
+    }
+   }
+  },
+  "classical": {
+   "about": "A stone public building built from horizontal bands.",
+   "required": [
+    "outline",
+    "bands"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "footprint"
+    },
+    "bands": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "properties": {
+       "kind": {
+        "is": "one of",
+        "options": [
+         "base",
+         "columns",
+         "wall",
+         "cornice",
+         "parapet"
+        ],
+        "about": "kind of band"
+       },
+       "height": {
+        "is": "number",
+        "min": 0.05,
+        "max": 60,
+        "about": "metres"
+       },
+       "out": {
+        "is": "number",
+        "min": 0,
+        "max": 3,
+        "about": "how far it projects"
+       },
+       "opening": {
+        "is": "one of",
+        "options": [
+         "arch",
+         "flat"
+        ],
+        "about": "shape of ground-floor openings"
+       },
+       "width": {
+        "is": "number",
+        "min": 0.3,
+        "max": 8,
+        "about": "opening width"
+       },
+       "sill": {
+        "is": "number",
+        "min": 0,
+        "max": 5,
+        "about": "height of the sill"
+       },
+       "head": {
+        "is": "number",
+        "min": 0,
+        "max": 12,
+        "about": "top of the opening (base) or gap above it (wall)"
+       },
+       "doors": {
+        "is": "whole number",
+        "min": 0,
+        "max": 9,
+        "about": "number of doors in the middle"
+       },
+       "floors": {
+        "is": "whole number",
+        "min": 1,
+        "max": 12,
+        "about": "rows of windows"
+       },
+       "recess": {
+        "is": "number",
+        "min": 0,
+        "max": 8,
+        "about": "how far the wall sits behind the columns"
+       },
+       "radius": {
+        "is": "number",
+        "min": 0.1,
+        "max": 2,
+        "about": "column radius"
+       },
+       "min_edge": {
+        "is": "number",
+        "min": 0,
+        "max": 100,
+        "about": "shortest side that gets columns"
+       },
+       "rail": {
+        "is": "yes or no",
+        "about": "low wall between columns"
+       },
+       "surround": {
+        "is": "yes or no",
+        "about": "stone frames around windows"
+       },
+       "pilasters": {
+        "is": "yes or no",
+        "about": "flat columns between windows"
+       },
+       "dentils": {
+        "is": "yes or no",
+        "about": "row of small blocks under a cornice"
+       },
+       "style": {
+        "is": "one of",
+        "options": [
+         "solid",
+         "balustrade"
+        ],
+        "about": "parapet style"
+       },
+       "rooms": {
+        "is": "text",
+        "about": "kind of room behind the windows, see materials/rooms.json"
+       },
+       "end": {
+        "is": "number",
+        "min": 0,
+        "max": 12,
+        "about": "solid wall at each end of a colonnade"
+       }
+      },
+      "about": "one horizontal band of a classical building"
+     },
+     "about": "bands from the ground up"
+    },
+    "upper": {
+     "is": "anything",
+     "about": "set-back upper parts: list of {outline, bands, lift}"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "stone colour"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "wall surface"
+    },
+    "frames": {
+     "is": "colour",
+     "about": "window frames"
+    },
+    "bay": {
+     "is": "number",
+     "min": 1,
+     "max": 12,
+     "about": "metres between windows"
+    },
+    "lit": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "share of lit rooms"
+    },
+    "rooms": {
+     "is": "text",
+     "about": "kind of room"
+    },
+    "base_steps": {
+     "is": "yes or no",
+     "about": "steps around the foot"
+    },
+    "light_density": {
+     "is": "number",
+     "min": 0.1,
+     "max": 20,
+     "about": "light detail per metre"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "roof": {
+     "is": "group",
+     "properties": {
+      "slope": {
+       "is": "number",
+       "min": 5,
+       "max": 60,
+       "about": "degrees"
+      },
+      "overhang": {
+       "is": "number",
+       "min": 0,
+       "max": 4,
+       "about": "metres"
+      },
+      "colour": {
+       "is": "colour",
+       "about": "tile tint"
+      },
+      "top": {
+       "is": "number",
+       "min": 0.5,
+       "max": 30,
+       "about": "finish flat at this height"
+      }
+     },
+     "about": "tiled hipped roof"
+    }
+   }
+  },
+  "pavilion": {
+   "about": "A low glass building under a broad roof.",
+   "required": [
+    "outline"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "footprint"
+    },
+    "floors": {
+     "is": "whole number",
+     "min": 1,
+     "max": 8,
+     "about": "storeys"
+    },
+    "floor_height": {
+     "is": "number",
+     "min": 2.4,
+     "max": 12,
+     "about": "metres"
+    },
+    "frames": {
+     "is": "colour",
+     "about": "window frames"
+    },
+    "band": {
+     "is": "colour",
+     "about": "floor edge colour"
+    },
+    "band_surface": {
+     "is": "surface",
+     "about": "floor edge surface"
+    },
+    "rooms": {
+     "is": "list",
+     "of": {
+      "is": "text",
+      "about": "room"
+     },
+     "about": "kind of room per floor"
+    },
+    "lit": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "share of lit rooms"
+    },
+    "bay": {
+     "is": "number",
+     "min": 0.5,
+     "max": 6,
+     "about": "metres between mullions"
+    },
+    "setback": {
+     "is": "number",
+     "min": 0,
+     "max": 10,
+     "about": "how far each floor steps in"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "columns": {
+     "is": "anything",
+     "about": "list of column positions"
+    },
+    "roof": {
+     "is": "group",
+     "properties": {
+      "overhang": {
+       "is": "number",
+       "min": 0,
+       "max": 8,
+       "about": "metres"
+      },
+      "thickness": {
+       "is": "number",
+       "min": 0.05,
+       "max": 3,
+       "about": "metres"
+      },
+      "rise": {
+       "is": "number",
+       "min": 0,
+       "max": 12,
+       "about": "height of the curve"
+      },
+      "waves": {
+       "is": "number",
+       "min": 0.5,
+       "max": 8,
+       "about": "number of waves"
+      },
+      "phase": {
+       "is": "number",
+       "min": -7,
+       "max": 7,
+       "about": "shift of the wave"
+      },
+      "direction": {
+       "is": "number",
+       "min": -360,
+       "max": 720,
+       "about": "compass direction it faces, 0 = north, 90 = east"
+      },
+      "colour": {
+       "is": "colour",
+       "about": "roof colour"
+      },
+      "surface": {
+       "is": "surface",
+       "about": "top"
+      },
+      "soffit": {
+       "is": "surface",
+       "about": "underside"
+      },
+      "soffit_colour": {
+       "is": "colour",
+       "about": "underside colour"
+      }
+     },
+     "about": "roof"
+    }
+   }
+  },
+  "merlion": {
+   "about": "The Merlion statue.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "scale": {
+     "is": "number",
+     "min": 0.05,
+     "max": 2,
+     "about": "1 = 8.6 m"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "stone colour"
+    },
+    "fountain": {
+     "is": "yes or no",
+     "about": "water jet"
+    },
+    "reach": {
+     "is": "number",
+     "min": 1,
+     "max": 20,
+     "about": "how far the jet lands, metres"
+    }
+   }
+  },
+  "chain bridge": {
+   "about": "Cavenagh Bridge: iron pylons and straight chains.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "from bank to bank"
+    },
+    "width": {
+     "is": "number",
+     "min": 2,
+     "max": 30,
+     "about": "metres"
+    },
+    "deck": {
+     "is": "number",
+     "min": 0,
+     "max": 20,
+     "about": "deck height"
+    },
+    "camber": {
+     "is": "number",
+     "min": 0,
+     "max": 3,
+     "about": "rise in the middle"
+    },
+    "pylon": {
+     "is": "number",
+     "min": 2,
+     "max": 20,
+     "about": "pylon height"
+    },
+    "inset": {
+     "is": "number",
+     "min": 1,
+     "max": 40,
+     "about": "pylon distance from the bank"
+    },
+    "abutment": {
+     "is": "number",
+     "min": 0,
+     "max": 20,
+     "about": "metres"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "iron colour"
+    },
+    "light": {
+     "is": "colour",
+     "about": "lamp colour"
+    }
+   }
+  },
+  "road bridge": {
+   "about": "A flat road bridge on piers.",
+   "required": [
+    "path",
+    "width"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "centre line"
+    },
+    "width": {
+     "is": "number",
+     "min": 3,
+     "max": 80,
+     "about": "metres"
+    },
+    "deck": {
+     "is": "number",
+     "min": 0,
+     "max": 30,
+     "about": "deck height"
+    },
+    "thickness": {
+     "is": "number",
+     "min": 0.2,
+     "max": 5,
+     "about": "metres"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "concrete colour"
+    },
+    "piers": {
+     "is": "anything",
+     "about": "list of pier positions"
+    }
+   }
+  },
+  "tree": {
+   "about": "A tree grown by code.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "species": {
+     "is": "one of",
+     "options": [
+      "rain tree",
+      "broadleaf",
+      "palm"
+     ],
+     "about": "kind"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "turn": {
+     "is": "number",
+     "min": -360,
+     "max": 360,
+     "about": "degrees"
+    },
+    "spread": {
+     "is": "number",
+     "min": 0.3,
+     "max": 2,
+     "about": "crown width compared with usual"
+    },
+    "grate": {
+     "is": "yes or no",
+     "about": "square grate at the foot"
+    },
+    "density": {
+     "is": "number",
+     "min": 0.2,
+     "max": 2,
+     "about": "leaf density compared with usual"
+    }
+   }
+  },
+  "paving": {
+   "about": "A flat piece of ground.",
+   "required": [
+    "outline",
+    "surface"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "edge"
+    },
+    "holes": {
+     "is": "anything",
+     "about": "list of outlines cut out"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "surface"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "tint"
+    },
+    "raised": {
+     "is": "number",
+     "min": -3,
+     "max": 5,
+     "about": "metres above the terrain"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "light_density": {
+     "is": "number",
+     "min": 0.05,
+     "max": 20,
+     "about": "light detail per metre"
+    },
+    "piece": {
+     "is": "number",
+     "min": 2,
+     "max": 100,
+     "about": "tile size of the mesh"
+    },
+    "border": {
+     "is": "group",
+     "properties": {
+      "surface": {
+       "is": "surface",
+       "about": "surface"
+      },
+      "width": {
+       "is": "number",
+       "min": 0.05,
+       "max": 5,
+       "about": "metres"
+      },
+      "colour": {
+       "is": "colour",
+       "about": "tint"
+      }
+     },
+     "about": "edge strip"
+    },
+    "bands": {
+     "is": "anything",
+     "about": "stripes: list of {path, width, surface}"
+    }
+   }
+  },
+  "road": {
+   "about": "A road along a line.",
+   "required": [
+    "path",
+    "width"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "centre line"
+    },
+    "width": {
+     "is": "number",
+     "min": 2,
+     "max": 40,
+     "about": "metres"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "surface"
+    },
+    "smooth": {
+     "is": "yes or no",
+     "about": "round the bends"
+    },
+    "clip": {
+     "is": "outline",
+     "about": "cut to this outline"
+    }
+   }
+  },
+  "lines": {
+   "about": "Painted road markings.",
+   "required": [
+    "path",
+    "kind"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "double yellow",
+      "single yellow",
+      "solid white",
+      "dashed white",
+      "crossing",
+      "stop"
+     ],
+     "about": "kind"
+    },
+    "smooth": {
+     "is": "yes or no",
+     "about": "round the bends"
+    },
+    "width": {
+     "is": "number",
+     "min": 0.05,
+     "max": 10,
+     "about": "metres"
+    },
+    "raised": {
+     "is": "number",
+     "min": -1,
+     "max": 10,
+     "about": "metres above the road"
+    }
+   }
+  },
+  "kerb": {
+   "about": "Granite kerb, road on the right when walking along it.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "closed": {
+     "is": "yes or no",
+     "about": "join the ends"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "surface"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "tint"
+    }
+   }
+  },
+  "drain": {
+   "about": "Drain with a steel grating.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "width": {
+     "is": "number",
+     "min": 0.1,
+     "max": 2,
+     "about": "metres"
+    }
+   }
+  },
+  "tactile": {
+   "about": "Yellow tactile paving.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "dots",
+      "bars"
+     ],
+     "about": "kind"
+    },
+    "width": {
+     "is": "number",
+     "min": 0.1,
+     "max": 3,
+     "about": "metres"
+    }
+   }
+  },
+  "river wall": {
+   "about": "Stone wall down to the water, water on the right.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "coping": {
+     "is": "number",
+     "min": 0.1,
+     "max": 3,
+     "about": "top stone width"
+    },
+    "coping_colour": {
+     "is": "colour",
+     "about": "top stone"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "wall"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "tint"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "solid": {
+     "is": "yes or no",
+     "about": "stops walkers"
+    }
+   }
+  },
+  "steps": {
+   "about": "A straight flight of steps.",
+   "required": [
+    "at",
+    "count",
+    "width"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "count": {
+     "is": "whole number",
+     "min": 1,
+     "max": 200,
+     "about": "steps"
+    },
+    "width": {
+     "is": "number",
+     "min": 0.5,
+     "max": 80,
+     "about": "metres"
+    },
+    "rise": {
+     "is": "number",
+     "min": 0.05,
+     "max": 0.4,
+     "about": "metres per step"
+    },
+    "tread": {
+     "is": "number",
+     "min": 0.2,
+     "max": 2,
+     "about": "metres per step"
+    },
+    "surface": {
+     "is": "surface",
+     "about": "surface"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "tint"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    }
+   }
+  },
+  "railing": {
+   "about": "Railing along a line.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "rails",
+      "bars",
+      "chain",
+      "glass"
+     ],
+     "about": "kind"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "colour"
+    },
+    "spacing": {
+     "is": "number",
+     "min": 0.4,
+     "max": 8,
+     "about": "metres between posts"
+    },
+    "raised": {
+     "is": "number",
+     "min": -2,
+     "max": 10,
+     "about": "metres above the ground"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "solid": {
+     "is": "yes or no",
+     "about": "stops walkers"
+    }
+   }
+  },
+  "bollards": {
+   "about": "A set of bollards.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "anything",
+     "about": "list of positions"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "colour"
+    }
+   }
+  },
+  "water": {
+   "about": "A water surface at river level.",
+   "required": [
+    "outline"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "edge"
+    },
+    "holes": {
+     "is": "anything",
+     "about": "list of outlines cut out"
+    }
+   }
+  },
+  "lamp post": {
+   "about": "A lamp post.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "heritage",
+      "promenade",
+      "road",
+      "uplight"
+     ],
+     "about": "kind"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "post colour"
+    },
+    "light": {
+     "is": "colour",
+     "about": "light colour"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness compared with usual"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    }
+   }
+  },
+  "bench": {
+   "about": "A bench.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "length": {
+     "is": "number",
+     "min": 0.5,
+     "max": 20,
+     "about": "metres"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "back",
+      "plain",
+      "stone"
+     ],
+     "about": "kind"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "colour"
+    }
+   }
+  },
+  "bin": {
+   "about": "A litter bin.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "colour"
+    }
+   }
+  },
+  "planter": {
+   "about": "A trough with plants.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "size": {
+     "is": "anything",
+     "about": "[length, width]"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "timber",
+      "stone",
+      "metal",
+      "concrete"
+     ],
+     "about": "kind"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "colour"
+    },
+    "plants": {
+     "is": "text",
+     "about": "hedge, none or a plant model"
+    },
+    "growth": {
+     "is": "number",
+     "min": 0.05,
+     "max": 3,
+     "about": "plant height"
+    },
+    "tint": {
+     "is": "anything",
+     "about": "leaf colour [r, g, b]"
+    }
+   }
+  },
+  "hedge": {
+   "about": "A clipped hedge.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "line"
+    },
+    "width": {
+     "is": "number",
+     "min": 0.2,
+     "max": 5,
+     "about": "metres"
+    },
+    "tint": {
+     "is": "anything",
+     "about": "leaf colour [r, g, b]"
+    }
+   }
+  },
+  "street sign": {
+   "about": "Green street-name sign.",
+   "required": [
+    "at",
+    "name"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    }
+   }
+  },
+  "terrace": {
+   "about": "A strip of outdoor dining: parasols, tables, planters, string lights.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "middle line"
+    },
+    "width": {
+     "is": "number",
+     "min": 2,
+     "max": 15,
+     "about": "metres"
+    },
+    "spacing": {
+     "is": "number",
+     "min": 1.5,
+     "max": 8,
+     "about": "metres between parasols"
+    },
+    "rows": {
+     "is": "whole number",
+     "min": 1,
+     "max": 4,
+     "about": "rows of parasols"
+    },
+    "colours": {
+     "is": "list",
+     "of": {
+      "is": "colour",
+      "about": "colour"
+     },
+     "about": "parasol colours"
+    },
+    "stripe": {
+     "is": "colour",
+     "about": "second parasol colour"
+    },
+    "block": {
+     "is": "whole number",
+     "min": 1,
+     "max": 20,
+     "about": "parasols in a row with the same colour"
+    },
+    "chairs": {
+     "is": "text",
+     "about": "chair model"
+    },
+    "table": {
+     "is": "text",
+     "about": "table model"
+    },
+    "light": {
+     "is": "colour",
+     "about": "lamp colour"
+    },
+    "lights": {
+     "is": "yes or no",
+     "about": "lamp under each parasol"
+    },
+    "string_lights": {
+     "is": "yes or no",
+     "about": "string lights"
+    },
+    "planters": {
+     "is": "yes or no",
+     "about": "planters along the edge"
+    },
+    "planter_kind": {
+     "is": "one of",
+     "options": [
+      "timber",
+      "stone",
+      "metal",
+      "concrete"
+     ],
+     "about": "kind"
+    },
+    "closed": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "share of folded parasols"
+    },
+    "gap_every": {
+     "is": "whole number",
+     "min": 2,
+     "max": 50,
+     "about": "leave out every n-th parasol"
+    }
+   }
+  },
+  "string lights": {
+   "about": "A string of bulbs.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "anything",
+     "about": "list of [east, north, height]"
+    },
+    "sag": {
+     "is": "number",
+     "min": 0,
+     "max": 3,
+     "about": "metres"
+    },
+    "light": {
+     "is": "colour",
+     "about": "bulb colour"
+    }
+   }
+  },
+  "prop": {
+   "about": "One scanned object from city/source/models.",
+   "required": [
+    "at",
+    "model"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "model": {
+     "is": "text",
+     "about": "folder name in city/source/models"
+    },
+    "scale": {
+     "is": "number",
+     "min": 0.05,
+     "max": 20,
+     "about": "1 = real size"
+    },
+    "raised": {
+     "is": "number",
+     "min": -2,
+     "max": 60,
+     "about": "metres above the ground"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "tint"
+    },
+    "detail": {
+     "is": "whole number",
+     "min": 0,
+     "max": 3,
+     "about": "0 = always drawn, 3 = only close by"
+    }
+   }
+  },
+  "road sign": {
+   "about": "A traffic sign.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "kind": {
+     "is": "text",
+     "about": "kind"
+    }
+   }
+  },
+  "traffic light": {
+   "about": "A traffic light.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "shows": {
+     "is": "one of",
+     "options": [
+      "red",
+      "amber",
+      "green"
+     ],
+     "about": "lit lamp"
+    },
+    "arm": {
+     "is": "number",
+     "min": 0,
+     "max": 12,
+     "about": "length of the arm"
+    }
+   }
+  },
+  "bus stop": {
+   "about": "A bus shelter.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "length": {
+     "is": "number",
+     "min": 3,
+     "max": 40,
+     "about": "metres"
+    },
+    "name": {
+     "is": "text",
+     "about": "stop name"
+    },
+    "number": {
+     "is": "text",
+     "about": "stop number"
+    }
+   }
+  }
+ }
+}

@@ -1,13 +1,52 @@
 {
-  "id": "blue-hour",
-  "name": "Blue hour, just after rain",
-  "description": "About 7.25 pm. The rain has moved off, everything drips, shop lights are on and the sky is deep blue with a last glow in the west.",
-  "sky": { "photo": "industrial_sunset_puresky", "turn": 0, "lux": 16, "clip": 99.6, "saturation": 0.95, "contrast": 1.05, "tint": [0.62, 0.86, 1.5], "zenith_tint": [0.62, 0.78, 1.05], "glow": { "colour": [1.0, 0.62, 0.36], "nits": 0.55, "height": 9 } },
-  "glow": { "lamps": 5200, "street": 3400, "signs": 170, "neon": 900, "flood": 9000, "windows": 26 },
-  "office_lit": 0.55,
-  "wetness": 1.0,
-  "puddles": 0.75,
-  "haze": { "visibility_m": 5200, "colour_from": "sky" },
-  "exposure": { "ev": 3.2, "auto": 0.35 },
-  "wind": 0.35
+ "id": "blue-hour",
+ "name": "Blue hour, just after rain",
+ "description": "About 7.25 pm. The rain has moved off, everything drips, shop lights are on and the sky is deep blue with a last glow in the west.",
+ "sky": {
+  "photo": "industrial_sunset_puresky",
+  "turn": 159,
+  "lux": 16,
+  "clip": 99.6,
+  "saturation": 0.95,
+  "contrast": 1.05,
+  "tint": [
+   0.62,
+   0.86,
+   1.5
+  ],
+  "zenith_tint": [
+   0.62,
+   0.78,
+   1.05
+  ],
+  "glow": {
+   "colour": [
+    1.0,
+    0.62,
+    0.36
+   ],
+   "nits": 0.55,
+   "height": 9
+  }
+ },
+ "glow": {
+  "lamps": 5200,
+  "street": 3400,
+  "signs": 62,
+  "neon": 300,
+  "flood": 9000,
+  "windows": 26
+ },
+ "office_lit": 0.55,
+ "wetness": 1.0,
+ "puddles": 0.75,
+ "haze": {
+  "visibility_m": 5200,
+  "colour_from": "sky"
+ },
+ "exposure": {
+  "ev": 3.2,
+  "auto": 0.35
+ },
+ "wind": 0.35
 }

@@ -27,3 +27,12 @@ Written as they were made. Newest at the bottom of each section.
 - **Water.** One mirrored view at half size, pulled apart by ripples.
 - **Upscaling.** three's `TAAUNode` with automatic resolution between 42% and 80% while moving, 100% when standing still.
 - **Off-screen screenshots.** Software WebGPU in headless Chromium cannot draw to a window, so `world:look` renders to a texture and reads it back. Pictures only: speed is never measured there.
+
+## Ground, towers, plants
+- **Terrain is one 4 m grid** blended from hand-placed heights in `city/world/terrain.json`. The builder, the walker and every ground object read the same grid, so nothing floats when a height changes. The public elevation data I could reach was too coarse to use at street level.
+- **Towers are glass sheets with piers and floor bands pulled forward.** Real depth where it catches light, a drawn room behind every pane, few triangles. Towers nobody can walk up to use a simpler version (`"detail": "far"`).
+- **Leaves are cards** cut from one picture I drew in code: no photo licences to track. Leaf light is baked on small solid stand-ins, because the baker cannot see through the holes in a card.
+- **Small parts share light samples.** Chairs, bulbs and mouldings within 11 cm that face the same way use one sample. This cut the light build for the busiest area from over 4 minutes to about 2.
+- **Ground light is baked in street-aligned sheets**, not square tiles, because the noise filter left visible seams between tiles.
+- **Walkable areas are worked out from the objects** (paving, bridges, five-foot ways) rather than drawn by hand, so they stay right after edits.
+- **The blue-hour sky is turned so the last glow sits at 285 degrees (west-north-west)**, where the sun sets.

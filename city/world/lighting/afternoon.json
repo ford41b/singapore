@@ -1,0 +1,54 @@
+{
+ "id": "afternoon",
+ "name": "Humid late afternoon",
+ "description": "About 5.45 pm in the dry spell. Low sun through haze, long soft shadows, dry stone, shutters half closed and no lamps to speak of.",
+ "sky": {
+  "photo": "kloofendal_28d_misty_puresky",
+  "turn": 195,
+  "lux": 11500,
+  "clip": 99.5,
+  "saturation": 0.85,
+  "contrast": 0.95,
+  "tint": [
+   1.0,
+   0.97,
+   0.93
+  ],
+  "zenith_tint": [
+   0.86,
+   0.95,
+   1.1
+  ]
+ },
+ "sun": {
+  "azimuth": 274,
+  "elevation": 19,
+  "lux": 30000,
+  "size": 2.2,
+  "colour_rgb": [
+   1.0,
+   0.8,
+   0.56
+  ]
+ },
+ "glow": {
+  "lamps": 900,
+  "street": 0,
+  "signs": 260,
+  "neon": 500,
+  "flood": 0,
+  "windows": 90
+ },
+ "office_lit": 0.45,
+ "wetness": 0.0,
+ "puddles": 0,
+ "haze": {
+  "visibility_m": 6500,
+  "colour_from": "sky"
+ },
+ "exposure": {
+  "ev": 10.6,
+  "auto": 0.35
+ },
+ "wind": 0.5
+}

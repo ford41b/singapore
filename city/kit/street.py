@@ -1,0 +1,121 @@
+"""Things that stand on the pavement: lamp posts, benches, bins, planters, signs, dining terraces, bus stops."""
+import math
+import numpy as np
+from shapely.geometry import LineString, Polygon, Point
+from mesh import Builder, unit
+from world import colour, shade
+import terrain, props
+gz = lambda x, y: float(terrain.height(x, y))
+def lamp_post(b, o):
+    """kind: heritage | promenade | road | uplight. heading = way the arm points, degrees clockwise from north"""
+    x, y = o['at']; k = o.get('kind', 'heritage'); col = colour(o.get('colour'), 'lamp black'); warm = colour(o.get('light'), '#ffc98a'); m = 'painted metal'
+    with b.at(x, y, o.get('ground', gz(x, y)), rz=-o.get('heading', 0)), b.using(mat=m, tint=col, base=0):
+        if k == 'heritage':
+            H = o.get('height', 4.0); b.lathe([(.19, 0), (.19, .09), (.165, .12), (.15, .32), (.165, .36), (.105, .46), (.085, .62), (.07, .7)], 12); b.lathe([(.062, .7), (.047, H - .75), (.06, H - .72), (.06, H - .68), (.04, H - .64), (.035, H - .5)], 12, grime=.3)
+            for i in range(6): a = i * math.pi / 3; b.boxes([(.056 * math.cos(a), .056 * math.sin(a), (H + .1) / 2)], [(.012, .012, H - 1.6)], bevel=0, detail=2)
+            b.tube([(-.32, 0, H - .92), (.32, 0, H - .92)], .013, 6, detail=1); [b.lathe([(.001, -.03), (.026, 0), (.001, .03)], 8, detail=2) for _ in ()]
+            with b.at(z=H - .5):
+                b.lathe([(.05, 0), (.13, .03), (.14, .05)], 6); b.lathe([(.19, .43), (.215, .45), (.14, .56), (.05, .64), (.03, .68), (.018, .78), (.001, .8)], 6)
+                for i in range(6): a = i * math.pi / 3; b.tube([(.135 * math.cos(a), .135 * math.sin(a), .05), (.19 * math.cos(a), .19 * math.sin(a), .43)], .009, 4)
+                b.lathe([(.12, .055), (.172, .42)], 6, mat='lamp', tint=warm, glow=.085); b.lathe([(.001, .1), (.045, .14), (.05, .24), (.001, .32)], 8, mat='lamp', tint=warm, glow=.9)
+        elif k == 'promenade':
+            H = o.get('height', 4.6); b.cylinder(.11, 0, .03, 16); b.cylinder(.055, .03, H, 14, r2=.045); b.lathe([(.05, H), (.36, H + .05), (.37, H + .075), (.05, H + .13), (.001, H + .14)], 20); b.lathe([(.30, H + .038), (.001, H + .02)][::-1], 20, mat='street lamp', tint=warm, glow=1.0); b.cylinder(.05, H - .1, H + .02, 12)
+        elif k == 'road':
+            H = o.get('height', 9.5); R = o.get('reach', 1.8); b.cylinder(.16, 0, .05, 14); b.cylinder(.1, .05, H * .2, 12, r2=.09); b.tube([(0, 0, H * .2), (0, 0, H * .7), (0, .05, H * .92), (0, R * .35, H), (0, R, H + .12)], [.085, .065, .055, .045, .04], 10); b.box(-.14, R - .1, H + .08, .14, R + .62, H + .2, bevel=.03); b.quad((-.11, R + .58, H + .077), (.11, R + .58, H + .077), (.11, R, H + .077), (-.11, R, H + .077), mat='street lamp', tint=warm, glow=o.get('glow', 2.6), light='vert'); b.box(-.09, -.115, .7, .09, -.08, 1.15, bevel=.005)
+        elif k == 'uplight': b.lathe([(.12, -.02), (.12, .012), (.09, .014)], 14, tint=(.4, .4, .4), mat='bare metal'); b.lathe([(.088, .010), (.001, .010)], 12, mat='floodlight', tint=warm, glow=o.get('glow', .5))
+        else: raise ValueError(f'{o["id"]}: unknown lamp kind "{k}"; choose heritage, promenade, road or uplight')
+    if k != 'uplight': b.colliders.append(('poly', [(x + .13 * math.cos(a), y + .13 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 7)[:-1]], gz(x, y), gz(x, y) + 3))
+def bench(b, o):
+    x, y = o['at']; L = o.get('length', 1.7)
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        k = o.get('kind', 'timber')
+        if k == 'granite': b.box(-L / 2, -.24, 0, L / 2, .24, .43, bevel=.02, mat='pale granite', tint=(.9, .9, .88), base=0)
+        else:
+            for q in (-L / 2 + .2, L / 2 - .2): b.box(q - .025, -.23, 0, q + .025, .23, .4, bevel=.006, mat='painted metal', tint=colour('lamp black'), base=0); (b.box(q - .025, .2, .4, q + .025, .25, .82, bevel=.006, mat='painted metal', tint=colour('lamp black')) if k == 'back' else None)
+            for i in range(5): b.box(-L / 2, -.24 + i * .098, .4, L / 2, -.16 + i * .098, .44, bevel=.008, mat='painted timber', tint=shade(colour('bench wood'), b.rng.uniform(.85, 1.1)))
+            if k == 'back': [b.box(-L / 2, .195, .52 + i * .11, L / 2, .225, .6 + i * .11, bevel=.006, mat='painted timber', tint=shade(colour('bench wood'), b.rng.uniform(.85, 1.1))) for i in range(3)]
+    d = math.radians(o.get('heading', 0)); c, s = math.cos(d), math.sin(d); q = [(x + u * c + v * s, y - u * s + v * c) for u, v in ((-L / 2, -.25), (L / 2, -.25), (L / 2, .25), (-L / 2, .25))]; b.colliders.append(('poly', q, gz(x, y), gz(x, y) + .5))
+def bin_(b, o):
+    x, y = o['at']
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)): b.box(-.24, -.24, 0, .24, .24, .95, bevel=.03, mat='painted metal', tint=colour(o.get('colour'), 'dark green'), base=0); b.box(-.27, -.27, .95, .27, .27, 1.03, bevel=.03, mat='painted metal', tint=colour('charcoal')); b.box(-.17, -.255, .72, .17, -.235, .87, bevel=.01, mat='plastic', tint=(.02, .02, .02))
+    b.colliders.append(('poly', [(x - .27, y - .27), (x + .27, y - .27), (x + .27, y + .27), (x - .27, y + .27)], gz(x, y), gz(x, y) + 1))
+def leaf_mass(b, x0, x1, y0, y1, z0, z1, r, n, tint, size=(.28, .46)):
+    """hedge or shrubs filling a box: dense small leaves"""
+    import tree
+    P = np.column_stack([r.uniform(x0, x1, n), r.uniform(y0, y1, n), z0 + (z1 - z0) * r.uniform(.1, 1, n) ** .6]); c = np.array([(x0 + x1) / 2, (y0 + y1) / 2, z0 + (z1 - z0) * .3]); h = np.array([(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) * .7]); q = (P - c) / h; k = np.abs(q).argmax(1); out = np.sign(q) * (np.abs(q) > np.abs(q).max(1, keepdims=True) - .15) + r.normal(0, .35, (n, 3)); out[:, 2] += .3; out /= np.linalg.norm(out, axis=1, keepdims=True); tree.cards(b, P, out, r.normal(0, 1, (n, 3)) + [0, 0, .6], r.uniform(*size, n), 'broad', r, r.choice([0, 1, 2], n, p=(.45, .3, .25)), tint, light_n=out, sway=.4)
+def planter(b, o):
+    """trough with plants. size [length, width], height"""
+    x, y = o['at']; L, W = o.get('size', [1.6, .5]); H = o.get('height', .5); t = .05; k = o.get('kind', 'timber'); m, c = {'timber': ('timber boards', 'dark brown'), 'stone': ('pale granite', 'pale stone'), 'metal': ('painted metal', 'charcoal'), 'concrete': ('concrete', 'white')}[k]; c = colour(o.get('colour'), c); r = b.rng
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        with b.using(mat=m, tint=c, base=0, grime=.4): b.box(-L / 2, -W / 2, 0, L / 2, -W / 2 + t, H, bevel=.01); b.box(-L / 2, W / 2 - t, 0, L / 2, W / 2, H, bevel=.01); b.box(-L / 2, -W / 2, 0, -L / 2 + t, W / 2, H, bevel=.01); b.box(L / 2 - t, -W / 2, 0, L / 2, W / 2, H, bevel=.01)
+        b.quad((-L / 2 + t, -W / 2 + t, H - .06), (L / 2 - t, -W / 2 + t, H - .06), (L / 2 - t, W / 2 - t, H - .06), (-L / 2 + t, W / 2 - t, H - .06), mat='worn concrete', tint=(.16, .11, .07), light='vert'); p = o.get('plants', 'hedge')
+        if p == 'hedge': leaf_mass(b, -L / 2 + .04, L / 2 - .04, -W / 2, W / 2, H - .05, H + o.get('growth', .45), r, int(120 * L), o.get('tint', (.47, .56, .36)), size=(.26, .42))
+        elif p != 'none':
+            for i in range(max(1, int(L / .45))): props.prop(b, p, -L / 2 + (i + .5) * L / max(1, int(L / .45)) + r.uniform(-.05, .05), r.uniform(-.05, .05), H - .1, rz=r.uniform(0, 360), scale=r.uniform(.8, 1.15))
+    d = math.radians(o.get('heading', 0)); c, s = math.cos(d), math.sin(d); b.colliders.append(('poly', [(x + u * c + v * s, y - u * s + v * c) for u, v in ((-L / 2, -W / 2), (L / 2, -W / 2), (L / 2, W / 2), (-L / 2, W / 2))], gz(x, y), gz(x, y) + H + .3))
+def hedge(b, o):
+    p = np.array(o['path'], float); w, h = o.get('width', .7), o.get('height', .8)
+    for a, c in zip(p, p[1:]):
+        L = np.linalg.norm(c - a); d = (c - a) / L; m = (a + c) / 2
+        with b.at(*m, gz(*m), rz=math.degrees(math.atan2(d[1], d[0]))): leaf_mass(b, -L / 2, L / 2, -w / 2, w / 2, 0, h, b.rng, int(150 * L * (w + h) / 1.5), o.get('tint', (.47, .56, .36)))
+    b.colliders += [('line', a, c, w / 2, gz(*a), h) for a, c in zip(p, p[1:])]
+def street_sign(b, o):
+    """green street-name plate on two posts"""
+    x, y = o['at']; u = props.sign_uv('street:' + o['name']); w = min(2.2, .23 / u['aspect']); h = w * u['aspect']
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        for q in (-w / 2 + .15, w / 2 - .15): b.cylinder(.027, 0, 2.35, 10, mat='bare metal', tint=(.6, .62, .62), base=0)
+        b.box(-w / 2 - .01, -.05, 2.35 - h - .02, w / 2 + .01, -.03, 2.37, bevel=.004, mat='painted metal', tint=colour('signal green')); props._sign_quad(b, (-w / 2, -.052, 2.35 - h), (w / 2, -.052, 2.35 - h), (w / 2, -.052, 2.35), (-w / 2, -.052, 2.35), u, 'signs'); props._sign_quad(b, (w / 2, -.028, 2.35 - h), (-w / 2, -.028, 2.35 - h), (-w / 2, -.028, 2.35), (w / 2, -.028, 2.35), u, 'signs')
+def terrace(b, o):
+    """riverside dining: rows of parasols, tables, chairs, planters and string lights inside a strip.
+    path = middle line, width, spacing, colour, stripe, chairs, closed (share of folded parasols), lights, gap_every"""
+    r = b.rng; L = LineString(o['path']); n = max(1, int(L.length / o.get('spacing', 3.3))); W = o.get('width', 4.5); rows = o.get('rows', 1 if W < 4.6 else 2); cols = [colour(c) for c in o.get('colours', ['cream'])]; warm = colour(o.get('light'), '#ffb469'); H = o.get('height', 2.45); tops = [[] for _ in range(rows)]
+    for i in range(n):
+        s = (i + .5) / n * L.length; p = np.array(L.interpolate(s).coords[0]); q = np.array(L.interpolate(min(L.length, s + .1)).coords[0]) - np.array(L.interpolate(max(0, s - .1)).coords[0]); d = unit(q); nrm = np.array([-d[1], d[0]]); gap = o.get('gap_every') and i % o['gap_every'] == o['gap_every'] - 1
+        for j in range(rows):
+            c = p + nrm * ((j + .5) / rows - .5) * W; z = gz(*c); ang = math.degrees(math.atan2(d[1], d[0]))
+            if gap: continue
+            col = cols[(i // o.get('block', 3)) % len(cols)]; sz = min(L.length / n, W / rows) / 2 * .97
+            with b.at(*c, z, rz=ang + r.uniform(-1.5, 1.5)):
+                shut = r.random() < o.get('closed', .06); props.umbrella(b, 0, 0, 0, sz, H + r.uniform(-.05, .05), col, closed=shut, stripe=colour(o['stripe']) if o.get('stripe') else None)
+                for tx in ((-.78, .78) if sz > 1.35 else (.0,)):
+                    if r.random() < .94: props.table_set(b, tx + r.uniform(-.06, .06), (.55 if sz < 1.2 else 0) + r.uniform(-.12, .12), 0, r, chair=o.get('chairs', 'dining_chair_02'), table=o.get('table', 'outdoor_table'), rz=90 + r.uniform(-8, 8) if sz > 1.35 else None)
+                if not shut and o.get('lights', True): _bulb(b, .3, .3, H - .35, warm)
+            tops[j].append((*c, z + H + .28))
+        if o.get('planters', True) and i % 2 == 0:
+            c = p + nrm * W / 2 * 1.02; planter(b, dict(id=o['id'], at=list(c), size=[1.5, .36], height=.62, heading=-math.degrees(math.atan2(d[1], d[0])), kind=o.get('planter_kind', 'timber')))
+    if o.get('string_lights', True):
+        for t in tops:
+            for a, c in zip(t, t[1:]): (_string(b, np.array(a), np.array(c), warm) if np.linalg.norm(np.array(a) - c) < 7 else None)
+def _bulb(b, x, y, z, warm):
+    b.tube([(x, y, z + .32), (x, y, z + .06)], .004, 3, mat='plastic', tint=(.03, .03, .03), detail=2)
+    with b.at(x, y, z): b.lathe([(.001, -.07), (.045, -.045), (.055, 0), (.03, .05), (.015, .07)], 9, mat='lamp', tint=warm, glow=1.0)
+def _string(b, p, q, col, sag=.22, pitch=.55):
+    n = max(2, int(np.linalg.norm(q - p) / pitch)); t = np.linspace(0, 1, 9)[:, None]; w = p * (1 - t) + q * t; w[:, 2] -= (sag * 4 * t * (1 - t))[:, 0]; b.tube(w, .006, 4, mat='plastic', tint=(.03, .03, .03), detail=1)
+    for i in range(n): s = (i + .5) / n; c = p + (q - p) * s; c[2] -= sag * 4 * s * (1 - s); _small(b, c, col)
+def _small(b, c, col):
+    with b.at(*c): b.lathe([(.001, -.105), (.02, -.095), (.028, -.07), (.02, -.045), (.012, -.03)], 6, mat='lamp', tint=col, glow=.7)
+def string_lights(b, o): P = [np.array(p, float) for p in o['path']]; [_string(b, a, c, colour(o.get('light'), '#ffb469'), o.get('sag', .4)) for a, c in zip(P, P[1:])]
+def prop(b, o): x, y = o['at']; props.prop(b, o['model'], x, y, o.get('ground', gz(x, y)) + o.get('raised', 0), rz=-o.get('heading', 0), scale=o.get('scale', 1), tint=colour(o.get('colour'), 'white'), detail=o.get('detail', 1))
+def road_sign(b, o):
+    x, y = o['at']; k = o.get('kind', 'no entry')
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        b.cylinder(.03, 0, 2.7, 10, mat='bare metal', tint=(.55, .56, .56), base=0); disc = lambda r0, r1, c, d: b.poly([(r1 * math.sin(a), -.036 - d, 2.4 + r1 * math.cos(a)) for a in np.linspace(0, -2 * math.pi, 25)[:-1]], mat='painted metal', tint=colour(c), light='vert')
+        disc(0, .3, 'red' if k != 'one way' else 'royal blue', 0)
+        if k == 'no entry': b.quad((-.2, -.041, 2.35), (.2, -.041, 2.35), (.2, -.041, 2.45), (-.2, -.041, 2.45), mat='painted metal', tint=colour('white'), light='vert')
+        else: disc(0, .235, 'white', .004)
+def traffic_light(b, o):
+    x, y = o['at']; st = o.get('showing', 'green')
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        b.cylinder(.06, 0, 3.6, 12, mat='painted metal', tint=colour('signal green'), base=0); b.box(-.17, -.22, 2.5, .17, -.07, 3.5, bevel=.03, mat='painted metal', tint=(.02, .02, .02))
+        for i, (n, c) in enumerate((('green', '#35ff9a'), ('amber', '#ffb020'), ('red', '#ff3020'))):
+            with b.at(0, -.225, 2.68 + i * .32, rx=90): b.lathe([(.11, 0), (.11, .13)], 12, mat='plastic', tint=(.02, .02, .02), arc=(0, 180), double=True); b.lathe([(.1, .004), (.001, .012)], 14, mat='neon' if st == n else 'plastic', tint=colour(c) if st == n else shade(colour(c), .12), glow=.8)
+def bus_stop(b, o):
+    x, y = o['at']; L = o.get('length', 8.0); D = 2.3; H = 2.75; g = colour(o.get('colour'), 'steel')
+    with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
+        for q in np.linspace(-L / 2 + .4, L / 2 - .4, 3): b.box(q - .07, D / 2 - .3, 0, q + .07, D / 2 - .16, H, bevel=.01, mat='painted metal', tint=g, base=0); b.box(q - .06, -D / 2 + .1, H - .16, q + .06, D / 2 - .16, H, bevel=.01, mat='painted metal', tint=g)
+        b.box(-L / 2, -D / 2, H, L / 2, D / 2, H + .12, bevel=.03, mat='painted metal', tint=colour('off white'), streak=.5); b.quad((-L / 2 + .4, D / 2 - .5, H - .004), (L / 2 - .4, D / 2 - .5, H - .004), (L / 2 - .4, -D / 2 + .6, H - .004), (-L / 2 + .4, -D / 2 + .6, H - .004), mat='street lamp', tint=(1, .96, .88), glow=.06, light='vert')
+        for q in np.linspace(-L / 2 + 1.2, L / 2 - 1.2, 3): b.box(q - .75, D / 2 - .62, .44, q + .75, D / 2 - .3, .48, bevel=.012, mat='bare metal', tint=(.7, .7, .7)); [b.cylinder(.025, 0, .44, 8, mat='bare metal', tint=(.5, .5, .5)) for _ in ()]
+        u = props.sign_uv('street:' + o.get('name', 'Bus Stop')) if o.get('name') else None
+
+TYPES = {'lamp post': lamp_post, 'bench': bench, 'bin': bin_, 'planter': planter, 'street sign': street_sign, 'terrace': terrace, 'bus stop': bus_stop, 'string lights': string_lights, 'prop': prop, 'hedge': hedge, 'traffic light': traffic_light, 'road sign': road_sign}
+def build(o, ctx=None): b = Builder(o['id'], 10.0); TYPES[o['type']](b, o); return b

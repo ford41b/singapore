@@ -2,6 +2,11 @@
   "district": "boat-quay",
   "name": "Boat Quay",
   "description": "The curved row of shophouses on the south bank of the Singapore River, from UOB Plaza to Elgin Bridge.",
+  "places": [
+    {"id": "boat-quay", "name": "Boat Quay", "at": [-492.5, -93.5], "heading": 322},
+    {"id": "boat-quay-bend", "name": "Boat Quay, the bend", "at": [-545, -22], "heading": 150}
+  ],
+  "probe_spacing": 13,
   "objects": [
     {
       "id": "boat-quay/shophouse-26",
@@ -2638,6 +2643,855 @@
       "roof": {"type": "parapet", "year": "1929", "steps": 2, "height": 0.9},
       "extras": ["downpipe", "wall lamps", {"kind": "cables", "count": 4}, {"kind": "plants", "count": 2}],
       "source": "way/126012592"
+    },
+    {
+      "id": "boat-quay/quay-street-elgin",
+      "type": "paving",
+      "area": "elgin",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-598.26, 137.24], [-600.68, 146.25], [-603.11, 156.11], [-604.45, 160.79], [-604.91, 162.66],
+        [-605.85, 167.16], [-608.42, 177.38], [-609.49, 182.3], [-611.0, 187.83], [-612.02, 192.59], [-613.72, 199.77],
+        [-614.19, 202.28], [-614.4, 204.83], [-614.37, 207.38], [-614.09, 209.91], [-613.56, 212.41],
+        [-612.78, 214.84], [-611.78, 217.18], [-610.54, 219.42], [-609.1, 221.52], [-607.45, 223.47],
+        [-605.63, 225.25], [-603.63, 226.85], [-601.49, 228.23], [-599.05, 229.48], [-584.14, 218.52],
+        [-564.34, 137.61], [-571.89, 137.35], [-572.83, 142.86], [-575.43, 152.55], [-577.95, 162.77],
+        [-579.44, 167.96], [-580.49, 173.0], [-583.17, 183.67], [-584.22, 188.58], [-585.56, 193.31],
+        [-586.64, 198.32], [-588.42, 205.78], [-599.53, 203.15], [-597.83, 195.93], [-603.2, 194.75], [-602.1, 189.73],
+        [-586.19, 193.16], [-606.77, 187.32], [-605.62, 183.26], [-604.71, 179.04], [-584.36, 183.4],
+        [-604.55, 178.36], [-603.21, 172.99], [-594.44, 175.18], [-603.21, 172.96], [-601.97, 168.05],
+        [-601.01, 163.46], [-579.98, 167.83], [-600.62, 161.9], [-599.26, 157.13], [-598.17, 152.66],
+        [-582.95, 156.35], [-598.14, 152.56], [-596.81, 147.2], [-577.48, 152.01], [-596.7, 146.82], [-594.37, 138.1],
+        [-594.1, 136.56], [-598.12, 136.41]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-band-elgin",
+      "type": "paving",
+      "area": "elgin",
+      "surface": "granite slabs",
+      "description": "pale granite line between the street and the terraces",
+      "outline": [
+        [-584.14, 218.52], [-599.05, 229.48], [-598.4, 229.74], [-583.61, 218.87], [-563.73, 137.63],
+        [-564.34, 137.61]
+      ]
+    },
+    {
+      "id": "boat-quay/terrace-floor-elgin",
+      "type": "paving",
+      "area": "elgin",
+      "surface": "pale granite",
+      "description": "floor of the riverside dining terraces",
+      "outline": [
+        [-591.9, 231.53], [-590.89, 231.61], [-578.34, 222.39], [-557.65, 137.85], [-563.73, 137.63],
+        [-583.61, 218.87], [-598.4, 229.74], [-596.86, 230.35], [-594.41, 231.06]
+      ]
+    },
+    {
+      "id": "boat-quay/river-wall-elgin",
+      "type": "river wall",
+      "area": "elgin",
+      "description": "stone river wall with a pale coping",
+      "path": [[-557.2, 137.87], [-577.95, 222.65], [-590.28, 231.71]],
+      "solid": false
+    },
+    {
+      "id": "boat-quay/railing-elgin",
+      "type": "railing",
+      "area": "elgin",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.0,
+      "raised": 0.08,
+      "description": "black river railing",
+      "path": [[-557.49, 137.8], [-578.22, 222.47], [-590.46, 231.47]]
+    },
+    {
+      "id": "boat-quay/terrace-elgin-1",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-561.13, 138.8], [-562.12, 142.84], [-563.11, 146.88], [-564.1, 150.91]],
+      "width": 4.6,
+      "colours": ["charcoal"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-2",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-564.62, 153.05], [-565.61, 157.08], [-566.59, 161.12], [-567.58, 165.16]],
+      "width": 4.6,
+      "colours": ["terracotta"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-3",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-568.11, 167.29], [-569.09, 171.33], [-570.08, 175.36], [-571.07, 179.4]],
+      "width": 4.6,
+      "colours": ["navy"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-4",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-571.59, 181.54], [-572.58, 185.57], [-573.57, 189.61], [-574.56, 193.64]],
+      "width": 4.6,
+      "colours": ["cream"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-5",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-575.08, 195.78], [-576.07, 199.82], [-577.05, 203.85], [-578.04, 207.89]],
+      "width": 4.6,
+      "colours": ["charcoal"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-6",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-578.57, 210.02], [-579.55, 214.06], [-580.54, 218.09], [-582.47, 221.5]],
+      "width": 4.6,
+      "colours": ["navy"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-elgin-7",
+      "type": "terrace",
+      "area": "elgin",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-584.24, 222.81], [-587.59, 225.27], [-590.94, 227.73], [-594.28, 230.19]],
+      "width": 4.6,
+      "colours": ["oxblood"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/lamp-elgin-1",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-566.05, 145.87]
+    },
+    {
+      "id": "boat-quay/lamp-elgin-2",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-570.09, 162.37]
+    },
+    {
+      "id": "boat-quay/lamp-elgin-3",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-574.13, 178.86]
+    },
+    {
+      "id": "boat-quay/lamp-elgin-4",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-578.17, 195.36]
+    },
+    {
+      "id": "boat-quay/lamp-elgin-5",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-582.2, 211.85]
+    },
+    {
+      "id": "boat-quay/lamp-elgin-6",
+      "type": "lamp post",
+      "area": "elgin",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-591.89, 224.58]
+    },
+    {
+      "id": "boat-quay/drain-elgin",
+      "type": "drain",
+      "area": "elgin",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-595.26, 136.52], [-601.74, 161.62], [-601.61, 162.48], [-602.13, 163.18], [-607.92, 187.41],
+        [-607.74, 187.95], [-607.23, 188.39], [-603.25, 189.53], [-604.34, 194.57], [-604.06, 195.53],
+        [-603.48, 195.89], [-599.22, 196.81], [-600.66, 202.92], [-600.33, 203.97], [-599.78, 204.27],
+        [-588.41, 206.93], [-587.67, 206.66], [-587.28, 206.03], [-578.32, 168.24], [-571.71, 143.1],
+        [-570.73, 137.39]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-street-north",
+      "type": "paving",
+      "area": "north",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-602.15, 68.86], [-602.39, 72.76], [-602.84, 76.86], [-602.98, 79.34], [-603.01, 83.19], [-603.17, 88.09],
+        [-603.17, 94.28], [-602.6, 106.33], [-602.33, 108.87], [-601.41, 114.02], [-600.85, 118.06], [-600.45, 123.19],
+        [-600.14, 125.59], [-599.57, 128.08], [-598.58, 131.52], [-598.12, 136.42], [-594.1, 136.56],
+        [-594.85, 128.78], [-593.6, 128.64], [-594.16, 126.65], [-574.74, 121.08], [-593.9, 122.55], [-594.35, 116.77],
+        [-593.89, 116.71], [-594.47, 112.51], [-593.7, 112.39], [-594.47, 108.08], [-576.96, 104.92],
+        [-595.03, 105.92], [-595.31, 100.7], [-579.49, 99.81], [-595.12, 100.44], [-595.39, 93.95], [-578.1, 93.25],
+        [-595.7, 93.17], [-595.68, 88.1], [-578.42, 88.17], [-595.87, 87.53], [-595.72, 83.07], [-595.43, 83.07],
+        [-595.4, 79.45], [-577.38, 79.57], [-596.08, 77.54], [-595.69, 73.8], [-595.76, 73.77], [-595.46, 69.25],
+        [-576.18, 70.46], [-576.46, 74.97], [-576.96, 79.59], [-576.99, 83.75], [-577.15, 88.19], [-577.17, 93.23],
+        [-576.62, 104.88], [-575.71, 109.92], [-574.97, 115.26], [-574.52, 121.04], [-572.92, 126.62],
+        [-571.89, 137.35], [-564.34, 137.62], [-563.94, 135.98], [-569.81, 87.75], [-568.77, 68.2], [-601.92, 66.78]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-band-north",
+      "type": "paving",
+      "area": "north",
+      "surface": "granite slabs",
+      "description": "pale granite line between the street and the terraces",
+      "outline": [
+        [-569.8, 87.14], [-569.76, 88.37], [-563.94, 135.98], [-564.34, 137.62], [-563.73, 137.64], [-563.33, 136.02],
+        [-569.21, 87.73], [-568.17, 68.22], [-568.77, 68.2]
+      ]
+    },
+    {
+      "id": "boat-quay/terrace-floor-north",
+      "type": "paving",
+      "area": "north",
+      "surface": "pale granite",
+      "description": "floor of the riverside dining terraces",
+      "outline": [
+        [-557.28, 136.37], [-563.25, 87.53], [-562.22, 68.48], [-568.17, 68.22], [-569.21, 87.73], [-563.33, 136.02],
+        [-563.73, 137.64], [-557.65, 137.85]
+      ]
+    },
+    {
+      "id": "boat-quay/river-wall-north",
+      "type": "river wall",
+      "area": "north",
+      "description": "stone river wall with a pale coping",
+      "path": [[-561.78, 68.5], [-562.81, 87.52], [-556.84, 136.4], [-557.2, 137.87]],
+      "solid": false
+    },
+    {
+      "id": "boat-quay/railing-north",
+      "type": "railing",
+      "area": "north",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.0,
+      "raised": 0.08,
+      "description": "black river railing",
+      "path": [[-562.08, 68.48], [-563.11, 87.53], [-557.14, 136.38], [-557.49, 137.8]]
+    },
+    {
+      "id": "boat-quay/terrace-north-1",
+      "type": "terrace",
+      "area": "north",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-565.43, 69.44], [-565.75, 75.32], [-566.06, 81.19]],
+      "width": 4.6,
+      "colours": ["charcoal"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-north-2",
+      "type": "terrace",
+      "area": "north",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-566.18, 83.39], [-566.21, 89.25], [-565.5, 95.09]],
+      "width": 4.6,
+      "colours": ["cream"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-north-3",
+      "type": "terrace",
+      "area": "north",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-565.24, 97.28], [-564.52, 103.11], [-563.81, 108.95]],
+      "width": 4.6,
+      "colours": ["navy"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-north-4",
+      "type": "terrace",
+      "area": "north",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-563.55, 111.14], [-562.83, 116.98], [-562.12, 122.82]],
+      "width": 4.6,
+      "colours": ["dark green"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-north-5",
+      "type": "terrace",
+      "area": "north",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-561.85, 125.0], [-561.14, 130.84], [-560.61, 136.67]],
+      "width": 4.6,
+      "colours": ["off white", "cream"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/lamp-north-1",
+      "type": "lamp post",
+      "area": "north",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-568.95, 76.93]
+    },
+    {
+      "id": "boat-quay/lamp-north-2",
+      "type": "lamp post",
+      "area": "north",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-568.73, 94.33]
+    },
+    {
+      "id": "boat-quay/lamp-north-3",
+      "type": "lamp post",
+      "area": "north",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-566.61, 111.66]
+    },
+    {
+      "id": "boat-quay/lamp-north-4",
+      "type": "lamp post",
+      "area": "north",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-564.49, 129.0]
+    },
+    {
+      "id": "boat-quay/drain-north",
+      "type": "drain",
+      "area": "north",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-570.73, 137.39], [-571.78, 126.45], [-573.38, 120.83], [-573.83, 115.1], [-575.48, 104.74], [-576.02, 93.21],
+        [-576.0, 88.21], [-575.81, 79.66], [-575.31, 75.04], [-575.11, 70.04], [-575.45, 69.57], [-576.07, 69.31],
+        [-595.45, 68.1], [-596.19, 68.36], [-596.61, 69.03], [-597.24, 77.57], [-596.94, 78.3], [-596.25, 78.68],
+        [-596.54, 79.28], [-596.57, 82.3], [-596.86, 82.98], [-597.03, 87.53], [-596.84, 88.15], [-596.86, 93.21],
+        [-596.55, 93.95], [-596.17, 106.03], [-595.83, 106.74], [-595.02, 107.08], [-595.45, 107.48],
+        [-595.62, 108.13], [-595.03, 111.5], [-595.48, 111.95], [-595.62, 112.5], [-595.16, 115.94], [-595.5, 116.8],
+        [-595.04, 122.69], [-594.68, 123.4], [-593.96, 123.71], [-585.99, 123.1], [-594.47, 125.54], [-595.08, 125.95],
+        [-595.32, 126.7], [-595.09, 127.64], [-595.7, 128.0], [-596.0, 128.73], [-595.26, 136.52]
+      ]
+    },
+    {
+      "id": "boat-quay/drain-north-2",
+      "type": "drain",
+      "area": "north",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [[-596.69, 67.0], [-595.82, 67.44], [-588.95, 67.33]]
+    },
+    {
+      "id": "boat-quay/quay-street-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-566.64, 16.32], [-568.72, 21.92], [-572.81, 37.09], [-573.76, 41.55], [-574.68, 47.7], [-575.95, 60.13],
+        [-575.86, 65.97], [-595.79, 66.28], [-595.87, 60.42], [-576.32, 60.12], [-596.79, 58.1], [-596.08, 50.92],
+        [-579.27, 52.57], [-596.06, 50.76], [-595.49, 45.44], [-575.67, 47.58], [-595.48, 44.61], [-594.56, 38.43],
+        [-574.42, 41.43], [-594.14, 37.23], [-593.17, 32.74], [-573.66, 36.89], [-593.16, 31.77], [-591.79, 26.6],
+        [-578.11, 30.19], [-591.77, 26.51], [-590.56, 21.98], [-575.96, 25.9], [-590.62, 21.85], [-589.1, 16.28],
+        [-569.18, 21.77], [-588.9, 14.43], [-586.83, 8.82], [-586.64, 8.86], [-586.13, 6.56], [-566.55, 10.88],
+        [-590.02, 2.51], [-590.48, 3.89], [-590.89, 5.51], [-591.66, 8.94], [-593.11, 12.84], [-593.8, 14.99],
+        [-595.33, 20.53], [-597.98, 30.49], [-599.21, 36.13], [-600.55, 44.91], [-601.88, 57.98], [-601.97, 60.15],
+        [-601.92, 66.78], [-568.77, 68.2], [-567.95, 54.01], [-563.9, 31.21], [-563.56, 29.98], [-557.6, 14.07],
+        [-565.52, 11.25]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-band-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "pale granite line between the street and the terraces",
+      "outline": [
+        [-563.56, 29.98], [-563.9, 31.21], [-567.95, 54.01], [-568.77, 68.2], [-568.17, 68.22], [-567.36, 54.12],
+        [-563.3, 31.32], [-563.0, 30.19], [-557.03, 14.27], [-557.6, 14.07]
+      ]
+    },
+    {
+      "id": "boat-quay/terrace-floor-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "pale granite",
+      "description": "floor of the riverside dining terraces",
+      "outline": [
+        [-561.49, 55.22], [-557.43, 32.32], [-551.42, 16.27], [-557.03, 14.27], [-563.0, 30.19], [-563.3, 31.32],
+        [-567.36, 54.12], [-568.17, 68.22], [-562.22, 68.48]
+      ]
+    },
+    {
+      "id": "boat-quay/river-wall-middle",
+      "type": "river wall",
+      "area": "middle",
+      "description": "stone river wall with a pale coping",
+      "path": [[-551.0, 16.42], [-557.0, 32.44], [-561.05, 55.24], [-561.78, 68.5]],
+      "solid": false
+    },
+    {
+      "id": "boat-quay/railing-middle",
+      "type": "railing",
+      "area": "middle",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.0,
+      "raised": 0.08,
+      "description": "black river railing",
+      "path": [[-551.28, 16.32], [-557.29, 32.36], [-561.35, 55.2], [-562.08, 68.48]]
+    },
+    {
+      "id": "boat-quay/terrace-middle-1",
+      "type": "terrace",
+      "area": "middle",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-554.78, 16.24], [-556.77, 21.61], [-558.76, 26.98]],
+      "width": 4.6,
+      "colours": ["dark green"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-middle-2",
+      "type": "terrace",
+      "area": "middle",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-559.52, 29.05], [-561.03, 34.55], [-562.04, 40.18]],
+      "width": 4.6,
+      "colours": ["oxblood"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-middle-3",
+      "type": "terrace",
+      "area": "middle",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-562.42, 42.35], [-563.42, 47.99], [-564.42, 53.63]],
+      "width": 4.6,
+      "colours": ["dark green"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-middle-4",
+      "type": "terrace",
+      "area": "middle",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-564.67, 55.81], [-564.99, 61.53], [-565.31, 67.25]],
+      "width": 4.6,
+      "colours": ["charcoal"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/lamp-middle-1",
+      "type": "lamp post",
+      "area": "middle",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-560.56, 22.84]
+    },
+    {
+      "id": "boat-quay/lamp-middle-2",
+      "type": "lamp post",
+      "area": "middle",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-565.27, 40.67]
+    },
+    {
+      "id": "boat-quay/lamp-middle-3",
+      "type": "lamp post",
+      "area": "middle",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-567.97, 58.97]
+    },
+    {
+      "id": "boat-quay/drain-middle",
+      "type": "drain",
+      "area": "middle",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-575.28, 7.77], [-585.91, 5.41], [-586.69, 5.55], [-587.2, 6.15], [-587.62, 7.98], [-590.01, 14.06],
+        [-590.01, 14.74], [-589.67, 15.28], [-590.19, 15.93], [-591.74, 21.52], [-594.29, 31.51], [-594.21, 32.22],
+        [-595.25, 37.51], [-595.71, 38.27], [-596.63, 44.48], [-597.94, 58.04], [-597.47, 59.03], [-596.22, 59.32],
+        [-596.82, 59.75], [-597.04, 60.4], [-596.95, 66.34], [-596.69, 67.0]
+      ]
+    },
+    {
+      "id": "boat-quay/drain-middle-2",
+      "type": "drain",
+      "area": "middle",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-588.98, 67.33], [-575.81, 67.13], [-575.26, 66.95], [-574.81, 66.44], [-574.8, 60.18], [-573.54, 47.85],
+        [-572.63, 41.76], [-571.69, 37.36], [-569.14, 27.76], [-567.63, 22.27], [-565.54, 16.65], [-564.42, 11.64]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-street-south",
+      "type": "paving",
+      "area": "south",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-491.09, -103.2], [-495.12, -99.04], [-498.11, -94.29], [-508.3, -83.16], [-537.11, -44.46],
+        [-545.16, -50.46], [-546.4, -48.52], [-533.32, -37.15], [-530.64, -42.03], [-529.72, -43.32],
+        [-475.75, -103.51], [-483.0, -118.0], [-505.0, -118.0], [-505.44, -117.17]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-band-south",
+      "type": "paving",
+      "area": "south",
+      "surface": "granite slabs",
+      "description": "pale granite line between the street and the terraces",
+      "outline": [
+        [-529.72, -43.32], [-530.64, -42.03], [-533.32, -37.15], [-532.86, -36.75], [-530.11, -41.74],
+        [-529.27, -42.92], [-475.46, -102.93], [-475.75, -103.51]
+      ]
+    },
+    {
+      "id": "boat-quay/terrace-floor-south",
+      "type": "paving",
+      "area": "south",
+      "surface": "pale granite",
+      "description": "floor of the riverside dining terraces",
+      "outline": [
+        [-524.89, -38.86], [-472.6, -97.2], [-475.46, -102.93], [-529.27, -42.92], [-530.11, -41.74],
+        [-532.86, -36.75], [-528.26, -32.75]
+      ]
+    },
+    {
+      "id": "boat-quay/river-wall-south",
+      "type": "river wall",
+      "area": "south",
+      "description": "stone river wall with a pale coping",
+      "path": [[-472.35, -96.81], [-524.51, -38.65], [-527.92, -32.46]],
+      "solid": false
+    },
+    {
+      "id": "boat-quay/railing-south",
+      "type": "railing",
+      "area": "south",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.0,
+      "raised": 0.08,
+      "description": "black river railing",
+      "path": [[-472.57, -97.01], [-524.75, -38.82], [-528.18, -32.6]]
+    },
+    {
+      "id": "boat-quay/terrace-south-1",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-474.85, -99.42], [-477.57, -96.38], [-480.3, -93.35], [-483.02, -90.31]],
+      "width": 4.6,
+      "colours": ["oxblood"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-south-2",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-484.49, -88.67], [-487.21, -85.64], [-489.93, -82.6], [-492.66, -79.56]],
+      "width": 4.6,
+      "colours": ["navy"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-south-3",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-494.12, -77.93], [-496.85, -74.89], [-499.57, -71.85], [-502.29, -68.82]],
+      "width": 4.6,
+      "colours": ["cream"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-south-4",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-503.76, -67.18], [-506.48, -64.14], [-509.2, -61.11], [-511.93, -58.07]],
+      "width": 4.6,
+      "colours": ["off white", "cream"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-south-5",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-513.4, -56.43], [-516.12, -53.4], [-518.84, -50.36], [-521.56, -47.33]],
+      "width": 4.6,
+      "colours": ["off white", "cream"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-south-6",
+      "type": "terrace",
+      "area": "south",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-523.03, -45.69], [-525.75, -42.65], [-528.14, -39.37], [-530.16, -35.83]],
+      "width": 4.6,
+      "colours": ["oxblood"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/lamp-south-1",
+      "type": "lamp post",
+      "area": "south",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-481.47, -96.68]
+    },
+    {
+      "id": "boat-quay/lamp-south-2",
+      "type": "lamp post",
+      "area": "south",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-493.21, -83.59]
+    },
+    {
+      "id": "boat-quay/lamp-south-3",
+      "type": "lamp post",
+      "area": "south",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-504.94, -70.51]
+    },
+    {
+      "id": "boat-quay/lamp-south-4",
+      "type": "lamp post",
+      "area": "south",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-516.67, -57.42]
+    },
+    {
+      "id": "boat-quay/lamp-south-5",
+      "type": "lamp post",
+      "area": "south",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-528.4, -44.34]
+    },
+    {
+      "id": "boat-quay/drain-south",
+      "type": "drain",
+      "area": "south",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-545.78, -49.48], [-537.77, -43.5], [-537.01, -43.31], [-536.3, -43.64], [-507.42, -82.43], [-497.22, -93.55],
+        [-494.21, -98.32], [-490.1, -102.6], [-489.94, -103.26], [-490.25, -103.99], [-504.65, -118.0]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-street-bend",
+      "type": "paving",
+      "area": "bend",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-548.0, -46.0], [-550.34, -44.83], [-542.2, -39.25], [-544.23, -36.28], [-545.93, -32.3], [-548.19, -27.48],
+        [-550.57, -23.56], [-552.78, -18.71], [-556.48, -8.98], [-558.89, -4.24], [-561.41, 1.82], [-563.25, 6.82],
+        [-565.52, 11.25], [-557.6, 14.07], [-549.36, -7.92], [-548.93, -8.85], [-533.32, -37.16], [-546.4, -48.52]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-street-bend-2",
+      "type": "paving",
+      "area": "bend",
+      "surface": "grey setts",
+      "description": "the paved street in front of the shophouses, closed to cars",
+      "outline": [
+        [-565.65, 11.08], [-584.17, 1.46], [-582.54, -1.69], [-581.14, -5.46], [-562.33, 1.46], [-580.83, -6.24],
+        [-578.3, -12.33], [-559.39, -4.47], [-578.09, -13.99], [-575.78, -18.55], [-574.71, -21.36], [-574.42, -21.28],
+        [-572.53, -26.24], [-553.38, -18.96], [-571.92, -27.41], [-569.71, -32.29], [-550.89, -23.73],
+        [-568.64, -34.5], [-567.64, -36.18], [-575.12, -32.44], [-577.1, -27.96], [-580.31, -19.53], [-582.09, -16.03],
+        [-582.92, -14.23], [-585.44, -8.17], [-587.11, -3.71], [-589.31, 0.66], [-590.02, 2.52], [-566.56, 10.88]
+      ]
+    },
+    {
+      "id": "boat-quay/quay-band-bend",
+      "type": "paving",
+      "area": "bend",
+      "surface": "granite slabs",
+      "description": "pale granite line between the street and the terraces",
+      "outline": [
+        [-548.93, -8.85], [-549.36, -7.92], [-557.6, 14.07], [-557.03, 14.27], [-548.8, -7.71], [-548.41, -8.56],
+        [-532.86, -36.75], [-533.32, -37.16]
+      ]
+    },
+    {
+      "id": "boat-quay/terrace-floor-bend",
+      "type": "paving",
+      "area": "bend",
+      "surface": "pale granite",
+      "description": "floor of the riverside dining terraces",
+      "outline": [
+        [-543.21, -5.62], [-528.26, -32.75], [-532.86, -36.75], [-548.41, -8.56], [-548.8, -7.71], [-557.03, 14.27],
+        [-551.42, 16.27]
+      ]
+    },
+    {
+      "id": "boat-quay/river-wall-bend",
+      "type": "river wall",
+      "area": "bend",
+      "description": "stone river wall with a pale coping",
+      "path": [[-527.92, -32.46], [-542.8, -5.47], [-551.0, 16.42]],
+      "solid": false
+    },
+    {
+      "id": "boat-quay/railing-bend",
+      "type": "railing",
+      "area": "bend",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.0,
+      "raised": 0.08,
+      "description": "black river railing",
+      "path": [[-528.18, -32.6], [-543.08, -5.59], [-551.28, 16.32]]
+    },
+    {
+      "id": "boat-quay/terrace-bend-1",
+      "type": "terrace",
+      "area": "bend",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-531.23, -33.91], [-534.05, -28.79], [-536.87, -23.68]],
+      "width": 4.6,
+      "colours": ["cream"],
+      "chairs": "dining_chair_02",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-bend-2",
+      "type": "terrace",
+      "area": "bend",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-537.94, -21.75], [-540.76, -16.63], [-543.58, -11.51]],
+      "width": 4.6,
+      "colours": ["terracotta"],
+      "chairs": "outdoor_chair",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-bend-3",
+      "type": "terrace",
+      "area": "bend",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-544.64, -9.59], [-547.06, -4.28], [-549.11, 1.19]],
+      "width": 4.6,
+      "colours": ["navy"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/terrace-bend-4",
+      "type": "terrace",
+      "area": "bend",
+      "description": "riverside restaurant terrace under parasols",
+      "path": [[-549.89, 3.25], [-551.95, 8.71], [-554.01, 14.18]],
+      "width": 4.6,
+      "colours": ["dark green"],
+      "chairs": "plastic_monobloc_chair_01",
+      "spacing": 2.9
+    },
+    {
+      "id": "boat-quay/lamp-bend-1",
+      "type": "lamp post",
+      "area": "bend",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-537.66, -28.68]
+    },
+    {
+      "id": "boat-quay/lamp-bend-2",
+      "type": "lamp post",
+      "area": "bend",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-546.78, -12.12]
+    },
+    {
+      "id": "boat-quay/lamp-bend-3",
+      "type": "lamp post",
+      "area": "bend",
+      "kind": "heritage",
+      "description": "black cast-iron lamp post",
+      "at": [-554.0, 5.32]
+    },
+    {
+      "id": "boat-quay/drain-bend",
+      "type": "drain",
+      "area": "bend",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-564.42, 11.64], [-562.2, 7.28], [-557.85, -3.76], [-555.43, -8.52], [-551.72, -18.27], [-549.55, -23.02],
+        [-547.15, -26.99], [-543.22, -35.72], [-541.09, -38.96], [-541.11, -39.64], [-541.51, -40.19],
+        [-549.16, -45.42]
+      ]
+    },
+    {
+      "id": "boat-quay/drain-bend-2",
+      "type": "drain",
+      "area": "bend",
+      "description": "drain with steel grating in front of the shophouses",
+      "path": [
+        [-569.57, -35.21], [-569.8, -34.53], [-569.6, -33.88], [-568.11, -32.84], [-569.72, -33.45], [-570.27, -33.3],
+        [-570.74, -32.81], [-573.0, -27.86], [-573.07, -27.26], [-573.59, -26.69], [-575.23, -22.4], [-575.76, -21.83],
+        [-576.83, -19.02], [-579.14, -14.47], [-579.23, -13.8], [-578.99, -13.26], [-579.38, -12.76], [-581.9, -6.7],
+        [-583.59, -2.16], [-585.31, 1.31], [-585.2, 1.98], [-584.74, 2.47], [-573.98, 8.05], [-575.29, 7.76]
+      ]
     }
   ]
 }

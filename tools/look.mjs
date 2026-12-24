@@ -1,14 +1,13 @@
-// Takes a picture of the city. npm run world:look -- --at merlion-front --state blue-hour [--out file.png] [--size 1280x720] [--frames 24] [--scale 1] [--eye x,y,z --look x,y,z] [--fov 62] [--before]
-import { chromium } from 'playwright-core';
-import { createServer } from 'vite';
-import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
+// Takes a picture of the city.
+//   npm run world:look -- --at merlion-front --state blue-hour
+// --at place or viewpoint id   --eye x,y,z --look x,y,z   --object id   --state name   --out file.png   --size 1280x720
+// --frames 24 (more = cleaner)   --scale 1   --fov 62   --before (also builds and shows the last commit)
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-const args = {}; process.argv.slice( 2 ).forEach( ( a, i, all ) => { if ( a.startsWith( '--' ) ) args[ a.slice( 2 ) ] = all[ i + 1 ] && ! all[ i + 1 ].startsWith( '--' ) ? all[ i + 1 ] : true; } );
-const root = resolve( import.meta.dirname, '..' ), [ W, H ] = ( args.size || '1280x720' ).split( 'x' ).map( Number ), state = args.state || 'blue-hour', out = resolve( args.out || `${root}/city/build/looks/${args.at || 'view'}.${state}.png` );
-export const chrome = () => { const own = '/opt/pw-browsers/chromium', opts = { headless: true, args: [ '--enable-unsafe-webgpu', '--disable-gpu-watchdog', '--no-sandbox', ...( args.flags ? args.flags.split( ' ' ) : [] ) ] }; return chromium.launch( existsSync( own ) ? { ...opts, executablePath: own } : { ...opts, channel: 'chrome', args: [ '--enable-unsafe-webgpu' ] } ); };
-const server = await createServer( { root: root + '/viewer', configFile: root + '/vite.config.js', logLevel: 'error', server: { port: 0, hmr: false, watch: null } } ); await server.listen(); const port = server.httpServer.address().port;
-const browser = await chrome(), page = await browser.newPage( { viewport: { width: W, height: H }, deviceScaleFactor: 1 } ); let failed = 0, crash; const crashed = new Promise( r => crash = r );
-page.on( 'console', m => { const t = m.text(); if ( m.type() === 'error' || ( m.type() === 'warning' && args.verbose ) ) { failed ++; console.error( t.slice( 0, 1600 ) ); } else if ( args.verbose || /^(frame \d*[05] )/.test( t ) ) console.log( t.slice( 0, 300 ) ); } ); page.on( 'pageerror', e => { failed ++; if ( /Instance|lost/i.test( e.message ) ) crash( 'graphics process stopped' ); else setTimeout( () => crash( 'page error' ), 1500 ); console.error( 'page error:', e.message, ( e.stack || '' ).slice( 0, 700 ) ); } );
-const u = new URLSearchParams( { shot: 1, state, ratio: 1 } ); for ( const k of [ 'at', 'frames', 'scale', 'eye', 'look', 'fov', 'districts' ] ) if ( args[ k ] ) u.set( k, args[ k ] );
-const t0 = Date.now(); await page.goto( `http://localhost:${port}/?${u}` ); let ok = true; await Promise.race( [ page.waitForFunction( () => document.title === 'ready', null, { timeout: ( args.timeout || 550 ) * 1000 } ), crashed.then( r => { throw new Error( r ); } ) ] ).catch( e => { ok = false; console.error( 'did not finish:', e.message.split( '\n' )[ 0 ] ); } );
-mkdirSync( dirname( out ), { recursive: true } ); if ( ok ) writeFileSync( out, Buffer.from( ( await page.evaluate( () => window.picture ) ).split( ',' )[ 1 ], 'base64' ) ); console.log( out, `${( ( Date.now() - t0 ) / 1000 ).toFixed( 0 )}s` ); await browser.close(); await server.close(); process.exit( ok ? 0 : 1 );
+import { open, readArgs, root } from './browser.mjs';
+const args = readArgs(), [ W, H ] = ( args.size || '1280x720' ).split( 'x' ).map( Number ), state = args.state || 'blue-hour', out = resolve( args.out || `${root}/city/build/looks/${args.at || ( args.object || 'view' ).replaceAll( '/', '.' )}.${state}.png` ), t0 = Date.now();
+if ( args.before ) { const { before } = await import( './before.mjs' ); await before( args, out ); }
+const b = await open( { width: W, height: H, verbose: args.verbose } ), u = new URLSearchParams( { shot: 1, state, ratio: 1 } ); for ( const k of [ 'at', 'object', 'frames', 'scale', 'eye', 'look', 'fov', 'districts', 'grain' ] ) if ( args[ k ] ) u.set( k, args[ k ] );
+let ok = true; await b.page.goto( `http://localhost:${b.port}/?${u}` ); await b.ready( +( args.timeout || 550 ) ).catch( e => { ok = false; console.error( 'No picture:', e.message.split( '\n' )[ 0 ] ); } );
+if ( ok ) { mkdirSync( dirname( out ), { recursive: true } ); writeFileSync( out, Buffer.from( ( await b.page.evaluate( () => window.picture ) ).split( ',' )[ 1 ], 'base64' ) ); console.log( out, `${( ( Date.now() - t0 ) / 1000 ).toFixed( 0 )}s` ); }
+await b.close(); process.exit( ok ? 0 : 1 );

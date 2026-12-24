@@ -5,13 +5,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
 from world import ROOT, CITY, surfaces, surface_index
 KIT = os.path.join(CITY, 'kit'); CACHE = os.path.join(CITY, 'build', 'cache', 'objects')
-TYPES = {'shophouse': 'shophouse'}
+TYPES = {'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
 
 def _digest(*parts): return hashlib.sha1('\0'.join(parts).encode()).hexdigest()[:16]
 def _file(p): return open(p, encoding='utf8').read() if os.path.exists(p) else ''
 _kit = {}
 def kit_hash(mod):
-    if mod not in _kit: _kit[mod] = _digest(*[_file(os.path.join(KIT, f + '.py')) for f in ('mesh', 'props', 'world', mod)], _file(os.path.join(CITY, 'world/materials/colours.json')), _file(os.path.join(CITY, 'world/materials/props.json')), ' '.join(surfaces()))
+    if mod not in _kit: _kit[mod] = _digest(*[_file(os.path.join(KIT, f + '.py')) for f in ('mesh', 'props', 'world', 'terrain', 'ground', mod)], _file(os.path.join(CITY, 'world/terrain.json')), _file(os.path.join(CITY, 'world/materials/rooms.json')), _file(os.path.join(CITY, 'world/materials/facades.json')), _file(os.path.join(CITY, 'world/materials/colours.json')), _file(os.path.join(CITY, 'world/materials/props.json')), ' '.join(surfaces()))
     return _kit[mod]
 def module_for(t):
     if t in TYPES: return TYPES[t]
@@ -40,6 +40,18 @@ def build_object(o, ctx=None):
     m = importlib.import_module(module_for(o['type'])); b = m.build(o, ctx); r = dict(id=o['id'], hash=h, geo=flatten(b), colliders=b.colliders, lamps=b.lamps, extra=getattr(b, 'extra', {}))
     for old in glob.glob(os.path.join(CACHE, o['id'].replace('/', '__') + '.*.pkl')): os.remove(old)
     pickle.dump(r, open(f, 'wb')); return r
+def build_all(objs, procs=None):
+    """build many objects at once; errors name the object"""
+    todo = [o for o in objs if not os.path.exists(_cached(o))]
+    if len(todo) > 6:
+        from concurrent.futures import ProcessPoolExecutor
+        import multiprocessing as mp
+        with ProcessPoolExecutor(procs or os.cpu_count(), mp_context=mp.get_context('fork')) as ex: list(ex.map(_try, todo, chunksize=2))
+    return [build_object(o) for o in objs]
+def _cached(o): return os.path.join(CACHE, o['id'].replace('/', '__') + '.' + object_hash(o) + '.pkl')
+def _try(o):
+    try: build_object(o); return None
+    except Exception as e: return str(e)
 def join(rs):
     """merge object geometry, keeping one lightmap chart numbering and an object index per triangle"""
     rs = [r for r in rs if r['geo'] is not None]; out = {}; nv = nc = 0; F, C, O = [], [], []

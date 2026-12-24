@@ -113,8 +113,16 @@ class City {
 		return best;
 	}
 	rangeBox( p, ix, s, e ) { const b = new THREE.Box3(), v = new THREE.Vector3(); for ( let i = s * 3; i < e * 3; i ++ ) b.expandByPoint( v.fromArray( p, ix[ i ] * 3 ) ); return b; }
+	/** ground height in metres above the river at x east, y north */
+	groundHeight( x, y ) { const t = this.manifest.terrain; if ( ! t ) return 0; this._z ||= new Int16Array( Uint8Array.from( atob( t.data ), c => c.charCodeAt( 0 ) ).buffer ); const u = Math.max( 0, Math.min( t.w - 1.001, ( x - t.x ) / t.cell ) ), v = Math.max( 0, Math.min( t.h - 1.001, ( y - t.y ) / t.cell ) ), i = Math.floor( u ), j = Math.floor( v ), a = u - i, b = v - j, Z = ( p, q ) => this._z[ q * t.w + p ] / 100; return ( Z( i, j ) * ( 1 - a ) + Z( i + 1, j ) * a ) * ( 1 - b ) + ( Z( i, j + 1 ) * ( 1 - a ) + Z( i + 1, j + 1 ) * a ) * b; }
+	/** an open spot to look at something of a given size from: tries a ring of directions and keeps the clearest */
+	nearestOpen( c, size ) {
+		const d = Math.max( 3, size * .95 ); let best = null; const ray = new THREE.Raycaster();
+		for ( let i = 0; i < 16; i ++ ) { const a = i / 16 * Math.PI * 2, p = new THREE.Vector3( c.x + Math.cos( a ) * d, 0, c.z + Math.sin( a ) * d ); p.y = Math.max( this.groundHeight( p.x, - p.z ) + 1.65, c.y > 12 ? c.y * .55 : 0 ); const v = p.clone().sub( c ), L = v.length(); ray.set( p, v.clone().negate().normalize() ); const h = this.pick( ray ), clear = h ? h.distance / L : 1; if ( ! best || clear > best.clear + .02 ) best = { clear, p }; }
+		return best.p;
+	}
 	/** simple shapes to bump into: [{ id, box: [x0,y0,x1,y1] or poly, z0, z1 }] in metres, x east, y north */
 	get colliders() { return [ ...this.chunks.values() ].flatMap( c => c.info.colliders || [] ); }
 	/** where people can walk: polygons with a height, x east, y north */
-	get walkable() { return this.districts.flatMap( d => this.manifest.districts[ d ].walkable || [] ); }
+	get walkable() { return [ ...this.chunks.values() ].flatMap( c => c.info.walkable || [] ); }
 }

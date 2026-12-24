@@ -5,10 +5,13 @@ import sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio, compile as comp, atlas, export_bin as ex
+import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
 B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0
 Q = {'draft': dict(spp=20, dir=6, size=1024, tag='d'), 'final': dict(spp=160, dir=48, size=2048, tag='f')}
 def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
+def save_manifest(man, mine):
+    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states'])))); man['chunks'] = ch
 def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
 def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else open(p, 'w').write(t))
 def chunks_of(d):
@@ -17,6 +20,8 @@ def chunks_of(d):
     for o in worldio.read(d)['objects']: out.setdefault(d + '/' + o.get('area', 'main'), []).append(o)
     return out
 def solid_shape(i, c):
+    if c[0] == 'line': _, a, d, w, z, h = c; a, d = np.array(a[:2], float), np.array(d[:2], float); n = (d - a) / max(np.linalg.norm(d - a), 1e-6) * w; r = np.array([n[1], -n[0]]); return dict(id=i, poly=np.round([a - n + r, d + n + r, d + n - r, a - n - r], 2).tolist(), z0=round(z, 2), z1=round(z + h, 2))
+    if c[0] == 'poly': return dict(id=i, poly=np.round(np.array(c[1], float)[:, :2], 2).tolist(), z0=round(c[2], 2), z1=round(c[3], 2))
     kind, M, lo, hi = c; q = [M @ np.array([x, y, 0, 1.]) for x, y in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))]; z = float(q[0][2]); return dict(id=i, poly=[[round(float(p[0]), 2), round(float(p[1]), 2)] for p in q], z0=round(z + lo[2], 2), z1=round(z + hi[2], 2))
 def rain_exposure(P, tops, N=None):
     """1 where rain can land: compares each point with a height map of everything above it"""
@@ -24,6 +29,7 @@ def rain_exposure(P, tops, N=None):
     for dx, dy in K: i = np.clip(((P[:, 1] + dy - Y0) / cell).astype(int), 0, H.shape[0] - 1); j = np.clip(((P[:, 0] + dx - X0) / cell).astype(int), 0, H.shape[1] - 1); o += H[i, j] <= P[:, 2] + .07
     return (o / len(K)).astype(np.float32)
 def height_map(gs, lo, hi, cell=.1):
+    cell = max(cell, float(max(hi[0] - lo[0], hi[1] - lo[1])) / 2400)
     import bpy, bscene; s = bscene.reset(); s.render.engine = 'CYCLES'; s.cycles.samples = 1; s.cycles.use_denoising = False; m = bscene.material()
     for i, g in enumerate(gs): bscene.mesh(f'h{i}', g['P'], g['F'], None, np.ones((len(g['P']), 3)) * .5, np.zeros((len(g['P']), 3)), mat=m)
     W, H = [int(np.ceil((hi[k] - lo[k]) / cell)) for k in (0, 1)]; W, H = max(W, 4), max(H, 4); c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = max(W, H) * cell; c.clip_end = 2000; o = bpy.data.objects.new('c', c); s.collection.objects.link(o); o.location = (lo[0] + W * cell / 2, lo[1] + H * cell / 2, 900); s.camera = o; s.render.resolution_x, s.render.resolution_y = W, H; s.view_layers[0].use_pass_z = True
@@ -47,32 +53,38 @@ def texel_positions(g, sh):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--draft', action='store_true'); ap.add_argument('--final', action='store_true'); ap.add_argument('--district'); ap.add_argument('--area'); ap.add_argument('--state', action='append'); ap.add_argument('--no-light', action='store_true'); ap.add_argument('--spp', type=int); a = ap.parse_args(); q = dict(Q['final' if a.final else 'draft']); t0 = time.time()
     if a.spp: q['spp'] = a.spp; q['dir'] = max(4, a.spp // 3)
+    import schema; problems = schema.check()
+    if problems: print('\n'.join(problems)); print(f'\n{len(problems)} mistake(s) in the world files. Nothing was built.'); sys.exit(1)
     import signs; signs.main(); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); G, info = {}, {}; geo_hash = {}
     for d in worldio.districts():
         for cid, obs in chunks_of(d).items():
-            rs = [comp.build_object(o) for o in obs]; h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
+            rs = comp.build_all(obs); h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
             if g['P'] is None: continue
-            G[cid] = g; geo_hash[cid] = h; info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']])
+            G[cid] = g; geo_hash[cid] = h; info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)])
     for k in [k for k in man['chunks'] if k not in G]: del man['chunks'][k]
     states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
     from bscene import light_state, average_albedo; average_albedo()
     for cid, g in G.items():
         if (a.district and not cid.startswith(a.district + '/')) or (a.area and not cid.endswith('/' + a.area)): continue
-        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; near = [k for k in G if k != cid and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
-        perm, meta = ex.geometry(os.path.join(B, f + '.geo.gz'), g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, colliders=info[cid]['colliders'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
-        if a.no_light: continue
+        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: bool(worldio.read(k.split('/')[0]).get('always')); near = [k for k in G if k != cid and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
+        geo = os.path.join(B, f + '.geo.gz'); perm, meta = ex.geometry(geo + '.new', g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, always=far(cid), colliders=info[cid]['colliders'], walkable=info[cid]['walkable'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
+        put = lambda: os.path.exists(geo + '.new') and os.replace(geo + '.new', geo)      # new shape and new light appear together
+        if a.no_light: put(); continue
         tops = None
         for st in states:
-            S = light_state(st); lh = sha(geo_hash[cid], *[geo_hash[k] for k in sorted(near)], json.dumps(S, sort_keys=True), q['tag'], q['spp'], open(os.path.join(os.path.dirname(__file__), 'bake.py')).read())
-            if c['light'].get(st, {}).get('hash') == lh and os.path.exists(os.path.join(B, c['light'][st]['map'])): print(' ', st, 'unchanged'); continue
+            S = light_state(st); lh = sha(geo_hash[cid], *[geo_hash[k] for k in sorted(near)], json.dumps({k: S.get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True), q['tag'], q['spp'], open(os.path.join(os.path.dirname(__file__), 'bake.py')).read())
+            if c['light'].get(st, {}).get('hash') == lh and os.path.exists(os.path.join(B, c['light'][st]['map'])): print(' ', st, 'unchanged'); put(); continue
             import bake
-            if tops is None: tops = height_map([g] + [G[k] for k in near], info[cid]['lo'], info[cid]['hi']); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops)
+            if tops is None: tops = height_map([g] + [G[k] for k in near], info[cid]['lo'], info[cid]['hi']); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops); ok.any() or ok.__setitem__(slice(None), False)
             r = bake.bake(g, sh, S, [G[k] for k in near], q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv)
-            c['light'][st] = dict(hash=lh, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz'); save(os.path.join(B, 'manifest.json'), man); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
+            c['light'][st] = dict(hash=lh, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz'); put(); save_manifest(man, {cid}); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
     from textures import layers; man['textures'] = [t.replace(':', '_') for t in layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
+    man['probes'] = J(os.path.join(B, 'probes/layout.json'), dict(list=[], grid=None)); man['terrain'] = terrain_table()
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
-    save(os.path.join(B, 'manifest.json'), man); print('built in', round(time.time() - t0), 's')
+    save_manifest(man, set()); print('built in', round(time.time() - t0), 's')
+def terrain_table():
+    import terrain, base64; x0, y0, c, Z = terrain.grid(); return dict(x=x0, y=y0, cell=c, w=Z.shape[1], h=Z.shape[0], data=base64.b64encode(np.round(Z * 100).astype(np.int16).tobytes()).decode())
 def surface_table():
     from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf')))) for k, s in surfaces().items()]
 def probe_table(S):

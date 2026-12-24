@@ -91,13 +91,13 @@ def umbrella(b, x, y, z, r, h, col, closed=False, square=True, stripe=None):
         b.cylinder(.24, 0, .07, 16, mat='concrete floor', tint=(1, 1, 1)); b.cylinder(.024, .05, h + .06, 10, mat='painted timber' if b.rng.random() < .5 else 'bare metal', tint=(.55, .38, .22) if b.rng.random() < .5 else (.8, .8, .8))
         if closed: b.lathe([(.05, h * .45), (.11, h * .55), (.1, h * .8), (.04, h)], 9, mat='canvas', tint=col, crease=10); return
         n = 4 if square else 8; rise = r * .3; ring = lambda f, dz: [(r * f * (1.414 if square else 1) * math.cos(2 * math.pi * (i + .5) / n), r * f * (1.414 if square else 1) * math.sin(2 * math.pi * (i + .5) / n), h - rise * f + dz) for i in range(n)]
-        F = [0.02, .35, .68, 1.0]; R = [ring(f, -.05 * r * math.sin(math.pi * f)) for f in F]
+        F = [0.02, .2, .4, .6, .8, 1.0]; R = [ring(f, -.05 * r * math.sin(math.pi * f)) for f in F]
         for i in range(n):
             c = col if (stripe is None or i % 2 == 0) else stripe
-            for q in range(3):
-                j = (i + 1) % n; b.quad(R[q + 1][i], R[q + 1][j], R[q][j], R[q][i], mat='canvas', tint=c, light='vert', double=True, step=.55)
-            a, d = np.array(R[3][i]), np.array(R[3][(i + 1) % n]); dn = np.array([0, 0, -.2]); b.quad(a + dn, d + dn, d, a, mat='canvas', tint=c, light='vert', double=True, step=.6)
-            b.tube([(0, 0, h - .55), np.array(R[1][i]) * [1.4, 1.4, 1] + [0, 0, -.16 * r]], .008, 4, mat='bare metal', tint=(.7, .7, .7), detail=2)
+            for q in range(5):
+                j = (i + 1) % n; b.quad(R[q + 1][i], R[q + 1][j], R[q][j], R[q][i], mat='canvas', tint=c, light='vert', double=True, step=.36)
+            a, d = np.array(R[5][i]), np.array(R[5][(i + 1) % n]); dn = np.array([0, 0, -.2]); b.quad(a + dn, d + dn, d, a, mat='canvas', tint=c, light='vert', double=True, step=.6)
+            b.tube([(0, 0, h - .55), np.array(R[2][i]) * [1.1, 1.1, 1] + [0, 0, -.1 * r]], .008, 4, mat='bare metal', tint=(.7, .7, .7), detail=2)
 
 # ---- bar and restaurant rooms ------------------------------------------------------------------
 BOTTLES = [(.10, .22, .10), (.24, .12, .05), (.5, .33, .12), (.65, .6, .5), (.08, .13, .2), (.45, .08, .07), (.7, .68, .62), (.2, .3, .12)]
@@ -129,6 +129,9 @@ def bar_room(b, x0, x1, y0, y1, z, zt, shop, r):
         for q in np.arange(y0 + 1.0, y1 - 1.0, 1.65):
             for x in np.linspace(x0 + 1.05, x1 - 1.05, max(2, int(W / 2.3))): table_set(b, x, q, z, r, chair=shop.get('chairs', 'dining_chair_02')); pendant(b, x, q, zt, zt - z - 1.85, warm, r)
         b.box(x0 + .5, y1 - .75, z, x1 - .5, y1 - .1, z + 1.1, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert'); b.box(x0 + .8, y1 - .05, z + 1.5, x1 - .8, y1 - .02, z + 2.5, mat='lamp', tint=warm, glow=.12)
+    # soft general light: slim lamps along both sides of the ceiling
+    for q in np.arange(y0 + 1.1, y1 - .5, 2.1):
+        for x in (x0 + W * .27, x0 + W * .73): b.box(x - .035, q - .55, zt - .12, x + .035, q + .55, zt - .07, bevel=0, mat='lamp', tint=warm, glow=.55, light='vert'); b.box(x - .045, q - .57, zt - .07, x + .045, q + .57, zt - .01, bevel=.004, mat='painted metal', tint=(.07, .07, .07), light='vert', detail=1)
     # things on the walls, a menu screen, ceiling fan and skirting
     for sx, sgn in ((x0, 1), (x1, -1)):
         if kind in ('bar', 'pub') and (sx == (x1 if side > 0 else x0)): continue

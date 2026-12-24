@@ -44,3 +44,47 @@ def sky_probe(state, out):
     import sky, export_bin as ex; key = os.path.basename(sky.prepare(state)) + hashlib.sha1(open(__file__).read().encode()).hexdigest()[:8]; mark = out + '.key'
     if os.path.exists(out) and os.path.exists(mark) and open(mark).read().split()[0] == key: return float(open(mark).read().split()[1])
     s = prefilter(sky_sampler(sky.load_array(state))); ex.ktx_hdr(s, out); m = mean_light(s, True); open(mark, 'w').write(f'{key} {m}'); return m
+B = None
+def positions():
+    """points on walkable ground, about 12 m apart, plus any listed under "probes" in a district"""
+    import worldio; from shapely.geometry import Polygon, Point; import terrain; out = []
+    for d in worldio.districts():
+        D = worldio.read(d)
+        for p in D.get('probes', []): out.append((d, p['at'][0], p['at'][1], p['at'][2] if len(p['at']) > 2 else float(terrain.height(p['at'][0], p['at'][1])) + 2.2))
+        import walkable as walk; from shapely.ops import unary_union
+        if D.get('always'): continue
+        W = [w for o in D['objects'] for w in walk.areas_of(o)]; flat = unary_union([walk.shape(w) for w in W if 'z' not in w]).buffer(-1.0); decks = [w for w in W if 'slope' in w and len(w['poly']) == 4]; arcades = [w for w in W if 'z' in w and 'slope' not in w][::2]
+        for w in decks[::2] + arcades: c = np.mean(w['poly'], 0); out.append((d, float(c[0]), float(c[1]), w['z'] + 1.9))
+        for w in [dict(poly=list(p.exterior.coords), g=p) for p in ([] if flat.is_empty else [flat] if flat.geom_type == 'Polygon' else flat.geoms) if p.area > 25]:
+            g = w['g']; s = D.get('probe_spacing', 24.0)
+            x0, y0, x1, y1 = g.bounds
+            for i, y in enumerate(np.arange(math.ceil(y0 / (s * .87)) * s * .87, y1, s * .87)):
+                for x in np.arange(math.ceil(x0 / s) * s + (i % 2) * s / 2, x1, s):
+                    if g.contains(Point(x, y)): out.append((d, float(x), float(y), float(terrain.height(x, y)) + 2.2))
+    keep = []
+    for q in out:
+        if all((q[1] - k[1]) ** 2 + (q[2] - k[2]) ** 2 > 36 for k in keep): keep.append(q)
+    return keep[:254]
+def key(p, man, state): 
+    c = [m['light'].get(state, {}).get('hash', '') for k, m in sorted(man['chunks'].items()) if m['lo'][0] - 25 < p[1] < m['hi'][0] + 25 and m['lo'][1] - 25 < p[2] < m['hi'][1] + 25]; return hashlib.sha1(json.dumps([[round(v, 1) for v in p[1:]], c]).encode()).hexdigest()[:12]
+def run(mode, state, only=''):
+    import export_bin as ex; from world import CITY; from bscene import light_state; B = os.path.join(CITY, 'build'); man = json.load(open(B + '/manifest.json')); C = f'{B}/cache/probes/{state}'; P = positions(); K = [key(p, man, state) for p in P]
+    if mode == 'place': os.makedirs(C, exist_ok=True); json.dump([dict(key=k, at=list(p[1:])) for p, k in zip(P, K) if not os.path.exists(f'{C}/{k}.bin') and (not only or p[0] == only)], open(C + '/todo.json', 'w')); return
+    os.makedirs(B + '/probes', exist_ok=True); files, light, listed = [], [], []; have = [(p, k) for p, k in zip(P, K) if os.path.exists(f'{C}/{k}.bin')]
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(4) as pool: sheets = list(pool.map(_filter, [f'{C}/{k}' for _, k in have]))
+    for (p, k), (s, m, box) in zip(have, sheets):
+        f = f'probes/{state}.{k}.ktx2'; full = f'{B}/{f}'; os.path.exists(full) or ex.ktx_hdr(s, full); files.append(f); light.append(round(m, 4)); x, y, z = p[1:]; e, w, u, dn, so, n = box; listed.append(dict(at=[x, y, z], lo=[x - w, y - so, z - dn], hi=[x + e, y + n, z + u]))
+    for f in glob.glob(f'{B}/probes/{state}.*.ktx2'):
+        if 'probes/' + os.path.basename(f) not in files and not f.endswith('.sky.ktx2'): os.remove(f)
+    json.dump(dict(files=files, light=light), open(f'{B}/probes/{state}.json', 'w')); json.dump(dict(list=[{a: [round(v, 2) for v in b] for a, b in q.items()} for q in listed], grid=grid(listed)), open(f'{B}/probes/layout.json', 'w')); print(len(files), 'probes for', state)
+def _filter(p):
+    a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; s = prefilter(cube_sampler(np.minimum(a, 3000))); return s, mean_light(s), j['box']
+def grid(L, cell=2.0):
+    import base64
+    from scipy.spatial import cKDTree
+    if not L: return None
+    P = np.array([q['at'] for q in L]); x0, y0 = P[:, :2].min(0) - 16; x1, y1 = P[:, :2].max(0) + 16; w, h = int((x1 - x0) / cell) + 1, int((y1 - y0) / cell) + 1; X, Y = np.meshgrid(x0 + (np.arange(w) + .5) * cell, y0 + (np.arange(h) + .5) * cell); t = cKDTree(P[:, :2]); d, i = t.query(np.stack([X, Y], -1).reshape(-1, 2), k=min(2, len(P))); d, i = d.reshape(len(X.ravel()), -1), i.reshape(len(X.ravel()), -1)
+    if i.shape[1] == 1: d, i = np.hstack([d, d * 9]), np.hstack([i, i])
+    a, b = i[:, 0] + 1, i[:, 1] + 1; f = np.clip(d[:, 0] ** 2 / np.maximum(d[:, 0] ** 2 + d[:, 1] ** 2, 1e-6), 0, .5); out = d[:, 0] > 22; a[out] = b[out] = 0; q = np.stack([a, b, f * 255], 1).astype(np.uint8).reshape(h, w, 3)[::-1]; return dict(x=float(x0), y=float(y0), w=w, h=h, cell=cell, data=base64.b64encode(q.tobytes()).decode())
+if __name__ == '__main__': run(*sys.argv[1:])

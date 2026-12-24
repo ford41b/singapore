@@ -13,6 +13,7 @@ SRC = os.path.join(CITY, 'source/textures'); TMP = os.path.join(CITY, 'build/cac
 lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 srgb = lambda a: np.where(a <= .0031308, a * 12.92, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - .055)
 def im(p, mode='RGB', size=2048): return np.asarray(Image.open(p).convert(mode).resize((size, size), Image.LANCZOS), np.float32) / 255
+MORE = ('foliage', 'drain_grate', 'tactile', 'tactile_bars')
 def layers():
     """texture name -> layer number, in the order surfaces first use them"""
     out = {}
@@ -41,7 +42,9 @@ def made(name, S=2048):
     if name == 'glazed_tiles': h = h + .25 * np.exp(-((r - .3) / .03) ** 2)
     from scipy.ndimage import gaussian_filter; h = gaussian_filter(h, 1.2, mode='wrap'); rough = np.clip(.35 + .4 * wear + .25 * (1 - grout) + .2 * (fine - .5), 0, 1); return np.clip(C, 0, 1), h, normal_from_height(h, 2.2), rough, .55 + .45 * grout
 def prepare(tex, paint):
-    if tex.startswith('made:') and tex != 'made:signs': C, h, n, r, ao = made(tex[5:])
+    import made_more
+    if tex[5:] in made_more.MADE: C, h, n, r, ao = made_more.MADE[tex[5:]]()
+    elif tex.startswith('made:') and tex != 'made:signs': C, h, n, r, ao = made(tex[5:])
     elif tex.startswith('sheet:'):
         b = os.path.join(CITY, 'build/cache/sheets', tex[6:]); q = im(b + '_color.png', 'RGBA'); C, h = q[..., :3], q[..., 3]
         if os.path.exists(b + '_normal.png'): n = im(b + '_normal.png'); o = im(b + '_orm.png'); ao, r = o[..., 0], o[..., 1]
@@ -63,7 +66,7 @@ def main(sizes=(1024, 2048), only=None):
     for s in surfaces().values(): paint[s['texture']] = bool(s.get('paint'))
     man = os.path.join(OUT, 'layers.json'); old = json.load(open(man)) if os.path.exists(man) else {}; new = {}; todo = []; code = open(__file__).read()
     def src_hash(t):
-        fs = [os.path.join(SRC, t, f) for f in ('color.jpg', 'normal.jpg', 'arm.jpg')] if ':' not in t else [os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')]; return hashlib.sha1((t + str(paint[t]) + code[code.index('def made'):code.index('def main')] ).encode() + b''.join(hashlib.sha1(open(f, 'rb').read()).digest() for f in fs if os.path.exists(f))).hexdigest()[:12]
+        fs = [os.path.join(SRC, t, f) for f in ('color.jpg', 'normal.jpg', 'arm.jpg')] if ':' not in t else [os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')]; return hashlib.sha1((t + str(paint[t]) + (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'made_more.py')).read() if t[5:] in MORE else code[code.index('def made'):code.index('def main')] if t.startswith('made:') else 'v2')).encode() + b''.join(hashlib.sha1(open(f, 'rb').read()).digest() for f in fs if os.path.exists(f))).hexdigest()[:12]
     def job(t):
         h = src_hash(t); f = t.replace(':', '_'); done = old.get(t, {}).get('hash') == h and all(os.path.exists(f'{OUT}/{f}.{k}.{z}.ktx2') for k in 'cn' for z in sizes); new[t] = dict(layer=L[t], file=f, hash=h)
         if done or (only and t not in only): return

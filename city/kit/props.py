@@ -33,9 +33,13 @@ def prop(b, name, x, y, z, rz=0, scale=1.0, tint=(1, 1, 1), detail=1, streak=0.0
 # ---- signs -------------------------------------------------------------------------------------
 _signs = {}
 def sign_uv(key):
-    if not _signs: _signs.update(json.load(open(os.path.join(CITY, 'build/cache/signs.json'))))
+    if not _signs: _signs.update(json.load(open(os.path.join(CITY, 'build/signs.json'))))
     if key not in _signs: raise ValueError(f'no sign drawn for "{key}"')
     return _signs[key]
+def uplight(b, x, y, z, tint, glow, size=(.34, .2), lean=28, detail=None):
+    """a floodlight on the ground or on a ledge, face up and leaning towards +y, where the wall is"""
+    w, d = size
+    with b.at(x, y, z, rx=-lean): b.box(-w / 2 - .03, -d / 2 - .03, 0, w / 2 + .03, d / 2 + .03, .12, bevel=.01, mat='painted metal', tint=(.09, .09, .1), light='vert', skip='z-'); b.quad((-w / 2, -d / 2, .125), (w / 2, -d / 2, .125), (w / 2, d / 2, .125), (-w / 2, d / 2, .125), mat='floodlight', tint=tint, glow=glow, light='vert')
 def _sign_quad(b, a, c, d, e, u, mat, **k):
     b.quad(a, c, d, e, mat=f"{mat} {u['sheet']}", uv=[(u['u0'], u['v0']), (u['u1'], u['v0']), (u['u1'], u['v1']), (u['u0'], u['v1'])], uvoff=False, light='vert', step=.5, tint=(1, 1, 1), **k)
 def sign_board(b, x, y, z, w, h, u, lit, frame):

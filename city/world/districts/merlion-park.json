@@ -692,7 +692,9 @@
       "heading": 105,
       "height": 8.6,
       "height_source": "published",
-      "ground": 1.6
+      "ground": 1.6,
+      "floodlights": "#f4f6ff",
+      "floodlight_strength": 1.0
     },
     {
       "id": "merlion-park/merlion-cub",

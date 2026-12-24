@@ -30,11 +30,11 @@
   }
  },
  "glow": {
-  "lamps": 5200,
-  "street": 5200,
+  "lamps": 2100,
+  "street": 3200,
   "signs": 62,
   "neon": 300,
-  "flood": 11000,
+  "flood": 8000,
   "windows": 26
  },
  "office_lit": 0.32,
@@ -48,5 +48,7 @@
   "ev": 2.2,
   "auto": 0.35
  },
- "wind": 0.25
+ "wind": 0.25,
+ "traffic": 0.45,
+ "car_light": 1
 }

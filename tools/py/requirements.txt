@@ -8,3 +8,4 @@ mapbox_earcut
 fast_simplification
 scikit-image
 fonttools
+embreex==4.4.0.post1

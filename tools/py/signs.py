@@ -1,5 +1,5 @@
 """Draws every invented shop sign named in the world files into one 2048 sheet.
-Cells are remembered in city/build/cache/signs.json so adding a sign never moves the others."""
+Cells are remembered in city/build/signs.json so adding a sign never moves the others."""
 import json, os, sys, glob
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -67,7 +67,7 @@ def collect():
             for q in o.get('signs', []): out['text:' + q['text']] = ('board', q, 512, int(512 * q.get('aspect', .2)))
     return out
 def main():
-    os.makedirs(f'{OUT}/sheets', exist_ok=True); p = f'{OUT}/signs.json'; old = json.load(open(p)) if os.path.exists(p) else {}; want = collect()
+    os.makedirs(f'{OUT}/sheets', exist_ok=True); p = f'{OUT}/../signs.json'; old = json.load(open(p)) if os.path.exists(p) else {}; want = collect()
     used = {k: v for k, v in old.items() if k in want and v['px'][2:] == list(want[k][2:])}; G = 4; N = SIZE // 4; occ = []
     def cells(x, y, w, h): return slice(y // 4, (y + h + G) // 4), slice(x // 4, (x + w + G) // 4)
     def sheet(i):

@@ -1099,7 +1099,9 @@
           ],
           "lift": 3.0
         }
-      ]
+      ],
+      "floodlights": "#ffb84d",
+      "floodlight_strength": 0.75
     },
     {
       "id": "fullerton/waterboat-house",
@@ -1134,7 +1136,9 @@
         {"kind": "wall", "height": 6.4, "floors": 2, "width": 1.9, "sill": 0.7, "head": 0.6},
         {"kind": "cornice", "height": 0.3, "out": 0.6, "dentils": false},
         {"kind": "parapet", "height": 0.9}
-      ]
+      ],
+      "floodlights": "#ffd9a0",
+      "floodlight_strength": 0.35
     },
     {
       "id": "fullerton/cavenagh-bridge",
@@ -1144,7 +1148,8 @@
       "path": [[-256.2, 0.4], [-222.8, -58.2]],
       "width": 9.5,
       "deck": 2.6,
-      "colour": "off white"
+      "colour": "off white",
+      "floodlights": "#8fb4ff"
     },
     {
       "id": "fullerton/cover-1",

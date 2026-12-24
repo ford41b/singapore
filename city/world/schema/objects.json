@@ -640,6 +640,16 @@
       }
      },
      "about": "tiled hipped roof"
+    },
+    "floodlights": {
+     "is": "colour",
+     "about": "colour of the floodlights that wash it after dark; leave out for none"
+    },
+    "floodlight_strength": {
+     "is": "number",
+     "min": 0,
+     "max": 4,
+     "about": "1 is a strong floodlight"
     }
    }
   },
@@ -814,6 +824,16 @@
      "min": 1,
      "max": 20,
      "about": "how far the jet lands, metres"
+    },
+    "floodlights": {
+     "is": "colour",
+     "about": "colour of the floodlights that wash it after dark; leave out for none"
+    },
+    "floodlight_strength": {
+     "is": "number",
+     "min": 0,
+     "max": 4,
+     "about": "1 is a strong floodlight"
     }
    }
   },
@@ -870,6 +890,10 @@
     "light": {
      "is": "colour",
      "about": "lamp colour"
+    },
+    "floodlights": {
+     "is": "colour",
+     "about": "colour of the floodlights that wash it after dark; leave out for none"
     }
    }
   },

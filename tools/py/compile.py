@@ -1,5 +1,5 @@
 """Turns world objects into geometry. Results are cached per object, so only edited objects are rebuilt."""
-import sys, os, json, hashlib, importlib, pickle, glob, time, traceback
+import sys, os, re, json, hashlib, importlib, pickle, glob, time, traceback
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
@@ -9,19 +9,27 @@ TYPES = {'floating stage': 'landmarks', 'footbridge': 'bridge', 'gopuram temple'
 
 def _digest(*parts): return hashlib.sha1('\0'.join(parts).encode()).hexdigest()[:16]
 def _file(p): return open(p, encoding='utf8').read() if os.path.exists(p) else ''
-_kit = {}
+_kit, _tab = {}, {}
+def tables():
+    """named things an object can refer to: colours, kinds of room, facades, props"""
+    if not _tab:
+        for f, k in (('colours', 'colours'), ('rooms', 'rooms'), ('facades', 'facades'), ('props', 'props')):
+            d = json.loads(_file(os.path.join(CITY, f'world/materials/{f}.json')) or '{}'); d = d.get(k, d); order = {n: i for i, n in enumerate(d)} if f == 'rooms' else {}; _tab.update({(f, n): json.dumps([v, order.get(n)], sort_keys=True) for n, v in d.items()})
+    return _tab
+def words(text): return set(re.findall(r'"([^"\n]{2,60})"', text)) | set(re.findall(r"'([^'\n]{2,60})'", text))
 def kit_hash(mod):
-    if mod not in _kit: _kit[mod] = _digest(*[_file(os.path.join(KIT, f + '.py')) for f in ('mesh', 'props', 'world', 'terrain', 'ground', mod)], _file(os.path.join(CITY, 'world/terrain.json')), _file(os.path.join(CITY, 'world/materials/rooms.json')), _file(os.path.join(CITY, 'world/materials/facades.json')), _file(os.path.join(CITY, 'world/materials/colours.json')), _file(os.path.join(CITY, 'world/materials/props.json')), ' '.join(surfaces()))
+    """changes when the generator, the terrain or a colour or room named in the generator changes; not when an unrelated colour is added"""
+    if mod not in _kit: src = [_file(os.path.join(KIT, f + '.py')) for f in ('mesh', 'props', 'world', 'terrain', 'ground', mod)]; w = words('\n'.join(src)); _kit[mod] = _digest(*src, _file(os.path.join(CITY, 'world/terrain.json')), *[k[1] + v for k, v in sorted(tables().items()) if k[1] in w])
     return _kit[mod]
 def module_for(t):
     if t in TYPES: return TYPES[t]
     if os.path.exists(os.path.join(KIT, t.replace(' ', '_') + '.py')): return t.replace(' ', '_')
     raise ValueError(f'unknown type "{t}"')
 def signs_for(o):
-    p = os.path.join(CITY, 'build/cache/signs.json'); d = json.load(open(p)) if os.path.exists(p) else {}; names = [(o.get('shop') or {}).get('name', '')] + ['text:' + q['text'] for q in o.get('signs', [])] + ['street:' + o.get('name', '')]
+    p = os.path.join(CITY, 'build/signs.json'); d = json.load(open(p)) if os.path.exists(p) else {}; names = [(o.get('shop') or {}).get('name', '')] + ['text:' + q['text'] for q in o.get('signs', [])] + ['street:' + o.get('name', '')]
     return json.dumps([d.get(n) for n in names] + [d.get(n + '|blade') for n in names])
 def object_hash(o):
-    q = {k: v for k, v in o.items() if k not in ('description', 'source')}; return _digest(json.dumps(q, sort_keys=True), kit_hash(module_for(o['type'])), signs_for(o))
+    q = {k: v for k, v in o.items() if k not in ('description', 'source')}; t = json.dumps(q, sort_keys=True); w = words(t); return _digest(t, kit_hash(module_for(o['type'])), signs_for(o), *[k[1] + v for k, v in sorted(tables().items()) if k[1] in w])
 def flatten(b):
     """concatenate a Builder's parts into arrays"""
     si = surface_index(); p = b.parts

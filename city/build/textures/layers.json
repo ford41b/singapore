@@ -2,181 +2,221 @@
 "plastered_wall_04": {
 "layer": 2,
 "file": "plastered_wall_04",
-"hash": "15519df73e1d"
+"hash": "6eb7b9db4773"
 },
 "white_plaster_02": {
 "layer": 1,
 "file": "white_plaster_02",
-"hash": "b4ee3f33cd44"
+"hash": "0d16bcdfe699"
 },
 "painted_plaster_wall": {
 "layer": 0,
 "file": "painted_plaster_wall",
-"hash": "8150787c7c43"
+"hash": "67a601b859c0"
 },
 "clay_roof_tiles_02": {
 "layer": 3,
 "file": "clay_roof_tiles_02",
-"hash": "b2ef9c6b2184"
+"hash": "e412057eee7b"
 },
 "granite_tile_03": {
 "layer": 4,
 "file": "granite_tile_03",
-"hash": "a6cfd98d3ee3"
+"hash": "6a8f08df9c11"
 },
 "granite_tile_04": {
 "layer": 5,
 "file": "granite_tile_04",
-"hash": "9bc6256d41ca"
+"hash": "57f89a093730"
 },
 "pavement_06": {
 "layer": 6,
 "file": "pavement_06",
-"hash": "ae9baed639de"
+"hash": "f1f8f0ec3d33"
 },
 "pavement_04": {
 "layer": 7,
 "file": "pavement_04",
-"hash": "c2c6dea6f785"
-},
-"pavement_05": {
-"layer": 8,
-"file": "pavement_05",
-"hash": "845dc7885221"
-},
-"asphalt_02": {
-"layer": 9,
-"file": "asphalt_02",
-"hash": "f01b55cea771"
+"hash": "722e926e5c2f"
 },
 "concrete_wall_008": {
 "layer": 10,
 "file": "concrete_wall_008",
-"hash": "2c131b56d4ab"
+"hash": "c74e76642a62"
 },
-"concrete_wall_006": {
-"layer": 11,
-"file": "concrete_wall_006",
-"hash": "b9a07ab1a845"
+"pavement_05": {
+"layer": 8,
+"file": "pavement_05",
+"hash": "ad0c7df2739b"
+},
+"asphalt_02": {
+"layer": 9,
+"file": "asphalt_02",
+"hash": "da3223ae86f6"
 },
 "concrete_floor_worn_001": {
 "layer": 12,
 "file": "concrete_floor_worn_001",
-"hash": "a85d11281f56"
+"hash": "c1ddf40eb498"
 },
 "terracotta_floor_tiles": {
 "layer": 13,
 "file": "terracotta_floor_tiles",
-"hash": "8f368bce87e1"
-},
-"terrazzo_tiles": {
-"layer": 14,
-"file": "terrazzo_tiles",
-"hash": "061af32946f5"
+"hash": "269ca2e5b60c"
 },
 "made:star_tiles": {
 "layer": 15,
 "file": "made_star_tiles",
-"hash": "f898fa546155"
+"hash": "c9d3ceb3382c"
 },
 "made:flower_tiles": {
 "layer": 16,
 "file": "made_flower_tiles",
-"hash": "a51504edc287"
+"hash": "5261054755fb"
 },
 "made:glazed_tiles": {
 "layer": 17,
 "file": "made_glazed_tiles",
-"hash": "cef18a2bbaac"
+"hash": "fad2e5d6e5e5"
+},
+"terrazzo_tiles": {
+"layer": 14,
+"file": "terrazzo_tiles",
+"hash": "630cdee0841f"
+},
+"concrete_wall_006": {
+"layer": 11,
+"file": "concrete_wall_006",
+"hash": "cfa9eebb53bd"
 },
 "fine_grained_wood": {
 "layer": 18,
 "file": "fine_grained_wood",
-"hash": "e2c2eefda8c4"
-},
-"dark_wood": {
-"layer": 19,
-"file": "dark_wood",
-"hash": "1ff4b7f89890"
-},
-"distressed_painted_planks": {
-"layer": 20,
-"file": "distressed_painted_planks",
-"hash": "4d02dce5140f"
+"hash": "4ee41b40813e"
 },
 "green_metal_rust": {
 "layer": 21,
 "file": "green_metal_rust",
-"hash": "caebe12cfaf3"
+"hash": "2534d4c51102"
+},
+"distressed_painted_planks": {
+"layer": 20,
+"file": "distressed_painted_planks",
+"hash": "9ce16c65176a"
+},
+"dark_wood": {
+"layer": 19,
+"file": "dark_wood",
+"hash": "d8da60edfa60"
 },
 "painted_metal_shutter": {
 "layer": 22,
 "file": "painted_metal_shutter",
-"hash": "7ba6c13c63d7"
+"hash": "5fa247de2a02"
 },
 "corrugated_iron": {
 "layer": 23,
 "file": "corrugated_iron",
-"hash": "2dfad85cc01c"
+"hash": "fe21ff9232c8"
 },
 "denim_fabric_05": {
 "layer": 24,
 "file": "denim_fabric_05",
-"hash": "8d420ddf984c"
+"hash": "5fde81faa417"
 },
 "japanese_camphor_bark": {
 "layer": 25,
 "file": "japanese_camphor_bark",
-"hash": "610ad3ff59b5"
-},
-"palm_tree_bark": {
-"layer": 26,
-"file": "palm_tree_bark",
-"hash": "d9c9cb059e1a"
-},
-"leafy_grass": {
-"layer": 27,
-"file": "leafy_grass",
-"hash": "add9e98a7d6a"
+"hash": "631ca0df9d63"
 },
 "large_sandstone_blocks_01": {
 "layer": 28,
 "file": "large_sandstone_blocks_01",
-"hash": "09c04ce94d70"
+"hash": "e5ab2896c34a"
 },
-"stone_block_wall": {
-"layer": 29,
-"file": "stone_block_wall",
-"hash": "f6612a31588d"
+"leafy_grass": {
+"layer": 27,
+"file": "leafy_grass",
+"hash": "ac1d44d3976e"
+},
+"palm_tree_bark": {
+"layer": 26,
+"file": "palm_tree_bark",
+"hash": "5d9a87863721"
+},
+"made:drain_grate": {
+"layer": 31,
+"file": "made_drain_grate",
+"hash": "55e799b184fd"
+},
+"made:tactile": {
+"layer": 32,
+"file": "made_tactile",
+"hash": "d79df658c4f1"
+},
+"made:tactile_bars": {
+"layer": 33,
+"file": "made_tactile_bars",
+"hash": "1784fe744b20"
+},
+"made:foliage": {
+"layer": 34,
+"file": "made_foliage",
+"hash": "49f8ed9f3496"
 },
 "marble_01": {
 "layer": 30,
 "file": "marble_01",
-"hash": "b7779bd4e0ce"
+"hash": "a25012ef0e60"
 },
-"sheet:props_0": {
-"layer": 31,
-"file": "sheet_props_0",
-"hash": "fe467f3f8f81"
+"stone_block_wall": {
+"layer": 29,
+"file": "stone_block_wall",
+"hash": "11f86d2a629e"
 },
 "sheet:props_1": {
-"layer": 32,
+"layer": 36,
 "file": "sheet_props_1",
-"hash": "7add1c5601e5"
+"hash": "c8e3658a00d8"
 },
-"sheet:leaves_0": {
-"layer": 33,
-"file": "sheet_leaves_0",
-"hash": "6dd2639f29f7"
+"sheet:props_0": {
+"layer": 35,
+"file": "sheet_props_0",
+"hash": "6dffda1a0d17"
 },
 "sheet:signs_0": {
-"layer": 34,
+"layer": 38,
 "file": "sheet_signs_0",
-"hash": "fc35c80142ca"
+"hash": "cc1fff96efa3"
+},
+"sheet:leaves_0": {
+"layer": 37,
+"file": "sheet_leaves_0",
+"hash": "c72b61497102"
 },
 "sheet:signs_1": {
-"layer": 35,
+"layer": 39,
 "file": "sheet_signs_1",
-"hash": "74bf13d1606f"
+"hash": "2547bb3d1dcd"
+},
+"sheet:signs_2": {
+"layer": 40,
+"file": "sheet_signs_2",
+"hash": "a4834028bbd1"
+},
+"sheet:signs_3": {
+"layer": 41,
+"file": "sheet_signs_3",
+"hash": "1945ca165815"
+},
+"sheet:signs_4": {
+"layer": 42,
+"file": "sheet_signs_4",
+"hash": "83b334196779"
+},
+"sheet:signs_5": {
+"layer": 43,
+"file": "sheet_signs_5",
+"hash": "f5f9a36717c2"
 }
 }

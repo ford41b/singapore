@@ -4,16 +4,16 @@
 import sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-BAKE_VERSION = 'light 5'      # raise this when bake.py changes the way light looks
+BAKE_VERSION = 'light 8'      # raise this when bake.py changes the way light looks
 import worldio, compile as comp, atlas, export_bin as ex
 import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
-B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0
+B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0; FORMAT = 1      # raise FORMAT when the shape files are written in another way
 # draft: quick light for the areas that changed. final: clean light, also for neighbours and for areas still at draft quality
-Q = {'draft': dict(spp=8, dir=3, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=2, size=1024)}
+Q = {'draft': dict(spp=8, dir=3, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=0, size=1024)}
 def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
 def save_manifest(man, mine):
-    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states'])))); man['chunks'] = ch
+    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
 def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
 def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else open(p, 'w').write(t))
 def chunks_of(d):
@@ -52,42 +52,82 @@ def texel_positions(g, sh):
         if abs(d) < 1e-9: continue
         l0 = ((u[1, 1] - u[2, 1]) * (X - u[2, 0]) + (u[2, 0] - u[1, 0]) * (Y - u[2, 1])) / d; l1 = ((u[2, 1] - u[0, 1]) * (X - u[2, 0]) + (u[0, 0] - u[2, 0]) * (Y - u[2, 1])) / d; l2 = 1 - l0 - l1; e = -.6 / max(1, np.sqrt(abs(d))); m = (l0 >= e) & (l1 >= e) & (l2 >= e); q = l0[..., None] * p[0] + l1[..., None] * p[1] + l2[..., None] * p[2]; v = out[a[1]:b[1], a[0]:b[0]]; v[m] = q[m]
     return out
+def chunk_file(cid): return 'chunks/' + cid.replace('/', '.')
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--draft', action='store_true'); ap.add_argument('--final', action='store_true'); ap.add_argument('--district'); ap.add_argument('--area'); ap.add_argument('--only', nargs='+', help='areas to build, such as boat-quay/south boat-quay/north'); ap.add_argument('--state', action='append'); ap.add_argument('--no-light', action='store_true'); ap.add_argument('--spp', type=int); a = ap.parse_args(); q = q0 = dict(Q['final' if a.final else 'draft']); t0 = time.time(); later = []
-    if a.spp: q['spp'] = a.spp; q['dir'] = max(3, a.spp // 3)
+    ap = argparse.ArgumentParser(description='Builds the city. Only what changed since last time is redone.')
+    ap.add_argument('--draft', action='store_true', help='quick light, only for areas that changed (default)'); ap.add_argument('--final', action='store_true', help='clean light, also for the neighbours of what changed'); ap.add_argument('--no-light', action='store_true', help='shapes and colours only')
+    ap.add_argument('--district'); ap.add_argument('--area'); ap.add_argument('--only', nargs='+', help='areas to build, such as boat-quay/south boat-quay/north'); ap.add_argument('--state', action='append', help='lighting state; can be given more than once'); ap.add_argument('--spp', type=int, help='light samples')
+    a = ap.parse_args(); t0 = time.time(); q0 = dict(Q['final' if a.final else 'draft'])
+    if a.spp: q0['spp'] = a.spp; q0['dir'] = max(3, a.spp // 3)
     import schema; problems = schema.check()
     if problems: print('\n'.join(problems)); print(f'\n{len(problems)} mistake(s) in the world files. Nothing was built.'); sys.exit(1)
-    import signs; signs.main(); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); G, info = {}, {}; geo_hash = {}; light_hash = {}
-    for d in worldio.districts():
-        for cid, obs in chunks_of(d).items():
-            rs = comp.build_all(obs); h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
-            if g['P'] is None: continue
-            G[cid] = g; geo_hash[cid] = h; light_hash[cid] = sha(*[r['light_key'] for r in rs]); info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)], eaves=[q for o in obs for q in eaves_of(o)], route=obs[0].get('route'), speed=obs[0].get('speed', 1.6))
-    for k in [k for k in man['chunks'] if k not in G]: del man['chunks'][k]
-    states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
-    from bscene import light_state, average_albedo; average_albedo()
-    for cid, g in G.items():
-        if (a.district and not cid.startswith(a.district + '/')) or (a.area and not cid.endswith('/' + a.area)) or (a.only and cid not in a.only): continue
-        c = man['chunks'].setdefault(cid, {}); size = c['size'] = max(q['size'], c.get('size', 0)); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, size); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: always(k); near = [k for k in G if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
-        geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); c.pop('close', None); meta2 and c.update(close=dict(file=f + '.close.geo.gz', bytes=meta2['bytes'], tris=meta2['tris'])); c.update(meta, always=far(cid) or moving(cid), **({'route': info[cid]['route'], 'speed': info[cid]['speed']} if moving(cid) else {}), colliders=info[cid]['colliders'], walkable=info[cid]['walkable'], eaves=info[cid]['eaves'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
-        put = lambda: [os.replace(q + '.new', q) for q in (geo, near_geo) if os.path.exists(q + '.new')]      # new shape and new light appear together
-        shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape; q = dict(Q['rough']) if a.no_light else q0
-        if a.no_light and fits: put(); continue
-        if a.no_light and c['light']: print('  the shape changed, so it gets a quick rough light')
-        tops = None
+    import signs, textures; signs.main(); textures.main((1024,)); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); C = man['chunks']; where = J(os.path.join(B, 'objects.json'), {})
+    names, before = list(surfaces()), [x['name'] for x in man.get('surfaces', [])]
+    if names[:len(before)] != before: print('surfaces.json: new surfaces must be added at the end, and existing ones may not move or be renamed, because built areas refer to them by number.'); sys.exit(1)
+    areas = {cid: obs for d in worldio.districts() for cid, obs in chunks_of(d).items()}; code = sha(FORMAT, open(atlas.__file__).read(), open(ex.__file__).read()); defs = {cid: sha(code, *[comp.object_hash(o) for o in obs]) for cid, obs in areas.items()}
+    for k in [k for k in C if k not in areas]: del C[k]
+    where = {k: v for k, v in where.items() if v[0] in areas}; states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
+    # An area whose text did not change is not touched, whatever computer it was built on. Shapes are only made when they are needed.
+    made = {}; same = lambda cid: C.get(cid, {}).get('defs') == defs[cid] and os.path.exists(os.path.join(B, chunk_file(cid) + '.geo.gz'))
+    def shape_of(cid):
+        if cid not in made:
+            rs = comp.build_all(areas[cid]); made[cid] = (comp.join(rs), rs)
+            for k in list(made)[:-14]: del made[k]
+        return made[cid]
+    def facts(cid):
+        """(low corner, high corner, light key) or None for an area without anything to see"""
+        c = C.get(cid, {})
+        if same(cid) and 'light_key' in c: return np.array(c['lo']), np.array(c['hi']), c['light_key']
+        g, rs = shape_of(cid)
+        return None if g['P'] is None else (np.round(g['P'].min(0), 2), np.round(g['P'].max(0), 2), sha(*[r['light_key'] for r in rs]))
+    F = {cid: f for cid in areas if (f := facts(cid)) is not None}; from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
+    looks = json.dumps({k: [v.get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')] for k, v in surfaces().items()}, sort_keys=True)
+    for cid in todo:
+        c = C.setdefault(cid, {}); light = c.setdefault('light', {}); size = max(q0['size'], c.get('size', 0)); lo, hi = F[cid][0] - LIGHT_RADIUS, F[cid][1] + LIGHT_RADIUS
+        near = sorted(k for k in F if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (F[k][0][:2] < hi[:2]).all() and (F[k][1][:2] > lo[:2]).all()); work = {}
         for st in states:
-            S = light_state(st); own = sha(light_hash[cid], json.dumps({k: S.get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True), size, BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()})); lh = sha(own, *[light_hash[k] for k in sorted(near)]); had = c['light'].get(st, {}); ok = fits and os.path.exists(os.path.join(B, had.get('map', '?')))
-            if ok and had.get('hash') == lh and not (a.final and had.get('quality') != 'final'): print(' ', st, 'unchanged'); put(); continue
-            if ok and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); put(); continue
+            S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks)
+            own = sha(F[cid][2], S, size, BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()})); full = sha(own, *[F[k][2] for k in near]); good = there and not (a.final and had.get('quality') != 'final')
+            if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
+            if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
+            work[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
+        if same(cid) and (a.no_light or not work): quiet += 1; continue
+        g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
+        perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up triangles, {meta['bytes'] / 1e6:.1f} MB", flush=True)
+        entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
+        if moving(cid): entry.update(route=areas[cid][0]['route'], speed=areas[cid][0].get('speed', 1.6))
+        if meta2: entry['close'] = dict(file=f + '.close.geo.gz', bytes=meta2['bytes'], tris=meta2['tris'])
+        for r in rs:
+            if r['geo'] is not None and len(r['geo']['P']): where[r['id']] = [cid, *[[round(float(v), 1) for v in e] for e in (r['geo']['P'].min(0), r['geo']['P'].max(0))]]
+        def put():
+            """new shape and new light appear together"""
+            for z in (geo, near_geo):
+                if os.path.exists(z + '.new'): os.replace(z + '.new', z)
+            c.clear(); c.update(entry, light=light); save_manifest(man, {cid})
+        if fits and a.no_light: put(); continue
+        for st in [st for st in light if not fits and st not in states]: print(f'  {st} needs new light too, because the shape changed: run world:build without --state'); del light[st]          # light is stored per corner
+        if a.no_light: print('  new shape: it gets a quick rough light'); work = {st: dict(hash='', own='', text='', quality='rough') for st in work}
+        q = dict(Q['rough']) if a.no_light else q0
+        if work:
             import bake
-            if tops is None: tops = height_map([g] + [G[k] for k in near], info[cid]['lo'], info[cid]['hi']); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops); ok.any() or ok.__setitem__(slice(None), False)
-            r = bake.bake(g, sh, S, [G[k] for k in near], q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv); perm2 is not None and ex.vertex_light(os.path.join(B, p + '.close.light.gz'), perm2, r, rv)
-            c['light'][st] = dict(hash=lh, own=own, quality='final' if a.final else 'draft', map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {})); put(); c['shape'] = shape; save_manifest(man, {cid}); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
-    from textures import layers; man['textures'] = [t.replace(':', '_') for t in layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
+            N = [shape_of(k)[0] for k in near]; tops = height_map([g] + N, F[cid][0], F[cid][1]); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops); ok.any() or ok.__setitem__(slice(None), False)
+        for st, note in work.items():
+            r = bake.bake(g, sh, light_state(st), N, q['spp'], q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv); perm2 is not None and ex.vertex_light(os.path.join(B, p + '.close.light.gz'), perm2, r, rv)
+            light[st] = dict(note, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {})); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
+        put()
+    man['textures'] = [t.replace(':', '_') for t in textures.layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
     man['probes'] = J(os.path.join(B, 'probes/layout.json'), dict(list=[], grid=None)); man['terrain'] = terrain_table(); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
-    save_manifest(man, set()); later and print('Light from the change has not reached these neighbours yet (npm run world:build -- --final does that):\n  ' + '\n  '.join(later)); print('built in', round(time.time() - t0), 's')
+    json.dump(where, open(os.path.join(B, 'objects.json'), 'w'), separators=(',', ':')); save_manifest(man, set(todo)); sweep(man)
+    if quiet: print(f'{quiet} area(s) unchanged')
+    if later: print('Light from the change has not reached these neighbours yet (npm run world:build -- --final does that):\n  ' + '\n  '.join(later))
+    print('built in', round(time.time() - t0), 's')
+def sweep(man):
+    """remove files of areas that no longer exist"""
+    keep = {os.path.normpath(os.path.join(B, f)) for c in man['chunks'].values() for f in [c.get('file', ''), c.get('close', {}).get('file', '')] + [v for l in c.get('light', {}).values() for k, v in l.items() if k in ('map', 'dir', 'vert', 'close')]}
+    for f in glob.glob(os.path.join(B, 'chunks/*.gz')) + glob.glob(os.path.join(B, 'light/*/*')):
+        if os.path.normpath(f) not in keep and time.time() - os.path.getmtime(f) > 6 * 3600: os.remove(f)
 def sound_table():
     """where water laps (banks, every 12 m) and where insects sing (trees, thinned out)"""
     import terrain; W, T = [], []

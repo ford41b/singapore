@@ -108,7 +108,7 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 		const metal = Bm.z, diffuse = base.mul( float( 1 ).sub( metal ) ).mul( light.E ).mul( relight( light.r, nt ) ).mul( ao );
 		const f0 = mix( vec3( mix( float( .04 ), float( .022 ), pool ) ), base, metal ), R = reflect( V.negate(), Ns ).toVar(), Rl = vec3( R.x, abs( R.y ).mul( step( 0, n.z ) ).add( R.y.mul( float( 1 ).sub( step( 0, n.z ) ) ) ), R.z );
 		const spec = S.reflect( P, Rl, rough, light.E ).toVar(); if ( S.trace ) S.trace( { P, R: Rl, N: Ns, V, rough, ground, spec, wet: open } );
-		const F = envBRDF( f0, rough, nv ), out = diffuse.add( spec.mul( F ).mul( ao ) ).toVar();
+		const F = envBRDF( f0, rough, nv ), out = ( S.show === 'light' ? light.E.mul( .3 ) : S.show === 'reflections' ? spec.mul( F ).mul( ao ).mul( 2 ) : S.show === 'colour' ? base.mul( 60 ) : diffuse.add( spec.mul( F ).mul( ao ) ) ).toVar();
 		// light sources
 		If( glow.greaterThan( int( 0 ) ), () => { const tube = hash( floor( vec3( P.x, P.z, P.y ).div( vec3( 4, 4, 2.5 ) ) ) ), tick = hash( vec3( floor( S.time.mul( 11 ) ), tube, 2.2 ) ), flicker = select( glow.equal( int( GLOW.indexOf( 'neon' ) + 1 ) ).and( tube.greaterThan( .8 ) ), mix( float( 1 ), mix( float( .35 ), float( 1 ), step( .3, tick ) ), step( .72, fract( S.time.mul( .13 ).add( tube.mul( 9 ) ) ) ) ), float( 1 ) ), g = S.glow.element( glow.sub( 1 ) ).mul( v.streak ).mul( flicker ); out.assign( mix( tint, tex.rgb, atlas ).mul( g ).add( out.mul( .6 ) ) ); } );
 		return finish( S, out, P );

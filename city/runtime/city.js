@@ -9,9 +9,9 @@ const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped b
 const CLOSE = [ 62, 100 ]; // the same for small parts: chairs, leaves, door handles
 const smooth = t => t * t * ( 3 - 2 * t );
 
-export async function loadCity( { renderer, base = '/city/build/', transcoder = '/basis/', districts = null, state = 'blue-hour', textureSize = 1024, onProgress = () => {} } ) {
+export async function loadCity( { renderer, base = '/city/build/', transcoder = '/basis/', districts = null, state = 'blue-hour', textureSize = 1024, onProgress = () => {}, show = null } ) {
 	const manifest = await ( await fetch( base + 'manifest.json' ) ).json(); if ( ! manifest.states[ state ] ) throw new Error( `No lighting state "${state}". Available: ${Object.keys( manifest.states ).join( ', ' )}` );
-	const city = new City( renderer, base, transcoder, manifest, districts || Object.keys( manifest.districts ), textureSize, onProgress ); await city.start( state ); return city;
+	const city = new City( renderer, base, transcoder, manifest, districts || Object.keys( manifest.districts ), textureSize, onProgress ); city.show = show; await city.start( state ); return city;
 }
 
 class City {
@@ -23,7 +23,7 @@ class City {
 	async start( state ) {
 		const M = this.manifest, layer = k => M.textures.map( t => `textures/${t}.${k}.${this.size}.ktx2` ); let n = 0; const tick = () => this.onProgress( ++ n / ( 2 * M.textures.length + 6 ) );
 		const [ color, normal, sky, probes ] = await Promise.all( [ this.store.array( layer( 'c' ), { aniso: 8 }, tick ), this.store.array( layer( 'n' ), { aniso: 4 }, tick ), this.store.ktx( M.states[ state ].sky_file ), this.probes( state ) ] );
-		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, ...this.probeTables() } ); S.gridBox.value.set( ...this.gridBox );
+		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, ...this.probeTables() } ); S.show = this.show; S.gridBox.value.set( ...this.gridBox );
 		this.skyTexture = { [ state ]: sky }; this.probeTexture = { [ state ]: probes };
 		const sm = this.skyMat = skyMaterial( S, sky, sky, M.states[ state ].sky_cover ); this.sky = new THREE.Mesh( new THREE.SphereGeometry( 3000, 48, 24 ), sm ); this.sky.frustumCulled = false; this.sky.renderOrder = 10; this.sky.name = 'sky'; this.group.add( this.sky );
 		// the river and bay act as one mirror, drawn from below the surface at half size

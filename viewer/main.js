@@ -10,7 +10,7 @@ const renderer = new THREE.WebGPURenderer( { canvas, antialias: false, reversedD
 const ratio = q.has( 'ratio' ) ? +q.get( 'ratio' ) : Math.min( devicePixelRatio, 1.6 ); renderer.setPixelRatio( ratio ); renderer.setSize( innerWidth, innerHeight, false );
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera( 62, innerWidth / innerHeight, .08, 4000 ); renderer.setClearColor( 0x000000, 1 );
 const state = q.get( 'state' ) || 'blue-hour';
-const city = await loadCity( { renderer, state, districts: q.has( 'districts' ) ? q.get( 'districts' ).split( ',' ) : null, onProgress: f => $( 'bar' ).style.width = f * 70 + '%' } ).catch( e => { $( 'where' ).textContent = 'The city could not be loaded: ' + e.message; throw e; } );
+const city = await loadCity( { renderer, state, show: q.get( 'show' ), districts: q.has( 'districts' ) ? q.get( 'districts' ).split( ',' ) : null, onProgress: f => $( 'bar' ).style.width = f * 70 + '%' } ).catch( e => { $( 'where' ).textContent = 'The city could not be loaded: ' + e.message; throw e; } );
 scene.add( city.group ); const look = new Look( renderer, scene, camera, city ), walker = new Walker( camera, canvas, city );
 const start = city.places.find( p => p.id === ( q.get( 'at' ) || 'boat-quay' ) ) || city.places[ 0 ] || { at: [ - 500, - 95 ], heading: 135 }; walker.place( start );
 addEventListener( 'resize', () => { renderer.setSize( innerWidth, innerHeight, false ); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); } );

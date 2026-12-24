@@ -33,7 +33,7 @@ def chain(b, o):
                         for sy in (-1, 1): b.tube([(-.4, sy * .24, k), (.4, sy * .24, k + .6)], .022, 4, detail=1); b.tube([(.4, sy * .24, k), (-.4, sy * .24, k + .6)], .022, 4, detail=1)
                         for sx in (-1, 1): b.tube([(sx * .42, -.22, k), (sx * .42, .22, k + .6)], .018, 4, detail=1)
                     b.box(-.66, -.46, H, .66, .46, H + .16, bevel=.02, light='vert'); b.box(-.78, -.56, H + .16, .78, .56, H + .3, bevel=.03, light='vert'); b.box(-.5, -.36, H + .3, .5, .36, H + .62, bevel=.04, light='vert'); b.lathe([(.3, H + .62), (.34, H + .7), (.2, H + .84), (.12, H + .9), (.17, H + 1.05), (.1, H + 1.2), (.001, H + 1.25)], 14)
-                    b.quad((-.3, -.1, .64), (.3, -.1, .64), (.3, .1, .64), (-.3, .1, .64), mat='floodlight', tint=warm, glow=.35, light='vert')
+                    b.quad((-.3, -.1, .64), (.3, -.1, .64), (.3, .1, .64), (-.3, .1, .64), mat='floodlight', tint=colour(o.get('floodlights'), '#ffb765'), glow=.35, light='vert')
                 tops.append((px, y, z0 + H - .2)); mid = L / 2
                 for sg, reach in ((1, L / 2 - inset), (-1, inset)):              # straight stays made of flat eyebars
                     for f in ((.28, .52, .76, 1.0) if sg > 0 else (1.0, .62)):

@@ -12,7 +12,7 @@ import numpy as np
 from shapely.geometry import Polygon
 from mesh import Builder, unit
 from world import colour, room, shade
-import terrain, ground, tower
+import terrain, ground, tower, props
 def window(b, x, z0, z1, w, y, seed, lit, col, panes=(2, 4), kind='hotel room', sill=True, arch='flat', stone=None):
     """sash window set at depth y inside an opening"""
     f = .07; x0, x1 = x - w / 2, x + w / 2; b.quad((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), mat='window', tint=room(kind, lit, seed), light='vert', step=9, uvoff=False, uv=[(x0, 0.8), (x1, .8), (x1, .8 + z1 - z0), (x0, .8 + z1 - z0)], grime=.25)
@@ -33,7 +33,7 @@ def column(b, x, y, z0, z1, r, mat, col, fluted=True, order='doric'):
         b.lathe([(e, H - r * 1.15), (e * 1.08, H - r * 1.1), (e * 1.02, H - r * 1.0), (e * 1.02, H - r * .8), (e * 1.3, H - r * .5), (e * 1.32, H - r * .42)], 18, **s); b.box(-r * 1.22, -r * 1.22, H - r * .42, r * 1.22, r * 1.22, H, bevel=.015, light='vert', **s)
 CORNICE = lambda o, h: [(0, 0), (.08 * o, 0), (.10 * o, .16 * h), (.22 * o, .22 * h), (.24 * o, .40 * h), (.42 * o, .46 * h), (.9 * o, .52 * h), (.9 * o, .72 * h), (1.0 * o, .78 * h), (1.0 * o, .92 * h), (.92 * o, h), (0, h + .04)]
 def build(o, ctx=None):
-    b = Builder(o['id'], 6.0); ring = tower.ring_of(o['outline']); g = o.get('ground', float(terrain.height(*ring.mean(0)))); col = colour(o.get('colour'), 'pale stone'); mat = o.get('surface', 'stone blocks'); fr = colour(o.get('frames'), 'dark green'); n = len(ring); z = g; r = b.rng; bay = o.get('bay', 4.2); lit = o.get('lit', .5); rk = o.get('rooms', 'hotel room'); cx = ring.mean(0)
+    b = Builder(o['id'], 6.0); ring = tower.ring_of(o['outline']); g = o.get('ground', float(terrain.height(*ring.mean(0)))); col = colour(o.get('colour'), 'pale stone'); mat = o.get('surface', 'stone blocks'); fr = colour(o.get('frames'), 'dark green'); n = len(ring); z = g; r = b.rng; bay = o.get('bay', 4.2); lit = o.get('lit', .5); rk = o.get('rooms', 'hotel room'); cx = ring.mean(0); fc = colour(o['floodlights'], 'warm white') if o.get('floodlights') else None; fs = o.get('floodlight_strength', .5)
     if o.get('base_steps'): ground.sweep(b, [tuple(p) for p in ring], [(.9, -.4), (.9, .16), (.45, .16), (.45, .32), (0, .32)], closed=True, z=g, mat='pale granite', tint=shade(col, .9), base=g)
     for bi, bd in enumerate(o['bands']):
         k, h = bd['kind'], bd['height']; out = bd.get('out', .9)
@@ -62,6 +62,10 @@ def build(o, ctx=None):
         for i in range(n):
             A, B = ring[i], ring[(i + 1) % n]; L = np.linalg.norm(B - A); d = (B - A) / max(L, 1e-6)
             if L < .05: continue
+            if fc is not None and L > 2.4 and k != 'parapet':                              # floodlights: on the pavement below, and on the ledge under each upper storey
+                led = o['bands'][bi - 1].get('out', .9) if bi and o['bands'][bi - 1]['kind'] == 'cornice' else 0; nf = max(1, round(L / (bay if k == 'base' else bay * 1.0)))
+                if k == 'base' or led > .3:
+                    with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): [props.uplight(b, (q + .5) * L / nf + (bay / 2 if nf > 2 and q < nf - 1 else 0), -1.35 if k == 'base' else -led * .72, 0 if k != 'base' else .02, fc, fs * (1.0 if k == 'base' else .6)) for q in range(nf)]
             with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))), b.using(mat=mat, tint=col, grime=.25, streak=.35, base=z if bi == 0 else -100):
                 m = max(1, round(L / bay)) if L > 2.4 else 0; X = [(q + .5) * L / m for q in range(m)] if m else []
                 if k == 'base':

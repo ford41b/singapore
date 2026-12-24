@@ -935,7 +935,9 @@
       ],
       "upper": [],
       "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 4.2},
-      "source": "way/46595390"
+      "source": "way/46595390",
+      "floodlights": "#ffe0b0",
+      "floodlight_strength": 0.5
     },
     {
       "id": "empress-place/victoria-theatre",
@@ -983,7 +985,9 @@
           "roof": {"slope": 48, "overhang": 0.3, "colour": "grey"}
         }
       ],
-      "source": "rel/3899820"
+      "source": "rel/3899820",
+      "floodlights": "#fff0d8",
+      "floodlight_strength": 0.55
     },
     {
       "id": "empress-place/arts-house",
@@ -1015,7 +1019,9 @@
         {"kind": "parapet", "height": 0.9, "style": "balustrade"}
       ],
       "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 3.4},
-      "source": "way/243427705"
+      "source": "way/243427705",
+      "floodlights": "#ffe6bf",
+      "floodlight_strength": 0.45
     },
     {
       "id": "empress-place/cricket-club",
@@ -1055,7 +1061,9 @@
         {"kind": "cornice", "height": 0.4, "out": 0.8, "dentils": false}
       ],
       "roof": {"slope": 30, "overhang": 1.2, "colour": "white", "top": 6.5},
-      "source": "way/46594820"
+      "source": "way/46594820",
+      "floodlights": "#ffd9a0",
+      "floodlight_strength": 0.3
     },
     {
       "id": "empress-place/old-district-court",

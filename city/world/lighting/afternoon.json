@@ -50,5 +50,7 @@
   "ev": 10.6,
   "auto": 0.35
  },
- "wind": 0.5
+ "wind": 0.5,
+ "traffic": 1,
+ "car_light": 0.05
 }

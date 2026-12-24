@@ -78,7 +78,12 @@ def build(o, ctx=None):
     with b.at(x, y, z, rz=180 - o.get('heading', 0)):
         b.add(P * s, N, np.column_stack([a * 1.1, P[:, 2]]), F, light='vert', mat='smooth plaster', tint=col, grime=.35, streak=.45, uvoff=False, base=-100)
         if o.get('fountain', True): _jet(b, np.array([0, -1.25, 6.85]) * s, o.get('reach', 9.0), z)
+    if o.get('floodlights'):
+        for a, rr, k in ((-38, 4.6, 1.0), (38, 4.6, 1.0), (118, 4.2, .6), (-118, 4.2, .6)): t = math.radians(a + 180 - o.get('heading', 0) - 90); X, Y = x + rr * math.cos(t), y + rr * math.sin(t); _flood(b, X, Y, z, math.degrees(math.atan2(y - Y, x - X)), colour(o['floodlights'], 'cool white'), o.get('floodlight_strength', 1.0) * k)
     b.colliders.append(('poly', [(x + 1.8 * math.cos(t), y + 1.8 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 9)[:-1]], z - 1, z + 8)); return b
+def _flood(b, x, y, z, to, tint, glow):
+    import props
+    with b.at(x, y, z, rz=to - 90): props.uplight(b, 0, 0, 0, tint, glow, (.5, .36), 42)
 def _jet(b, p, reach, ground):
     """the water jet: a bundle of streams that breaks up as it falls"""
     v = 5.6; T = (math.sqrt(2 * 9.8 * (p[2] + ground))) / 9.8; r = np.random.default_rng(3)

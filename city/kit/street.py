@@ -49,7 +49,7 @@ def planter(b, o):
     with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
         with b.using(mat=m, tint=c, base=0, grime=.4): b.box(-L / 2, -W / 2, 0, L / 2, -W / 2 + t, H, bevel=.01); b.box(-L / 2, W / 2 - t, 0, L / 2, W / 2, H, bevel=.01); b.box(-L / 2, -W / 2, 0, -L / 2 + t, W / 2, H, bevel=.01); b.box(L / 2 - t, -W / 2, 0, L / 2, W / 2, H, bevel=.01)
         b.quad((-L / 2 + t, -W / 2 + t, H - .06), (L / 2 - t, -W / 2 + t, H - .06), (L / 2 - t, W / 2 - t, H - .06), (-L / 2 + t, W / 2 - t, H - .06), mat='worn concrete', tint=(.16, .11, .07), light='vert'); p = o.get('plants', 'hedge')
-        if p == 'hedge': leaf_mass(b, -L / 2 + .04, L / 2 - .04, -W / 2, W / 2, H - .05, H + o.get('growth', .45), r, int(120 * L), o.get('tint', (.47, .56, .36)), size=(.26, .42))
+        if p == 'hedge': leaf_mass(b, -L / 2 + .04, L / 2 - .04, -W / 2, W / 2, H - .05, H + o.get('growth', .45), r, int(330 * L), o.get('tint', (.42, .52, .32)), size=(.14, .24))
         elif p != 'none':
             for i in range(max(1, int(L / .45))): props.prop(b, p, -L / 2 + (i + .5) * L / max(1, int(L / .45)) + r.uniform(-.05, .05), r.uniform(-.05, .05), H - .1, rz=r.uniform(0, 360), scale=r.uniform(.8, 1.15))
     d = math.radians(o.get('heading', 0)); c, s = math.cos(d), math.sin(d); b.colliders.append(('poly', [(x + u * c + v * s, y - u * s + v * c) for u, v in ((-L / 2, -W / 2), (L / 2, -W / 2), (L / 2, W / 2), (-L / 2, W / 2))], gz(x, y), gz(x, y) + H + .3))
@@ -57,7 +57,7 @@ def hedge(b, o):
     p = np.array(o['path'], float); w, h = o.get('width', .7), o.get('height', .8)
     for a, c in zip(p, p[1:]):
         L = np.linalg.norm(c - a); d = (c - a) / L; m = (a + c) / 2
-        with b.at(*m, gz(*m), rz=math.degrees(math.atan2(d[1], d[0]))): leaf_mass(b, -L / 2, L / 2, -w / 2, w / 2, 0, h, b.rng, int(150 * L * (w + h) / 1.5), o.get('tint', (.47, .56, .36)))
+        with b.at(*m, gz(*m), rz=math.degrees(math.atan2(d[1], d[0]))): leaf_mass(b, -L / 2, L / 2, -w / 2, w / 2, 0, h, b.rng, int(330 * L * (w + h) / 1.5), o.get('tint', (.42, .52, .32)), size=(.16, .27))
     b.colliders += [('line', a, c, w / 2, gz(*a), h) for a, c in zip(p, p[1:])]
 def street_sign(b, o):
     """green street-name plate on two posts"""

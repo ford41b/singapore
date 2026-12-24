@@ -2136,6 +2136,217 @@
      "about": "top of the roof"
     }
    }
+  },
+  "cover": {
+   "about": "A utility cover in the ground.",
+   "required": [
+    "at"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "centre [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "which way it is turned"
+    },
+    "kind": {
+     "is": "one of",
+     "options": [
+      "round",
+      "square",
+      "double",
+      "hydrant"
+     ],
+     "about": "round = sewer, square and double = telecom and power, hydrant = small yellow lid"
+    },
+    "raised": {
+     "is": "number",
+     "min": -1,
+     "max": 2,
+     "about": "metres above the usual ground; roads lie at -0.13"
+    }
+   }
+  },
+  "gopuram temple": {
+   "about": "South Indian temple: a carved gate tower, a walled yard and domed shrines.",
+   "required": [
+    "at",
+    "heading",
+    "height",
+    "outline"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "middle of the entrance front [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction the front faces"
+    },
+    "height": {
+     "is": "number",
+     "min": 2,
+     "max": 80,
+     "about": "metres to the top of the tower or roof"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "walls"
+    },
+    "outline": {
+     "is": "outline",
+     "about": "the compound wall"
+    },
+    "wall": {
+     "is": "number",
+     "min": 1,
+     "max": 10,
+     "about": "height of the compound wall"
+    },
+    "gate": {
+     "is": "anything",
+     "about": "[width, depth] of the gate tower"
+    },
+    "base": {
+     "is": "number",
+     "min": 2,
+     "max": 10,
+     "about": "height of the doorway storey"
+    },
+    "tiers": {
+     "is": "whole number",
+     "min": 1,
+     "max": 9,
+     "about": "storeys of statues"
+    },
+    "shrines": {
+     "is": "anything",
+     "about": "[[east, north, size], ...] of the domed shrines inside"
+    }
+   }
+  },
+  "mosque": {
+   "about": "Mosque with two octagonal minarets and a small palace-like front.",
+   "required": [
+    "at",
+    "heading",
+    "height",
+    "outline"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "middle of the entrance front [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction the front faces"
+    },
+    "height": {
+     "is": "number",
+     "min": 2,
+     "max": 80,
+     "about": "metres to the top of the tower or roof"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "walls"
+    },
+    "outline": {
+     "is": "outline",
+     "about": "the prayer hall and yard walls"
+    },
+    "trim": {
+     "is": "colour",
+     "about": "arches, bands and domes"
+    },
+    "wall": {
+     "is": "number",
+     "min": 1,
+     "max": 15,
+     "about": "height of the walls"
+    },
+    "front_width": {
+     "is": "number",
+     "min": 3,
+     "max": 30,
+     "about": "metres between the minarets"
+    }
+   }
+  },
+  "tang temple": {
+   "about": "Temple in the Tang style: storeys of red columns and lattice windows under wide curved roofs.",
+   "required": [
+    "at",
+    "heading",
+    "height",
+    "size"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "middle of the entrance front [east, north]"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction the front faces"
+    },
+    "height": {
+     "is": "number",
+     "min": 2,
+     "max": 80,
+     "about": "metres to the top of the tower or roof"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "walls"
+    },
+    "size": {
+     "is": "anything",
+     "about": "[width of the front, depth]"
+    },
+    "roof": {
+     "is": "colour",
+     "about": "roof tiles"
+    },
+    "levels": {
+     "is": "anything",
+     "about": "per storey [size compared with the ground floor, storey height, eaves, roof rise]"
+    },
+    "room": {
+     "is": "text",
+     "about": "what is seen behind the windows, from materials/rooms.json"
+    }
+   }
   }
  }
 }

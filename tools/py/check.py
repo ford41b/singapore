@@ -61,7 +61,7 @@ def paths(D, obs, only, out, cell=.4):
     import compile as comp, build
     from scipy.ndimage import label
     import shapely
-    W = [walk.shape(w) for o in obs for w in walk.areas_of(o)]; U = unary_union(W); col = []
+    W = [walk.shape(w) for o in obs for w in walk.areas_of(o)]; U = unary_union(W); col = []; comp.build_all(obs)
     for o in obs:
         if o['type'] in ('tree', 'lamp post') or 'path' in o and o['type'] not in BRIDGE and not o.get('solid', True): pass
         for c in comp.build_object(o)['colliders']:

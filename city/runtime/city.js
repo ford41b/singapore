@@ -6,6 +6,7 @@ import { TextureStore, pixel } from './textures.js';
 import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, GLOW, DETAIL, PROBE } from './shading.js';
 
 const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped beyond FAR (skyline areas are always kept)
+const CLOSE = [ 62, 100 ]; // the same for small parts: chairs, leaves, door handles
 const smooth = t => t * t * ( 3 - 2 * t );
 
 export async function loadCity( { renderer, base = '/city/build/', transcoder = '/basis/', districts = null, state = 'blue-hour', textureSize = 1024, onProgress = () => {} } ) {
@@ -16,7 +17,7 @@ export async function loadCity( { renderer, base = '/city/build/', transcoder = 
 class City {
 	constructor( renderer, base, transcoder, manifest, districts, size, onProgress ) {
 		Object.assign( this, { renderer, base, manifest, districts, size, onProgress } ); this.store = new TextureStore( renderer, base, transcoder ); this.group = new THREE.Group(); this.group.name = 'city'; this.chunks = new Map(); this.bytes = 0; this.time = 0;
-		for ( const id in manifest.chunks ) if ( districts.includes( id.split( '/' )[ 0 ] ) ) this.chunks.set( id, { id, info: manifest.chunks[ id ], status: 'none' } );
+		for ( const id in manifest.chunks ) if ( districts.includes( id.split( '/' )[ 0 ] ) ) { const info = manifest.chunks[ id ], c = { id, info, status: 'none' }; this.chunks.set( id, c ); if ( info.close ) { const light = {}; for ( const s in info.light ) light[ s ] = { vert: info.light[ s ].close }; this.chunks.set( id + ' close-up', { id: id + ' close-up', parent: c, info: { file: info.close.file, light, lo: info.lo, hi: info.hi }, status: 'none' } ); } }
 		this.places = districts.flatMap( d => ( manifest.districts[ d ].places || [] ).map( p => ( { ...p, district: d } ) ) );
 	}
 	async start( state ) {
@@ -66,7 +67,7 @@ class City {
 			for ( let i = 0; i < N; i ++ ) { pos[ i * 3 ] = a.pos[ i * 3 ] / 2048; pos[ i * 3 + 1 ] = a.pos[ i * 3 + 2 ] / 2048; pos[ i * 3 + 2 ] = - a.pos[ i * 3 + 1 ] / 2048; uvm[ i * 3 ] = a.uv[ i * 2 ] / 16384; uvm[ i * 3 + 1 ] = a.uv[ i * 2 + 1 ] / 16384; uvm[ i * 3 + 2 ] = a.base[ i ] / 256; data[ i * 4 ] = a.nrm[ i ]; data[ i * 4 + 1 ] = a.tint[ i ]; data[ i * 4 + 2 ] = a.luv[ i ]; data[ i * 4 + 3 ] = a.aux[ i ]; }
 			g.setAttribute( 'position', new THREE.BufferAttribute( pos, 3 ) ); g.setAttribute( 'uvm', new THREE.BufferAttribute( uvm, 3 ) ); g.setAttribute( 'data', new THREE.BufferAttribute( data, 4 ) ); g.setAttribute( 'flag', new THREE.BufferAttribute( new Uint8Array( a.flag.buffer ), 4 ) ); g.setIndex( new THREE.BufferAttribute( new Uint32Array( a.index.buffer ), 1 ) );
 			g.setAttribute( 'lightA', new THREE.BufferAttribute( new Uint32Array( N * 3 ), 3 ) ); g.setAttribute( 'lightB', new THREE.BufferAttribute( new Uint32Array( N * 3 ), 3 ) );
-			const o = header.origin, lo = header.lo, hi = header.hi; c.geometry = g; c.header = header; c.verts = N; c.light = {}; c.meshes = []; c.sphere = new THREE.Sphere().setFromPoints( [ new THREE.Vector3( lo[ 0 ] - o[ 0 ], lo[ 2 ] - o[ 2 ], o[ 1 ] - lo[ 1 ] ), new THREE.Vector3( hi[ 0 ] - o[ 0 ], hi[ 2 ] - o[ 2 ], o[ 1 ] - hi[ 1 ] ) ] );
+			const o = header.origin, lo = header.lo, hi = header.hi; c.geometry = g; c.header = header; c.verts = N; c.light = c.parent ? c.parent.light : {}; c.meshes = []; c.sphere = new THREE.Sphere().setFromPoints( [ new THREE.Vector3( lo[ 0 ] - o[ 0 ], lo[ 2 ] - o[ 2 ], o[ 1 ] - lo[ 1 ] ), new THREE.Vector3( hi[ 0 ] - o[ 0 ], hi[ 2 ] - o[ 2 ], o[ 1 ] - hi[ 1 ] ) ] );
 			await this.light( c, this.state, 'A' ); if ( this.changing ) await this.light( c, this.to, 'B' );
 			const box = new THREE.Box3( new THREE.Vector3( lo[ 0 ], lo[ 2 ], - hi[ 1 ] ), new THREE.Vector3( hi[ 0 ], hi[ 2 ], - lo[ 1 ] ) ); c.box = box;
 			for ( const [ kind, detail, start, count ] of header.groups ) {
@@ -79,16 +80,16 @@ class City {
 	}
 	async light( c, state, slot ) {
 		const l = c.info.light[ state ]; if ( ! l ) { console.warn( `Area ${c.id} has no light for ${state}` ); return; }
-		const [ { arrays: a }, map, dir ] = await Promise.all( [ readPacked( this.base + l.vert, n => this.bytes += n ), this.store.ktx( l.map ), this.store.ktx( l.dir ) ] ), at = c.geometry.attributes[ 'light' + slot ], d = at.array, N = c.verts;
-		for ( let i = 0; i < N; i ++ ) { d[ i * 3 ] = a.rg[ i ]; d[ i * 3 + 1 ] = a.b[ i ]; d[ i * 3 + 2 ] = a.dir[ i ]; } at.needsUpdate = true; c.light[ 'map' + slot ] = map; c.light[ 'dir' + slot ] = dir;
+		const [ { arrays: a }, map, dir ] = await Promise.all( [ readPacked( this.base + l.vert, n => this.bytes += n ), l.map && this.store.ktx( l.map ), l.dir && this.store.ktx( l.dir ) ] ), at = c.geometry.attributes[ 'light' + slot ], d = at.array, N = c.verts;
+		for ( let i = 0; i < N; i ++ ) { d[ i * 3 ] = a.rg[ i ]; d[ i * 3 + 1 ] = a.b[ i ]; d[ i * 3 + 2 ] = a.dir[ i ]; } at.needsUpdate = true; if ( map ) { c.light[ 'map' + slot ] = map; c.light[ 'dir' + slot ] = dir; }
 	}
-	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; }
-	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); for ( const k in c.light ) c.light[ k ].dispose(); c.meshes = []; c.geometry = null; c.status = 'none'; }
+	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; if ( c.parent ) return; L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; }
+	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ].dispose(); c.meshes = []; c.geometry = null; c.status = 'none'; }
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */
 	async stream( p ) {
-		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ); if ( c.status === 'none' && d < NEAR ) want.push( [ d, c ] ); else if ( c.status === 'ready' && d > FAR && ! this.changing ) this.drop( c ); }
-		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' ) await this.load( c ); } ); return this.queue;
+		const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), [ near, far ] = c.parent ? CLOSE : [ NEAR, FAR ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
+		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ , c ] of want ) if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } ); return this.queue;
 	}
 	/** boats and other things with a route: once round takes length / speed seconds */
 	move( c ) {

@@ -712,6 +712,493 @@
       "at": [-229.49, -108.0],
       "heading": 246,
       "description": "street lamp"
+    },
+    {
+      "id": "uob-riverside/cover-1",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-443.72, -191.58],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-2",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-435.06, -194.51],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-3",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-458.09, -189.63],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-4",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-413.95, -118.01],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-5",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-463.5, -112.26],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-6",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-422.31, -119.05],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-7",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-449.63, -112.48],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-8",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-469.16, -103.88],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-9",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-382.41, -141.11],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-10",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-416.46, -125.79],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-11",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-405.7, -134.32],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-12",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-427.59, -114.15],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-13",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-404.34, -122.09],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-14",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-379.97, -131.15],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-15",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-393.78, -135.0],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-16",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-458.82, -138.15],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-17",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-376.09, -122.15],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-18",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-470.7, -118.22],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-19",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-390.48, -125.61],
+      "heading": 94.7,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-20",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-388.29, -195.61],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-21",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-407.58, -194.01],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-22",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-485.39, -174.04],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-23",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-459.28, -174.13],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-24",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-477.18, -179.58],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-25",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-400.11, -196.48],
+      "heading": 95.8,
+      "area": "west"
+    },
+    {
+      "id": "uob-riverside/cover-26",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-286.27, -178.04],
+      "heading": 62.9,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-27",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-269.33, -175.67],
+      "heading": 62.9,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-28",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-277.39, -177.52],
+      "heading": 62.9,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-29",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-308.81, -196.09],
+      "heading": 62.9,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-30",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-345.28, -176.48],
+      "heading": 7.5,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-31",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-338.72, -153.61],
+      "heading": 7.5,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-32",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-229.7, -121.96],
+      "heading": 155.7,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-33",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-347.49, -156.9],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-34",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-335.45, -196.33],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-35",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-354.48, -140.17],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-36",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-338.07, -174.48],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-37",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-360.59, -131.38],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-38",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-267.6, -161.66],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-39",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-242.5, -83.9],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-40",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-301.88, -115.74],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-41",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-320.26, -188.04],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-42",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-233.69, -149.36],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-43",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-328.29, -125.43],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-44",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-325.59, -197.36],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-45",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-258.58, -91.53],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-46",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-261.81, -102.93],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-47",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-306.07, -186.14],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-48",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-288.25, -112.38],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-49",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-280.11, -106.41],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-50",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-348.6, -168.38],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-51",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-344.86, -148.41],
+      "heading": 154.1,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-52",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-275.7, -186.95],
+      "heading": 62.9,
+      "area": "east"
+    },
+    {
+      "id": "uob-riverside/cover-53",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-244.83, -170.06],
+      "heading": 62.9,
+      "area": "east"
     }
   ]
 }

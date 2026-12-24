@@ -1108,6 +1108,1497 @@
       ],
       "roof": {"slope": 26, "overhang": 0.7, "colour": "white", "top": 3},
       "source": "way/474991678"
+    },
+    {
+      "id": "empress-place/cover-1",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-413.47, 178.05],
+      "heading": 176.5,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-2",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-418.27, 166.32],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-3",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-409.02, 170.76],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-4",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-439.82, 127.88],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-5",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-443.16, 162.8],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-6",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-471.0, 166.7],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-7",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-401.15, 119.93],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-8",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-456.14, 142.28],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-9",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-446.91, 151.88],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-10",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-457.39, 169.07],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-11",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-476.86, 159.23],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-12",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-414.38, 108.66],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-13",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-435.34, 151.55],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-14",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-402.79, 68.73],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-15",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-436.33, 159.44],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-16",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-442.39, 138.97],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-17",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-444.38, 109.46],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-18",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-423.35, 94.63],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-19",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-403.45, 100.72],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-20",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-420.7, 137.39],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-21",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-431.41, 128.5],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-22",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-412.39, 150.76],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-23",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-454.26, 132.39],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-24",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-400.28, 58.72],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-25",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-401.22, 79.2],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-26",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-425.85, 150.22],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-27",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-414.54, 142.28],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-28",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-398.25, 157.02],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-29",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-409.82, 115.13],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-30",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-432.1, 141.64],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-31",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-458.87, 153.86],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-32",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-416.82, 91.78],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-33",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-410.77, 83.7],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-34",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-449.2, 120.02],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-35",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-471.05, 183.62],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-36",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-437.36, 119.96],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-37",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-338.4, 112.14],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-38",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-365.91, 131.23],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-39",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-373.32, 152.89],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-40",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-321.93, 99.88],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-41",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-316.23, 16.31],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-42",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-332.54, -4.81],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-43",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-345.72, 25.44],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-44",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-363.04, 51.3],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-45",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-376.32, 76.93],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-46",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-380.41, 54.25],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-47",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-336.32, 3.95],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-48",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-301.52, 15.94],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-49",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-302.38, 1.34],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-50",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-350.23, 13.27],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-51",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-295.33, 19.5],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-52",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-327.11, 10.65],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-53",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-311.44, 5.96],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-54",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-322.67, 4.72],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-55",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-310.82, -21.97],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-56",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-319.47, -12.15],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-57",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-304.2, -28.3],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-58",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-392.31, 55.83],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-59",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-298.6, -9.68],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-60",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-371.34, 21.1],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-61",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-384.08, 39.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-62",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-361.13, 31.74],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-63",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-327.43, -18.27],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-64",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-304.86, -13.09],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-65",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-375.5, 60.67],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-66",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-340.81, -15.39],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-67",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-310.17, -2.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-68",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-340.97, 58.39],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-69",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-297.91, -23.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-70",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-332.95, 53.96],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-71",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-325.87, 91.08],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-72",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-387.77, 131.57],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-73",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-362.53, 109.61],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-74",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-383.81, 142.62],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-75",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-316.25, 92.07],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-76",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-389.63, 164.19],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-77",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-342.66, 105.68],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-78",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-346.57, 111.75],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-79",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-374.75, 177.19],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-80",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-308.25, 77.63],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-81",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-299.45, 77.9],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-82",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-358.81, 118.59],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-83",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-350.37, 96.06],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-84",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-386.89, 120.91],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-85",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-295.23, 54.95],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-86",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-358.62, 97.81],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-87",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-324.6, 83.54],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-88",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-377.36, 127.97],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-89",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-337.48, 98.98],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-90",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-302.85, 153.49],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-91",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-298.1, 160.43],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-92",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-304.76, 135.1],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-93",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-319.49, 123.52],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-94",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-348.12, 135.83],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-95",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-291.85, 148.89],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-96",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-366.66, 141.47],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-97",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-359.82, 147.72],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-98",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-357.0, 134.66],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-99",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-345.13, 178.75],
+      "heading": 34.6,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-100",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-283.87, 72.96],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-101",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-264.96, 17.73],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-102",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-223.49, 40.39],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-103",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-191.33, 81.54],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-104",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-272.43, 41.95],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-105",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-254.38, 65.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-106",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-283.18, 32.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-107",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-198.11, 88.61],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-108",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-217.24, 96.2],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-109",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-224.62, 101.67],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-110",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-238.99, 14.26],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-111",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-239.79, 143.78],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-112",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-225.38, 150.04],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-113",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-287.18, 10.98],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-114",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-274.8, 63.68],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-115",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-246.5, 64.99],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-116",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-192.77, 108.05],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-117",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-284.48, 43.41],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-118",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-218.6, 59.47],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-119",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-231.66, 44.8],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-120",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-248.16, 8.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-121",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-288.18, 61.4],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-122",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-260.83, 40.96],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-123",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-224.13, 77.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-124",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-209.51, 68.0],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-125",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-238.03, 38.66],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-126",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-261.57, -8.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-127",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-286.31, -9.79],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-128",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-230.13, 139.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-129",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-276.53, -8.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-130",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-247.02, 77.16],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-131",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-194.49, 134.47],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-132",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-200.51, 140.09],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-133",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-237.67, 99.54],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-134",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-255.62, 19.62],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-135",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-206.19, 52.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-136",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-241.21, 30.95],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-137",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-230.56, 105.46],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-138",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-210.38, 98.45],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-139",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-274.47, 56.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-140",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-240.21, 112.66],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-141",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-249.98, 48.33],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-142",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-234.74, 149.18],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-143",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-273.25, 8.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-144",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-255.93, 72.72],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-145",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-202.93, 105.85],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-146",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-213.46, 45.56],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-147",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-279.6, 24.7],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-148",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-248.56, 37.34],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-149",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-267.01, -4.4],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-150",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-234.38, 69.79],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-151",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-228.13, 123.42],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-152",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-227.25, 32.32],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-153",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-236.1, 121.2],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-154",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-225.93, 90.13],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-155",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-265.51, 28.71],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-156",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-248.22, 16.19],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-157",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-234.19, 89.74],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-158",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-219.08, 86.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-159",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-249.81, 148.86],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-160",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-222.91, 70.77],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-161",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-285.53, 52.92],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-162",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-247.63, 121.87],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-163",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-275.66, 135.17],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-164",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-273.17, 142.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-165",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-285.32, 163.36],
+      "heading": 0.0,
+      "area": "east"
     }
   ]
 }

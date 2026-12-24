@@ -135,7 +135,24 @@ def bollards(b, o):
 def water(b, o):
     g = Polygon(o['outline'], o.get('holes', [])).buffer(0)
     with b.using(base=-100, density=.2): drape(b, g, 0, cell=60, z=0.0, mat='river water', tint=(.2, .25, .2))
-TYPES = dict(paving=paving, road=road, lines=lines, kerb=kerb, drain=drain, tactile=tactile, river_wall=river_wall, steps=steps, railing=railing, bollards=bollards, water=water)
+def cover(b, o):
+    """utility covers in the ground: round = sewer, square = telecom and power, hydrant = small yellow lid"""
+    x, y = o['at']; k = o.get('kind', 'round'); z = float(terrain.height(x, y)) + o.get('raised', 0) + .003; steel = dict(mat='bare metal', light='vert', base=-100, grime=.8)
+    with b.at(x, y, z, rz=-o.get('heading', 0)):
+        if k == 'round':
+            b.lathe([(.39, -.01), (.39, .003), (.335, .003), (.333, -.004), (.327, -.004), (.325, .002), (.001, .002)], 28, tint=(.2, .19, .18), **steel)
+            for i in range(7):
+                for j in range(7):
+                    u, v = (i - 3) * .088, (j - 3) * .088
+                    if math.hypot(u, v) < .3: b.box(u - .028, v - .012, 0, u + .028, v + .012, .007, bevel=0, tint=(.27, .26, .24), **steel) if (i + j) % 2 else b.box(u - .012, v - .028, 0, u + .012, v + .028, .007, bevel=0, tint=(.27, .26, .24), **steel)
+        else:
+            L, W, n = {'square': (.72, .72, 1), 'double': (1.35, .72, 2), 'hydrant': (.34, .26, 1)}[k]; c = (.42, .34, .1) if k == 'hydrant' else (.17, .165, .16)
+            b.box(-L / 2 - .04, -W / 2 - .04, -.02, L / 2 + .04, W / 2 + .04, .002, bevel=0, tint=(.16, .15, .15), **steel)
+            for i in range(n):
+                a = -L / 2 + i * L / n; e = a + L / n - .012; b.box(a, -W / 2, 0, e, W / 2, .006, bevel=.002, tint=c, **steel)
+                for u in np.arange(a + .06, e - .03, .07):
+                    for v in np.arange(-W / 2 + .06, W / 2 - .03, .07): b.box(u - .018, v - .005, .005, u + .018, v + .005, .009, bevel=0, tint=tuple(q * 1.25 for q in c), detail=2, **steel)
+TYPES = dict(cover=cover, paving=paving, road=road, lines=lines, kerb=kerb, drain=drain, tactile=tactile, river_wall=river_wall, steps=steps, railing=railing, bollards=bollards, water=water)
 def build(o, ctx=None):
     b = Builder(o['id'], 10.0); TYPES[o['type'].replace(' ', '_')](b, o)
     if o['type'] in ('river wall', 'railing') and o.get('solid', True):

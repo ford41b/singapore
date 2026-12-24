@@ -32,13 +32,16 @@ def kinds():
 def order(g):
     """sort triangles by draw group, then level of detail, then object; renumber vertices to match"""
     k = kinds()[g['M'][g['F'][:, 0]]]; d = g['D'][g['F'][:, 0]]; key = k * 1000000 + d.astype(np.int64) * 100000 + g['O']; o = np.argsort(key, kind='stable'); F = g['F'][o]; key = key[o]; u, first = np.unique(F, return_index=True); r = np.argsort(first); perm = u[r]; inv = np.empty(len(g['P']), np.int64); inv[perm] = np.arange(len(perm)); return perm, inv[F].astype(np.int32), k[o], d[o], g['O'][o]
+def part(g, close):
+    """the triangles that are always wanted, or those only wanted from close by (detail 2 and 3)"""
+    d = g['D'][g['F'][:, 0]]; m = (d == 2) | (d == 3); m = m if close else ~m; return dict(g, F=g['F'][m], O=g['O'][m])
 def geometry(path, g, desc):
     perm, F, k, d, O = order(g); P = g['P'][perm]; lo, hi = P.min(0), P.max(0); c = np.round((lo + hi) / 2, 1); q = np.round((P - c) * 2048).astype(np.int32)
     uv = np.round(g['UV'][perm] * 16384).astype(np.int32); lm = (g['C'][perm] >= 0).astype(np.float32); flag = np.stack([g['M'][perm].astype(np.uint32), lm.astype(np.uint32), g['D'][perm].astype(np.uint32), np.zeros(len(perm), np.uint32)], 1)
     N = np.hstack([g['N'][perm], np.zeros((len(perm), 1))]); T = np.hstack([g['T'][perm], np.zeros((len(perm), 1))]); luv = np.clip(np.round(g['LUV'][perm] * 65535), 0, 65535).astype(np.uint32); B = np.where(g['B'][perm] < -50, 60, P[:, 2] - g['B'][perm]) * 0 + g['B'][perm]
     groups = []
     for kk in range(4):
-        for dd in range(4):
+        for dd in range(5):
             m = np.where((k == kk) & (d == dd))[0]
             if len(m): groups.append([kk, dd, int(m[0] * 3), int(len(m) * 3)])
     e = np.where(np.diff(O * 16 + k * 4 + d, prepend=-1) != 0)[0]; ranges = [[int(a), int(O[a])] for a in e]

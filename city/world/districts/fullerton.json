@@ -1145,6 +1145,628 @@
       "width": 9.5,
       "deck": 2.6,
       "colour": "off white"
+    },
+    {
+      "id": "fullerton/cover-1",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-224.33, -139.12],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-2",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-209.44, -70.54],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-3",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-224.9, -125.04],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-4",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-194.41, -165.26],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-5",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-202.21, -161.34],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-6",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-195.77, -115.7],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-7",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-202.88, -46.43],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-8",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-210.53, -48.71],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-9",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-203.11, -126.22],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-10",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-201.52, -55.54],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-11",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-199.5, -73.55],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-12",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-220.48, -57.14],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-13",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-196.54, -93.4],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-14",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-222.39, -72.03],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-15",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-202.21, -156.15],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-16",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-211.21, -88.04],
+      "heading": 34.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-17",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-190.45, -150.8],
+      "heading": 38.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-18",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-198.52, -134.04],
+      "heading": 38.7,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-19",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-195.83, -31.68],
+      "heading": 31.0,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-20",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-202.67, -170.09],
+      "heading": 107.1,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-21",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-227.08, -165.81],
+      "heading": 4.0,
+      "area": "west"
+    },
+    {
+      "id": "fullerton/cover-22",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-139.41, 22.45],
+      "heading": 144.4,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-23",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-121.61, 10.99],
+      "heading": 144.4,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-24",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-109.28, -9.3],
+      "heading": 144.4,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-25",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-160.21, -181.17],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-26",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-170.45, -172.72],
+      "heading": 0.0,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-27",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-108.19, -21.4],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-28",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-162.81, 0.18],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-29",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-141.72, -152.09],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-30",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-130.22, -123.46],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-31",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-102.31, -28.38],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-32",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-151.83, -163.65],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-33",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-147.45, 19.32],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-34",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-175.44, -128.08],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-35",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-145.62, -169.37],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-36",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-132.68, 37.86],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-37",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-116.45, -8.95],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-38",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-126.44, -105.05],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-39",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-135.18, 1.97],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-40",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-136.15, -127.93],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-41",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-95.74, -2.72],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-42",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-169.33, -146.27],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-43",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-113.55, -75.69],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-44",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-90.35, 26.51],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-45",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-159.08, -145.35],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-46",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-144.49, -6.94],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-47",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-153.74, -177.92],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-48",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-100.4, -10.68],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-49",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-102.59, -61.8],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-50",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-148.49, -184.86],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-51",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-87.73, -8.69],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-52",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-120.97, -113.99],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-53",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-106.25, -41.51],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-54",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-116.12, -23.96],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-55",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-130.65, -133.37],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-56",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-95.09, 15.38],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-57",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-142.92, -130.45],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-58",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-139.76, 10.28],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-59",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-166.07, -133.38],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-60",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-124.47, 30.73],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-61",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-151.19, -143.94],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-62",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-129.49, -146.17],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-63",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-113.92, -88.77],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-64",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-109.39, -68.16],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-65",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-106.0, -3.41],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-66",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-161.71, -157.53],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-67",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-156.61, 16.72],
+      "heading": 20.2,
+      "area": "east"
+    },
+    {
+      "id": "fullerton/cover-68",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-163.32, -202.57],
+      "heading": 109.4,
+      "area": "east"
     }
   ]
 }

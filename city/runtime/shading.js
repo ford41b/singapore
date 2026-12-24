@@ -29,11 +29,12 @@ export class Shared {
 	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account */
 	reflect( P, R, rough, E ) {
 		return Fn( () => {
-			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 7.13 ).mul( this.jitter ) ) ), id = int( select( n.lessThan( g.z.div( 255 ) ), g.y, g.x ).add( .5 ) ).toVar(); id.mulAssign( select( P.y.lessThan( 16 ), int( 1 ), int( 0 ) ) );
-			const info = k => this.probeInfo.load( ivec2( id, k ) ), c = info( 0 ).toVar(), lo = info( 1 ).toVar(), hi = info( 2 ).toVar(), d = normalize( R ).toVar(), dir = d.toVar();
-			If( id.greaterThan( int( 0 ) ), () => { const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t = max( lo.xyz.sub( P ).mul( inv ), hi.xyz.sub( P ).mul( inv ) ), k = max( min( min( t.x, t.y ), t.z ), 0 ); dir.assign( P.add( d.mul( k ) ).sub( c.xyz ) ); } );
-			const s = this.probe( id, dir, rough ).toVar(); const here = luminance( E ), there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 );
-			return s.mul( clamp( here.div( there ), .12, mix( float( 1.15 ), float( 2 ), rough ) ) );
+			// two nearest probes, blended; the blend is exact because a dithered choice shows up as a weave on wet ground
+			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), low = select( P.y.lessThan( 16 ), int( 1 ), int( 0 ) ), k = g.z.div( 255 ).toVar(), here = luminance( E ), d = normalize( R ).toVar();
+			const one = which => { const id = int( which.add( .5 ) ).mul( low ).toVar(), dir = d.toVar(), info = row => this.probeInfo.load( ivec2( id, row ) ), c = info( 0 ).toVar(), lo = info( 1 ).toVar(), hi = info( 2 ).toVar();
+				If( id.greaterThan( int( 0 ) ), () => { const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t = max( lo.xyz.sub( P ).mul( inv ), hi.xyz.sub( P ).mul( inv ) ), far = max( min( min( t.x, t.y ), t.z ), 0 ); dir.assign( P.add( d.mul( far ) ).sub( c.xyz ) ); } );
+				const there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 ); return this.probe( id, dir, rough ).mul( clamp( here.div( there ), .12, mix( float( 1.15 ), float( 2 ), rough ) ) ); };
+			const out = one( g.x ).toVar(); If( k.greaterThan( .04 ).and( g.x.notEqual( g.y ) ), () => { out.assign( mix( out, one( g.y ), k ) ); } ); return out;
 		} )();
 	}
 }
@@ -86,6 +87,8 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 		const wall = v.uv, big = S.noise.sample( wall.mul( .043 ) ).toVar(), mid = S.noise.sample( wall.mul( .31 ) ).toVar(), fine = S.noise.sample( wall.mul( 1.7 ).add( .37 ) ).toVar();
 		const tint = pow( v.tint, vec3( 2.2 ) ).toVar(), base = mix( tex.rgb.mul( tint ).mul( bright ), tint.mul( tex.rgb ).mul( 2 ), paint ).toVar(), lum = luminance( base ).toVar();
 		const patchy = big.r.mul( .6 ).add( mid.r.mul( .4 ) ).sub( .5 ).toVar(); base.mulAssign( patchy.mul( C.z ).mul( .7 ).add( 1 ) );
+		// roads and paving are dug up and closed again: here and there a rectangle of slightly different stone or tar
+		const rc = floor( P.xz.div( 4.6 ) ), r1 = hash( vec3( rc, 1.3 ) ), r2 = hash( vec3( rc, 4.1 ) ), rq = abs( P.xz.div( 4.6 ).sub( rc ).sub( vec2( r2.mul( .4 ).add( .3 ), r1.mul( .4 ).add( .3 ) ) ) ).sub( vec2( hash( vec3( rc, 7.7 ) ).mul( .2 ).add( .06 ), hash( vec3( rc, 9.4 ) ).mul( .2 ).add( .06 ) ) ).toVar(), patch = step( max( rq.x, rq.y ), 0 ).mul( step( .84, r1 ) ).mul( ground ).toVar(), seam = smoothstep( .006, .001, abs( max( rq.x, rq.y ) ) ).mul( step( .84, r1 ) ).mul( ground ); base.mulAssign( mix( float( 1 ), mix( float( .7 ), float( 1.22 ), r2 ), patch ) ); base.mulAssign( seam.mul( - .5 ).add( 1 ) );
 		// paint fades to chalk and flakes where a wall is worn
 		const flake = smoothstep( .60, .72, mid.g.mul( .45 ).add( big.g.mul( .35 ) ).add( fine.r.mul( .2 ) ).add( v.grime.sub( .5 ).mul( .22 ) ) ).mul( paint ).mul( C.x ).mul( float( 1 ).sub( Bm.z ) ).toVar();
 		base.assign( mix( base, vec3( lum.mul( .55 ).add( .11 ) ).mul( vec3( 1.04, 1, .93 ) ), flake.mul( .5 ) ) );

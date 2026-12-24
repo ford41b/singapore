@@ -772,6 +772,836 @@
       "deck": 5.0,
       "piers": [[-60.5, 52], [-52.5, 92], [-45, 132], [-37.5, 172], [-30, 212]],
       "colour": "pale grey"
+    },
+    {
+      "id": "merlion-park/cover-1",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-83.34, -34.92],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-2",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-77.0, -39.03],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-3",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-79.44, -15.93],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-4",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-58.37, -21.33],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-5",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-64.76, -41.35],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-6",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-55.33, -30.16],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-7",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-4.6, 2.47],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-8",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-60.26, 11.93],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-9",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-71.26, -3.74],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-10",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-56.48, -17.56],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-11",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-6.24, -7.69],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-12",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-41.45, -4.87],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-13",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-9.12, -43.7],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-14",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-80.2, 10.59],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-15",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-27.97, -24.1],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-16",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-84.51, 33.13],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-17",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-58.96, 5.05],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-18",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-13.16, 4.99],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-19",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-49.7, -24.79],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-20",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-43.87, -30.39],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-21",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-63.39, -10.8],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-22",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-6.33, -25.21],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-23",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-64.71, 18.69],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-24",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [1.37, 17.78],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-25",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [3.94, -17.75],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-26",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [25.88, 18.86],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-27",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-36.61, -31.74],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-28",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-53.26, -8.59],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-29",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-57.16, -37.4],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-30",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-0.31, 8.35],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-31",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-58.01, -45.27],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-32",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-47.68, 7.4],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-33",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-16.75, -12.38],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-34",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-21.31, -36.84],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-35",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [0.11, -48.51],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-36",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-9.4, 14.86],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-37",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-66.93, 1.77],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-38",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-79.49, -11.1],
+      "heading": 70.4,
+      "area": "north"
+    },
+    {
+      "id": "merlion-park/cover-39",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-78.09, -91.69],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-40",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-103.45, -104.27],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-41",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-95.22, -53.51],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-42",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-83.85, -78.14],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-43",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-101.5, -91.29],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-44",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-109.12, -113.66],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-45",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-78.21, -60.13],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-46",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-90.84, -109.87],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-47",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-89.18, -117.23],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-48",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-95.49, -103.55],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-49",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-85.79, -55.02],
+      "heading": 90.0,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-50",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-31.08, -97.01],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-51",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-17.22, -67.28],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-52",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-34.93, -118.57],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-53",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-14.96, -58.77],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-54",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-23.3, -82.88],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-55",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-30.01, -108.97],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-56",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-29.43, -87.51],
+      "heading": 20.1,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-57",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-65.65, -78.58],
+      "heading": 19.5,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-58",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-73.95, -113.49],
+      "heading": 19.5,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-59",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-68.63, -94.45],
+      "heading": 19.5,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-60",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-104.41, -77.51],
+      "heading": 17.2,
+      "area": "middle"
+    },
+    {
+      "id": "merlion-park/cover-61",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-118.92, -145.79],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-62",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-127.69, -195.97],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-63",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-141.93, -219.37],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-64",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-132.47, -160.6],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-65",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-130.11, -184.33],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-66",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-118.13, -133.32],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-67",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-142.35, -209.63],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-68",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-108.81, -166.93],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-69",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-104.26, -155.85],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-70",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-131.4, -172.7],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-71",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-135.15, -221.56],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-72",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-119.12, -166.8],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-73",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-133.99, -213.39],
+      "heading": 20.2,
+      "raised": -0.13,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-74",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-78.49, -203.41],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-75",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-121.65, -227.26],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-76",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-56.67, -167.75],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-77",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-104.66, -181.98],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-78",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-53.45, -156.73],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-79",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-112.05, -212.78],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-80",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-43.49, -152.99],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-81",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-94.75, -165.83],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-82",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-108.64, -219.25],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-83",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-108.06, -204.07],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-84",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-51.83, -174.74],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-85",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-59.28, -187.41],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-86",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-89.82, -204.09],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-87",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-81.28, -132.66],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-88",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-49.46, -142.42],
+      "heading": 19.7,
+      "area": "south"
+    },
+    {
+      "id": "merlion-park/cover-89",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-69.43, -195.71],
+      "heading": 19.7,
+      "area": "south"
     }
   ]
 }

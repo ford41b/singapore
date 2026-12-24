@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
 from world import ROOT, CITY, surfaces, surface_index
 KIT = os.path.join(CITY, 'kit'); CACHE = os.path.join(CITY, 'build', 'cache', 'objects')
-TYPES = {'bumboat': 'boat', 'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'landmarks' for t in ('sands tower', 'sky park', 'lotus museum', 'observation wheel', 'spiked dome', 'helix bridge', 'arch bridge')}, **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
+TYPES = {'gopuram temple': 'temples', 'mosque': 'temples', 'tang temple': 'temples', 'bumboat': 'boat', 'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'landmarks' for t in ('sands tower', 'sky park', 'lotus museum', 'observation wheel', 'spiked dome', 'helix bridge', 'arch bridge')}, **{t: 'ground' for t in ('cover', 'paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
 
 def _digest(*parts): return hashlib.sha1('\0'.join(parts).encode()).hexdigest()[:16]
 def _file(p): return open(p, encoding='utf8').read() if os.path.exists(p) else ''

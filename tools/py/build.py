@@ -4,6 +4,7 @@
 import sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+BAKE_VERSION = 'light 4'      # raise this when bake.py changes the way light looks
 import worldio, compile as comp, atlas, export_bin as ex
 import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
@@ -55,24 +56,24 @@ def main():
     if a.spp: q['spp'] = a.spp; q['dir'] = max(4, a.spp // 3)
     import schema; problems = schema.check()
     if problems: print('\n'.join(problems)); print(f'\n{len(problems)} mistake(s) in the world files. Nothing was built.'); sys.exit(1)
-    import signs; signs.main(); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); G, info = {}, {}; geo_hash = {}
+    import signs; signs.main(); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); G, info = {}, {}; geo_hash = {}; light_hash = {}
     for d in worldio.districts():
         for cid, obs in chunks_of(d).items():
             rs = comp.build_all(obs); h = sha(*[r['hash'] for r in rs], q['size'], open(atlas.__file__).read(), open(ex.__file__).read()); g = comp.join(rs)
             if g['P'] is None: continue
-            G[cid] = g; geo_hash[cid] = h; info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)])
+            G[cid] = g; geo_hash[cid] = h; light_hash[cid] = sha(*[r['light_key'] for r in rs], q['size']); info[cid] = dict(lo=g['P'].min(0), hi=g['P'].max(0), colliders=[solid_shape(r['id'], c) for r in rs for c in r['colliders']], walkable=[w for o in obs for w in walk.areas_of(o)])
     for k in [k for k in man['chunks'] if k not in G]: del man['chunks'][k]
     states = a.state or [s for s in ('blue-hour', 'afternoon', 'night') if os.path.exists(os.path.join(WORLD, 'lighting', s + '.json'))]
     from bscene import light_state, average_albedo; average_albedo()
     for cid, g in G.items():
         if (a.district and not cid.startswith(a.district + '/')) or (a.area and not cid.endswith('/' + a.area)): continue
-        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: bool(worldio.read(k.split('/')[0]).get('always')); near = [k for k in G if k != cid and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
+        c = man['chunks'].setdefault(cid, {}); f = 'chunks/' + cid.replace('/', '.'); sh = atlas.layout(g, q['size']); lo, hi = info[cid]['lo'] - LIGHT_RADIUS, info[cid]['hi'] + LIGHT_RADIUS; far = lambda k: always(k); near = [k for k in G if k != cid and (far(k) or not far(cid)) and (info[k]['lo'][:2] < hi[:2]).all() and (info[k]['hi'][:2] > lo[:2]).all()]
         geo = os.path.join(B, f + '.geo.gz'); perm, meta = ex.geometry(geo + '.new', g, dict(id=cid, sheet=[sh['w'], sh['h']])); c.update(meta, always=far(cid), colliders=info[cid]['colliders'], walkable=info[cid]['walkable'], file=f + '.geo.gz', geometry=geo_hash[cid], sheet=[sh['w'], sh['h']], light=c.get('light', {})); print(cid, f"{meta['tris']} tris, {meta['bytes'] / 1e6:.1f} MB, sheet {sh}", flush=True)
         put = lambda: os.path.exists(geo + '.new') and os.replace(geo + '.new', geo)      # new shape and new light appear together
         if a.no_light: put(); continue
         tops = None
         for st in states:
-            S = light_state(st); lh = sha(geo_hash[cid], *[geo_hash[k] for k in sorted(near)], json.dumps({k: S.get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True), q['tag'], q['spp'], open(os.path.join(os.path.dirname(__file__), 'bake.py')).read())
+            S = light_state(st); lh = sha(light_hash[cid], *[light_hash[k] for k in sorted(near)], json.dumps({k: S.get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True), q['tag'], q['spp'], BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()}))
             if c['light'].get(st, {}).get('hash') == lh and os.path.exists(os.path.join(B, c['light'][st]['map'])): print(' ', st, 'unchanged'); put(); continue
             import bake
             if tops is None: tops = height_map([g] + [G[k] for k in near], info[cid]['lo'], info[cid]['hi']); tp = texel_positions(g, sh); ok = ~np.isnan(tp[..., 0]); rt = np.zeros(ok.shape, np.float32); rt[ok] = rain_exposure(tp[ok], tops); rv = rain_exposure(g['P'], tops); ok.any() or ok.__setitem__(slice(None), False)
@@ -83,10 +84,13 @@ def main():
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     save_manifest(man, set()); print('built in', round(time.time() - t0), 's')
+def always(cid):
+    """areas that stay loaded wherever you are: a whole district with "always": true, or the areas it lists in "always_areas" """
+    d, a = cid.split('/'); D = worldio.read(d); return bool(D.get('always')) or a in D.get('always_areas', [])
 def terrain_table():
     import terrain, base64; x0, y0, c, Z = terrain.grid(); return dict(x=x0, y=y0, cell=c, w=Z.shape[1], h=Z.shape[0], data=base64.b64encode(np.round(Z * 100).astype(np.int16).tobytes()).decode())
 def surface_table():
-    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf')))) for k, s in surfaces().items()]
+    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], bright=s.get('brightness', 1), metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf')))) for k, s in surfaces().items()]
 def probe_table(S):
     """probe 0 is the sky; the rest come from the last run of tools/probes.mjs"""
     import probes; f = f"probes/{S['id']}.sky.ktx2"; os.makedirs(os.path.join(B, 'probes'), exist_ok=True); m = probes.sky_probe(S, os.path.join(B, f)); local = J(os.path.join(B, 'probes', S['id'] + '.json'), dict(files=[], light=[])); return dict(probes=[f] + local['files'], probe_light=[m] + local['light'])

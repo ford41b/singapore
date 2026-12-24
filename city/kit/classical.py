@@ -16,8 +16,10 @@ import terrain, ground, tower
 def window(b, x, z0, z1, w, y, seed, lit, col, panes=(2, 4), kind='hotel room', sill=True, arch='flat', stone=None):
     """sash window set at depth y inside an opening"""
     f = .07; x0, x1 = x - w / 2, x + w / 2; b.quad((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), mat='window', tint=room(kind, lit, seed), light='vert', step=9, uvoff=False, uv=[(x0, 0.8), (x1, .8), (x1, .8 + z1 - z0), (x0, .8 + z1 - z0)], grime=.25)
-    with b.using(mat='painted metal', tint=col, detail=1):
-        X = np.linspace(x0, x1, panes[0] + 1); Z = np.linspace(z0, z1, panes[1] + 1); b.boxes([(q, y - .03, (z0 + z1) / 2) for q in X], [(f if i in (0, panes[0]) else .035, .06, z1 - z0) for i in range(len(X))], bevel=0); b.boxes([(x, y - .03, q) for q in Z], [(w, .055, f if i in (0, panes[1]) else .03) for i in range(len(Z))], bevel=0)
+    X = np.linspace(x0, x1, panes[0] + 1); Z = np.linspace(z0, z1, panes[1] + 1); d = y - .06; k = dict(mat='painted metal', tint=col, light='vert', step=9)
+    for i, q in enumerate(X):                                              # bars: a front and two sides, nothing behind
+        e = f / 2 if i in (0, panes[0]) else .018; t = 0 if e > .02 else 1; b.quad((q - e, d, z0), (q + e, d, z0), (q + e, d, z1), (q - e, d, z1), detail=t, **k); b.quad((q - e, y, z0), (q - e, d, z0), (q - e, d, z1), (q - e, y, z1), detail=2, **k); b.quad((q + e, d, z0), (q + e, y, z0), (q + e, y, z1), (q + e, d, z1), detail=2, **k)
+    for i, q in enumerate(Z): e = f / 2 if i in (0, panes[1]) else .015; b.quad((x0, d, q - e), (x1, d, q - e), (x1, d, q + e), (x0, d, q + e), detail=0 if e > .02 else 1, **k); b.quad((x0, d, q + e), (x1, d, q + e), (x1, y, q + e), (x0, y, q + e), detail=2, **k)
 def column(b, x, y, z0, z1, r, mat, col, fluted=True, order='doric'):
     H = z1 - z0; s = dict(mat=mat, tint=col)
     with b.at(x, y, z0):
@@ -39,9 +41,9 @@ def build(o, ctx=None):
             ground.sweep(b, [tuple(p) for p in ring], CORNICE(out, h), closed=True, step=6, z=z, mat=mat, tint=col, streak=.35, base=-100, density=6)
             if bd.get('dentils', True):
                 for i in range(n):
-                    A, B = ring[i], ring[(i + 1) % n]; L = np.linalg.norm(B - A); d = (B - A) / L; m = int(L / .62)
+                    A, B = ring[i], ring[(i + 1) % n]; L = np.linalg.norm(B - A); d = (B - A) / L; m = int(L / .8)
                     if m > 1:
-                        with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): b.boxes([((q + .5) * L / m, -.32 * out, .36 * h) for q in range(m)], [(.3, .42 * out, .2 * h)], bevel=0, mat=mat, tint=shade(col, .95), detail=1)
+                        with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): b.boxes([((q + .5) * L / m, -.32 * out, .36 * h) for q in range(m)], [(.3, .42 * out, .2 * h)], bevel=0, skip='y+ z+', light='vert', mat=mat, tint=shade(col, .95), detail=1)
             z += h; continue
         if k == 'parapet':
             if bd.get('style') == 'balustrade': ground.sweep(b, [tuple(p) for p in ring], [(-.05, 0), (-.05, .18), (-.4, .18)], closed=True, step=6, z=z, mat=mat, tint=col, base=-100); ground.sweep(b, [tuple(p) for p in ring], [(-.02, h - .2), (0, h), (-.42, h), (-.42, h - .2), (-.02, h - .2)], closed=True, step=6, z=z, mat=mat, tint=col, base=-100)
@@ -55,7 +57,7 @@ def build(o, ctx=None):
                             x = (q + .5) * L / m
                             if q % 12 == 0: b.box(x - .22, .03, .15, x + .22, .43, h - .15, bevel=.01, mat=mat, tint=col, light='vert')
                             else:
-                                with b.at(x, .23, .18): b.lathe([(.07, 0), (.09, (h - .4) * .3), (.045, (h - .4) * .62), (.07, h - .38)], 8, mat=mat, tint=col, detail=1)
+                                with b.at(x, .23, .18): b.lathe([(.07, 0), (.09, (h - .4) * .3), (.045, (h - .4) * .62), (.07, h - .38)], 6, mat=mat, tint=col, detail=1)
             tower.roof(b, ring, z + .05, o); z += h; continue
         for i in range(n):
             A, B = ring[i], ring[(i + 1) % n]; L = np.linalg.norm(B - A); d = (B - A) / max(L, 1e-6)
@@ -75,18 +77,18 @@ def build(o, ctx=None):
                     fl = bd.get('floors', 1); fh = h / fl; w = bd.get('width', 1.7); giant = k == 'columns' and L > bd.get('min_edge', 14); rec = bd.get('recess', 2.4) if giant else 0; ops = [dict(x0=x - w / 2, x1=x + w / 2, z0=q * fh + bd.get('sill', .8), z1=(q + 1) * fh - bd.get('head', .7), arch='flat') for q in range(fl) for x in X]
                     if giant:
                         cap = 1.2; b.wall(0, L, 0, h, ops, y=rec, depth=.35); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, rec + .25, r.random(), 1 if r.random() < lit else 0, fr, (2, 4), rk) for p in ops]; rad = bd.get('radius', .62); e = bd.get('end', 1.9)
-                        b.quad((0, 0, 0), (L, 0, 0), (L, rec, 0), (0, rec, 0), tint=shade(col, .8)); b.quad((0, rec, h - cap), (L, rec, h - cap), (L, 0, h - cap), (0, 0, h - cap)); b.box(0, 0, h - cap, L, .05, h, bevel=0, skip='y+z+'); b.quad((0, 0, h - cap), (L, 0, h - cap), (L, 0, h), (0, 0, h))
+                        b.quad((0, 0, 0), (L, 0, 0), (L, rec, 0), (0, rec, 0), tint=shade(col, .8)); b.quad((0, rec, h - cap), (L, rec, h - cap), (L, 0, h - cap), (0, 0, h - cap)); b.box(0, 0, h - cap, L, .05, h, bevel=0, skip='y+ z+'); b.quad((0, 0, h - cap), (L, 0, h - cap), (L, 0, h), (0, 0, h))
                         for x0, x1 in ((0, e), (L - e, L)): b.quad((x0, 0, 0), (x1, 0, 0), (x1, 0, h - cap), (x0, 0, h - cap)); b.quad((x1, 0, 0), (x1, rec, 0), (x1, rec, h - cap), (x1, 0, h - cap)) if x0 == 0 else b.quad((x0, rec, 0), (x0, 0, 0), (x0, 0, h - cap), (x0, rec, h - cap))
                         nc = max(1, round((L - 2 * e) / bay)) ; [column(b, e + q * (L - 2 * e) / nc, rad * .9, 0, h - cap, rad, mat, col) for q in range(1, nc)]
                         b.box(0, .02, 0, L, .22, .9, bevel=.01, light='vert', detail=1) if bd.get('rail') else None
                     else:
                         b.wall(0, L, 0, h, ops, depth=.4); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, .28, r.random(), 1 if r.random() < lit else 0, fr, (2, 4 if fh > 3.4 else 3), rk) for p in ops]
                         for p in ops: b.box(p['x0'] - .15, -.14, p['z0'] - .16, p['x1'] + .15, .02, p['z0'], bevel=.01, light='vert', skip='y+')
-                        if (bd.get('pilasters', k == 'columns')) and m > 1 or (k == 'columns' and m): [b.box(x - .42, -.2, 0, x + .42, .02, h, bevel=.012, light='vert', skip='y+z-') for x in [q * L / m for q in range(m + 1)] if .5 < x < L - .5]
+                        if (bd.get('pilasters', k == 'columns')) and m > 1 or (k == 'columns' and m): [b.box(x - .42, -.2, 0, x + .42, .02, h, bevel=.012, light='vert', skip='y+ z-') for x in [q * L / m for q in range(m + 1)] if .5 < x < L - .5]
                         if bd.get('surround'):
-                            for p in ops: b.box(p['x0'] - .22, -.07, p['z0'], p['x0'], .02, p['z1'] + .22, bevel=.006, light='vert', skip='y+', detail=1); b.box(p['x1'], -.07, p['z0'], p['x1'] + .22, .02, p['z1'] + .22, bevel=.006, light='vert', skip='y+', detail=1); b.box(p['x0'] - .3, -.16, p['z1'] + .2, p['x1'] + .3, .02, p['z1'] + .38, bevel=.01, light='vert', skip='y+')
+                            for p in ops: b.box(p['x0'] - .22, -.07, p['z0'], p['x0'], .02, p['z1'] + .22, bevel=0, light='vert', skip='y+', detail=1); b.box(p['x1'], -.07, p['z0'], p['x1'] + .22, .02, p['z1'] + .22, bevel=0, light='vert', skip='y+', detail=1); b.box(p['x0'] - .3, -.16, p['z1'] + .2, p['x1'] + .3, .02, p['z1'] + .38, bevel=.01, light='vert', skip='y+')
         z += h
     R = o.get('roof')
     if R: import pavilion; pavilion.hipped(b, ring, z, R.get('slope', 24), R.get('overhang', .9), tint=colour(R.get('colour'), 'white'), top=R.get('top'))
-    for q in o.get('upper', []): c = build(dict(o, **dict(base_steps=False, roof=None, upper=[], id=o['id'] + '/upper'), **q, ground=z + q.get('lift', 0))); b.merge(c)
+    for q in o.get('upper', []): c = build(dict({**o, 'base_steps': False, 'roof': None, 'upper': [], 'id': o['id'] + '/upper', **q}, ground=z + q.get('lift', 0))); b.merge(c)
     b.colliders.append(('poly', ring.tolist(), g - 1, g + 8)); return b

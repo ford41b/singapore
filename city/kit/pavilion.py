@@ -16,14 +16,19 @@ def fill(b, g, z, up=True, **k):
         if not len(F): continue
         Z = z(P[:, 0], P[:, 1]) if callable(z) else np.full(len(P), float(z)); Q = np.column_stack([P, Z]); c = np.cross(Q[F[:, 1]] - Q[F[:, 0]], Q[F[:, 2]] - Q[F[:, 0]]); F = np.where((c[:, 2:3] < 0) == up, F[:, ::-1], F); n = np.cross(Q[F[:, 1]] - Q[F[:, 0]], Q[F[:, 2]] - Q[F[:, 0]]); L = np.linalg.norm(n, axis=1); F, n = F[L > 1e-7], n[L > 1e-7] / L[L > 1e-7][:, None]
         I = np.arange(len(F) * 3).reshape(-1, 3); b.add(Q[F].reshape(-1, 3), np.repeat(n, 3, 0), P[F].reshape(-1, 2), I, light=k.get('light', 'vert'), **{a: v for a, v in k.items() if a != 'light'})
-def hipped(b, outline, z, slope=26, overhang=.7, mat='roof tiles', tint=(1, 1, 1), top=None, step=2.5, soffit=None):
+def hipped(b, outline, z, slope=26, overhang=.7, mat='roof tiles', tint=(1, 1, 1), top=None, step=1.0, soffit=None):
     """tiled roof that rises evenly from every edge; top = stop at this height above the eaves and finish flat"""
-    g = Polygon(outline).buffer(0).buffer(overhang, join_style=2); t = math.tan(math.radians(slope)); d, prev = 0.0, g; end = (top / t) if top else 1e9
     from shapely import distance as _d, points
-    while True:
-        n = min(d + step, end); cur = g.buffer(-n, join_style=2); edge = g.exterior if g.geom_type == 'Polygon' else g.boundary
-        if d >= end - 1e-6 or cur.is_empty: cap = prev; H = lambda x, y: z + _d(points(x, y), edge) * t; fill(b, cap, H if not (d >= end - 1e-6) else z + d * t, mat=mat, tint=tint, base=-100, streak=.3); break
-        ring = prev.difference(cur); fill(b, ring, lambda x, y: z + np.minimum(_d(points(x, y), edge), n) * t, mat=mat, tint=tint, base=-100, streak=.3); prev, d = cur, n
+    g = Polygon(outline).buffer(0).buffer(overhang, join_style=2); t = math.tan(math.radians(slope)); d, prev = 0.0, g; end = (top / t) if top else 1e9; kw = dict(mat=mat, tint=tint, base=-100, streak=.3)
+    while d < end - 1e-6:                                                    # shrink the outline step by step: each step is a level line of the roof
+        n = min(d + step, end); cur = g.buffer(-n, join_style=2)
+        if cur.is_empty:
+            lo, hi = d, n
+            for _ in range(9): m = (lo + hi) / 2; lo, hi = (lo, m) if g.buffer(-m, join_style=2).is_empty else (m, hi)
+            if lo - d < .02: break
+            n = lo; cur = g.buffer(-n, join_style=2); end = n
+        inner = cur.boundary; fill(b, prev.difference(cur), lambda x, y: z + np.where(_d(points(x, y), inner) < 1e-4, n, d) * t, **kw); prev, d = cur, n
+    fill(b, prev, z + d * t, **kw)
     fill(b, g.difference(Polygon(outline).buffer(-.3)), z - .02, up=False, mat='painted timber', tint=soffit or colour('off white'), base=-100)
     for r in rings(g): ground.sweep(b, [tuple(p) for p in r], [(0, -.16), (.03, -.02), (.10, .03), (.10, .06), (.02, .05)], closed=True, z=z, step=4, mat='painted metal', tint=colour('off white'), base=-100, density=6)
 def build(o, ctx=None):

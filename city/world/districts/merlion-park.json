@@ -4,7 +4,7 @@
   "description": "The Merlion, its viewing deck and the One Fullerton restaurants along the bay.",
   "places": [
     {"id": "merlion-front", "name": "Merlion Park", "at": [23.5, 12.5], "heading": 243},
-    {"id": "merlion-bay", "name": "The bay from the Merlion", "at": [20, 10], "heading": 122}
+    {"id": "merlion-bay", "name": "The bay from the Merlion", "at": [23.2, 12.4], "heading": 122}
   ],
   "probe_spacing": 20,
   "objects": [

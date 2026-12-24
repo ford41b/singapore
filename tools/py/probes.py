@@ -52,7 +52,7 @@ def positions():
         D = worldio.read(d)
         for p in D.get('probes', []): out.append((d, p['at'][0], p['at'][1], p['at'][2] if len(p['at']) > 2 else float(terrain.height(p['at'][0], p['at'][1])) + 2.2))
         import walkable as walk; from shapely.ops import unary_union
-        if D.get('always'): continue
+        if D.get('always') or D.get('probe_spacing') == 0: continue
         W = [w for o in D['objects'] for w in walk.areas_of(o)]; flat = unary_union([walk.shape(w) for w in W if 'z' not in w]).buffer(-1.0); decks = [w for w in W if 'slope' in w and len(w['poly']) == 4]; arcades = [w for w in W if 'z' in w and 'slope' not in w][::2]
         for w in decks[::2] + arcades: c = np.mean(w['poly'], 0); out.append((d, float(c[0]), float(c[1]), w['z'] + 1.9))
         for w in [dict(poly=list(p.exterior.coords), g=p) for p in ([] if flat.is_empty else [flat] if flat.geom_type == 'Polygon' else flat.geoms) if p.area > 25]:

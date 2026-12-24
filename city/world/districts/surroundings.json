@@ -169,6 +169,18 @@
         [855.72, -583.57], [855.57, -580.59], [856.7, -577.93], [863.3, -575.37], [869.63, -575.08], [873.26, -578.97],
         [871.71, -585.21], [867.65, -590.94], [864.22, -591.67], [861.35, -590.92], [858.1, -587.76]
       ]
+    },
+    {
+      "id": "surroundings/singapore-flyer",
+      "type": "observation wheel",
+      "area": "ground",
+      "name": "Singapore Flyer",
+      "description": "The 165 m observation wheel across the bay",
+      "at": [959.9, 285.3],
+      "heading": 52,
+      "height": 165,
+      "height_source": "landmark table, published 165 m",
+      "source": "way/230082125"
     }
   ],
   "always": true

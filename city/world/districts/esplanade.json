@@ -1,0 +1,42 @@
+{
+  "district": "esplanade",
+  "name": "Esplanade",
+  "description": "The two spiked domes of the Esplanade theatres, Jubilee Bridge and the waterfront promenade.",
+  "objects": [
+    {
+      "id": "esplanade/concert-hall",
+      "type": "spiked dome",
+      "area": "landmarks",
+      "name": "Esplanade Concert Hall",
+      "description": "Esplanade Concert Hall: a glass dome under folded aluminium sunshades",
+      "outline": [
+        [89.99, 256.46], [77.84, 250.88], [68.79, 246.86], [65.77, 245.73], [62.42, 244.93], [57.89, 244.33],
+        [53.58, 244.39], [50.17, 244.98], [47.32, 245.79], [43.09, 247.4], [35.36, 254.92], [31.11, 261.38],
+        [28.13, 273.23], [28.64, 283.77], [31.96, 292.15], [38.34, 300.59], [49.22, 306.05], [97.13, 317.54],
+        [104.79, 317.68], [110.16, 314.86], [115.84, 307.41], [119.95, 299.38], [123.92, 286.58], [124.05, 279.53],
+        [121.36, 271.66], [116.98, 266.73]
+      ],
+      "height": 35,
+      "height_source": "OSM",
+      "source": "way/256163011"
+    },
+    {
+      "id": "esplanade/theatre",
+      "type": "spiked dome",
+      "area": "landmarks",
+      "name": "Esplanade Theatre",
+      "description": "Esplanade Theatre: a glass dome under folded aluminium sunshades",
+      "outline": [
+        [83.01, 374.4], [79.41, 382.53], [76.57, 388.74], [76.44, 398.36], [80.02, 407.02], [84.2, 414.13],
+        [90.95, 421.56], [98.98, 424.97], [109.54, 426.85], [118.88, 425.15], [128.15, 420.01], [134.8, 413.71],
+        [139.17, 403.6], [146.14, 380.06], [154.66, 346.53], [154.53, 340.21], [152.53, 335.56], [149.71, 332.6],
+        [140.64, 326.41], [131.14, 322.33], [119.95, 320.07], [111.17, 321.2], [104.92, 325.15], [102.1, 330.21]
+      ],
+      "height": 35,
+      "height_source": "OSM",
+      "source": "way/256163012"
+    }
+  ],
+  "always_areas": ["landmarks"],
+  "probe_spacing": 26
+}

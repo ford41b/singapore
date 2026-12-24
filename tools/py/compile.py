@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
 from world import ROOT, CITY, surfaces, surface_index
 KIT = os.path.join(CITY, 'kit'); CACHE = os.path.join(CITY, 'build', 'cache', 'objects')
-TYPES = {'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
+TYPES = {'shophouse': 'shophouse', 'pavilion': 'pavilion', 'classical': 'classical', 'merlion': 'merlion', 'chain bridge': 'bridge', 'road bridge': 'bridge', **{t: 'landmarks' for t in ('sands tower', 'sky park', 'lotus museum', 'observation wheel', 'spiked dome', 'helix bridge', 'arch bridge')}, **{t: 'ground' for t in ('paving', 'road', 'lines', 'kerb', 'drain', 'tactile', 'river wall', 'steps', 'railing', 'bollards', 'water')}, **{t: 'street' for t in ('lamp post', 'bench', 'bin', 'planter', 'street sign', 'terrace', 'bus stop', 'string lights', 'prop', 'hedge', 'traffic light', 'road sign')}}
 
 def _digest(*parts): return hashlib.sha1('\0'.join(parts).encode()).hexdigest()[:16]
 def _file(p): return open(p, encoding='utf8').read() if os.path.exists(p) else ''
@@ -36,22 +36,33 @@ def flatten(b):
     return A
 def build_object(o, ctx=None):
     os.makedirs(CACHE, exist_ok=True); h = object_hash(o); f = os.path.join(CACHE, o['id'].replace('/', '__') + '.' + h + '.pkl')
-    if os.path.exists(f): return pickle.load(open(f, 'rb'))
-    m = importlib.import_module(module_for(o['type'])); b = m.build(o, ctx); r = dict(id=o['id'], hash=h, geo=flatten(b), colliders=b.colliders, lamps=b.lamps, extra=getattr(b, 'extra', {}))
+    if os.path.exists(f):
+        r = pickle.load(open(f, 'rb'))
+        if 'light_key' in r: return r
+    m = importlib.import_module(module_for(o['type'])); b = m.build(o, ctx); g = flatten(b); r = dict(id=o['id'], hash=h, light_key=light_key(g), geo=g, colliders=b.colliders, lamps=b.lamps, extra=getattr(b, 'extra', {}))
     for old in glob.glob(os.path.join(CACHE, o['id'].replace('/', '__') + '.*.pkl')): os.remove(old)
     pickle.dump(r, open(f, 'wb')); return r
+def light_key(g):
+    """changes only when something that light can notice changes: shape, colour, material, brightness"""
+    if g is None: return ''
+    N = list(surfaces()); win = g['M'] == N.index('window'); T = g['T'].copy(); T[win, 1:] = 0; h = hashlib.sha1()
+    for a in (np.round(g['P'], 3), np.round(g['N'], 2), np.round(T, 3), np.round(g['S'], 2), g['F']): h.update(np.ascontiguousarray(a).tobytes())
+    h.update(' '.join(N[i] for i in np.unique(g['M'])).encode()); return h.hexdigest()[:16]
 def build_all(objs, procs=None):
     """build many objects at once; errors name the object"""
     todo = [o for o in objs if not os.path.exists(_cached(o))]
     if len(todo) > 6:
         from concurrent.futures import ProcessPoolExecutor
         import multiprocessing as mp
-        with ProcessPoolExecutor(procs or os.cpu_count(), mp_context=mp.get_context('fork')) as ex: list(ex.map(_try, todo, chunksize=2))
+        with ProcessPoolExecutor(procs or os.cpu_count(), mp_context=mp.get_context('fork')) as ex: bad = [e for e in ex.map(_try, todo, chunksize=2) if e]
+    else: bad = [e for e in map(_try, todo) if e]
+    if bad: raise SystemExit('\n'.join(bad) + f'\n{len(bad)} object(s) could not be built. Nothing was changed.')
     return [build_object(o) for o in objs]
 def _cached(o): return os.path.join(CACHE, o['id'].replace('/', '__') + '.' + object_hash(o) + '.pkl')
 def _try(o):
     try: build_object(o); return None
-    except Exception as e: return str(e)
+    except Exception as e:
+        import traceback; f = traceback.extract_tb(e.__traceback__)[-1]; t = str(e); return f'city/world/districts/{o["id"].split("/")[0]}.json, {o["id"]}: ' + (t if o['id'] in t or 'unknown' in t else f'{type(e).__name__}: {t} (in {os.path.basename(f.filename)} line {f.lineno})')
 def join(rs):
     """merge object geometry, keeping one lightmap chart numbering and an object index per triangle"""
     rs = [r for r in rs if r['geo'] is not None]; out = {}; nv = nc = 0; F, C, O = [], [], []

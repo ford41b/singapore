@@ -101,7 +101,7 @@ class City {
 		const v = this.mirrorCamera, y = this.waterLevel, d = new THREE.Vector3( 0, 0, - 1 ).transformDirection( camera.matrixWorld ), up = new THREE.Vector3( 0, 1, 0 ).transformDirection( camera.matrixWorld ), pos = new THREE.Vector3().setFromMatrixPosition( camera.matrixWorld );
 		v.position.set( pos.x, 2 * y - pos.y, pos.z ); v.up.set( up.x, - up.y, up.z ); v.lookAt( pos.x + d.x, 2 * y - pos.y - d.y, pos.z + d.z ); v.projectionMatrix.copy( camera.projectionMatrix ); v.projectionMatrixInverse.copy( camera.projectionMatrixInverse ); v.near = camera.near; v.far = camera.far; v.updateMatrixWorld();
 		this.mirrorMatrix.set( .5, 0, 0, .5, 0, .5, 0, .5, 0, 0, 1, 0, 0, 0, 0, 1 ).multiply( v.projectionMatrix ).multiply( v.matrixWorldInverse ); this.mirrorUniform.value = this.mirrorMatrix;
-		const hidden = []; for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.visible && ( m.userData.kind === 3 || m.userData.detail > 1 ) ) { m.visible = false; hidden.push( m ); }
+		const hidden = []; for ( const c of this.chunks.values() ) for ( const m of c.meshes || [] ) if ( m.visible && ( m.userData.kind === 3 || ( m.userData.detail > 1 && m.userData.detail < 4 ) ) ) { m.visible = false; hidden.push( m ); }
 		const keep = { rt: r.getRenderTarget(), mrt: r.getMRT(), ssr: S.ssr.value }; S.ssr.value = 0; S.mirror.value = 1; r.setMRT( null ); r.setRenderTarget( this.mirror ); r.render( this.scene || this.group, v ); r.setRenderTarget( keep.rt ); r.setMRT( keep.mrt ); S.ssr.value = keep.ssr; S.mirror.value = 0; for ( const m of hidden ) m.visible = true;
 	}
 	/** the object in the middle of the view (or along any ray): { id, point, distance } */

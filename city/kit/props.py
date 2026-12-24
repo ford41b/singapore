@@ -9,14 +9,25 @@ def _load(name):
     p = os.path.join(CITY, 'build/cache/props', name + '.npz')
     if not os.path.exists(p): raise ValueError(f'prop model "{name}" is not in city/world/materials/props.json (or run: npm run setup)')
     return dict(np.load(p))
+@functools.lru_cache(None)
+def _light(name, code):
+    """a much simpler copy of one part of a scanned model, for seeing it from further away"""
+    from fast_simplification import simplify
+    from scipy.spatial import cKDTree
+    m = _load(name); sel = (m['L'] * 2 + m['K']) == code; idx = np.where(sel)[0]; mp = -np.ones(len(sel), int); mp[idx] = np.arange(len(idx)); F = mp[m['F'][sel[m['F'][:, 0]]]]; n = len(F); want = max(60, int(n * .10))
+    if code % 2 or n < 260: return None
+    key = np.round(m['P'][idx], 5); u, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); f = inv.ravel()[F]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    P, f2 = simplify(u.astype(np.float32), f.astype(np.int32), target_count=want); P, f2 = np.asarray(P, float), np.asarray(f2); q = P[f2]; fn = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-12
+    C = (q * .92 + q.mean(1, keepdims=True) * .08).reshape(-1, 3); near = cKDTree(m['P'][idx]).query(C)[1]; N = m['N'][idx][near] * .5 + np.repeat(fn, 3, 0); return q.reshape(-1, 3), N, m['U'][idx][near], np.arange(len(q) * 3).reshape(-1, 3)
 def prop(b, name, x, y, z, rz=0, scale=1.0, tint=(1, 1, 1), detail=1, streak=0.0, grime=0.0):
     m = _load(name); code = m['L'] * 2 + m['K']
     with b.at(x, y, z, rz=rz):
         R = np.diag([scale] * 3 + [1.0]); old = b.M; b.M = b.M @ R
         try:
             for l in np.unique(code):
-                sel = code == l; idx = np.where(sel)[0]; mp = -np.ones(len(sel), int); mp[idx] = np.arange(len(idx)); F = m['F'][sel[m['F'][:, 0]]]
-                b.add(m['P'][idx], m['N'][idx], m['U'][idx], mp[F], mat=f'{"leafsheet" if l % 2 else "propsheet"} {l // 2}', tint=tint, detail=detail, uvoff=False, streak=streak, grime=grime)
+                sel = code == l; idx = np.where(sel)[0]; mp = -np.ones(len(sel), int); mp[idx] = np.arange(len(idx)); F = m['F'][sel[m['F'][:, 0]]]; lt = _light(name, int(l)) if detail < 2 else None
+                b.add(m['P'][idx], m['N'][idx], m['U'][idx], mp[F], mat=f'{"leafsheet" if l % 2 else "propsheet"} {l // 2}', tint=tint, detail=detail if lt is None else 3, uvoff=False, streak=streak, grime=grime)
+                if lt is not None: b.add(*lt, mat=f'propsheet {l // 2}', tint=tint, detail=4, uvoff=False, streak=streak, grime=grime)
         finally: b.M = old
 
 # ---- signs -------------------------------------------------------------------------------------
@@ -128,7 +139,7 @@ def bar_room(b, x0, x1, y0, y1, z, zt, shop, r):
     else:
         for q in np.arange(y0 + 1.0, y1 - 1.0, 1.65):
             for x in np.linspace(x0 + 1.05, x1 - 1.05, max(2, int(W / 2.3))): table_set(b, x, q, z, r, chair=shop.get('chairs', 'dining_chair_02')); pendant(b, x, q, zt, zt - z - 1.85, warm, r)
-        b.box(x0 + .5, y1 - .75, z, x1 - .5, y1 - .1, z + 1.1, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert'); b.box(x0 + .8, y1 - .05, z + 1.5, x1 - .8, y1 - .02, z + 2.5, mat='lamp', tint=warm, glow=.12)
+        b.box(x0 + .5, y1 - .75, z, x1 - .5, y1 - .1, z + 1.1, bevel=.01, mat='dark timber', tint=(1, 1, 1), light='vert'); b.box(x0 + .8, y1 - .05, z + 1.5, x1 - .8, y1 - .02, z + 2.5, mat='lamp', tint=warm, glow=.03)
     # soft general light: slim lamps along both sides of the ceiling
     for q in np.arange(y0 + 1.1, y1 - .5, 2.1):
         for x in (x0 + W * .27, x0 + W * .73): b.box(x - .035, q - .55, zt - .12, x + .035, q + .55, zt - .07, bevel=0, mat='lamp', tint=warm, glow=.55, light='vert'); b.box(x - .045, q - .57, zt - .07, x + .045, q + .57, zt - .01, bevel=.004, mat='painted metal', tint=(.07, .07, .07), light='vert', detail=1)

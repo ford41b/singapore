@@ -16,7 +16,7 @@ def average_albedo():
             f = os.path.join(CITY, 'source/textures', t, 'color.jpg') if ':' not in t else os.path.join(CITY, 'build/cache/sheets', t.split(':')[1] + '_color.png')
             if os.path.exists(f): a = np.asarray(Image.open(f).convert('RGB').resize((64, 64), Image.BOX), float) / 255; c[t] = np.mean(np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4), axis=(0, 1)).tolist()
             else: c[t] = [.3, .3, .3]
-        _avg[k] = [1, 1, 1] if s.get('paint') else c[t]
+        _avg[k] = [1, 1, 1] if s.get('paint') else [min(.85, v * s.get('brightness', 1)) for v in c[t]]
     json.dump(c, open(p, 'w')); return _avg
 def light_state(name): return json.load(open(os.path.join(WORLD, 'lighting', name + '.json')))
 def vertex_shading(g, state):

@@ -1,0 +1,45 @@
+"""Finds objects from a plain description.
+   npm run world:find "red shophouse near the bridge"      words match ids, names, descriptions and properties; near/by/next to/behind looks around other objects
+   --district boat-quay   --type tree   --n 30   --full (print the whole record)"""
+import sys, os, json, re, difflib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, worldio
+FAMILY = dict(red=['red', 'chinese red', 'brick red', 'oxblood', 'rust', 'coral'], blue=['pale blue', 'sky blue', 'slate blue', 'navy', 'royal blue'], green=['mint', 'pale mint', 'sage', 'jade', 'bottle green', 'dark green', 'olive', 'leaf green'], yellow=['pale yellow', 'butter yellow', 'ochre', 'mustard'], pink=['blush pink', 'rose', 'coral', 'peach'], purple=['plum', 'lavender'], orange=['apricot', 'terracotta', 'rust', 'peach'], brown=['teak', 'dark brown', 'chocolate', 'tan'], grey=['pale grey', 'warm grey', 'charcoal', 'granite grey', 'slate blue'], white=['white', 'cream', 'ivory', 'off white'], teal=['faded teal', 'teal', 'turquoise'])
+SAME = dict(house='shophouse', houses='shophouse', shop='shophouse', shops='shophouse', shophouses='shophouse', trees='tree', palms='palm', lamps='lamp', lamppost='lamp', light='lamp', lights='lamp', building='tower', skyscraper='tower', street='road', sidewalk='paving', pavement='paving', umbrella='terrace', umbrellas='terrace', parasol='terrace', parasols='terrace', fence='railing', statue='merlion', river='water', wheel='wheel')
+CLOSE = dict(red=['rose', 'terracotta', 'blush pink', 'plum'], blue=['lavender', 'faded teal'], green=['faded teal'], pink=['lavender'], orange=['ochre', 'mustard'], brown=['terracotta', 'sand'])      # second best
+STOP = set('the a an of in on at with and is are that which one some any all to for from its it there'.split())
+SPLIT = re.compile(r'\b(?:near|nearest to|closest to|next to|by|beside|behind|opposite|around|close to|in front of)\b', re.I)
+def where(o):
+    P = [o['at']] if 'at' in o and np.ndim(o['at']) == 1 else o.get('at') or o.get('front') or o.get('outline') or o.get('path') or (o['parts'][0]['outline'] if o.get('parts') else None)
+    return None if P is None else np.mean([p[:2] for p in P], 0)
+def texts(o):
+    head = f"{o['id']} {o['type']} {o.get('name', '')} {(o.get('shop') or {}).get('name', '')}".lower(); body = f"{o.get('description', '')} {o.get('area', '')} {o.get('species', '')} {o.get('kind', '')} {o.get('style', '')}".lower(); return head, body, str(o.get('colour', '')).lower(), json.dumps({k: v for k, v in o.items() if k not in ('outline', 'path', 'front', 'holes', 'parts')}).lower()
+def score(o, words):
+    head, body, col, rest = texts(o); s = 0
+    for w in words:
+        w = SAME.get(w, w)
+        if w in FAMILY: s += 4 if col in FAMILY[w] or col == w else 2.5 if col in CLOSE.get(w, []) else 1 if any(c in rest for c in FAMILY[w]) else -2; continue
+        if re.search(rf'\b{re.escape(w)}', head): s += 4
+        elif re.search(rf'\b{re.escape(w)}', body): s += 3
+        elif w in rest: s += 1
+        else: s -= 2
+    return s
+def search(q, obs):
+    parts = SPLIT.split(q.lower()); W = lambda t: [w for w in re.findall(r"[a-z0-9&'-]+", t) if w not in STOP]; first = [(score(o, W(parts[0])), 0.0, o) for o in obs]; top = max((s for s, _, _ in first), default=0); hits = [h for h in first if h[0] > 0 and h[0] >= top - (1 if len(W(parts[0])) > 1 else 0)]
+    if len(parts) > 1 and W(parts[1]):
+        a = [(score(o, W(parts[1])), o) for o in obs]; m = max(s for s, _ in a); A = [where(o) for s, o in a if s == m and s > 0 and where(o) is not None]
+        if A: hits = [(s, float(min(np.linalg.norm(where(o) - p) for p in A)), o) for s, _, o in hits if where(o) is not None]
+    return sorted(hits, key=lambda h: (h[1] // 25 if len(parts) > 1 else 0, -h[0], h[1], h[2]['id']))
+def main():
+    a = sys.argv[1:]; opt = {}; q = []
+    while a:
+        if a[0] == '--full': opt['full'] = 1; a = a[1:]
+        elif a[0].startswith('--'): opt[a[0][2:]] = a[1]; a = a[2:]
+        else: q.append(a[0]); a = a[1:]
+    obs = [o for d in worldio.districts() if opt.get('district') in (None, d) for o in worldio.read(d)['objects'] if opt.get('type') in (None, o['type'])]; H = search(' '.join(q), obs) if q else [(0, 0, o) for o in obs]; n = int(opt.get('n', 12))
+    if not H: print('Nothing matches. Types in the city: ' + ', '.join(sorted({o['type'] for o in obs}))); sys.exit(1)
+    for s, d, o in H[:n]:
+        p = where(o); print(f"{o['id']}   {o.get('name') or ''}{' - ' if o.get('name') else ''}{o['description']}" + (f'   at [{p[0]:.0f}, {p[1]:.0f}]' if p is not None else '') + (f', {d:.0f} m away' if d else ''))
+        if 'full' in opt: print(worldio.dumps(o))
+    if len(H) > n: print(f'... and {len(H) - n} more (use --n {len(H)} to see all)')
+if __name__ == '__main__': main()

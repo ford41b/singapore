@@ -912,6 +912,301 @@
     }
    }
   },
+  "sands tower": {
+   "about": "One Marina Bay Sands hotel tower: two slabs leaning together.",
+   "required": [
+    "at",
+    "heading"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "length": {
+     "is": "number",
+     "min": 20,
+     "max": 120,
+     "about": "metres along the bay"
+    },
+    "splay": {
+     "is": "number",
+     "min": 0,
+     "max": 60,
+     "about": "how far the east leg kicks out at the foot"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "podium": {
+     "is": "number",
+     "min": 4,
+     "max": 30,
+     "about": "height of the glass hall at the foot"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "frame colour"
+    }
+   }
+  },
+  "sky park": {
+   "about": "The boat-shaped garden deck on top of the hotel.",
+   "required": [
+    "outline"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "edge from above"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "hull colour"
+    },
+    "light": {
+     "is": "colour",
+     "about": "light line along the edge"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness of the light line"
+    },
+    "pavilions": {
+     "is": "anything",
+     "about": "list of [metres along, width, length, height]"
+    }
+   }
+  },
+  "lotus museum": {
+   "about": "ArtScience Museum: curved fingers around a bowl.",
+   "required": [
+    "at",
+    "fingers"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "shell colour"
+    },
+    "fingers": {
+     "is": "anything",
+     "about": "list of [heading, reach, height, half width]"
+    }
+   }
+  },
+  "observation wheel": {
+   "about": "The Singapore Flyer.",
+   "required": [
+    "at",
+    "heading"
+   ],
+   "properties": {
+    "at": {
+     "is": "point",
+     "about": "position in metres [east, north] from the Merlion"
+    },
+    "heading": {
+     "is": "number",
+     "min": -360,
+     "max": 720,
+     "about": "compass direction it faces, 0 = north, 90 = east"
+    },
+    "radius": {
+     "is": "number",
+     "min": 10,
+     "max": 120,
+     "about": "metres"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "steel colour"
+    },
+    "light": {
+     "is": "colour",
+     "about": "rim lights"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness"
+    }
+   }
+  },
+  "spiked dome": {
+   "about": "An Esplanade dome under folded sunshades.",
+   "required": [
+    "outline"
+   ],
+   "properties": {
+    "outline": {
+     "is": "outline",
+     "about": "foot"
+    },
+    "ground": {
+     "is": "number",
+     "min": -5,
+     "max": 60,
+     "about": "height of the ground here in metres above the river; leave out to follow the terrain"
+    },
+    "base": {
+     "is": "number",
+     "min": 0,
+     "max": 15,
+     "about": "height of the glass wall below the shell"
+    },
+    "around": {
+     "is": "whole number",
+     "min": 12,
+     "max": 160,
+     "about": "sunshades around"
+    },
+    "up": {
+     "is": "whole number",
+     "min": 4,
+     "max": 40,
+     "about": "rows of sunshades"
+    },
+    "lean": {
+     "is": "point",
+     "about": "shift of the crown [east, north]"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "sunshade colour"
+    }
+   }
+  },
+  "helix bridge": {
+   "about": "The Helix Bridge: two steel spirals around a walkway.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "centre line"
+    },
+    "deck": {
+     "is": "number",
+     "min": 1,
+     "max": 30,
+     "about": "deck height"
+    },
+    "outer": {
+     "is": "number",
+     "min": 2,
+     "max": 12,
+     "about": "spiral radius"
+    },
+    "inner": {
+     "is": "number",
+     "min": 2,
+     "max": 12,
+     "about": "spiral radius"
+    },
+    "width": {
+     "is": "number",
+     "min": 2,
+     "max": 12,
+     "about": "walkway width"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "steel"
+    },
+    "light": {
+     "is": "colour",
+     "about": "lights"
+    },
+    "glow": {
+     "is": "number",
+     "min": 0,
+     "max": 5,
+     "about": "brightness"
+    },
+    "pods": {
+     "is": "anything",
+     "about": "viewing platforms, 0 to 1 along the bridge"
+    },
+    "pod_side": {
+     "is": "number",
+     "min": -1,
+     "max": 1,
+     "about": "1 or -1: which side they are on"
+    },
+    "piers": {
+     "is": "anything",
+     "about": "piers, 0 to 1 along the bridge"
+    }
+   }
+  },
+  "arch bridge": {
+   "about": "Anderson Bridge: three steel arches between stone gateways.",
+   "required": [
+    "path"
+   ],
+   "properties": {
+    "path": {
+     "is": "line",
+     "about": "from bank to bank"
+    },
+    "width": {
+     "is": "number",
+     "min": 5,
+     "max": 60,
+     "about": "metres"
+    },
+    "deck": {
+     "is": "number",
+     "min": 0,
+     "max": 30,
+     "about": "deck height"
+    },
+    "rise": {
+     "is": "number",
+     "min": 2,
+     "max": 40,
+     "about": "arch height"
+    },
+    "inset": {
+     "is": "number",
+     "min": 0,
+     "max": 30,
+     "about": "metres from the end to the arch"
+    },
+    "colour": {
+     "is": "colour",
+     "about": "steel"
+    },
+    "stone": {
+     "is": "colour",
+     "about": "gateways"
+    }
+   }
+  },
   "tree": {
    "about": "A tree grown by code.",
    "required": [

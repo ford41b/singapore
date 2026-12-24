@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worldio
 from world import CITY, ROOT, surfaces
-SRC = os.path.join(CITY, 'source/textures'); TMP = os.path.join(CITY, 'build/cache/tex'); OUT = os.path.join(CITY, 'build/textures'); BASISU = os.path.join(ROOT, 'tools/bin/basisu')
+SRC = os.path.join(CITY, 'source/textures'); TMP = os.path.join(CITY, 'build/cache/tex'); OUT = os.path.join(CITY, 'build/textures'); BASISU = next((p for p in [os.path.join(ROOT, 'tools/bin', f'basisu-{ {"win32": "win32", "darwin": "darwin"}.get(sys.platform, "linux") }-{ {"x86_64": "x64", "AMD64": "x64", "aarch64": "arm64"}.get(__import__("platform").machine(), "arm64") }' + ('.exe' if sys.platform == 'win32' else '')), os.path.join(ROOT, 'tools/bin/basisu')] if os.path.exists(p)), None)
 lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 srgb = lambda a: np.where(a <= .0031308, a * 12.92, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - .055)
 def im(p, mode='RGB', size=2048): return np.asarray(Image.open(p).convert(mode).resize((size, size), Image.LANCZOS), np.float32) / 255

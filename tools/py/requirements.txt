@@ -1,0 +1,10 @@
+bpy==5.3.1
+numpy
+scipy
+pillow
+shapely
+pyproj
+mapbox_earcut
+fast_simplification
+scikit-image
+fonttools

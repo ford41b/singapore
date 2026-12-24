@@ -5,7 +5,7 @@ import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, ve
 import { pixel, noiseTexture } from './textures.js';
 
 export const GLOW = [ 'lamps', 'street', 'signs', 'neon', 'flood', 'windows' ];
-export const DETAIL = [ 1e6, 110, 50, 24 ];
+export const DETAIL = [ 1e6, 110, 50, 24, 1e6 ];      // metres; 4 = light stand-ins that take over where 3 ends
 const S13 = 1 / Math.sqrt( 3 ), S23 = Math.sqrt( 2 / 3 ), S16 = 1 / Math.sqrt( 6 ), S12 = Math.SQRT1_2;
 export const toScene = v => vec3( v.x, v.z, v.y.negate() );
 export const toWorld = v => vec3( v.x, v.z.negate(), v.y );
@@ -14,7 +14,7 @@ export class Shared {
 	/** tex: { color, normal: surface arrays, probeA, probeB: reflection probe arrays, probeInfo, probeGrid } */
 	constructor( table, rooms, tex ) {
 		this.table = table; const a = [], b = [], c = [];
-		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) ) ); }
+		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ? 1 : - ( s.bright || 1 ) ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) ) ); }
 		this.mA = uniformArray( a ); this.mB = uniformArray( b ); this.mC = uniformArray( c ); this.rooms = uniformArray( rooms.flatMap( r => [ new THREE.Vector4( ...r.size, r.f0 ), new THREE.Vector4( ...r.wall, r.lit ), new THREE.Vector4( ...r.light, r.strips ), new THREE.Vector4( ...r.glass, r.blind ) ] ) );
 		this.glow = uniformArray( GLOW.map( () => 0 ), 'float' );
 		const U = { mixAB: 0, wet: 1, puddles: .7, detail: 1, haze: 1 / 5000, exposure: 1, officeLit: .5, wind: .3, mirror: 0, jitter: 1, ssr: 1, water: 0, time: 0, darkRoom: 1 };
@@ -53,11 +53,11 @@ export function vertexData( S, { dither = false } = {} ) {
 	const gs = unpackHalf2x16( d.w ), light = l => vec3( unpackHalf2x16( l.x ), unpackHalf2x16( l.y ).x );
 	const v = { nrm: varying( unpackSnorm4x8( d.x ).xyz ), tint: varying( unpackUnorm4x8( d.y ).xyz ), luv: varying( unpackUnorm2x16( d.z ) ), uv: varying( u.xy ), base: varying( u.z ), grime: varying( gs.x ), streak: varying( gs.y ), mat: flat( f.x ), mapped: flat( f.y ), vl: varying( mix( light( la ), light( lb ), S.mixAB ) ), vd: varying( mix( unpackUnorm4x8( la.z ), unpackUnorm4x8( lb.z ), S.mixAB ).xyz ) };
 	// small parts melt away with distance instead of popping
-	const wp = modelWorldMatrix.mul( vec4( positionLocal, 1 ) ).xyz, lim = select( f.z.equal( uint( 1 ) ), float( DETAIL[ 1 ] ), select( f.z.equal( uint( 2 ) ), float( DETAIL[ 2 ] ), select( f.z.equal( uint( 3 ) ), float( DETAIL[ 3 ] ), float( DETAIL[ 0 ] ) ) ) ).mul( S.detail ), dist = wp.distance( cameraPosition ).div( lim );
-	if ( dither ) { v.fade = varying( smoothstep( 1, .82, dist ) ); v.position = select( dist.greaterThan( 1 ), vec3( 0, - 1e4, 0 ), positionLocal ); }
+	const wp = modelWorldMatrix.mul( vec4( positionLocal, 1 ) ).xyz, lim = select( f.z.equal( uint( 1 ) ), float( DETAIL[ 1 ] ), select( f.z.equal( uint( 2 ) ), float( DETAIL[ 2 ] ), select( f.z.equal( uint( 3 ) ), float( DETAIL[ 3 ] ), select( f.z.equal( uint( 4 ) ), float( DETAIL[ 3 ] ), float( DETAIL[ 0 ] ) ) ) ) ).mul( S.detail ), dist = wp.distance( cameraPosition ).div( lim );
+	if ( dither ) { const far = f.z.equal( uint( 4 ) ), near = smoothstep( 1, .82, dist ); v.fade = varying( select( far, near.sub( 2 ), near ) ); v.position = select( select( far, dist.lessThan( .82 ), dist.greaterThan( 1 ) ), vec3( 0, - 1e4, 0 ), positionLocal ); }
 	return v;
 }
-export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( fade.lessThanEqual( n ) ); };
+export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ) ); };
 
 // tangent frame built from the normal alone, the same way the light baker does it
 export const frameOf = n => { const flat = abs( n.z ).greaterThan( .92 ), up = select( flat, vec3( 0, 1, 0 ), vec3( 0, 0, 1 ) ), T = normalize( cross( up, n ) ).toVar(), B = cross( n, T ).toVar(); return { T, B }; };
@@ -78,12 +78,12 @@ export function solidMaterial( S, { detail = false, ssr = null } = {} ) {
 	const m = new THREE.MeshBasicNodeMaterial( { name: detail ? 'city detail' : 'city solid' } ), v = vertexData( S, { dither: detail } ), L = lightTextures( S ); if ( detail ) m.positionNode = v.position; m.fog = false; m.toneMapped = false;
 	m.colorNode = Fn( () => {
 		if ( detail ) ditherOut( S, v.fade );
-		const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = A.w;
+		const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = step( 0, A.w ).toVar(), bright = abs( A.w );
 		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n = normalize( v.nrm ).toVar(), { T, B } = frameOf( n ), layer = int( A.x );
 		const uv = v.uv.mul( vec2( A.y, A.y.negate() ) ).toVar(), tex = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar();
 		// broad variation, dirt and streaks from one noise texture at several scales
 		const wall = v.uv, big = S.noise.sample( wall.mul( .043 ) ).toVar(), mid = S.noise.sample( wall.mul( .31 ) ).toVar(), fine = S.noise.sample( wall.mul( 1.7 ).add( .37 ) ).toVar();
-		const tint = pow( v.tint, vec3( 2.2 ) ).toVar(), base = mix( tex.rgb.mul( tint ), tint.mul( tex.rgb ).mul( 2 ), paint ).toVar(), lum = luminance( base ).toVar();
+		const tint = pow( v.tint, vec3( 2.2 ) ).toVar(), base = mix( tex.rgb.mul( tint ).mul( bright ), tint.mul( tex.rgb ).mul( 2 ), paint ).toVar(), lum = luminance( base ).toVar();
 		const patchy = big.r.mul( .6 ).add( mid.r.mul( .4 ) ).sub( .5 ).toVar(); base.mulAssign( patchy.mul( C.z ).mul( .7 ).add( 1 ) );
 		// paint fades to chalk and flakes where a wall is worn
 		const flake = smoothstep( .60, .72, mid.g.mul( .45 ).add( big.g.mul( .35 ) ).add( fine.r.mul( .2 ) ).add( v.grime.sub( .5 ).mul( .22 ) ) ).mul( paint ).mul( C.x ).mul( float( 1 ).sub( Bm.z ) ).toVar();

@@ -1,0 +1,94 @@
+{
+  "district": "marina-bay-sands",
+  "name": "Marina Bay Sands",
+  "description": "The three hotel towers with their SkyPark, ArtScience Museum, the Helix Bridge and the event plaza.",
+  "objects": [
+    {
+      "id": "marina-bay-sands/tower-1",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 1",
+      "description": "Hotel tower 1: two curved slabs of rooms leaning together",
+      "at": [632.5, -459.8],
+      "heading": 35,
+      "splay": 28,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/116801004"
+    },
+    {
+      "id": "marina-bay-sands/tower-2",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 2",
+      "description": "Hotel tower 2: two curved slabs of rooms leaning together",
+      "at": [689.1, -358.4],
+      "heading": 25.3,
+      "splay": 26,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/172307472"
+    },
+    {
+      "id": "marina-bay-sands/tower-3",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 3",
+      "description": "Hotel tower 3: two curved slabs of rooms leaning together",
+      "at": [720.5, -258.6],
+      "heading": 15.9,
+      "splay": 8,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/172307471"
+    },
+    {
+      "id": "marina-bay-sands/skypark",
+      "type": "sky park",
+      "area": "landmarks",
+      "name": "SkyPark",
+      "description": "The boat-shaped roof garden across the three towers",
+      "outline": [
+        [721.46, -213.52], [725.32, -198.36], [728.32, -192.29], [732.39, -187.41], [735.63, -185.31],
+        [738.52, -184.94], [741.56, -185.7], [744.98, -188.39], [747.48, -192.01], [749.2, -197.46], [751.99, -218.43],
+        [749.02, -239.3], [745.31, -262.55], [739.66, -284.06], [733.05, -306.94], [723.39, -335.02],
+        [709.47, -366.67], [694.15, -397.9], [672.22, -433.54], [657.19, -458.32], [622.3, -502.16], [607.55, -497.77],
+        [598.16, -489.41], [592.51, -478.18], [608.75, -458.0], [632.31, -425.18], [637.23, -418.71],
+        [648.92, -399.62], [667.42, -365.37], [681.42, -334.42], [688.28, -317.37], [695.13, -299.12],
+        [706.26, -264.08], [713.9, -235.27]
+      ],
+      "height": 207,
+      "height_source": "OSM, matches published 207 m",
+      "source": "way/116800998"
+    },
+    {
+      "id": "marina-bay-sands/artscience-museum",
+      "type": "lotus museum",
+      "area": "landmarks",
+      "name": "ArtScience Museum",
+      "description": "White lotus-shaped museum with ten curved fingers",
+      "at": [528, -82],
+      "fingers": [
+        [0, 41.4, 25, 7.0], [24, 51.3, 24, 7.5], [62, 36.0, 28, 6.8], [98, 43.1, 34, 7.1], [134, 48.6, 45, 7.4],
+        [172, 48.8, 54, 7.4], [205, 38.1, 56, 6.9], [242, 39.1, 50, 7.0], [280, 39.9, 39, 7.0], [312, 38.5, 31, 6.9]
+      ],
+      "height": 60,
+      "height_source": "published about 60 m",
+      "source": "rel/14314416",
+      "note": "finger directions and reach come from the map outline; the height of each finger is an estimate"
+    },
+    {
+      "id": "marina-bay-sands/helix-bridge",
+      "type": "helix bridge",
+      "area": "landmarks",
+      "name": "Helix Bridge",
+      "description": "Curved footbridge wrapped in two steel spirals",
+      "path": [[641, -58], [652, -36], [662, -10], [673, 22], [679, 58], [681, 95], [679, 130], [672, 165], [660, 204]],
+      "pod_side": -1,
+      "deck": 7.5,
+      "source": "rel/18007977"
+    }
+  ],
+  "always_areas": ["landmarks"],
+  "probe_spacing": 26
+}

@@ -209,10 +209,11 @@ class Builder:
             self.add(Pw.reshape(-1, 3), Nn.reshape(-1, 3), U.reshape(-1, 2), F, light=lightmode, **kk)
         small = np.where(~big)[0]
         long = small[S[small].max(1) > 1.1] if len(small) else small          # long members need more light samples
-        emit(np.setdiff1d(small, long), np.vstack([face_t, _BET]), 'vert')
+        short = np.setdiff1d(small, long); square = b[:, 0] < 1e-6             # square-edged boxes need no bevel faces
+        emit(short[~square[short]], np.vstack([face_t, _BET]), 'vert'); emit(short[square[short]], face_t, 'vert')
         for i in long: self._long_box(C[i], S[i], b[i, 0], None if rot is None else np.asarray(rot)[i], skips, k, i, len(C))
         for i in np.where(big)[0]:
-            emit(np.array([i]), _BET, 'vert')
+            if not square[i]: emit(np.array([i]), _BET, 'vert')
             R = np.eye(3) if rot is None else np.asarray(rot)[i]
             for f in faces:
                 ids = _BF[f]; Pq = L[i][ids]; W = Pq @ R.T + C[i]
@@ -248,7 +249,9 @@ class Builder:
         if capP: P2 = np.vstack([P2, capP]); N2 = np.vstack([N2, capN]); U2 = np.vstack([U2, capU])
         if R is not None: P2 = P2 @ R.T; N2 = N2 @ R.T
         kk = {q: (v[i] if q in ('tint', 'grime', 'streak') and np.ndim(v) and n > 3 and len(np.asarray(v)) == n else v) for q, v in k.items()}
-        self.add(P2 + c, N2, U2, np.vstack(F2), light='vert', **kk)
+        F = np.vstack(F2)
+        if b < 1e-6: F = F[np.linalg.norm(np.cross(P2[F[:, 1]] - P2[F[:, 0]], P2[F[:, 2]] - P2[F[:, 0]]), axis=1) > 1e-9]
+        self.add(P2 + c, N2, U2, F, light='vert', **kk)
 
     # --- round things -----------------------------------------------------------------------
     def lathe(self, profile, seg=16, arc=(0, 360), crease=35, cap=False, **k):

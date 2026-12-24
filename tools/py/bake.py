@@ -60,11 +60,11 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
     out = {}; res = {k: [] for k in obs}
     for p in range(4):
         d = (0, 0, 1) if p == 0 else BASIS[p - 1]; bscene.tilt(*map(float, d)); q = spp if p == 0 else dir_spp
-        t1 = time.time(); tm = 0
+        t1 = time.time(); tm = 0                                             # every shared sample is baked at three points, so it needs fewer rays
         if 'map' in obs:
             _bake(obs['map'], 'IMAGE_TEXTURES', q); a = np.empty(W * H * 4, np.float32); im.pixels.foreach_get(a); tm = time.time() - t1; a = a.reshape(H, W, 4); mask = a[..., 3] > .5; res['map'].append((a[..., :3].copy(), mask))
         if 'vert' in obs:
-            _bake(obs['vert'], 'VERTEX_COLORS', q); m = len(obs['vert'].data.vertices); a = np.empty(m * 4, np.float32); obs['vert'].data.attributes['light'].data.foreach_get('color', a); res['vert'].append(a.reshape(-1, 3, 4)[..., :3].mean(1))
+            _bake(obs['vert'], 'VERTEX_COLORS', max(3, round(q * .45))); m = len(obs['vert'].data.vertices); a = np.empty(m * 4, np.float32); obs['vert'].data.attributes['light'].data.foreach_get('color', a); res['vert'].append(a.reshape(-1, 3, 4)[..., :3].mean(1))
         log(f'  pass {p} {time.time() - t0:.0f}s (map {tm:.0f}s)', flush=True)
     if 'map' in obs:
         E = [oidn.denoise(fill(a, m)) for a, m in res['map']]; mask = res['map'][0][1]; E = [np.maximum(fill(e, mask), 0) for e in E]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5; r /= r.sum(-1, keepdims=True); out['map'], out['map_dir'] = E[0], r[..., :2].astype(np.float32); out['mask'] = mask

@@ -881,6 +881,233 @@
       "at": [-269.1, 60.58],
       "heading": 353,
       "description": "street lamp"
+    },
+    {
+      "id": "empress-place/anderson-bridge",
+      "type": "arch bridge",
+      "area": "east",
+      "name": "Anderson Bridge",
+      "description": "1910 steel bridge with three arches between stone gateways",
+      "path": [[-141, 30.5], [-193.5, 70.5]],
+      "width": 24,
+      "deck": 4.0,
+      "source": "rel/9574530"
+    },
+    {
+      "id": "empress-place/asian-civilisations-museum",
+      "type": "classical",
+      "area": "middle",
+      "name": "Asian Civilisations Museum",
+      "description": "Cream neoclassical museum on the river, built 1867, with a tiled roof",
+      "outline": [
+        [-373.06, 130.19], [-359.24, 120.53], [-374.74, 98.66], [-356.13, 85.78], [-344.98, 101.51], [-333.05, 93.16],
+        [-328.76, 99.23], [-323.76, 95.73], [-335.92, 78.56], [-315.19, 64.06], [-310.74, 70.35], [-296.13, 60.14],
+        [-300.8, 53.54], [-287.22, 44.04], [-290.05, 40.05], [-283.95, 35.79], [-294.47, 20.95], [-300.57, 25.21],
+        [-303.56, 21.0], [-316.75, 30.22], [-333.83, 6.1], [-348.83, 16.58], [-342.54, 25.39], [-362.7, 39.4],
+        [-347.93, 60.35], [-327.78, 46.34], [-324.72, 50.62], [-350.32, 68.52], [-361.2, 53.18], [-373.25, 61.62],
+        [-366.17, 71.61], [-378.68, 80.35], [-391.54, 62.22], [-399.49, 67.78], [-390.16, 80.96], [-401.37, 88.8],
+        [-394.17, 98.95], [-401.67, 104.19], [-395.59, 112.78], [-388.78, 108.02]
+      ],
+      "colour": "#efe9da",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.9,
+      "lit": 0.5,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "base_steps": true,
+      "bands": [
+        {
+          "kind": "base",
+          "height": 5.4,
+          "opening": "arch",
+          "width": 1.8,
+          "sill": 0.5,
+          "head": 4.4,
+          "doors": 3,
+          "rooms": "shop interior"
+        },
+        {"kind": "cornice", "height": 0.5, "out": 0.4, "dentils": false},
+        {"kind": "wall", "height": 5.2, "floors": 1, "width": 1.6, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.0, "out": 0.9},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "upper": [],
+      "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 4.2},
+      "source": "way/46595390"
+    },
+    {
+      "id": "empress-place/victoria-theatre",
+      "type": "classical",
+      "area": "middle",
+      "name": "Victoria Theatre and Concert Hall",
+      "description": "White twin-winged theatre with a clock tower, finished 1905",
+      "outline": [
+        [-313.6, 206.18], [-317.51, 200.51], [-293.84, 184.41], [-290.21, 189.68], [-283.06, 184.81],
+        [-287.77, 177.99], [-281.79, 173.92], [-290.63, 161.11], [-296.82, 165.32], [-312.19, 143.07],
+        [-306.38, 139.11], [-315.16, 126.4], [-320.72, 130.19], [-325.47, 123.31], [-332.91, 128.37],
+        [-331.16, 130.91], [-363.57, 153.01], [-360.01, 158.15], [-365.74, 162.07], [-355.17, 177.37],
+        [-350.37, 174.1], [-347.36, 178.44], [-345.19, 176.96], [-340.29, 184.05], [-341.81, 185.09],
+        [-337.62, 191.17], [-342.79, 194.69], [-331.57, 210.95], [-327.03, 207.87], [-323.53, 212.94]
+      ],
+      "colour": "#f0eee6",
+      "surface": "smooth plaster",
+      "frames": "charcoal",
+      "bay": 4.0,
+      "lit": 0.6,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM; clock tower published 54 m",
+      "base_steps": true,
+      "bands": [
+        {"kind": "base", "height": 5.8, "opening": "arch", "width": 2.0, "sill": 0.3, "head": 4.9, "doors": 3},
+        {"kind": "cornice", "height": 0.5, "out": 0.45, "dentils": false},
+        {"kind": "wall", "height": 6.6, "floors": 1, "width": 2.0, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.2, "out": 1.1},
+        {"kind": "parapet", "height": 1.1, "style": "balustrade"}
+      ],
+      "upper": [
+        {
+          "outline": [[-319.8, 134.9], [-311.6, 129.3], [-306.0, 137.5], [-314.2, 143.1]],
+          "lift": -15.2,
+          "bands": [
+            {"kind": "wall", "height": 19.0, "floors": 3, "width": 1.5, "pilasters": true},
+            {"kind": "cornice", "height": 0.9, "out": 0.8},
+            {"kind": "wall", "height": 9.0, "floors": 1, "width": 1.6, "pilasters": true},
+            {"kind": "cornice", "height": 0.8, "out": 0.7},
+            {"kind": "wall", "height": 6.5, "floors": 1, "width": 1.8},
+            {"kind": "cornice", "height": 1.0, "out": 1.0},
+            {"kind": "parapet", "height": 0.9}
+          ],
+          "roof": {"slope": 48, "overhang": 0.3, "colour": "grey"}
+        }
+      ],
+      "source": "rel/3899820"
+    },
+    {
+      "id": "empress-place/arts-house",
+      "type": "classical",
+      "area": "west",
+      "name": "The Arts House",
+      "description": "White Palladian former parliament, the oldest government building left in the city",
+      "outline": [
+        [-365.82, 236.8], [-355.97, 229.33], [-360.26, 223.76], [-356.09, 220.58], [-363.19, 211.35],
+        [-356.02, 205.92], [-360.44, 200.16], [-358.54, 198.71], [-372.22, 180.91], [-377.24, 184.71],
+        [-387.2, 171.75], [-392.45, 175.74], [-397.84, 168.73], [-407.86, 176.34], [-402.78, 182.95],
+        [-405.06, 184.69], [-395.69, 196.88], [-400.99, 200.89], [-396.52, 206.68], [-399.22, 208.73],
+        [-390.53, 220.02], [-387.66, 217.85], [-382.8, 224.18], [-379.28, 221.51], [-370.34, 233.16],
+        [-369.26, 232.34]
+      ],
+      "colour": "#f1efe8",
+      "surface": "smooth plaster",
+      "frames": "charcoal",
+      "bay": 3.8,
+      "lit": 0.5,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 5.2, "opening": "arch", "width": 1.9, "sill": 0.4, "head": 4.3, "doors": 3},
+        {"kind": "cornice", "height": 0.45, "out": 0.4, "dentils": false},
+        {"kind": "wall", "height": 5.4, "floors": 1, "width": 1.6, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.0, "out": 0.9},
+        {"kind": "parapet", "height": 0.9, "style": "balustrade"}
+      ],
+      "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 3.4},
+      "source": "way/243427705"
+    },
+    {
+      "id": "empress-place/cricket-club",
+      "type": "classical",
+      "area": "east",
+      "name": "Singapore Cricket Club",
+      "description": "Cream clubhouse with verandahs and a red tiled roof by the Padang",
+      "outline": [
+        [-293.63, 267.1], [-270.99, 255.53], [-268.86, 245.13], [-256.95, 238.0], [-248.75, 241.32], [-226.65, 228.74],
+        [-229.25, 224.61], [-227.04, 223.39], [-231.54, 215.69], [-233.2, 217.48], [-235.43, 213.66],
+        [-251.43, 222.41], [-248.87, 226.3], [-255.07, 224.4], [-260.37, 214.6], [-265.94, 218.6], [-267.61, 216.92],
+        [-272.22, 219.38], [-275.09, 213.57], [-280.63, 216.53], [-277.82, 222.34], [-281.71, 224.42],
+        [-280.1, 226.89], [-287.22, 230.46], [-281.3, 239.65], [-283.12, 246.87], [-285.46, 242.6], [-301.03, 251.05],
+        [-299.48, 255.19], [-302.14, 256.87], [-296.66, 265.36], [-295.07, 264.39]
+      ],
+      "colour": "cream",
+      "surface": "smooth plaster",
+      "frames": "white",
+      "bay": 3.4,
+      "lit": 0.7,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "rooms": "shop interior",
+      "bands": [
+        {
+          "kind": "base",
+          "height": 4.2,
+          "opening": "flat",
+          "width": 2.5,
+          "sill": 0.1,
+          "head": 3.3,
+          "rooms": "shop interior"
+        },
+        {"kind": "cornice", "height": 0.35, "out": 0.6, "dentils": false},
+        {"kind": "wall", "height": 4.0, "floors": 1, "width": 2.4, "sill": 0.9, "head": 0.6},
+        {"kind": "cornice", "height": 0.4, "out": 0.8, "dentils": false}
+      ],
+      "roof": {"slope": 30, "overhang": 1.2, "colour": "white", "top": 6.5},
+      "source": "way/46594820"
+    },
+    {
+      "id": "empress-place/old-district-court",
+      "type": "classical",
+      "area": "west",
+      "name": "",
+      "description": "Restored civil service building across the river",
+      "outline": [
+        [-383.59, 151.12], [-394.63, 136.0], [-390.16, 132.15], [-394.93, 126.22], [-399.4, 129.77], [-408.96, 117.32],
+        [-412.84, 121.18], [-417.32, 115.84], [-422.69, 120.88], [-397.02, 153.5], [-393.72, 151.27],
+        [-389.86, 155.86]
+      ],
+      "colour": "cream",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.8,
+      "lit": 0.45,
+      "light_density": 3,
+      "height": 12,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 4.4, "opening": "arch", "width": 1.7, "sill": 0.5, "head": 3.6},
+        {"kind": "wall", "height": 6.6, "floors": 2, "width": 1.5, "pilasters": true},
+        {"kind": "cornice", "height": 0.7, "out": 0.7},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "roof": {"slope": 26, "overhang": 0.7, "colour": "white", "top": 3},
+      "source": "way/243427888"
+    },
+    {
+      "id": "empress-place/parliament-office",
+      "type": "classical",
+      "area": "west",
+      "name": "",
+      "description": "Restored civil service building across the river",
+      "outline": [[-374.5, 262.29], [-395.54, 277.22], [-439.55, 216.02], [-418.5, 201.09]],
+      "colour": "off white",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.8,
+      "lit": 0.45,
+      "light_density": 3,
+      "height": 14,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 4.4, "opening": "arch", "width": 1.7, "sill": 0.5, "head": 3.6},
+        {"kind": "wall", "height": 8.6, "floors": 2, "width": 1.5, "pilasters": true},
+        {"kind": "cornice", "height": 0.7, "out": 0.7},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "roof": {"slope": 26, "overhang": 0.7, "colour": "white", "top": 3},
+      "source": "way/474991678"
     }
   ]
 }

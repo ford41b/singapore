@@ -51,6 +51,11 @@ def smooth_vertices(P, N, V, r=.17):
     t = cKDTree(np.hstack([P, N * r * 1.6])); d, i = t.query(np.hstack([P, N * r * 1.6]), k=20, distance_upper_bound=r * 1.5, workers=-1); ok = np.isfinite(d); i = np.where(ok, i, 0)
     L = V @ LUMA; n = ok.sum(1); Q = np.sort(np.where(ok, L[i], np.inf), 1); hi = Q[np.arange(len(Q)), np.clip((n * .7).astype(int), 0, 19)]; top = np.where((n >= 5) & np.isfinite(hi), hi * 2.2 + 1e-4, np.inf); V = V * np.where(L > top, top / np.maximum(L, 1e-9), 1)[:, None]
     w = np.where(ok, np.exp(-(d / r) ** 2 * 2.5), 0); w[:, 0] = np.maximum(w[:, 0], 1e-6); return (V[i] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
+def smooth_sparse(P, N, V):
+    """corners of large smooth shapes stand further apart than smooth_vertices reaches: each is averaged with its neighbours at their own spacing, or every triangle would show"""
+    K = np.hstack([P, N * 1.2]); d, i = cKDTree(K).query(K, k=13, distance_upper_bound=3.0, workers=-1); ok = np.isfinite(d); gap = np.where(ok[:, 1:5], d[:, 1:5], 3.0).mean(1); on = gap > .25
+    if not on.any(): return V
+    d, i, ok, r = d[on], np.where(ok, i, 0)[on], ok[on], np.clip(gap[on] * 1.8, .3, 2.2); w = np.where(ok, np.exp(-(d / r[:, None]) ** 2 * 2.5), 0); V = V.copy(); V[on] = (V[i] * w[..., None]).sum(1) / w.sum(1, keepdims=True); return V
 def fill(img, mask):
     if mask.all() or not mask.any(): return img
     i = distance_transform_edt(~mask, return_distances=False, return_indices=True); return img[i[0], i[1]]
@@ -71,10 +76,10 @@ def leaf_proxy(g):
 def is_leaf(g):
     from world import surfaces
     return np.array([bool(s.get('cards')) for s in surfaces().values()])[g['M']]
-def sites(P, N, soft, cell=.11):
-    """small parts share light samples: vertices close together and facing the same way use one. soft marks leaves, which share more widely"""
+def sites(P, N, soft, cell=.11, leaf=.38):
+    """small parts share light samples (a draft more widely): vertices close together and facing the same way use one. soft marks leaves, which share more widely"""
     from numpy import round as rd
-    k = np.column_stack([np.floor(P / np.where(soft, .38, cell)[:, None]), rd(N * np.where(soft, .8, 1.45)[:, None]), soft]).astype(np.int32); _, first, inv = np.unique(k, axis=0, return_index=True, return_inverse=True); inv = inv.ravel(); m = len(first); c = np.bincount(inv, minlength=m)[:, None]
+    k = np.column_stack([np.floor(P / np.where(soft, leaf, cell)[:, None]), rd(N * np.where(soft, .8, 1.45)[:, None]), soft]).astype(np.int32); _, first, inv = np.unique(k, axis=0, return_index=True, return_inverse=True); inv = inv.ravel(); m = len(first); c = np.bincount(inv, minlength=m)[:, None]
     A = lambda X: np.column_stack([np.bincount(inv, X[:, j], m) for j in range(3)]) / c
     n = A(N); bad = np.linalg.norm(n, axis=1) < .2; n[bad] = N[first][bad]; n[np.linalg.norm(n, axis=1) < 1e-6] = [0, 0, 1]; n /= np.linalg.norm(n, axis=1, keepdims=True); p = A(P); q = P[first]; near = q + np.clip(p - q, -.03, .03); near -= n * ((near - q) * n).sum(1, keepdims=True); sf = soft[first]; return near + n * np.where(sf, .06, .004)[:, None], n, inv, sf
 def covered(p, n, soft, P, F, reach=.07):
@@ -100,7 +105,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
     """g: joined chunk with LUV. context: other joined chunks that cast shadow and bounce light."""
     g = leaf_proxy(g); context = [leaf_proxy(q) for q in context]; t0 = time.time(); s = bscene.reset(); s.render.use_persistent_data = True; mat = bscene.material(); col, emi = bscene.vertex_shading(g, state); pane = bscene.panes(g); Fm, Fv = split(g); lampsrc, blockers = [], []; sort_lamps(g, emi, pane, lampsrc, blockers); W, H = sheet['w'], sheet['h']; obs = {}
     if len(Fm): u, f, (P, N, c, e, L, w) = compact(Fm, g['P'], g['N'], col, emi, g['LUV'], pane); obs['map'] = bscene.mesh('map', P, f, N, c, e, uv=L, mat=mat, pane=w)
-    if len(Fv): uv_, f, (Pv, Nv, c, e, w) = compact(Fv, g['P'], g['N'], col, emi, pane); bscene.mesh('small', Pv, f, Nv, c, e, mat=mat, pane=w); Ps, Ns, inv, soft = sites(pane_points(Pv, Nv, f, w), Nv, is_leaf(g)[uv_]); obs['vert'] = site_mesh(Ps, Ns, mat); hid = covered(Ps, Ns, soft, g['P'], g['F'][~is_leaf(g)[g['F'][:, 0]]]); log(f'  {len(Pv)} small vertices share {len(Ps)} samples, {int(hid.sum())} of them covered', flush=True)
+    if len(Fv): uv_, f, (Pv, Nv, c, e, w) = compact(Fv, g['P'], g['N'], col, emi, pane); bscene.mesh('small', Pv, f, Nv, c, e, mat=mat, pane=w); Ps, Ns, inv, soft = sites(pane_points(Pv, Nv, f, w), Nv, is_leaf(g)[uv_], *((.24, .8) if spp <= 8 else ())); obs['vert'] = site_mesh(Ps, Ns, mat); hid = covered(Ps, Ns, soft, g['P'], g['F'][~is_leaf(g)[g['F'][:, 0]]]); log(f'  {len(Pv)} small vertices share {len(Ps)} samples, {int(hid.sum())} of them covered', flush=True)
     for i, q in enumerate(context): c, e = bscene.vertex_shading(q, state); w = bscene.panes(q); bscene.mesh(f'ctx{i}', q['P'], q['F'], q['N'], c, e, mat=mat, pane=w); sort_lamps(q, e, w, lampsrc, blockers)
     if leaves is not None:
         lm = bscene.leaf_material()
@@ -117,7 +122,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
         if 'vert' in obs:
             _bake(obs['vert'], 'VERTEX_COLORS', max(3, round(q * .45))); m = len(obs['vert'].data.vertices); a = np.empty(m * 4, np.float32); obs['vert'].data.attributes['light'].data.foreach_get('color', a); res['vert'].append(a.reshape(-1, 3, 4)[..., :3].mean(1))
         log(f'  pass {p} {time.time() - t0:.0f}s (map {tm:.0f}s)', flush=True)
-    t1 = time.time(); white = 2 ** state['exposure']['ev']; X, Y = texels(g, sheet) if 'map' in obs else (np.zeros((0, 0, 3)),) * 2; on = (res['map'][0][1] & np.isfinite(X[..., 0])) if 'map' in obs else np.zeros((0, 0), bool); nm = int(on.sum()); D = lamps.direct(np.concatenate([X[on].reshape(-1, 3)] + ([Ps] if 'vert' in obs else [])), np.concatenate([Y[on].reshape(-1, 3)] + ([Ns] if 'vert' in obs else [])), lampsrc, blockers, BASIS, white); log(f'  lamps {time.time() - t1:.0f}s', flush=True)
+    t1 = time.time(); white = 2 ** state['exposure']['ev']; X, Y = texels(g, sheet) if 'map' in obs else (np.zeros((0, 0, 3)),) * 2; on = (res['map'][0][1] & np.isfinite(X[..., 0])) if 'map' in obs else np.zeros((0, 0), bool); nm = int(on.sum()); D = lamps.direct(np.concatenate([X[on].reshape(-1, 3)] + ([Ps] if 'vert' in obs else [])), np.concatenate([Y[on].reshape(-1, 3)] + ([Ns] if 'vert' in obs else [])), lampsrc, blockers, BASIS, white * (3.5 if spp <= 8 else 1)); log(f'  lamps {time.time() - t1:.0f}s', flush=True)
     if 'map' in obs:
         def with_lamps(k, e): v = np.zeros((H, W, 3), np.float32); v[on] = D[:nm, k]; return e + np.maximum(oidn.denoise(fill(v, on)), 0)
         mask = res['map'][0][1]; soft_light = calm([oidn.denoise(fill(despike(a, m), m)) for a, m in res['map']], X, Y, mask); E = [with_lamps(k, a) for k, a in enumerate(soft_light)]; E = [np.maximum(fill(e, mask), 0) for e in E]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5 if dir_spp else np.ones((*mask.shape, 3), np.float32); r /= r.sum(-1, keepdims=True); out['map'], out['map_dir'] = E[0], r[..., :2].astype(np.float32); out['mask'] = mask
@@ -128,6 +133,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
         for a in res['vert']:                                                    # a crown is lit as one soft body, not card by card
             for on, rad in ((soft, .85), (~soft, .17)):
                 if on.any(): a[on] = smooth_vertices(Ps[on], Ns[on], a[on], rad)
+            if (~soft).any(): a[~soft] = smooth_sparse(Ps[~soft], Ns[~soft], a[~soft])
         E = [borrow(Ps, Ns, hid, a + D[nm:, k], shade=.88)[inv] for k, a in enumerate(res['vert'])]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5 if dir_spp else np.ones((len(E[0]), 3), np.float32); r /= r.sum(-1, keepdims=True); V[uv_] = np.maximum(E[0], 0); R[uv_] = r[:, :2]
     out['vert'], out['vert_dir'] = V, R; log(f'  baked {W}x{H}, {len(Fv)} small tris in {time.time() - t0:.0f}s', flush=True); return out
 if __name__ == '__main__':

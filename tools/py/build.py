@@ -94,6 +94,8 @@ def main():
         g, rs = shape_of(cid); f = None if g['P'] is None else ([round(float(v), 2) for v in g['P'].min(0)], [round(float(v), 2) for v in g['P'].max(0)], sha(*[r['light_key'] for r in rs]), sorted(int(i) for i in np.unique(g['M']))); seen[defs[cid]] = f
         return f and (np.array(f[0]), np.array(f[1]), f[2], f[3])
     book = os.path.join(B, 'cache/facts.json'); seen = J(book, {}); known = len(seen)                # measurements of shapes that were made before
+    fresh = [cid for cid in areas if not (same(cid) and 'light_key' in C[cid] and 'uses' in C[cid]) and defs[cid] not in seen]
+    if len(fresh) > 5: print(f'measuring {len(fresh)} areas anew: the generators in city/kit changed since they were built. This happens once and takes a few minutes', flush=True)
     F = {cid: f for cid in areas if (f := facts(cid)) is not None}
     if len(seen) > known: os.makedirs(os.path.dirname(book), exist_ok=True); save(book, dict(list({**J(book, {}), **seen}.items())[-1500:]))
     from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]

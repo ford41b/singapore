@@ -77,5 +77,5 @@ def main(sizes=(1024, 2048), only=None):
         for z in sizes: encode(p + '.c.png', f'{OUT}/{f}.c.{z}.ktx2', z, False); encode(p + '.n.png', f'{OUT}/{f}.n.{z}.ktx2', z, True)
         print('encoded', t, flush=True)
     with ThreadPoolExecutor(3) as ex: list(ex.map(job, L))
-    json.dump(new, open(man, 'w'), indent=0)
+    json.dump(dict(sorted(new.items(), key=lambda e: (e[1]['layer'], e[0]))), open(man, 'w'), indent=0)       # always in the same order, so an edit does not touch this file
 if __name__ == '__main__': main(tuple(int(x) for x in sys.argv[1].split(',')) if len(sys.argv) > 1 else (1024, 2048))

@@ -863,6 +863,21 @@
    "leaf": true,
    "atlas": true,
    "cards": true
+  },
+  "white shell": {
+   "texture": "plastered_wall_04",
+   "tile": 5.0,
+   "paint": true,
+   "roughness": [
+    0.35,
+    0.5
+   ],
+   "bump": 0.05,
+   "grime": 0.25,
+   "streaks": 0.3,
+   "variation": 0.12,
+   "wet": 0.6,
+   "description": "large smooth moulded panels, as on the ArtScience Museum"
   }
  }
 }

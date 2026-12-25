@@ -83,9 +83,9 @@ def skin(b, G, out, mat, tint):
     """one smooth surface through a grid of points"""
     m, k = G.shape[:2]; n = grid_normals(G, out); u = np.cumsum(np.r_[0, np.linalg.norm(np.diff(G[m // 2], axis=0), axis=1)]); v = np.cumsum(np.r_[0, np.linalg.norm(np.diff(G[:, k // 2], axis=0), axis=1)]); U, W = np.meshgrid(u, v); i = (np.arange(m - 1)[:, None] * k + np.arange(k - 1)).ravel(); F = np.concatenate([np.stack([i, i + 1, i + k + 1], 1), np.stack([i, i + k + 1, i + k], 1)]); P = G.reshape(-1, 3); N = n.reshape(-1, 3); flip = (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * N[F[:, 0]]).sum(1) < 0; F[flip] = F[flip][:, ::-1]
     b.add(P, N, np.column_stack([U.ravel(), W.ravel()]), F, light='vert', mat=mat, tint=tint)
-def _under(b, x, y, z, turn, tint, glow):
+def _under(b, x, y, z, turn, tint, glow, size=(1.3, .7), lean=14):
     import props
-    with b.at(x, y, z, rz=turn): props.uplight(b, 0, 0, 0, tint, glow, (1.3, .7), 14)
+    with b.at(x, y, z, rz=turn): props.uplight(b, 0, 0, 0, tint, glow, size, lean)
 def lotus(b, o, r):
     """ten curved fingers around a bowl, each cut off by a skylight"""
     c = np.array(o['at'], float); g = o.get('ground', 2.6); white = colour(o.get('colour'), 'white'); F = o.get('fingers')
@@ -95,17 +95,17 @@ def lotus(b, o, r):
             cen = d * rad[:, None] + np.array([0, 0, 1]) * zc[:, None]; tan = np.gradient(cen, axis=0); tan /= np.linalg.norm(tan, axis=1, keepdims=True); up = np.cross(s, tan) * -1; up = np.where((up @ np.array([0, 0, 1]))[:, None] < 0, -up, up); th = np.linspace(-1, 1, k); G = np.zeros((m, k, 3))
             for j, q in enumerate(th): G[:, j] = cen + s * (hw * math.sin(q * math.pi / 2))[:, None] - up * (dep * math.cos(q * math.pi / 2) ** .75)[:, None]
             G[-1] += tan[-1] * 0
-            skin(b, G, -up, 'facade metal', white); inner = np.stack([G[:, 0] * (1 - q) + G[:, -1] * q for q in np.linspace(0, 1, 7)], 1); skin(b, inner, up, 'facade metal', white)
+            skin(b, G, -up, 'white shell', white); inner = np.stack([G[:, 0] * (1 - q) + G[:, -1] * q for q in np.linspace(0, 1, 7)], 1); skin(b, inner, up, 'white shell', white)
             seam = dict(mat='painted metal', tint=(.55, .56, .57), light='vert', grime=.4, detail=1)                                   # joints between the panels
             n = grid_normals(G, -up)
             for i in range(4, m - 1, 4): L0, L1 = (G[i] + G[i + 1]) / 2 + n[i] * .022, (G[i] + G[i + 1]) / 2 + n[i] * .022 + tan[i] * .05; [b.quad(*(q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), n[i, e]) > 0 else q[::-1]), **seam) for e in range(k - 1) for q in [[L0[e], L0[e + 1], L1[e + 1], L1[e]]]]
             for e in (6, 12, 18, 24, 30): L0, L1 = (G[:, e] + G[:, e + 1]) / 2 + n[:, e] * .03 - s * .025, (G[:, e] + G[:, e + 1]) / 2 + n[:, e] * .03 + s * .025; [b.quad(*(q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), n[i, e]) > 0 else q[::-1]), **seam) for i in range(m - 1) for q in [[L0[i], L0[i + 1], L1[i + 1], L1[i]]]]
             tip = [G[-1, j] for j in range(k)]; nrm = np.cross(np.array(tip[k // 3]) - tip[0], np.array(tip[-1]) - tip[0]); tip = tip if np.dot(nrm, tan[-1]) > 0 else tip[::-1]; b.poly([p + tan[-1] * .02 for p in tip], mat='window', tint=room('lobby', 1, .3), light='vert')
-            for j in (0, k - 1): b.tube(G[:, j], .16, 5, mat='facade metal', tint=white)
-        for i in range(10): a = 2 * math.pi * i / 10; b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a + .32), 7 * math.sin(a + .32), 7.5)], .32, 8, mat='facade metal', tint=white); b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a - .32), 7 * math.sin(a - .32), 7.5)], .32, 8, mat='facade metal', tint=white)
+            for j in (0, k - 1): b.tube(G[:, j], .16, 5, mat='white shell', tint=white)
+        for i in range(10): a = 2 * math.pi * i / 10; b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a + .32), 7 * math.sin(a + .32), 7.5)], .32, 8, mat='white shell', tint=white); b.tube([(11 * math.cos(a), 11 * math.sin(a), -.5), (7 * math.cos(a - .32), 7 * math.sin(a - .32), 7.5)], .32, 8, mat='white shell', tint=white)
         if o.get('floodlights'):
-            for i in range(10): a = 2 * math.pi * (i + .5) / 10; _under(b, 25.5 * math.cos(a), 25.5 * math.sin(a), .32, math.degrees(a) + 90, colour(o['floodlights']), o.get('floodlight_strength', 1.0))
-        b.lathe([(9.2, 0), (9.2, 5.2)], 40, mat='window', tint=room('lobby', 1, .6)); b.lathe([(0.01, 5.2), (13, 5.4), (15, 7.5)], 40, mat='facade metal', tint=white); b.lathe([(24, -.35), (24, .3), (24.6, .3), (24.6, -.6)], 60, mat='pale granite')
+            for i in range(10): a = 2 * math.pi * (i + .5) / 10; _under(b, 32 * math.cos(a), 32 * math.sin(a), .06, math.degrees(a) + 90, colour(o['floodlights']), o.get('floodlight_strength', 1.0), (1.9, 1.0), 30)
+        b.lathe([(9.2, 0), (9.2, 5.2)], 40, mat='window', tint=room('lobby', 1, .6)); b.lathe([(0.01, 5.2), (13, 5.4), (15, 7.5)], 40, mat='white shell', tint=white); b.lathe([(24, -.35), (24, .3), (24.6, .3), (24.6, -.6)], 60, mat='pale granite')
     b.colliders.append(('poly', [(c[0] + 11.4 * math.cos(a), c[1] + 11.4 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)[:-1]], g - 1, g + 5))
 
 # ---- Singapore Flyer -------------------------------------------------------------------------------

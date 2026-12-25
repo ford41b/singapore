@@ -49,7 +49,9 @@ def chain(b, o):
         for x, sg in ((0, -1), (L, 1)):
             e = x + sg * 3.0; zg = float(terrain.height(*(A + d * e))) + .012; zt = zf(x); p = [(e, -W / 2, zg), (x, -W / 2, zt), (x, W / 2, zt), (e, W / 2, zg)]; b.quad(*(p if sg < 0 else p[::-1]), mat='granite slabs', tint=(.86, .8, .74), base=-100, grime=.4)
             for s in (-1, 1):                                                  # low granite kerbs along both sides
-                y0, y1 = sorted((s * W / 2, s * (W / 2 + .28))); lo, hi = min(x, e), max(x, e); b.box(lo, y0, min(zg, zt) - .4, hi, y1, max(zg, zt) + .1, bevel=.02, mat='granite slabs', tint=(.8, .76, .7), light='vert')
+                yi, yo = s * W / 2, s * (W / 2 + .28); ze, zx, zb = zg + .1, zt + .1, min(zg, zt) - .4                 # their tops climb with the ramp
+                for q, out in (([(e, yi, ze), (x, yi, zx), (x, yo, zx), (e, yo, ze)], (0, 0, 1)), ([(e, yi, zb), (x, yi, zb), (x, yi, zx), (e, yi, ze)], (0, -s, 0)), ([(e, yo, zb), (x, yo, zb), (x, yo, zx), (e, yo, ze)], (0, s, 0)), ([(e, yi, zb), (e, yo, zb), (e, yo, ze), (e, yi, ze)], (sg, 0, 0))):
+                    q = np.array(q, float); b.quad(*(q if np.dot(np.cross(q[1] - q[0], q[3] - q[0]), out) > 0 else q[::-1]), mat='pale granite', light='vert', step=.6)
     for P, sg in ((A, 1), (B, -1)):
         nrm = np.array([-d[1], d[0]])
         with b.at(P[0], P[1], 0, rz=math.degrees(math.atan2(d[1], d[0]))): b.box(-ab if sg > 0 else -1.2, -W / 2 - .5, -.3, 1.2 if sg > 0 else ab, W / 2 + .5, min(zd - .2, float(terrain.height(*(P - d * sg * 2.5))) - .06), bevel=.05, mat='river wall', tint=(1, 1, 1), base=.1, grime=.7, streak=.7)

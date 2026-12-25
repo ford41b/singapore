@@ -71,6 +71,7 @@ def terrace(b, o):
     r = b.rng; L = LineString(o['path']); n = max(1, int(L.length / o.get('spacing', 3.3))); W = o.get('width', 4.5); rows = o.get('rows', 1 if W < 4.6 else 2); cols = [colour(c) for c in o.get('colours', ['cream'])]; warm = colour(o.get('light'), '#ffb469'); H = o.get('height', 2.45); tops = [[] for _ in range(rows)]
     for i in range(n):
         s = (i + .5) / n * L.length; p = np.array(L.interpolate(s).coords[0]); q = np.array(L.interpolate(min(L.length, s + .1)).coords[0]) - np.array(L.interpolate(max(0, s - .1)).coords[0]); d = unit(q); nrm = np.array([-d[1], d[0]]); gap = o.get('gap_every') and i % o['gap_every'] == o['gap_every'] - 1
+        first = len(b.parts)
         for j in range(rows):
             c = p + nrm * ((j + .5) / rows - .5) * W; z = gz(*c); ang = math.degrees(math.atan2(d[1], d[0]))
             if gap: continue
@@ -82,7 +83,12 @@ def terrace(b, o):
                 if not shut and o.get('lights', True): _bulb(b, .3, .3, H - .35, warm)
             tops[j].append((*c, z + H + .28))
         if o.get('planters', True) and i % 2 == 0:
-            c = p + nrm * W / 2 * 1.02; planter(b, dict(id=o['id'], at=list(c), size=[1.5, .36], height=.62, heading=-math.degrees(math.atan2(d[1], d[0])), kind=o.get('planter_kind', 'timber')))
+            near = [q[(q[:, 2] < gz(*p) + 1.0) & (q[:, 2] > gz(*p) + .02)][:, :2] for q in (x["P"] for x in b.parts[first:])]; near = np.vstack(near) if near else np.zeros((0, 2)); out = W / 2 * 1.02
+            for push in range(6):                                                         # a chair in the way: the planter moves outwards
+                v = near - (p + nrm * out)
+                if not (np.abs(v @ d) < .77).any() or not ((np.abs(v @ d) < .77) & (np.abs(v @ nrm) < .2)).any(): break
+                out += .12
+            c = p + nrm * out; planter(b, dict(id=o['id'], at=list(c), size=[1.5, .36], height=.62, heading=-math.degrees(math.atan2(d[1], d[0])), kind=o.get('planter_kind', 'timber')))
     if o.get('string_lights', True):
         for t in tops:
             for a, c in zip(t, t[1:]): (_string(b, np.array(a), np.array(c), warm) if np.linalg.norm(np.array(a) - c) < 7 else None)

@@ -58,6 +58,8 @@ def main():
     ap = argparse.ArgumentParser(description='Builds the city. Only what changed since last time is redone.')
     ap.add_argument('--draft', action='store_true', help='quick light, only for areas that changed (default)'); ap.add_argument('--final', action='store_true', help='clean light, also for the neighbours of what changed'); ap.add_argument('--no-light', action='store_true', help='shapes and colours only')
     ap.add_argument('--district'); ap.add_argument('--area'); ap.add_argument('--only', nargs='+', help='areas to build, such as boat-quay/south boat-quay/north'); ap.add_argument('--state', action='append', help='lighting state; can be given more than once'); ap.add_argument('--spp', type=int, help='light samples')
+    ap.add_argument('--keep-light', action='store_true', help='call the light of unchanged areas good although something next to them changed a little')
+    ap.add_argument('--list', action='store_true', help='only say which areas would get a new shape or new light')
     a = ap.parse_args(); t0 = time.time(); q0 = dict(Q['final' if a.final else 'draft'])
     if a.spp: q0['spp'] = a.spp; q0['dir'] = max(3, a.spp // 3)
     import schema; problems = schema.check()
@@ -90,8 +92,13 @@ def main():
             S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks(F[cid][3], *[F[k][3] for k in near]))
             own = sha(F[cid][2], S, size, BAKE_VERSION, looks(F[cid][3])); full = sha(own, *[F[k][2] for k in near], looks(*[F[k][3] for k in near])); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
             if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
+            if a.keep_light and there and had.get('own') == own and had.get('quality') == 'final': had.update(hash=full, text=text); continue
             if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
             work[st] = notes[st]
+        if a.list:
+            if work or not same(cid): print(cid.ljust(34), 'new shape,' if not same(cid) else '          ', 'light: ' + ', '.join(work) if work else '')
+            else: quiet += 1
+            continue
         if same(cid) and (a.no_light or not work): quiet += 1; continue
         g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
         if not fits: work = {st: n for st, n in notes.items() if st in work or st in light}                                               # light is stored corner by corner, so a new order of corners needs it again even when nothing looks different
@@ -124,6 +131,7 @@ def main():
             r = bake.bake(g, sh, light_state(st), N, q['spp'], 0 if distant(cid, areas[cid]) else q['dir']); p = f'light/{st}/' + cid.replace('/', '.'); ex.ktx_hdr(r['map'], os.path.join(B, p + '.map.ktx2')); ex.ktx_ldr(np.dstack([r['map_dir'], bake.fill(rt, ok)]), os.path.join(B, p + '.dir.ktx2')); ex.vertex_light(os.path.join(B, p + '.light.gz'), perm, r, rv); perm2 is not None and ex.vertex_light(os.path.join(B, p + '.close.light.gz'), perm2, r, rv)
             light[st] = dict(note, map=p + '.map.ktx2', dir=p + '.dir.ktx2', vert=p + '.light.gz', **({'close': p + '.close.light.gz'} if perm2 is not None else {})); print(' ', st, 'done', round(time.time() - t0), 's', flush=True)
         put()
+    if a.list: print(f'{quiet} area(s) up to date'); return
     man['textures'] = [t.replace(':', '_') for t in textures.layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
     man.pop('probes', None); man['terrain'] = terrain_table(); man['edges'] = walk.edges([o for d in worldio.districts() for o in worldio.read(d)['objects'] if not o.get('hidden') and o['type'] in ('paving', 'road')]); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['benchmark'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('benchmark'); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}

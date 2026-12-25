@@ -44,7 +44,7 @@ npm run setup     # only needed to change the city: private Python with Blender,
 | `npm run world:export -- --district boat-quay` | GLB files for other programs |
 | `npm run world:new-district -- --id clarke-quay --name "Clarke Quay" --box=-900,300,-650,520 --buildings` | Starts a district from the saved map |
 
-Useful build options: `--district boat-quay --area south` (only this part), `--state blue-hour` (only this light), `--no-light` (shape only, seconds instead of minutes).
+Useful build options: `--district boat-quay --area south` (only this part), `--state blue-hour` (only this light), `--no-light` (shape only, seconds instead of minutes), `--list` (only say what would be rebuilt).
 
 Useful picture options: `--at all` (every fixed view) or `--at merlion,bay`, `--eye x,y,z --look x,y,z`, `--views "a:x,y,z:x,y,z:60; b:..."` (several free views at once: name, eye, target, lens angle), `--show light` / `reflections` / `colour` (only that part, to find where a fault comes from).
 

@@ -168,7 +168,19 @@ def helix(b, o, r):
     def on(x, a, R): p, t, n = fr(x); return np.array([*(p + n * R * math.cos(a)), zd + lift + R * math.sin(a)])
     m = int(L / 2.7) + 1; X = np.linspace(0, L, m)
     with b.using(base=-100, mat='bare metal', tint=steel, grime=.15):
-        for k in range(5): a = 2 * math.pi * k / 5; n = int(L / .9); T = np.linspace(0, L, n); b.tube([on(x, a + 2 * math.pi * x / 27, R1) for x in T], .137, 7); b.tube([on(x, a - 2 * math.pi * x / 27, R2) for x in T], .10, 6)
+        for k in range(5): a = 2 * math.pi * k / 5; [(b.tube([on(x, a + 2 * math.pi * x / 27, R1) for x in np.linspace(0, L, int(L / st))], .137, n1, detail=de), b.tube([on(x, a - 2 * math.pi * x / 27, R2) for x in np.linspace(0, L, int(L / st))], .10, n2, detail=de)) for st, n1, n2, de in ((.8, 7, 6, 4), (.3, 12, 10, 3))]     # a coarse one far away, a smooth one up close
+        turn = lambda x: -2 * math.pi * x / 27; bay = 5.4
+        for k in range(5):                                                  # shade panels over the walkway: fine steel slats between two neighbouring inner tubes
+            for i in range(int(L / bay)):
+                if r.random() > o.get('shade', .62): continue
+                for x0 in (i * bay + .1, i * bay + bay / 3, i * bay + bay * 2 / 3):
+                    x1 = min(x0 + bay / 3 - .06, L); m = 15
+                    for j in range(1, m):
+                        a0 = 2 * math.pi * (k + j / m) / 5; w = 2 * math.pi / 5 / m * .33; q = [(x0, a0 - w + turn(x0)), (x1, a0 - w + turn(x1)), (x1, a0 + w + turn(x1)), (x0, a0 + w + turn(x0))]
+                        if min(math.sin(v) for _, v in q) < .42: continue
+                        Q = [on(x, v, R2 - .13) for x, v in q]; b.quad(*Q, light='vert', step=9, tint=shade(steel, .8)); b.quad(*Q[::-1], light='vert', step=9, tint=shade(steel, .8))
+                    e = [(2 * math.pi * (k + v) / 5 + turn(x0)) for v in (.03, .97)]
+                    if min(math.sin(v) for v in e) > .3: b.tube([on(x0, v, R2 - .17) for v in np.linspace(*e, 6)], .03, 5, detail=1)
         for i, x in enumerate(X):                                           # thin rods and rings tie the spirals together
             for k in range(5): a = 2 * math.pi * k / 5 + 2 * math.pi * x / 27; q = -2 * math.pi * x / 27; j = round((a - q) / (2 * math.pi / 5)); a2 = q + j * 2 * math.pi / 5; b.tube([on(x, a, R1), on(x, a2, R2)], .035, 5, detail=1); b.tube([on(x, a, R1), on(min(L, x + 2.7), a2 + 2 * math.pi / 5 - .45, R2)], .025, 4, detail=2)
         for x0, x1 in zip(X, X[1:]):

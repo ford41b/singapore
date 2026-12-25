@@ -109,3 +109,17 @@ Written as they were made. Newest at the bottom of each section.
 - The 60 m of Boat Quay passed in blue hour: the brick paving, shop rooms and wet reflections hold up. Main faults found and fixed on the way: blotchy lamp light, pale stone too dark, reflections of lamps too soft.
 - **Neon signs are bent tubes, not pictures.** A shop sign with `"neon": "neon red"` gets letters of thin glass tube that follow the outlines of its font, on a dark board, and a flat strip version for the distance. Their light is part of the bake, so the wall around them turns red or blue. About a third of them flicker now and then, and about one light box in thirty has a failing tube. Fourteen shops have neon; more would turn a restored conservation street into a cliche.
 - **Shop interiors follow the name.** The first layout gave tailors and frame shops a cafe interior. `kind` now matches the trade in the name.
+
+## Editing, tried with only CLAUDE.md and the commands
+Tried in a fresh checkout: recolour a shophouse, remove one, add one, move a row of lamps, change the weather, undo. What was wrong, and is fixed:
+- **`"hidden": true` did nothing.** Search and check skipped hidden objects, the build did not, so 34 of them stood in the city, among them towers finished after the early 2020s. All tools now ask one function, `worldio.shown`, and `world:check` says which changes are not built yet.
+- **A fresh checkout wanted to relight the city**, because the average colours of the shop sign sheets were measured again and came out differently. They are now measured once and kept in `city/build/albedo.json`.
+- **Drafts were slow.** They now take sky light in one pass instead of four, share light samples more widely and ignore very faint lamps. Final light is made exactly as before.
+- `world:find` accepts IDs, and a number means that number: "shophouse 44" no longer lists others first.
+- `world:look` repeats errors from the browser at the end, because a broken shader shows as black windows, not as a failed command.
+
+## Second look at slice 1
+- **Trees far away had bare crowns.** Beyond 110 m only a third of the leaf sprays are drawn, and they shared one random pattern, so ten half-open sprays covered no more than one. Each now draws its own, and those that remain close the gaps.
+- **Lobbies looked like pale curtains.** They now have round columns, lift doors, a desk, one of three wall finishes and a floor that mirrors the wall.
+- **Windows sparkled.** A pane's random number was read from an interpolated value, whose last digits differ from pixel to pixel. It is rounded first. Curtain folds and blinds finer than a pixel fade to their average.
+- **Hairline cracks on plaster were tried and removed.** Lines taken from noise look like contours on a map.

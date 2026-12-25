@@ -44,11 +44,13 @@ npm run setup     # only needed to change the city: private Python with Blender,
 | `npm run world:export -- --district boat-quay` | GLB files for other programs |
 | `npm run world:new-district -- --id clarke-quay --name "Clarke Quay" --box=-900,300,-650,520 --buildings` | Starts a district from the saved map |
 
+**The quickest way to try something:** `npm run world:build -- --draft --state blue-hour --district boat-quay`, then `world:look` in the same state. The other two lighting states of a reshaped area stay dark until they are built, and the build says so. Finish with `npm run world:build -- --final --district boat-quay`, which does all three.
+
 Useful build options: `--district boat-quay --area south` (only this part), `--state blue-hour` (only this light), `--no-light` (shape only, seconds instead of minutes), `--list` (only say what would be rebuilt).
 
 Useful picture options: `--at all` (every fixed view) or `--at merlion,bay`, `--eye x,y,z --look x,y,z`, `--views "a:x,y,z:x,y,z:60; b:..."` (several free views at once: name, eye, target, lens angle), `--show light` / `reflections` / `colour` (only that part, to find where a fault comes from).
 
-**How long it takes.** Areas whose text did not change are skipped. Shape and colour: seconds. Light: about 1 to 5 minutes for each changed area and state on 4 cores. `--final` also re-lights the neighbours, because light bounces. When you only want to see a shape, use `--no-light`.
+**How long it takes.** Areas whose text did not change are skipped. Shape and colour: seconds. Light: about 1 to 3 minutes for each changed area and state as a draft on 4 cores, 5 to 15 as final light. After someone changed `city/kit`, the first build measures every area once and says so. `--final` also re-lights the neighbours, because light bounces. When you only want to see a shape, use `--no-light`.
 
 ## Rules
 
@@ -78,7 +80,7 @@ npm run world:look -- --object boat-quay/shophouse-44 --before
 ```
 
 ### Remove a building
-Add `"hidden": true` to it. It leaves the city but the record stays, so it can come back. Delete the whole entry only if it should be gone for good.
+Add `"hidden": true` to it. It leaves the city but the record stays, so it can come back. Delete the whole entry only if it should be gone for good. Then `npm run world:build -- --draft`. If you forget, `world:check` says that the building still stands in the built city.
 The neighbours' side walls are now in view and blank. `npm run world:check` names them; `npm run world:check -- --dress` gives them windows, pipes and aircon units (`"open_side"`, `"back"`).
 
 ### Add a building
@@ -140,7 +142,7 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - `rooms.json` says what is behind the glass and how many rooms are lit (`lit`). Pictures follow at once with `--no-light`; the glow on neighbouring walls follows with the next new light.
 - After adding streets from the map, `.venv/bin/python tools/py/seed_lanes.py` removes lane markings that lie over each other. `tools/py/seed_edges.py <district>` lays a flush edging stone where pavement meets the asphalt of a back lane.
 - After a tiny change next to large finished areas, `world:build -- --final --keep-light` keeps the neighbours' light instead of making it again.
-- Undoing a change is quick: replaced final light is kept in `city/build/cache/light` and comes back when the same shape returns.
+- **Undo everything since the last commit:** `git checkout -- city`. It brings back the text and the built city together, with no build. To take back one change among several, change the text back and build: replaced final light is kept in `city/build/cache/light` on this computer and returns when the same shape does.
 - `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.
 - `--before` unpacks the last commit to `/.before`. It can be deleted at any time.
 - Grass blades appear by themselves on any surface that has `"blades"` (height in metres) in `surfaces.json`.

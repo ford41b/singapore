@@ -133,6 +133,7 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - Pictures from `world:look` use a slow software renderer when there is no graphics card. They show how it looks, **never how fast it runs**. Speed: open `/?benchmark` on a real computer (`?benchmark=long` for three rounds, which shows the effect of heat). Its route is in `city/world/viewpoints.json`.
 - The city behind the walk (district `skyline`: towers, the civic buildings, parks and trees nobody walks up to) uses `"detail": "far"` or `"distant"`: few triangles, always loaded. When a new street brings walkers near one of them, take `detail` out and it becomes a full object.
 - `shophouse` also takes `"detail": "far"` for streets nobody walks into. Take it out when a new street reaches them, and `"walk": false` out of the lane.
+- A shop sign turns into neon with `"neon": "neon blue"` inside `shop.sign` (also neon red, pink, green, amber, white; `"neon_border"` adds a tube round the edge). `shop.kind` sets what the room behind looks like.
 - A glass building (`pavilion`) becomes a mall or a row of restaurants with `"signs"` (one shopfront per entry, used in turn), `"sun_blades"`, and `masts` and `ribs` under `roof`.
 - A palm's leaves use the surface `palm fronds`; the Merlion's dirt in its hollows is `"stain"` (0 to 1).
 - Car lights on a bridge follow its deck: `height` in `traffic.json` can be a list, one for each point of the path.

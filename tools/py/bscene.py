@@ -9,7 +9,8 @@ _avg = {}
 def average_albedo():
     """linear mean colour of each surface, used for light bouncing"""
     if _avg: return _avg
-    p = os.path.join(CITY, 'build/cache/albedo.json'); c = json.load(open(p)) if os.path.exists(p) else {}
+    # Measured once for each texture and committed with the build: every computer must get the same numbers, or finished light would count as out of date. A sheet of shop signs keeps its first average, whatever is painted on it later.
+    p = os.path.join(CITY, 'build/albedo.json'); c = json.load(open(p)) if os.path.exists(p) else {}; known = len(c)
     for i, (k, s) in enumerate(surfaces().items()):
         t = s['texture']
         if t not in c:
@@ -17,7 +18,8 @@ def average_albedo():
             if os.path.exists(f): a = np.asarray(Image.open(f).convert('RGB').resize((64, 64), Image.BOX), float) / 255; c[t] = np.mean(np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4), axis=(0, 1)).tolist()
             else: c[t] = [.3, .3, .3]
         _avg[k] = [1, 1, 1] if s.get('paint') else [min(.85, v * s.get('brightness', 1)) for v in c[t]]
-    json.dump(c, open(p, 'w')); return _avg
+    if len(c) > known: json.dump(c, open(p + '.new', 'w'), indent=0); os.replace(p + '.new', p)
+    return _avg
 def light_state(name): return json.load(open(os.path.join(WORLD, 'lighting', name + '.json')))
 def panes(g): w = np.array([bool(s.get('window')) for s in surfaces().values()]); return w[g['M']]
 def vertex_shading(g, state):

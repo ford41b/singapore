@@ -61,7 +61,7 @@ export function vertexData( S, { dither = false } = {} ) {
 	if ( dither ) { const far = f.z.equal( uint( 4 ) ), near = smoothstep( 1, .82, dist ); v.fade = varying( select( far, near.sub( 2 ), near ) ); v.position = select( select( far, dist.lessThan( .82 ), dist.greaterThan( 1 ) ), vec3( 0, - 1e4, 0 ), positionLocal ); }
 	return v;
 }
-export const ditherOut = ( S, fade ) => { const n = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turn ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ).or( S.born.lessThanEqual( n ) ) ); };
+export const ditherOut = ( S, fade, own = 0 ) => { const n = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turn ).add( own ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ).or( S.born.lessThanEqual( n ) ) ); };
 
 // tangent frame built from the normal alone, the same way the light baker does it
 export const frameOf = n => { const flat = abs( n.z ).greaterThan( .92 ), up = select( flat, vec3( 0, 1, 0 ), vec3( 0, 0, 1 ) ), T = normalize( cross( up, n ) ).toVar(), B = cross( n, T ).toVar(); return { T, B }; };
@@ -193,7 +193,8 @@ export function leafMaterial( S ) {
 	m.colorNode = Fn( () => {
 		// far off, a spray is lace: let through what it lets through
 		const A = S.mA.element( v.mat ), layer = int( A.x ), uv = v.uv.mul( vec2( 1, - 1 ) ), c = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar(), q = uv.mul( 1024 ), mip = clamp( log2( max( max( dot( dFdx( q ), dFdx( q ) ), dot( dFdy( q ), dFdy( q ) ) ), 1 ) ).mul( .5 ), 0, 7 ), al = c.a.mul( mip.mul( .22 ).add( 1 ) ).toVar(), aw = max( dFdx( al ).abs().add( dFdy( al ).abs() ), 1e-3 ), cov = mix( clamp( al.sub( .42 ).div( aw ).add( .5 ), 0, 1 ), clamp( c.a.mul( 1.12 ).sub( .04 ), 0, 1 ), smoothstep( 1, 3, mip ) );
-			 ditherOut( S, cov.mul( v.fade ) );
+		// sprays drop out with distance, so those that stay close up the gaps; every spray draws its own lot, or ten half-open sprays in a row would hide no more than one
+		const off = cameraPosition.distance( positionWorld ).div( S.detail ), more = smoothstep( DETAIL[ 2 ] * .8, DETAIL[ 2 ], off ).mul( .3 ).add( smoothstep( DETAIL[ 1 ] * .8, DETAIL[ 1 ], off ).mul( .7 ) ).add( 1 ); ditherOut( S, clamp( cov.mul( more ), 0, 1 ).mul( v.fade ), fract( dot( v.tint, vec3( 71.3, 37.7, 113.1 ) ) ) );
 		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n0 = normalize( v.nrm ), n = toScene( n0 ).toVar(), E = v.vl, tint = pow( v.tint, vec3( 2.2 ) ).mul( 2 ), turn = clamp( nr.x.sub( .5 ).mul( 1.3 ).add( nr.y.sub( .5 ).mul( 1.6 ) ).add( 1 ), .35, 1.9 ), base = c.rgb.mul( tint ).mul( turn ).toVar();
 		const thin = base.mul( vec3( 1.15, 1.35, .45 ) ), diffuse = base.mul( E ).mul( .72 ).add( thin.mul( E ).mul( .42 ) ).mul( nr.w.mul( nr.w ).mul( .8 ).add( .2 ) ), f = float( .04 ).add( pow( float( 1 ).sub( clamp( abs( dot( n, V ) ), 0, 1 ) ), 5 ).mul( .05 ) ), spec = S.probe( int( 0 ), reflect( V.negate(), select( dot( n, V ).lessThan( 0 ), n.negate(), n ) ), float( .45 ) ).mul( clamp( luminance( E ).mul( .3 ), .02, 1 ) ).mul( f ).mul( nr.w ).mul( S.wet.mul( .5 ).add( .35 ) );
 		return finish( S, diffuse.add( spec ), P );

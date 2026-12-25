@@ -19,7 +19,7 @@ def chain(b, o):
             for s in (-1, 1):                                              # riveted edge girder
                 y = W / 2 * s; q = [(x0, y, z0 - .85), (x1, y, z1 - .85), (x1, y, z1 + .06), (x0, y, z0 + .06)]; q2 = [(p[0], y + .03 * s, p[2]) for p in q]; b.quad(*(q2 if s < 0 else [q2[1], q2[0], q2[3], q2[2]]), tint=gird); b.quad(*([q[1], q[0], q[3], q[2]] if s < 0 else q), tint=gird); [b.box(x0, y - .12, z0 + k, x1 + .005, y + .12, z0 + k + .05, bevel=0, light='vert', tint=gird) for k in (-.87, .04)]
                 if strip:                                                  # a thin line of light at the foot of the railing and one on the girder's lower lip, both facing up
-                    for k in (.092, -.818): e0, e1 = sorted((y + .045 * s, y + .105 * s)); b.quad((x0, e0, z0 + k), (x1, e0, z1 + k), (x1, e1, z1 + k), (x0, e1, z0 + k), mat='floodlight', tint=colour(strip), glow=o.get('strip_strength', .05), light='vert')
+                    for k in (.092, -.818): e0, e1 = sorted((y + .045 * s, y + .105 * s)); zk = max(z0, z1) + k + .012; b.quad((x0, e0, zk), (x1, e0, zk), (x1, e1, zk), (x0, e1, zk), mat='floodlight', tint=colour(strip), glow=o.get('strip_strength', .05), light='vert')
         for s in (-1, 1):                                                  # cast iron parapet: a ring and a cross in every panel
             y = W / 2 * s - .02 * s; h = 1.14; n = int(L / 1.02); X = np.linspace(0, L, n + 1)
             for hh, w in ((h, .045), (.14, .035)):
@@ -45,14 +45,16 @@ def chain(b, o):
                     for (x0, y0), (x1, y1) in zip([(-.9, -.7), (.9, -.7), (.9, .7), (-.9, .7)], [(.9, -.7), (.9, .7), (-.9, .7), (-.9, -.7)]): b.quad((x0, y0, H + .34), (x1, y1, H + .34), (x1 * .22, y1 * .28, H + .86), (x0 * .22, y0 * .28, H + .86), **iron)
                     b.lathe([(.2, H + .84), (.24, H + .92), (.1, H + 1.02), (.07, H + 1.1), (.15, H + 1.24), (.15, H + 1.32), (.04, H + 1.46), (.02, H + 1.9), (.001, H + 1.95)], 14, **iron)
                     if o.get('floodlights'):
-                        for sx in (-1, 1): b.quad(*[(sx * 1.45 + u, v, .06 + .02) for u, v in ((-.14, -.3), (.14, -.3), (.14, .3), (-.14, .3))], mat='floodlight', tint=colour(o['floodlights']), glow=.3, light='vert')
+                        for sx in (-1, 1): b.quad(*[(sx * 1.45 + u, v, .06 + .02) for u, v in ((-.14, -.3), (.14, -.3), (.14, .3), (-.14, .3))], mat='floodlight', tint=colour(o['floodlights']), glow=.13, light='vert')
                 w = b.world([[px, y, 0]])[0]; c, sn = d; b.colliders.append(('poly', [(w[0] + u * c - v * sn, w[1] + u * sn + v * c) for u, v in ((-1.2, -1), (1.2, -1), (1.2, 1), (-1.2, 1))], z0 - 1, z0 + H))
                 tops.append((px, y, z0 + H - .5)); mid = L / 2
                 for sg, reach in ((1, L / 2 - inset), (-1, inset + 4.5)):        # straight stays: pairs of round rods with a joint every few metres
                     for f in ((.28, .52, .76, 1.0) if sg > 0 else (1.0, .62)):
                         ex = px + sg * reach * f; end = np.array([ex, y, zf(ex) + .1 if 0 < ex < L else zf(0) - .5]); st = np.array([px + sg * .9, y, z0 + H - .45 - .55 * (1 - f)]); nseg = max(2, int(np.linalg.norm(end - st) / 3.2)); t = np.linspace(0, 1, nseg + 1)[:, None]; p = st * (1 - t) + end * t
-                        for off in (-.11, .11): b.tube(p + [0, off, 0], .05, 7)
+                        for off in (-.11, .11): b.tube(p + [0, off, 0], .05, 8, light='vert')
                         for q in p[1:-1]: b.box(q[0] - .11, q[1] - .18, q[2] - .11, q[0] + .11, q[1] + .18, q[2] + .11, bevel=.03, light='vert')
+                        if not 0 < ex < L:                                      # the stone that holds the chain in the ground
+                            b.box(ex - sg * -.75 - .55, y - .4, zf(0) - .9, ex - sg * -.75 + .55, y + .4, zf(0) + .34, bevel=.05, mat='pale granite', tint=(.86, .83, .78), light='vert', base=0); w = b.world([[ex + sg * .75, y, 0]])[0]; c, sn = d; b.colliders.append(('poly', [(w[0] + u * c - v * sn, w[1] + u * sn + v * c) for u, v in ((-.55, -.4), (.55, -.4), (.55, .4), (-.55, .4))], zf(0) - .9, zf(0) + .34))
         for x in np.arange(3, L - 2, 6.2) if o.get('lamps') else ():         # small lamps along the parapet
             for s in (-1, 1):
                 with b.at(x, W / 2 * s - .02 * s, zf(x) + 1.16): b.lathe([(.05, 0), (.03, .05), (.025, .32), (.07, .36)], 8); b.lathe([(.07, .36), (.13, .47), (.13, .56), (.05, .68), (.001, .7)], 10, mat='lamp', tint=warm, glow=.16)

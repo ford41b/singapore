@@ -74,7 +74,9 @@ def main():
     if a.spp: q0['spp'] = a.spp; q0['dir'] = max(3, a.spp // 3)
     import schema; problems = schema.check()
     if problems: print('\n'.join(problems)); print(f'\n{len(problems)} mistake(s) in the world files. Nothing was built.'); sys.exit(1)
-    import signs, textures; signs.main(); textures.main((512, 1024)); man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); C = man['chunks']; where = J(os.path.join(B, 'objects.json'), {})
+    import signs, textures
+    with only_one(): signs.main(); textures.main((512, 1024))
+    man = J(os.path.join(B, 'manifest.json'), dict(chunks={}, states={})); C = man['chunks']; where = J(os.path.join(B, 'objects.json'), {})
     save(os.path.join(B, 'surface-order.json'), list(surfaces()))
     areas = {cid: obs for d in worldio.districts() for cid, obs in chunks_of(d).items()}; code = sha(FORMAT, open(atlas.__file__).read(), open(ex.__file__).read()); defs = {cid: sha(code, *[comp.object_hash(o) for o in obs]) for cid, obs in areas.items()}
     for k in [k for k in C if k not in areas]: del C[k]

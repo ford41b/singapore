@@ -1,7 +1,8 @@
 """Finds objects from a plain description.
    npm run world:find "red shophouse near the bridge"      words match ids, names, descriptions and properties; near/by/next to/behind looks around other objects
+   "tallest", "lowest" and "largest" sort what matches; objects marked "hidden" are only listed when the words include "hidden"
    --district boat-quay   --type tree   --n 30   --full (print the whole record)"""
-import sys, os, json, re, difflib
+import sys, os, json, re, signal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, worldio
 FAMILY = dict(red=['red', 'chinese red', 'brick red', 'oxblood', 'rust', 'coral'], blue=['pale blue', 'sky blue', 'slate blue', 'navy', 'royal blue'], green=['mint', 'pale mint', 'sage', 'jade', 'bottle green', 'dark green', 'olive', 'leaf green'], yellow=['pale yellow', 'butter yellow', 'ochre', 'mustard'], pink=['blush pink', 'rose', 'coral', 'peach'], purple=['plum', 'lavender'], orange=['apricot', 'terracotta', 'rust', 'peach'], brown=['teak', 'dark brown', 'chocolate', 'tan'], grey=['pale grey', 'warm grey', 'charcoal', 'granite grey', 'slate blue'], white=['white', 'cream', 'ivory', 'off white'], teal=['faded teal', 'teal', 'turquoise'])
@@ -50,13 +51,21 @@ def search(q, obs):
         a = [(score(o, W(parts[1])), o) for o in obs]; m = max(s for s, _ in a); A = [where(o) for s, o in a if s == m and s > 0 and where(o) is not None]
         if A: hits = [(s, float(min(np.linalg.norm(where(o) - p) for p in A)), o) for s, _, o in hits if where(o) is not None]
     return sorted(hits, key=lambda h: (h[1] // 25 if len(parts) > 1 else 0, -h[0], h[1], h[2]['id']))
+SIZE = [(r'tallest|highest', lambda o: -(o.get('height') or 3.6 * (o.get('floors') or 0))), (r'lowest|shortest', lambda o: o.get('height') or 3.6 * (o.get('floors') or 0) or 1e9), (r'largest|biggest', lambda o: -area(o))]
+def area(o):
+    P = o.get('outline') or (o['parts'][0].get('outline') if o.get('parts') else None)
+    if not P: return 0
+    x, y = np.array([p[:2] for p in P], float).T; return abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))) / 2
 def main():
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)                            # "| head" may stop reading early
     a = sys.argv[1:]; opt = {}; q = []
     while a:
         if a[0] == '--full': opt['full'] = 1; a = a[1:]
         elif a[0].startswith('--'): opt[a[0][2:]] = a[1]; a = a[2:]
         else: q.append(a[0]); a = a[1:]
-    obs = [o for d in worldio.districts() if opt.get('district') in (None, d) for o in worldio.read(d)['objects'] if opt.get('type') in (None, o['type'])]; H = search(' '.join(q), obs) if q else [(0, 0, o) for o in obs]; n = int(opt.get('n', 12))
+    obs = [o for d in worldio.districts() if opt.get('district') in (None, d) for o in worldio.read(d)['objects'] if opt.get('type') in (None, o['type'])]; q = ' '.join(q); gone = bool(re.search(r'\bhidden\b', q, re.I)); q = re.sub(r'\bhidden\b', ' ', q, flags=re.I); obs = [o for o in obs if bool(o.get('hidden')) == gone]
+    by = next(((r, f) for r, f in SIZE if re.search(rf'\b(?:{r})\b', q, re.I)), None); q = re.sub(rf'\b(?:{by[0]})\b', ' ', q, flags=re.I) if by else q; H = search(q, obs) if q.strip() else [(0, 0, o) for o in obs]; n = int(opt.get('n', 12))
+    if by: m = min((h[1] for h in H), default=0); H = sorted((h for h in H if h[1] <= m + 150), key=lambda h: by[1](h[2]))      # "near" still counts
     if not H: print('Nothing matches. Types in the city: ' + ', '.join(sorted({o['type'] for o in obs}))); sys.exit(1)
     for s, d, o in H[:n]:
         p = where(o); print(f"{o['id']}   {o['name'] + ' - ' if o.get('name') and o['name'] not in o['description'] else ''}{o['description']}" + (f'   at [{p[0]:.0f}, {p[1]:.0f}]' if p is not None else '') + (f', {d:.0f} m away' if d else ''))

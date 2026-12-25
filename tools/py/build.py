@@ -1,10 +1,11 @@
 """Builds the city: geometry, light and textures. Only what changed since last time is redone.
 
     build.py [--draft|--final] [--district name] [--state name] [--no-light]"""
-import sys, os, json, time, glob, hashlib, argparse, shutil
+import functools, sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BAKE_VERSION = 'light 9'      # raise this when bake.py changes the way light looks
+def version(state): return BAKE_VERSION + ('' if state['sky']['lux'] > 2000 else ', windows 2')          # windows shine in their room's colour; by day that light does not count
 import worldio, compile as comp, atlas, export_bin as ex
 import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
@@ -80,17 +81,21 @@ def main():
         """(low corner, high corner, light key) or None for an area without anything to see"""
         c = C.get(cid, {})
         if same(cid) and 'light_key' in c and 'uses' in c: return np.array(c['lo']), np.array(c['hi']), c['light_key'], c['uses']
-        g, rs = shape_of(cid)
-        return None if g['P'] is None else (np.round(g['P'].min(0), 2), np.round(g['P'].max(0), 2), sha(*[r['light_key'] for r in rs]), sorted(int(i) for i in np.unique(g['M'])))
-    F = {cid: f for cid in areas if (f := facts(cid)) is not None}; from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
+        if defs[cid] in seen: f = seen[defs[cid]]; return f and (np.array(f[0]), np.array(f[1]), f[2], f[3])
+        g, rs = shape_of(cid); f = None if g['P'] is None else ([round(float(v), 2) for v in g['P'].min(0)], [round(float(v), 2) for v in g['P'].max(0)], sha(*[r['light_key'] for r in rs]), sorted(int(i) for i in np.unique(g['M']))); seen[defs[cid]] = f
+        return f and (np.array(f[0]), np.array(f[1]), f[2], f[3])
+    book = os.path.join(B, 'cache/facts.json'); seen = J(book, {}); known = len(seen)                # measurements of shapes that were made before
+    F = {cid: f for cid in areas if (f := facts(cid)) is not None}
+    if len(seen) > known: os.makedirs(os.path.dirname(book), exist_ok=True); save(book, dict(list({**J(book, {}), **seen}.items())[-1500:]))
+    from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
     surf = list(surfaces().items()); mean = average_albedo()
     def looks(*use): return json.dumps([[surf[i][0], [surf[i][1].get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')], [round(x, 3) for x in mean[surf[i][0]]]] for i in sorted(set().union(*use))])      # only the surfaces that are really there: a new surface elsewhere changes nothing here
     for cid in todo:
         c = C.setdefault(cid, {}); light = c.setdefault('light', {}); size = max(q0['size'], c.get('size', 0)); lo, hi = F[cid][0] - LIGHT_RADIUS, F[cid][1] + LIGHT_RADIUS
         near = sorted(k for k in F if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (F[k][0][:2] < hi[:2]).all() and (F[k][1][:2] > lo[:2]).all()); work, notes = {}, {}
         for st in states:
-            S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks(F[cid][3], *[F[k][3] for k in near]))
-            own = sha(F[cid][2], S, size, BAKE_VERSION, looks(F[cid][3])); full = sha(own, *[F[k][2] for k in near], looks(*[F[k][3] for k in near])); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
+            S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, version(light_state(st)), looks(F[cid][3], *[F[k][3] for k in near]))
+            own = sha(F[cid][2], S, size, version(light_state(st)), looks(F[cid][3])); full = sha(own, *[F[k][2] for k in near], looks(*[F[k][3] for k in near])); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
             if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
             if a.keep_light and there and had.get('own') == own and had.get('quality') == 'final': had.update(hash=full, text=text); continue
             if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
@@ -176,6 +181,7 @@ def distant(cid, obs):
     """never seen from close by: a district with "distant": true, or an area made only of things with "detail": "far". One light pass is enough there"""
     return bool(worldio.read(cid.split('/')[0]).get('distant')) or all(o.get('detail') == 'far' for o in obs)
 def moving(cid): return cid.split('/')[1].startswith('moving-')
+@functools.lru_cache(None)
 def always(cid):
     """areas that stay loaded wherever you are: a whole district with "always": true, or the areas it lists in "always_areas" """
     d, a = cid.split('/'); D = worldio.read(d); return bool(D.get('always')) or a in D.get('always_areas', [])

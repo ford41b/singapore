@@ -30,7 +30,9 @@ def vertex_shading(g, state):
         if not m.any() or not s.get('glow'): continue
         L = state['glow'].get(s['glow'], 0)
         if s.get('window'):
-            lit = g['T'][m][:, 0]; w = np.array(to_linear([1, .74, .47])) if True else 0; emi[m] = (np.where(lit > .75, 1.0, np.where(lit > .25, state.get('office_lit', .4), 0)) * L)[:, None] * w; col[m] = .03; win |= m
+# every window shines in the colour of the room behind it, and as many of them as the picture shows lit (rooms.json)
+            rooms = list(load('materials/rooms.json')['rooms'].values()); k = np.clip(np.round(g['T'][m][:, 1] * 255).astype(int), 0, len(rooms) - 1); w = np.array([r['light'] for r in rooms])[k] * .83; some = np.array([min(1, r['lit'] * state.get('office_lit', .4)) for r in rooms])[k]
+            lit = g['T'][m][:, 0]; emi[m] = (np.where(lit > .75, 1.0, np.where(lit > .25, some, 0)) * L)[:, None] * w; col[m] = .03; win |= m
         elif s.get('atlas'): emi[m] = np.array(av[k]) * L * g['S'][m][:, None]
         else: emi[m] = T[m] * L * g['S'][m][:, None]; col[m] = .5
     return col, emi

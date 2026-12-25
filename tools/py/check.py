@@ -6,7 +6,7 @@ import numpy as np
 from shapely.geometry import Polygon, Point, LineString, MultiPoint
 from shapely.ops import unary_union
 from shapely import STRtree
-import worldio, schema, terrain, walkable as walk
+import worldio, schema, terrain, bridge, walkable as walk
 from world import WORLD
 BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); PODIUM = ('tower', 'classical', 'pavilion'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'footbridge', 'chain bridge', 'arch bridge', 'helix bridge')
 SMALL = ('lamp post', 'tree', 'bench', 'bin', 'planter', 'prop', 'street sign', 'traffic light', 'road sign', 'bus stop')
@@ -50,7 +50,7 @@ def main():
         if q is not None and 'ground' in o and o['type'] not in ('sands tower', 'sky park'):
             z = float(terrain.height(*q[:2]))
             if abs(o['ground'] - z) > .3 and not any(foot(w) is not None and foot(w).contains(Point(q[:2])) for w in obs if w['type'] in GROUND and 'ground' in w): add(o, f'{"floats" if o["ground"] > z else "is sunk"} {abs(o["ground"] - z):.1f} m {"above" if o["ground"] > z else "below"} the ground there. Remove "ground" to let it follow the terrain')
-    G = unary_union([foot(o).buffer(.02) for o in obs if o['type'] in GROUND + ('water',) + BUILDING and foot(o) is not None] + [LineString(o['path']).buffer(o.get('width', 9) / 2 + .1, cap_style=2) for o in obs if o['type'] in BRIDGE])
+    G = unary_union([foot(o).buffer(.02) for o in obs if o['type'] in GROUND + ('water',) + BUILDING and foot(o) is not None] + [bridge.footprint(o, .1) for o in obs if o['type'] in BRIDGE])
     for d in D:                                                             # holes in the ground inside each district
         if (only and d != only) or D[d].get('always'): continue
         mineg = unary_union([foot(o) for o in D[d]['objects'] if o['type'] in GROUND + BUILDING and foot(o) is not None])
@@ -59,11 +59,11 @@ def main():
         for p in (gap.geoms if hasattr(gap, 'geoms') else [gap]):
             if p.area > .6: c = p.representative_point(); out.append((d, f'{d}: hole in the ground of {p.area:.1f} m2 at [{c.x:.1f}, {c.y:.1f}]. Extend a "paving" object over it'))
     for o in obs:                                                           # a railing across the end of a bridge
-        if o['type'] in BRIDGE and mine(o):
+        if o['type'] in BRIDGE and o['type'] != 'road bridge' and mine(o):
             P = np.array(o['path'], float)[:, :2]; u, v = P[0] - P[1], P[-1] - P[-2]; g = LineString([P[0] + u / np.linalg.norm(u) * 3, *P, P[-1] + v / np.linalg.norm(v) * 3]).buffer(o.get('width', 6) / 2 - .1, cap_style=2); low = np.min(o.get('deck', 3))
             for r in obs:
                 if r['type'] == 'railing' and (c := LineString(np.array(r['path'])[:, :2]).intersection(g)).length > .4 and low - terrain_at([c.centroid.coords[0]]) < 1.6: add(r, f'crosses the way onto {o["id"]} for {c.length:.1f} m. Split its path so people can walk through')
-    over = [(o, LineString(np.array(o['path'], float)[:, :2]).buffer(o.get('width', 9) / 2)) for o in obs if o['type'] in BRIDGE] + [(o, g.buffer(o.get('roof', {}).get('overhang', 2.2))) for o, g in B if o['type'] == 'pavilion']
+    over = [(o, bridge.footprint(o)) for o in obs if o['type'] in BRIDGE] + [(o, g.buffer(o.get('roof', {}).get('overhang', 2.2))) for o, g in B if o['type'] == 'pavilion']
     for o in obs:                                                           # trees that grow into something above them
         if o['type'] == 'tree' and mine(o) and o.get('height', 10) > 5:
             for q, g in over:
@@ -96,23 +96,17 @@ def walls(D, obs, only):
     if B and not go: print('npm run world:check -- --dress fills these in')
 def _front(o): return foot(dict(o, depth=.35))
 def _in_walkway(o, at): a, b = np.array(o['front'], float); d = (b - a) / np.linalg.norm(b - a); y = np.array([-d[1], d[0]]) @ (np.array(at[:2]) - a); return y < o.get('five_foot_way', {}).get('depth', 2.3)
-def paths(D, obs, only, out, cell=.4):
-    """can someone 56 cm wide walk between all named places of a district?"""
-    import compile as comp, build
-    from scipy.ndimage import label
-    import shapely
-    W = [walk.shape(w) for o in obs for w in walk.areas_of(o)]; U = unary_union(W); col = []; comp.build_all(obs)
-    for o in obs:
-        if o['type'] in ('tree', 'lamp post') or 'path' in o and o['type'] not in BRIDGE and not o.get('solid', True): pass
-        for c in comp.build_object(o)['colliders']:
-            s = build.solid_shape(o['id'], c)
-            if s['z1'] - s['z0'] > .3 and s['z0'] < terrain_at(s['poly']) + 1.6: col.append(poly(s['poly']))
-    free = U.difference(unary_union(col).buffer(.27)); parts = sorted([p for p in (free.geoms if hasattr(free, 'geoms') else [free])], key=lambda p: -p.area); places = [(d, p) for d in D for p in D[d].get('places', [])]; home = [next((i for i, q in enumerate(parts) if q.distance(Point(p['at'][:2])) < .4), None) for _, p in places]
-    main_part = max(set(h for h in home if h is not None), key=home.count, default=None)
-    for (d, p), h in zip(places, home):
+def paths(D, obs, only, out, least=400):
+    """can someone 54 cm wide walk between all named places, over steps, ramps and bridges? The rules are those of the viewer (tools/py/reach.py)"""
+    import reach
+    R = reach.of_city(obs); places = [(d, p, R.at(*p['at'][:2])) for d in D for p in D[d].get('places', [])]; home = [h for d, p, h in places if h is not None]; main_part = max(set(home), key=home.count, default=None)
+    for d, p, h in places:
         if only and d != only: continue
-        if h is None: near = free_spot(parts, p['at']); out.append((p['id'], f'{d}: the place "{p["id"]}" at {p["at"]} is not on walkable ground, or something stands on it. Nearest free spot: {near}'))
-        elif h != main_part: out.append((p['id'], f'{d}: nobody can walk to the place "{p["id"]}" from the others. Look for a railing, wall or gap in between'))
+        if h is None: near = R.nearest(*p['at'][:2]); out.append((p['id'], f'{d}: the place "{p["id"]}" at {p["at"]} is not on walkable ground, or something stands on it. Nearest free spot: {near}'))
+        elif h != main_part: out.append((p['id'], f'{d}: nobody can walk to the place "{p["id"]}" from the others. Look for a railing, wall, gap or a step higher than 45 cm in between'))
+    if not only:
+        for k, area, at in R.regions(least):
+            if k != main_part and main_part is not None: at = [round(float(v)) for v in at]; out.append((f'island at {at}', f'{area} square metres of ground around {at} are cut off from the rest of the walk. Look for a railing, wall or high step, or set "walk": false on that paving'))
 def terrain_at(p): return float(terrain.height(*np.mean(p, 0)))
 def report(out, t0):
     f = os.path.join(WORLD, 'check-ignore.json'); ig = json.load(open(f)) if os.path.exists(f) else {}; seen = [m for k, m in out if not any(i in m for i in ig.get('ignore', {}))]; print('\n'.join(seen) or 'The world is in order.'); print(f'{len(seen)} problem(s), {len(out) - len(seen)} accepted earlier, {time.time() - t0:.0f} s'); sys.exit(1 if seen else 0)

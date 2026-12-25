@@ -1,6 +1,7 @@
 """Bridges. type 'chain bridge' is Cavenagh Bridge: iron pylons, straight eyebar chains, lattice parapets."""
 import math
 import numpy as np
+from shapely.geometry import LineString, Point
 from mesh import Builder, unit
 from world import colour, shade
 import terrain, ground
@@ -53,17 +54,92 @@ def chain(b, o):
         nrm = np.array([-d[1], d[0]])
         with b.at(P[0], P[1], 0, rz=math.degrees(math.atan2(d[1], d[0]))): b.box(-ab if sg > 0 else -1.2, -W / 2 - .5, -.3, 1.2 if sg > 0 else ab, W / 2 + .5, min(zd - .2, float(terrain.height(*(P - d * sg * 2.5))) - .06), bevel=.05, mat='river wall', tint=(1, 1, 1), base=.1, grime=.7, streak=.7)
     for s in (-1, 1): n = np.array([-d[1], d[0]]) * s; [b.colliders.append(('line', A + n * q, B + n * q, .08, zd, 1.1)) for q in (W / 2, inner)]
+def deck_of(o):
+    """path, distance along it, deck height and half the width at a distance, thickness, footway widths (left, right)"""
+    P = np.array(o['path'], float); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; V = {}
+    for k, z in (('deck', o.get('deck', 4.5)), ('width', o['width'])):
+        V[k] = z if isinstance(z, list) else [z] * len(P)
+        if len(V[k]) != len(P): raise ValueError(f'{o["id"]}: "{k}" has {len(V[k])} numbers but the path has {len(P)} points; give one for each point')
+    return P, run, (lambda q: float(np.interp(q, run, V['deck']))), (lambda q: float(np.interp(q, run, V['width'])) / 2), o.get('thickness', 1.2), o.get('footways', [3, 3])
+def pieces(o, step=5.0):
+    """the deck cut into short straight pieces: (from, to, direction, to the right, distance from, distance to). Corners are mitred"""
+    P, run, Z, H, th, fw = deck_of(o); p, s = ground.resample(P, step); d = np.diff(p, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); t = np.vstack([d[:1], d]) + np.vstack([d, d[-1:]]); t /= np.linalg.norm(t, axis=1, keepdims=True); c = np.clip((t * np.vstack([d[:1], d])).sum(1), .5, 1)[:, None]; n = np.column_stack([t[:, 1], -t[:, 0]]) / c
+    return [(p[k], p[k + 1], d[k], (n[k], n[k + 1]), s[k], s[k + 1]) for k in range(len(d))]
+def road_walk(o):
+    """walkable pieces of a road bridge, footways and road: (polygon, height at its start, slope)"""
+    P, run, Z, H, th, fw = deck_of(o); out = []; Q = pieces(o, 6.0)
+    for k, (a, c, d, (n0, n1), s0, s1) in enumerate(Q):
+        e0, e1 = (.6 if k == 0 else .05), (.6 if k == len(Q) - 1 else .05); sl = (Z(s1) - Z(s0)) / (s1 - s0); out.append(([a - d * e0 + n0 * (H(s0) - .15), c + d * e1 + n1 * (H(s1) - .15), c + d * e1 - n1 * (H(s1) - .15), a - d * e0 - n0 * (H(s0) - .15)], Z(s0), [round(float(d[0] * sl), 5), round(float(d[1] * sl), 5), round(float(a[0]), 2), round(float(a[1]), 2)]))
+    return out
+def footprint(o, extra=0):
+    """the ground covered by a bridge of any kind"""
+    from shapely.geometry import Polygon; from shapely.ops import unary_union
+    if o['type'] != 'road bridge': return LineString(np.array(o['path'], float)[:, :2]).buffer(o.get('width', 9) / 2 + extra, cap_style=2)
+    H = deck_of(o)[3]; return unary_union([Polygon([a + n0 * (H(s0) + extra), c + n1 * (H(s1) + extra), c - n1 * (H(s1) + extra), a - n0 * (H(s0) + extra)]).buffer(.01) for a, c, d, (n0, n1), s0, s1 in pieces(o)])
 def road(b, o):
-    """a flat-arched road bridge: deck along path, piers, parapet"""
-    P = np.array(o['path'], float); W = o['width']; z = o.get('deck', 4.5); col = colour(o.get('colour'), 'pale grey'); th = o.get('thickness', 1.2)
-    with b.using(base=-100): ground.sweep(b, P, [(W / 2 - 3, 0), (-W / 2 + 3, 0)], z=z - .12, step=6, mat='asphalt', tint=(1, 1, 1), caps=False)
-    for s in (1, -1):
-        for prof in ([(W / 2 - 3, -.12), (W / 2 - 3, 0), (W / 2, 0)],): ground.sweep(b, P if s > 0 else P[::-1], prof[::-1], z=z, step=5, mat='granite slabs', tint=(.9, .9, .9), caps=False, base=-100)
-        ground.sweep(b, P if s > 0 else P[::-1], [(W / 2 + .1, -th), (W / 2 + .25, -.3), (W / 2 + .25, 0), (W / 2 + .2, .95), (W / 2 - .1, .95), (W / 2 - .1, 0)], z=z, step=5, mat='painted concrete', tint=col, caps=False, streak=.7, grime=.5, base=-100)
-    ground.sweep(b, P, [(-W / 2 - .1, -th), (W / 2 + .1, -th)], z=z, step=5, mat='painted concrete', tint=shade(col, .8), caps=False, base=-100)
+    """a road bridge or a rising street: deck along path with kerbs, footways, parapets, lane lines, lamps and flowers. "banks" are solid ground under the deck, "passage" is a way for walkers beneath it"""
+    import street; from shapely.geometry import Polygon
+    P, run, Z, H, th, (fl, fr) = deck_of(o); col = colour(o.get('colour'), 'pale grey'); L = float(run[-1]); line = LineString(P); near = lambda x, y: Z(line.project(Point(x, y))); par = o.get('parapets', [True, True]); r = b.rng
+    ground.sweep(b, P, [((1, -fr), 0), ((-1, fl), 0)], half=H, z=lambda q: Z(q) - .12, step=6, mat='asphalt', tint=(1, 1, 1), caps=False, base=-100)
+    for s, f, up in ((1, fr, par[1]), (-1, fl, par[0])):
+        path = P if s > 0 else P[::-1]; h = Z if s > 0 else (lambda q: Z(L - q)); k = dict(z=h, half=H if s > 0 else (lambda q: H(L - q)), step=5, caps=False, base=-100)
+        if f > 0: ground.sweep(b, path, [((1, -f), -.14), ((1, -f), -.015), ((1, .015 - f), 0), ((1, .16 - f), 0)][::-1], mat='pale granite', tint=colour('pale stone'), grime=.5, **k); ground.sweep(b, path, [((1, .16 - f), 0), ((1, 0), 0)][::-1], mat='granite slabs', tint=(.9, .9, .9), **k)
+        ground.sweep(b, path, [((1, .1), -th), ((1, .25), -.3), ((1, .25), 0)] + ([((1, .2), .95), ((1, -.1), .95), ((1, -.1), 0)] if up else [((1, 0), 0)]), mat='painted concrete', tint=col, streak=.7, grime=.5, **k)
+    ground.sweep(b, P, [((-1, -.1), 0), ((1, .1), 0)], half=H, z=lambda q: Z(q) - th, step=5, mat='painted concrete', tint=shade(col, .8), caps=False, base=-100)
     for x, y in o.get('piers', []):
-        d = unit(P[-1] - P[0])
-        with b.at(x, y, 0, rz=math.degrees(math.atan2(d[1], d[0]))): b.box(-.9, -W / 2 + .8, -.5, .9, W / 2 - .8, z - th, bevel=.1, mat='painted concrete', tint=col, base=.1, grime=.8, streak=.6)
+        d = unit(P[-1] - P[0]); W = 2 * H(line.project(Point(x, y)))
+        with b.at(x, y, 0, rz=math.degrees(math.atan2(d[1], d[0]))): b.box(-.9, -W / 2 + .8, -.5, .9, W / 2 - .8, near(x, y) - th, bevel=.1, mat='painted concrete', tint=col, base=.1, grime=.8, streak=.6)
+    # markings: lanes counted from the left kerb, "median" is the raised strip between the two directions
+    ln = o.get('lanes'); lift = -.12 + .006; med = o.get('median', 0)
+    def at(q, off, dz=0): c = np.array(line.interpolate(q).coords[0]); t = along(line, q, L); return (c[0] + t[1] * off, c[1] - t[0] * off, Z(q) + dz)
+    def lane(i, side): return lambda q: (lambda lw: -H(q) + fl + lw * i + (med if side else 0))((2 * H(q) - fl - fr - med) / sum(ln))          # the line left of lane i
+    def dash(f, q0, q1, dx=0): b.quad(at(q0, f(q0) + dx + .05, lift), at(q1, f(q1) + dx + .05, lift), at(q1, f(q1) + dx - .05, lift), at(q0, f(q0) + dx - .05, lift), light='vert', step=9, mat='road paint', tint=colour('road white'))
+    if ln:
+        with b.using(base=-100, detail=1):
+            for f in [lane(i, 0) for i in range(1, ln[0])] + [lane(ln[0] + i, 1) for i in range(1, ln[1])]: [dash(f, q, q + 2) for q in np.arange(2, L - 3, 6.0)]
+            if ln[1] and not med: [dash(lane(ln[0], 0), q, min(L, q + 6), dx) for dx in (-.12, .12) for q in np.arange(.2, L - 1, 6.0)]
+        if med:
+            c0 = lane(ln[0], 0); shift = lambda q: c0(q) + med / 2; ground.sweep(b, P, [((1, med / 2), -.12), ((1, med / 2 - .02), .03), ((1, .02 - med / 2), .03), ((1, -med / 2), -.12)], half=shift, z=Z, step=6, mat='pale granite', tint=(.86, .86, .84), base=-100)
+            if med > 1.5 and o.get('flowers'):                                      # a low hedge along the middle
+                for a, c, d, (n0, n1), s0, s1 in pieces(o, 4.0):
+                    m = (a + n0 * shift(s0) + c + n1 * shift(s1)) / 2
+                    with b.at(m[0], m[1], Z((s0 + s1) / 2), rz=math.degrees(math.atan2(d[1], d[0]))): street.leaf_mass(b, -(s1 - s0) / 2, (s1 - s0) / 2, -med * .32, med * .32, 0, .85, r, int(26 * (s1 - s0) * min(2, med / 2)), (.38, .48, .27), size=(.24, .40))
+    gap = o.get('lamp_every', 0)
+    if gap:
+        for k, q in enumerate(np.arange(gap * .5, L - 2, gap)):
+            for s in (1, -1):
+                if (fr if s > 0 else fl) <= 0: continue
+                x, y, z = at(q, s * (H(q) - .45)); t = along(line, q, L); inward = np.array([t[1], -t[0]]) * -s; street.lamp_post(b, dict(id=o['id'], at=[x, y], ground=z, kind='road', heading=math.degrees(math.atan2(inward[0], inward[1]))))
+    if o.get('flowers'):                                                              # troughs of bougainvillea along the outside
+        for a, c, d, (n0, n1), s0, s1 in pieces(o, 4.0):
+            for s, up in ((1, par[1]), (-1, par[0])):
+                m = (a + c) / 2 + (n0 + n1) / 2 * s * (H((s0 + s1) / 2) + .47); z = Z((s0 + s1) / 2)
+                if not up or z - float(terrain.height(*m)) < 1.4: continue
+                with b.at(m[0], m[1], z, rz=math.degrees(math.atan2(d[1], d[0]))):
+                    l = (s1 - s0) / 2; b.box(-l + .02, -.24, .28, l - .02, .24, .74, bevel=.02, light='vert', mat='painted concrete', tint=shade(col, .92), streak=.6)
+                    street.leaf_mass(b, -l, l, -.36, .36, .55, 1.25, r, int(120 * l), (.40, .50, .26), size=(.19, .30)); street.leaf_mass(b, -l, l, -.42, .42, .35, 1.3, r, int(105 * l), tuple(np.array((.86, .10, .42)) * r.uniform(.75, 1.05)), size=(.15, .25))
+    banks = [Polygon(q).buffer(0) for q in o.get('banks', [])]
+    for g in banks:                                                                   # solid ground under the deck, faced with stone
+        q = np.array(g.exterior.coords if g.exterior.is_ccw else g.exterior.coords[::-1])
+        for a, c in zip(q, q[1:]):
+            n = max(1, round(float(np.linalg.norm(c - a)) / 3)); u = [a + (c - a) * k / n for k in range(n + 1)]
+            for e, f in zip(u, u[1:]):
+                z0, z1 = float(terrain.height(*e)) - .4, float(terrain.height(*f)) - .4; t0, t1 = near(*e) - th + .01, near(*f) - th + .01
+                if max(t0 - z0, t1 - z1) > .02: b.quad((*e, z0), (*f, z1), (*f, max(t1, z1 + .01)), (*e, max(t0, z0 + .01)), step=3, mat=o.get('bank_surface', 'stone blocks'), tint=colour(o.get('bank_colour'), 'pale stone'), streak=.8, grime=.6)
+        b.colliders += [('poly', [tuple(v) for v in x.exterior.coords[:-1]], -2.0, near(*x.centroid.coords[0]) - .4) for a, c, d, (n0, n1), s0, s1 in pieces(o) for x in polys_of(g.intersection(Polygon([a + n0 * (H(s0) + .1), c + n1 * (H(s1) + .1), c - n1 * (H(s1) + .1), a - n0 * (H(s0) + .1)]).buffer(0)))]
+    if o.get('passage'):                                                              # lights in the ceiling of the way beneath
+        y = LineString(o['passage'])
+        for q in np.arange(1.2, y.length, 3.6):
+            c = y.interpolate(q); a, e = y.interpolate(max(0, q - .5)), y.interpolate(min(y.length, q + .5))
+            if line.distance(c) > H(line.project(c)) - .8: continue
+            with b.at(c.x, c.y, near(c.x, c.y) - th, rz=math.degrees(math.atan2(e.y - a.y, e.x - a.x))): b.box(-.62, -.11, -.07, .62, .11, .02, bevel=.01, light='vert', mat='painted metal', tint=(.8, .8, .8)); b.quad((-.58, .08, -.074), (.58, .08, -.074), (.58, -.08, -.074), (-.58, -.08, -.074), light='vert', step=2, mat='lamp', tint=colour(o.get('light'), '#ffd9a8'), glow=1.0)
+    for a, c, d, (n0, n1), s0, s1 in pieces(o):
+        b.colliders.append(('poly', [tuple(a + n0 * (H(s0) + .2)), tuple(c + n1 * (H(s1) + .2)), tuple(c - n1 * (H(s1) + .2)), tuple(a - n0 * (H(s0) + .2))], min(Z(s0), Z(s1)) - th, max(Z(s0), Z(s1)) - .5))
+        for s, up in ((1, par[1]), (-1, par[0])):
+            if up: b.colliders.append(('line', a + n0 * s * (H(s0) + .05), c + n1 * s * (H(s1) + .05), .15, min(Z(s0), Z(s1)), 1.1))
+def along(line, q, L):
+    a, c = line.interpolate(max(0, q - .5)), line.interpolate(min(L, q + .5)); return unit(np.array([c.x - a.x, c.y - a.y]))
+def polys_of(g): return [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.area > .1]
 
 def foot(b, o):
     """slender concrete footbridge: a flat curved deck that is deep over its piers and thin in between, with fine steel rods and a lit handrail"""

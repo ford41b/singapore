@@ -1103,16 +1103,12 @@
      "about": "centre line"
     },
     "width": {
-     "is": "number",
-     "min": 3,
-     "max": 80,
-     "about": "metres"
+     "is": "anything",
+     "about": "metres, or a list with one width for each point of the path"
     },
     "deck": {
-     "is": "number",
-     "min": 0,
-     "max": 30,
-     "about": "deck height"
+     "is": "anything",
+     "about": "height of the deck, or a list with one height for each point of the path"
     },
     "thickness": {
      "is": "number",
@@ -1127,6 +1123,54 @@
     "piers": {
      "is": "anything",
      "about": "list of pier positions"
+    },
+    "footways": {
+     "is": "anything",
+     "about": "width of the footways [left, right] looking along the path; 0 for none"
+    },
+    "parapets": {
+     "is": "anything",
+     "about": "[left, right] true or false"
+    },
+    "lanes": {
+     "is": "anything",
+     "about": "lanes each way [left side, right side]"
+    },
+    "median": {
+     "is": "number",
+     "min": 0,
+     "max": 12,
+     "about": "width of the raised strip between the two directions"
+    },
+    "lamp_every": {
+     "is": "number",
+     "min": 0,
+     "max": 200,
+     "about": "metres between street lamps; 0 for none"
+    },
+    "flowers": {
+     "is": "yes or no",
+     "about": "troughs of bougainvillea along the outside"
+    },
+    "banks": {
+     "is": "anything",
+     "about": "list of outlines: solid ground under the deck, faced with stone"
+    },
+    "bank_surface": {
+     "is": "surface",
+     "about": "facing of the banks"
+    },
+    "bank_colour": {
+     "is": "colour",
+     "about": "tint of the facing"
+    },
+    "passage": {
+     "is": "anything",
+     "about": "path of the walkway beneath the deck; gets lights in its ceiling"
+    },
+    "light": {
+     "is": "colour",
+     "about": "light in the passage"
     }
    }
   },
@@ -1564,8 +1608,13 @@
      "about": "stripes: list of {path, width, surface}"
     },
     "walk": {
-     "is": "yes or no",
-     "about": "false = nobody can walk here, for example a pool"
+     "is": "one of",
+     "options": [
+      true,
+      false,
+      "edge"
+     ],
+     "about": "false = nobody can walk here, for example a pool. \"edge\" = background ground: people can only step on it right beside real paving"
     }
    }
   },
@@ -2766,6 +2815,12 @@
      "min": 4,
      "max": 80,
      "about": "rows of seats"
+    },
+    "gap": {
+     "is": "number",
+     "min": 12,
+     "max": 80,
+     "about": "metres of water and promenade between stage and grandstand"
     }
    }
   }

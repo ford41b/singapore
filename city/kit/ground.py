@@ -33,11 +33,13 @@ def _poly(b, ext, holes, z, dz, k, back):
     b.add(P, np.tile([0, 0, 1.], (len(P), 1)), P[:, :2], F, light='map' if m else 'vert', chart=flat if m else None, sheet=sh if m else None, uvoff=False, **k)
 def resample(path, step):
     L = LineString(path); n = max(1, math.ceil(L.length / step)); s = np.unique(np.concatenate([np.linspace(0, L.length, n + 1), [L.project(__import__('shapely.geometry', fromlist=['Point']).Point(p)) for p in path]])); s = s[np.concatenate([[True], np.diff(s) > 1e-3])]; return np.array([L.interpolate(v).coords[0] for v in s]), s
-def sweep(b, path, profile, closed=False, step=3.0, z=None, dz=0.0, uv=1.0, caps=True, **k):
-    """runs a cross-section along a path. profile: (offset to the right of travel, height); visible side on the left of the profile's direction"""
-    p, s = resample(list(path) + ([path[0]] if closed else []), step); d = np.diff(p, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); n = len(p); t0 = np.vstack([d[-1] if closed else d[0], d]); t1 = np.vstack([d, d[0] if closed else d[-1]]); m = t0 + t1; m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-6); c = np.clip((m * t0).sum(1), .5, 1); R = np.stack([m[:, 1], -m[:, 0]], 1) / c[:, None]; h = (terrain.height(p[:, 0], p[:, 1]) if z is None else np.full(n, float(z))) + dz; v = 0
+def sweep(b, path, profile, closed=False, step=3.0, z=None, dz=0.0, uv=1.0, caps=True, half=None, **k):
+    """runs a cross-section along a path. profile: (offset to the right of travel, height); visible side on the left of the profile's direction. z: one height, or a function of the distance along the path.
+    half: half the width as a function of the distance; an offset may then be a pair (part of it, metres)"""
+    p, s = resample(list(path) + ([path[0]] if closed else []), step); d = np.diff(p, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); n = len(p); t0 = np.vstack([d[-1] if closed else d[0], d]); t1 = np.vstack([d, d[0] if closed else d[-1]]); m = t0 + t1; m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-6); c = np.clip((m * t0).sum(1), .5, 1); R = np.stack([m[:, 1], -m[:, 0]], 1) / c[:, None]; h = (terrain.height(p[:, 0], p[:, 1]) if z is None else np.array([z(q) for q in s]) if callable(z) else np.full(n, float(z))) + dz; v = 0
+    if half: hw = np.array([half(q) for q in s])[:, None]; profile = [(hw * o[0] + o[1] if isinstance(o, tuple) else o, zz) for o, zz in profile]
     for (o0, z0), (o1, z1) in zip(profile, profile[1:]):
-        w = math.hypot(o1 - o0, z1 - z0)
+        w = math.hypot(float(np.max(np.abs(o1 - o0))), z1 - z0)
         if w < 1e-5: continue
         A = np.column_stack([p + R * o0, h + z0]); B = np.column_stack([p + R * o1, h + z1]); fl = abs(z1 - z0) < w * .4
         for i in range(n - 1):
@@ -48,7 +50,7 @@ def sweep(b, path, profile, closed=False, step=3.0, z=None, dz=0.0, uv=1.0, caps
         v += w
     if caps and not closed and len(profile) > 2:
         for i, sg in ((0, -1), (n - 1, 1)):
-            q = [tuple(p[i] + R[i] * o) + (h[i] + zz,) for o, zz in profile]; b.poly(q if sg < 0 else q[::-1], light='vert', **k)
+            q = [tuple(p[i] + R[i] * (o[i] if np.ndim(o) else o)) + (h[i] + zz,) for o, zz in profile]; b.poly(q if sg < 0 else q[::-1], light='vert', **k)
 def curve(pts, step=1.0):
     """smooth line through points"""
     p = np.array(pts, float)

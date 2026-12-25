@@ -30,7 +30,7 @@ export async function run( { renderer, camera, city, look, THREE }, q ) {
 		await city.stream( new THREE.Vector3( ( home[ 1 ][ 0 ] + home[ 2 ][ 0 ] ) / 2, 2, - ( home[ 1 ][ 1 ] + home[ 2 ][ 1 ] ) / 2 ) );
 		for ( const c of city.chunks.values() ) if ( c.header?.ids.includes( id ) ) {
 			const k = c.header.ids.indexOf( id ), R = c.header.ranges, p = c.geometry.attributes.position.array, ix = c.geometry.index.array, o = c.header.origin;
-			R.forEach( ( r, i ) => { if ( r[ 1 ] === k ) box.union( city.rangeBox( p, ix, r[ 0 ], i + 1 < R.length ? R[ i + 1 ][ 0 ] : ix.length / 3 ).translate( new THREE.Vector3( o[ 0 ], o[ 2 ], - o[ 1 ] ) ) ); } );
+			R.forEach( ( r, i ) => { if ( r[ 1 ] === k ) { const b = city.rangeBox( p, ix, r[ 0 ], i + 1 < R.length ? R[ i + 1 ][ 0 ] : ix.length / 3 ); box.union( c.curve ? b.applyMatrix4( c.turn ) : b.translate( new THREE.Vector3( o[ 0 ], o[ 2 ], - o[ 1 ] ) ) ); } } );          // boats: where they are now
 		}
 		if ( box.isEmpty() ) throw new Error( `There is no object "${id}" in the built city. Look it up with: npm run world:find` );
 		const c = box.getCenter( new THREE.Vector3() ); camera.position.copy( city.nearestOpen( c, box.getSize( new THREE.Vector3() ).length() ) ); camera.lookAt( c );

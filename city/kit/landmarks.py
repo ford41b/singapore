@@ -216,16 +216,46 @@ def arch_bridge(b, o, r):
     for s in (-1, 1): b.colliders.append(('poly', [R(0, s * W / 2 - .1), R(L, s * W / 2 - .1), R(L, s * W / 2 + .1), R(0, s * W / 2 + .1)], zd - 1, zd + 1.3))
     for x in (1.6, L - 1.6): [b.colliders.append(('poly', [R(x - 1.2, y - 1), R(x + 1.2, y - 1), R(x + 1.2, y + 1), R(x - 1.2, y + 1)], zd - 1, zd + 3)) for y in ribs]
 def float_stage(b, o, r):
-    """floating stage in the bay with a grandstand on the shore behind it. heading = way the audience looks"""
-    W, D = o.get('stage', [120.0, 83.0]); H = o.get('height', 20.0); L = o.get('stand', 200.0); n = int(o.get('rows', 34)); c = o['at']; seats = [(.12, .3, .62), (.75, .14, .12), (.85, .62, .12), (.12, .45, .28), (.8, .8, .78)]
+    """floating stage in the bay with a grandstand on the shore behind it. heading = way the audience looks. People walk right along the foot of the stand"""
+    W, D = o.get('stage', [120.0, 83.0]); H = o.get('height', 20.0); L = o.get('stand', 200.0); n = int(o.get('rows', 34)); c = o['at']; gap = o.get('gap', 20.0); seats = [(.12, .3, .62), (.75, .14, .12), (.85, .62, .12), (.12, .45, .28), (.8, .8, .78)]; conc = dict(light='vert', mat='painted concrete')
     with b.at(c[0], c[1], 0, rz=180 - o['heading']), b.using(base=-100, grime=.4):
-        b.box(-W / 2, -D / 2, -.6, W / 2, D / 2, 1.1, bevel=.1, light='vert', mat='painted concrete', tint=(.62, .63, .62)); [b.box(x - 4, D / 2, .3, x + 4, D / 2 + 16, 1.0, bevel=.05, light='vert', mat='painted concrete', tint=(.6, .6, .58)) for x in (-W * .4, 0, W * .4)]
-        y0 = D / 2 + 20; rise = (H - 3.4) / n; run = 34 / n; m = 18                             # rows of coloured seats, split by aisles
+        b.box(-W / 2, -D / 2, -.6, W / 2, D / 2, 1.1, bevel=.1, tint=(.62, .63, .62), **conc); b.quad((-W / 2 + 6, -D / 2 + 5, 1.13), (W / 2 - 6, -D / 2 + 5, 1.13), (W / 2 - 6, D / 2 - 5, 1.13), (-W / 2 + 6, D / 2 - 5, 1.13), light='vert', mat='lawn', tint=(1, 1, 1), step=8)
+        for x in (-W * .4, 0, W * .4): b.box(x - 4, D / 2, .3, x + 4, D / 2 + gap - 11.5, 1.0, bevel=.05, tint=(.6, .6, .58), **conc)                # gangways to the quay
+        for x in np.arange(-W / 2 + 4, W / 2, 8):                                                    # mooring posts
+            for y in (-D / 2 + .7, D / 2 - .7):
+                with b.at(x, y, 0): b.lathe([(.16, 1.1), (.16, 1.45), (.1, 1.5), (.24, 1.62), (.2, 1.7), (.001, 1.72)], 8, light='vert', mat='painted metal', tint=(.18, .18, .2), detail=1)
+        y0 = D / 2 + gap; z0 = 3.9; rise = (H - z0) / n; run = 34 / n; m = 18; g = float(terrain.height(*b.world([(0, y0 - 2, 0)])[0][:2]))                             # rows of coloured seats, split by aisles
         for i in range(n):
-            y, z = y0 + i * run, 3.4 + i * rise; b.box(-L / 2, y, z - .5, L / 2, y + run + .05, z, bevel=0, light='vert', mat='painted concrete', tint=(.7, .7, .68), skip='')
-            for j in range(m): a = -L / 2 + (j + .08) * L / m; e = -L / 2 + (j + .92) * L / m; b.box(a, y + run * .35, z, e, y + run * .75, z + .42, bevel=0, light='vert', mat='plastic', tint=seats[int((j * 7 + i // 5 * 3) % 5)])
-        for s in (-1, 1): q = [(s * L / 2, y0, 2.0), (s * L / 2, y0 + 34, 2.0), (s * L / 2, y0 + 34, H), (s * L / 2, y0, 3.4)]; b.poly(q if s > 0 else q[::-1], light='vert', mat='painted concrete', tint=(.72, .72, .7))
-        b.quad((L / 2, y0 + 34, 2.0), (-L / 2, y0 + 34, 2.0), (-L / 2, y0 + 34, H + 1), (L / 2, y0 + 34, H + 1), light='vert', mat='painted concrete', tint=(.74, .74, .72), step=12)
+            y, z = y0 + i * run, z0 + i * rise; b.quad((-L / 2, y, z), (L / 2, y, z), (L / 2, y + run, z), (-L / 2, y + run, z), step=5, tint=(.7, .7, .68), **conc); b.quad((-L / 2, y, z - rise), (L / 2, y, z - rise), (L / 2, y, z), (-L / 2, y, z), step=5, tint=(.66, .66, .64), **conc)
+            for j in range(m):
+                a = -L / 2 + (j + .08) * L / m; e = -L / 2 + (j + .92) * L / m; col = seats[int((j * 7 + i // 5 * 3) % 5)]; near = i < 14
+                kk = dict(light='vert', mat='plastic', tint=col, detail=4 if near else 0, step=5); b.quad((a, y + run * .35, z + .40), (e, y + run * .35, z + .40), (e, y + run * .72, z + .40), (a, y + run * .72, z + .40), **kk); b.quad((a, y + run * .72, z + .3), (e, y + run * .72, z + .3), (e, y + run * .72, z + .74), (a, y + run * .72, z + .74), **kk); b.quad((a, y + run * .35, z + .02), (e, y + run * .35, z + .02), (e, y + run * .35, z + .40), (a, y + run * .35, z + .40), **kk)
+                if near:                                                                           # separate seats where people come close
+                    k = int((e - a) / .5); w = (e - a) / k
+                    for q in range(k):
+                        x = a + (q + .5) * w; t = tuple(np.array(col) * r.uniform(.88, 1.06)); up = r.random() < .12; b.box(x - .215, y + run * .70, z + .30, x + .215, y + run * .76, z + .74, bevel=0, light='vert', mat='plastic', tint=t, detail=2, skip='z-')
+                        b.box(x - .21, y + run * (.60 if up else .30), z + .36, x + .21, y + run * .70, z + (.72 if up else .41), bevel=0, light='vert', mat='plastic', tint=t, detail=2)
+            if i % 2 == 0: [b.box(-L / 2 + j * L / m - .45, y - .02, z - rise * .5, -L / 2 + j * L / m + .45, y + run * .5, z + rise * .0 + .001, bevel=0, tint=(.8, .78, .3), detail=2, **conc) for j in range(1, m)]     # painted edges of the aisle steps
+        for s in (-1, 1): q = [(s * L / 2, y0, g), (s * L / 2, y0 + 34, g), (s * L / 2, y0 + 34, H), (s * L / 2, y0, z0)]; b.poly(q if s > 0 else q[::-1], tint=(.72, .72, .7), streak=.7, **conc)
+        b.quad((L / 2, y0 + 34, g), (-L / 2, y0 + 34, g), (-L / 2, y0 + 34, H + 1), (L / 2, y0 + 34, H + 1), tint=(.74, .74, .72), step=12, streak=.7, **conc)
+        # the wall beside the promenade: panels, doors under the seats, stairs up to the first row, railing on top
+        bay = L / m; doors = range(2, m - 1, 4); stairs = range(4, m - 1, 4); D0 = [(-L / 2 + (j + .5) * bay - 1.5, -L / 2 + (j + .5) * bay + 1.5) for j in doors]; ST = [-L / 2 + j * bay for j in stairs]; cuts = sorted(D0); x = -L / 2
+        for a, e in cuts + [(L / 2, L / 2)]: b.box(x, y0 - .35, g - .4, a, y0 + .1, z0 + .12, bevel=.03, tint=(.76, .76, .74), streak=.9, grime=.7, **conc); x = e
+        for j in range(1, m * 3): b.box(-L / 2 + j * bay / 3 - .012, y0 - .356, g, -L / 2 + j * bay / 3 + .012, y0 - .35, z0 + .1, bevel=0, light='vert', mat='painted metal', tint=(.2, .2, .2), detail=1, skip='y+')
+        for a, e in D0:
+            b.box(a, y0 - .35, z0 - .28, e, y0 + .1, z0 + .12, bevel=.03, tint=(.76, .76, .74), **conc); b.quad((a, y0 + .02, g), (e, y0 + .02, g), (e, y0 + .02, z0 - .28), (a, y0 + .02, z0 - .28), light='vert', mat='painted metal', tint=(.30, .34, .38), step=1)
+            for q in (a + .05, (a + e) / 2 - .04, (a + e) / 2 + .04, e - .05): b.box(q - .03, y0 - .02, g, q + .03, y0 + .02, z0 - .28, bevel=.005, light='vert', mat='painted metal', tint=(.2, .23, .26), detail=1)
+            b.box((a + e) / 2 - .5, y0 - .42, z0 - .2, (a + e) / 2 + .5, y0 - .36, z0 - .02, bevel=.01, light='vert', mat='lamp', tint=(1, .88, .70), glow=.6)
+        rail = dict(light='vert', mat='painted metal', tint=(.62, .64, .66)); gaps = [(q - 1.2, q + 1.2) for q in ST]; x = -L / 2
+        for a, e in gaps + [(L / 2, L / 2)]:
+            for h, t in ((1.05, .028), (.72, .014), (.40, .014)): b.tube([(x + .1, y0 - .12, z0 + .12 + h), (a - .05, y0 - .12, z0 + .12 + h)], t, 8 if t > .02 else 6, detail=0 if t > .02 else 1, **rail)
+            [b.tube([(q, y0 - .12, z0 + .1), (q, y0 - .12, z0 + 1.17)], .022, 6, **rail) for q in np.linspace(x + .1, a - .05, max(2, int((a - x) / 1.9) + 1))]; x = e
+        st = 9; tr = .3; rs = (z0 + .12 - g) / st
+        for q in ST:
+            for i in range(st): b.box(q - 1.2, y0 - .35 - (st - i) * tr, g - .3, q + 1.2, y0 - .35 - (st - 1 - i) * tr, g + (i + 1) * rs, bevel=.012, tint=(.7, .7, .68), **conc); b.box(q - 1.2, y0 - .35 - (st - i) * tr, g + (i + 1) * rs, q + 1.2, y0 - .35 - (st - i) * tr + .05, g + (i + 1) * rs + .004, bevel=0, tint=(.8, .74, .2), detail=2, **conc)
+            for s in (-1.17, 1.17): b.tube([(q + s, y0 - .35 - st * tr, g + 1.0), (q + s, y0 - .3, z0 + 1.15)], .024, 8, **rail); [b.tube([(q + s, y0 - .35 - st * tr * u, g + (1 - u) * (z0 + .12 - g)), (q + s, y0 - .35 - st * tr * u, g + (1 - u) * (z0 + .12 - g) + 1.0)], .018, 6, **rail) for u in (.03, .5, .97)]
+            f = b.world([(q - 1.25, y0 - .35 - st * tr, 0), (q + 1.25, y0 - .35 - st * tr, 0), (q + 1.25, y0, 0), (q - 1.25, y0, 0)]); b.colliders.append(('poly', [(float(v[0]), float(v[1])) for v in f], g - 1, H))
+        f = b.world([(-L / 2, y0 - .35, 0), (L / 2, y0 - .35, 0), (L / 2, y0 + 34.2, 0), (-L / 2, y0 + 34.2, 0)]); b.colliders.append(('poly', [(float(v[0]), float(v[1])) for v in f], g - 1, H))
         for x in (-L / 2 + 6, -L / 6, L / 6, L / 2 - 6):                                        # floodlight masts
             b.tube([(x, y0 + 36, 2), (x, y0 + 36, H + 14)], .35, 8, light='vert', mat='painted metal', tint=(.7, .7, .7)); b.box(x - 2.6, y0 + 35.4, H + 13, x + 2.6, y0 + 35.8, H + 16, bevel=.05, light='vert', mat='painted metal', tint=(.3, .3, .3))
 KINDS = {'sands tower': sands_tower, 'sky park': sky_park, 'lotus museum': lotus, 'observation wheel': wheel, 'spiked dome': spiked_dome, 'helix bridge': helix, 'arch bridge': arch_bridge, 'floating stage': float_stage}

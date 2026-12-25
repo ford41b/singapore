@@ -136,5 +136,5 @@ class City {
 	/** simple shapes to bump into: [{ id, box: [x0,y0,x1,y1] or poly, z0, z1 }] in metres, x east, y north */
 	get colliders() { return [ ...this.chunks.values() ].flatMap( c => c.info.colliders || [] ); }
 	/** where people can walk: polygons with a height, x east, y north */
-	get walkable() { return [ ...this.chunks.values() ].flatMap( c => c.info.walkable || [] ); }
+	get walkable() { return [ ...this.chunks.values() ].flatMap( c => c.info.walkable || [] ).concat( this.manifest.edges || [] ); }
 }

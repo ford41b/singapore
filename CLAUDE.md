@@ -108,7 +108,10 @@ Changes that need no new light are ready after `npm run world:build -- --draft -
 Give it `"floodlights": "#ffb84d"` and `"floodlight_strength": 0.75` (`world/schema/objects.json` lists which types take them; the Merlion's lamps are placed one by one in `floodlights_at`). The lamps are real objects that shine on whatever stands there, so build before judging. `world:check` reports lamps that something covers.
 
 ### Add a street
-In the district file add, along the same path: one `paving` with `"surface": "asphalt", "raised": -0.13` (the road), `kerb` on each side, `lines` (`"kind": "double yellow"`), `paving` for the footpaths, then `lamp post`, `tree`, `street sign`. Paving pieces must meet without overlapping. `world:check` reports gaps. `"walk": false` on a `paving` keeps people out, for example of a pool or a lane whose houses are only `"detail": "far"`.
+In the district file add, along the same path: one `paving` with `"surface": "asphalt", "raised": -0.13` (the road), `kerb` on each side, `lines` (`"kind": "double yellow"`), `paving` for the footpaths, then `lamp post`, `tree`, `street sign`. Paving pieces must meet without overlapping. `world:check` reports gaps. `"walk": false` on a `paving` keeps people out, for example of a pool or a lane whose houses are only `"detail": "far"`; `"walk": "edge"` allows a strip of 1.5 m beside finished paving. A way that climbs: put a sloping patch under `level` in `terrain.json` (`"slope": [[x, y, height], [x, y, height]]` instead of `"height"`), everything on it follows.
+
+### Add or change a bridge
+`road bridge` (see `merlion-park/esplanade-bridge`): `deck` and `width` take one number or one for each point of the `path`, so a deck can rise from street level. `banks` are outlines of solid ground under it, `passage` is the path of a walkway beneath (it gets ceiling lights; keep 1.9 m of headroom), `lanes`, `median`, `lamp_every` and `flowers` dress the deck. People can walk across it. `footbridge` is a slender one for walkers only. `world:check` walks the whole city in thought, over decks and steps, and names every place or area that is cut off.
 
 ### Add a district
 ```bash
@@ -131,6 +134,8 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - The city behind the walk (district `skyline`: towers, the civic buildings, parks and trees nobody walks up to) uses `"detail": "far"` or `"distant"`: few triangles, always loaded. When a new street brings walkers near one of them, take `detail` out and it becomes a full object.
 - `shophouse` also takes `"detail": "far"` for streets nobody walks into. Take it out when a new street reaches them, and `"walk": false` out of the lane.
 - A glass building (`pavilion`) becomes a mall or a row of restaurants with `"signs"` (one shopfront per entry, used in turn), `"sun_blades"`, and `masts` and `ribs` under `roof`.
+- A palm's leaves use the surface `palm fronds`; the Merlion's dirt in its hollows is `"stain"` (0 to 1).
+- Car lights on a bridge follow its deck: `height` in `traffic.json` can be a list, one for each point of the path.
 - Undoing a change is quick: replaced final light is kept in `city/build/cache/light` and comes back when the same shape returns.
 - `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.
 - `--before` unpacks the last commit to `/.before`. It can be deleted at any time.

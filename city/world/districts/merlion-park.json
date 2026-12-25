@@ -17,10 +17,8 @@
       "description": "road surface",
       "light_density": 5,
       "outline": [
-        [-94.62, -46.52], [-92.64, -38.3], [-92.61, -37.46], [-92.82, -36.44], [-85.99, -14.0], [-86.02, -13.16],
-        [-73.33, -15.6], [-73.13, -15.71], [-72.62, -16.23], [-71.98, -16.68], [-71.24, -17.02], [-70.82, -17.13],
-        [-69.86, -17.23], [-56.64, -19.34], [-56.42, -19.42], [-56.25, -19.58], [-56.15, -19.79], [-56.15, -20.02],
-        [-57.25, -26.95], [-58.28, -34.38], [-60.22, -45.48], [-61.56, -52.0], [-96.09, -52.0]
+        [-92.64, -38.3], [-92.61, -37.46], [-92.82, -36.44], [-86.69, -16.29], [-88.27, -25.02], [-91.99, -37.72],
+        [-95.01, -52.0], [-96.09, -52.0], [-94.62, -46.52]
       ]
     },
     {
@@ -30,15 +28,13 @@
       "surface": "granite slabs",
       "description": "footpath paving",
       "outline": [
-        [-42.51, 5.66], [19.24, 27.63], [36.47, 12.02], [28.72, 4.31], [13.17, 18.0], [2.98, 14.99], [6.4, -16.83],
-        [15.09, -23.78], [1.12, -52.0], [-4.08, -52.0], [-3.97, -51.61], [-5.92, -51.24], [-6.19, -52.0],
-        [-20.11, -52.0], [-19.9, -51.42], [-20.96, -40.93], [-30.29, -33.44], [-40.33, -33.43], [-47.25, -41.09],
-        [-51.13, -52.0], [-61.56, -52.0], [-60.22, -45.48], [-58.29, -34.41], [-57.25, -26.95], [-56.15, -20.02],
-        [-56.15, -19.79], [-56.33, -19.49], [-56.64, -19.34], [-69.86, -17.23], [-70.85, -17.12], [-71.59, -16.88],
-        [-71.98, -16.68], [-72.62, -16.23], [-73.13, -15.71], [-73.33, -15.6], [-86.02, -13.16], [-87.78, 38.73],
-        [-82.1, 34.41]
+        [19.24, 27.63], [36.47, 12.02], [28.72, 4.31], [13.17, 18.0], [2.98, 14.99], [6.4, -16.83], [15.09, -23.78],
+        [1.12, -52.0], [-4.08, -52.0], [-3.97, -51.61], [-5.92, -51.24], [-6.19, -52.0], [-20.11, -52.0],
+        [-19.9, -51.42], [-20.96, -40.93], [-30.29, -33.44], [-40.33, -33.43], [-47.25, -41.09], [-51.13, -52.0],
+        [-58.47, -52.0], [-57.41, -45.41], [-55.43, -32.08], [-50.85, -12.82], [-65.66, -9.69], [-65.51, -9.47],
+        [-65.25, -9.42], [-50.88, -12.01], [-48.71, -0.02], [-82.51, 25.13], [-86.56, 2.66], [-87.78, 38.73],
+        [-82.1, 34.41], [-42.51, 5.66]
       ],
-      "holes": [[[0.91, -29.08], [-3.02, -40.76], [0.51, -41.93], [4.44, -30.25]]],
       "colour": "#b4aa9f",
       "border": {"surface": "grey setts", "width": 0.7},
       "bands": [
@@ -58,7 +54,36 @@
         {"path": [[37.44, -35.64], [9.4, 41.44]], "width": 0.6, "surface": "grey setts"},
         {"path": [[43.46, -33.45], [15.42, 43.63]], "width": 0.6, "surface": "grey setts"},
         {"path": [[49.48, -31.26], [21.43, 45.82]], "width": 0.6, "surface": "grey setts"}
-      ]
+      ],
+      "holes": [[[-3.02, -40.76], [0.51, -41.93], [4.44, -30.25], [0.91, -29.08]]]
+    },
+    {
+      "type": "paving",
+      "area": "north",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#b4aa9f",
+      "border": {"surface": "grey setts", "width": 0.7},
+      "bands": [
+        {"path": [[-40.76, -64.09], [-68.81, 12.99]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-34.75, -61.91], [-62.79, 15.17]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-28.73, -59.72], [-56.78, 17.36]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-22.72, -57.53], [-50.76, 19.55]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-16.7, -55.34], [-44.74, 21.74]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-10.68, -53.15], [-38.73, 23.93]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[-4.67, -50.96], [-32.71, 26.12]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[1.35, -48.77], [-26.7, 28.31]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[7.36, -46.58], [-20.68, 30.5]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[13.38, -44.39], [-14.66, 32.69]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[19.4, -42.21], [-8.65, 34.87]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[25.41, -40.02], [-2.63, 37.06]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[31.43, -37.83], [3.38, 39.25]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[37.44, -35.64], [9.4, 41.44]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[43.46, -33.45], [15.42, 43.63]], "width": 0.6, "surface": "grey setts"},
+        {"path": [[49.48, -31.26], [21.43, 45.82]], "width": 0.6, "surface": "grey setts"}
+      ],
+      "id": "merlion-park/paving-north-part-2",
+      "outline": [[-86.28, -5.62], [-84.79, -5.91], [-86.04, -12.71]]
     },
     {
       "id": "merlion-park/paving-north-2",
@@ -72,34 +97,11 @@
       ]
     },
     {
-      "id": "merlion-park/kerb-north-1",
-      "type": "kerb",
-      "area": "north",
-      "description": "granite kerb",
-      "path": [
-        [-86.02, -13.21], [-86.02, -13.16], [-73.33, -15.6], [-71.98, -16.68], [-70.82, -17.13], [-56.64, -19.34],
-        [-56.42, -19.42], [-56.22, -19.63], [-56.15, -20.02], [-57.25, -26.95], [-58.28, -34.38], [-60.22, -45.48],
-        [-61.56, -52.0]
-      ]
-    },
-    {
       "id": "merlion-park/kerb-north-2",
       "type": "kerb",
       "area": "north",
       "description": "granite kerb",
       "path": [[-96.09, -52.0], [-94.59, -46.43], [-92.71, -38.68], [-92.6, -37.49], [-92.81, -36.39]]
-    },
-    {
-      "id": "merlion-park/double-yellow-north-1",
-      "type": "lines",
-      "kind": "double yellow",
-      "smooth": false,
-      "area": "north",
-      "description": "double yellow line, no parking",
-      "path": [
-        [-85.55, -13.64], [-73.44, -15.96], [-72.18, -17.0], [-70.9, -17.5], [-56.71, -19.71], [-56.55, -19.82],
-        [-58.66, -34.35], [-60.6, -45.41], [-61.95, -52.0]
-      ]
     },
     {
       "id": "merlion-park/double-yellow-north-2",
@@ -138,10 +140,19 @@
       "description": "road surface",
       "light_density": 5,
       "outline": [
-        [-116.07, -111.96], [-115.88, -111.74], [-115.02, -111.32], [-114.4, -110.84], [-113.89, -110.26],
-        [-113.48, -109.55], [-104.2, -82.17], [-96.09, -52.0], [-61.56, -52.0], [-66.83, -77.95], [-67.07, -78.86],
-        [-72.65, -95.18], [-80.75, -121.9], [-84.14, -130.0], [-122.4, -130.0], [-117.99, -118.0]
+        [-115.88, -111.74], [-115.02, -111.32], [-114.4, -110.84], [-113.82, -110.14], [-80.51, -121.1],
+        [-80.75, -121.9], [-84.14, -130.0], [-122.4, -130.0], [-117.99, -118.0], [-116.07, -111.96]
       ]
+    },
+    {
+      "type": "paving",
+      "area": "middle",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "id": "merlion-park/road-middle-part-2",
+      "outline": [[-96.09, -52.0], [-95.01, -52.0], [-95.17, -52.76], [-101.18, -70.94]]
     },
     {
       "id": "merlion-park/paving-middle",
@@ -159,7 +170,7 @@
       "surface": "granite slabs",
       "description": "footpath paving",
       "outline": [
-        [-81.02, -122.61], [-80.72, -121.8], [-72.65, -95.18], [-67.06, -78.84], [-66.83, -77.95], [-61.56, -52.0],
+        [-80.72, -121.8], [-80.51, -121.1], [-78.37, -121.81], [-68.27, -91.2], [-60.01, -61.33], [-58.47, -52.0],
         [-51.13, -52.0], [-78.82, -130.0], [-84.14, -130.0]
       ]
     },
@@ -170,9 +181,8 @@
       "surface": "granite slabs",
       "description": "footpath paving",
       "outline": [
-        [-97.56, -52.0], [-96.09, -52.0], [-104.19, -82.16], [-113.35, -109.21], [-113.67, -109.93],
-        [-114.38, -110.82], [-115.02, -111.32], [-115.88, -111.74], [-116.07, -111.96], [-117.99, -118.0],
-        [-99.99, -60.0]
+        [-96.09, -52.0], [-101.16, -70.87], [-114.03, -110.08], [-113.84, -110.14], [-114.38, -110.82],
+        [-115.02, -111.32], [-115.88, -111.74], [-116.07, -111.96], [-117.99, -118.0], [-97.56, -52.0]
       ]
     },
     {
@@ -188,16 +198,23 @@
       "type": "kerb",
       "area": "middle",
       "description": "granite kerb",
-      "path": [[-61.56, -52.0], [-66.83, -77.95], [-67.07, -78.86], [-72.65, -95.18], [-80.75, -121.9], [-84.14, -130.0]]
+      "path": [[-80.51, -121.12], [-80.75, -121.9], [-84.14, -130.0]]
     },
     {
       "id": "merlion-park/kerb-middle-2",
       "type": "kerb",
       "area": "middle",
       "description": "granite kerb",
+      "path": [[-100.78, -69.46], [-96.09, -52.0]]
+    },
+    {
+      "id": "merlion-park/kerb-middle-2-part-2",
+      "type": "kerb",
+      "area": "middle",
+      "description": "granite kerb",
       "path": [
         [-118.01, -118.05], [-116.07, -111.96], [-115.88, -111.74], [-115.02, -111.32], [-114.38, -110.82],
-        [-113.67, -109.93], [-113.35, -109.21], [-104.2, -82.17], [-96.09, -52.0]
+        [-113.85, -110.16]
       ]
     },
     {
@@ -207,7 +224,7 @@
       "smooth": false,
       "area": "middle",
       "description": "double yellow line, no parking",
-      "path": [[-61.95, -52.0], [-67.43, -78.75], [-73.01, -95.06], [-81.11, -121.77], [-84.56, -130.0]]
+      "path": [[-80.88, -121.0], [-81.11, -121.77], [-84.56, -130.0]]
     },
     {
       "id": "merlion-park/double-yellow-middle-2",
@@ -216,10 +233,16 @@
       "smooth": false,
       "area": "middle",
       "description": "double yellow line, no parking",
-      "path": [
-        [-115.68, -112.07], [-114.82, -111.64], [-114.14, -111.12], [-113.56, -110.45], [-113.13, -109.69],
-        [-103.84, -82.3], [-95.7, -52.0]
-      ]
+      "path": [[-98.64, -62.94], [-95.7, -52.0]]
+    },
+    {
+      "id": "merlion-park/double-yellow-middle-2-part-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "middle",
+      "description": "double yellow line, no parking",
+      "path": [[-115.68, -112.07], [-114.82, -111.64], [-114.14, -111.12], [-113.56, -110.45], [-113.46, -110.28]]
     },
     {
       "id": "merlion-park/river-wall-middle-1",
@@ -310,15 +333,6 @@
       "solid": false
     },
     {
-      "id": "merlion-park/lane-line-22919331-1-middle",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "middle",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-73.13, -56.38], [-77.04, -75.74], [-82.59, -91.96], [-90.22, -117.11]]
-    },
-    {
       "id": "merlion-park/lane-line-22919331-1-south",
       "type": "lines",
       "kind": "dashed white",
@@ -326,15 +340,6 @@
       "area": "south",
       "description": "lane marking on Fullerton Road",
       "path": [[-95.49, -130.0], [-103.27, -148.36]]
-    },
-    {
-      "id": "merlion-park/lane-line-22919331-2-middle",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "middle",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-69.8, -57.06], [-73.75, -76.63], [-79.34, -92.95], [-87.49, -119.81]]
     },
     {
       "id": "merlion-park/lane-line-22919331-2-south",
@@ -352,7 +357,7 @@
       "smooth": false,
       "area": "middle",
       "description": "lane marking on Fullerton Road",
-      "path": [[-66.47, -57.74], [-70.54, -77.73], [-76.1, -93.99], [-84.23, -120.8], [-88.11, -130.0]]
+      "path": [[-83.98, -119.98], [-84.23, -120.8], [-88.11, -130.0]]
     },
     {
       "id": "merlion-park/lane-line-22919331-3-south",
@@ -362,69 +367,6 @@
       "area": "south",
       "description": "lane marking on Fullerton Road",
       "path": [[-88.11, -130.0], [-97.01, -151.01]]
-    },
-    {
-      "id": "merlion-park/lane-line-35037537-1-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-66.37, -17.79], [-67.57, -25.34], [-68.59, -32.66], [-70.54, -43.79]]
-    },
-    {
-      "id": "merlion-park/lane-line-35037537-2-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-63.01, -18.32], [-64.22, -25.88], [-65.23, -33.18], [-67.19, -44.37]]
-    },
-    {
-      "id": "merlion-park/lane-line-35037537-3-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-59.66, -18.86], [-60.85, -26.38], [-61.88, -33.77], [-63.84, -44.96]]
-    },
-    {
-      "id": "merlion-park/lane-line-173779730-1-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-83.65, -45.66], [-78.77, -25.64]]
-    },
-    {
-      "id": "merlion-park/lane-line-173779730-2-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-86.96, -44.87], [-82.08, -24.84]]
-    },
-    {
-      "id": "merlion-park/lane-line-173779730-3-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-91.08, -47.42], [-85.43, -24.22]]
-    },
-    {
-      "id": "merlion-park/lane-line-173779732-3-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-63.86, -45.06], [-65.29, -52.0]]
     },
     {
       "id": "merlion-park/lane-line-479332225-1-south",
@@ -490,40 +432,13 @@
       "path": [[-141.33, -182.55], [-127.84, -152.14], [-119.19, -130.0]]
     },
     {
-      "id": "merlion-park/lane-line-528539591-1-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-78.73, -25.45], [-76.76, -14.94]]
-    },
-    {
-      "id": "merlion-park/lane-line-528539591-2-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-82.08, -24.84], [-80.1, -14.3]]
-    },
-    {
-      "id": "merlion-park/lane-line-528539591-3-north",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "north",
-      "description": "lane marking on Esplanade Drive",
-      "path": [[-85.39, -24.03], [-83.44, -13.66]]
-    },
-    {
       "id": "merlion-park/lane-line-634751407-1-middle",
       "type": "lines",
       "kind": "dashed white",
       "smooth": false,
       "area": "middle",
       "description": "lane marking on Fullerton Road",
-      "path": [[-104.62, -116.02], [-94.18, -85.18], [-86.48, -56.52]]
+      "path": [[-104.62, -116.02], [-103.76, -113.47]]
     },
     {
       "id": "merlion-park/lane-line-634751407-2-middle",
@@ -532,7 +447,7 @@
       "smooth": false,
       "area": "middle",
       "description": "lane marking on Fullerton Road",
-      "path": [[-107.84, -114.93], [-97.4, -84.09], [-89.77, -55.64]]
+      "path": [[-107.84, -114.93], [-106.99, -112.41]]
     },
     {
       "id": "merlion-park/lane-line-634751407-3-middle",
@@ -541,7 +456,7 @@
       "smooth": false,
       "area": "middle",
       "description": "lane marking on Fullerton Road",
-      "path": [[-111.06, -113.84], [-100.66, -83.11], [-93.05, -54.76]]
+      "path": [[-111.06, -113.84], [-110.22, -111.35]]
     },
     {
       "id": "merlion-park/lane-line-635276800-1-south",
@@ -605,69 +520,6 @@
       "area": "south",
       "description": "lane marking on Fullerton Road",
       "path": [[-124.2, -210.92], [-132.86, -230.0]]
-    },
-    {
-      "id": "merlion-park/street-lamp-north-1",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "north",
-      "at": [-77.1, -14.11],
-      "heading": 191,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-north-2",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "north",
-      "at": [-56.12, -24.66],
-      "heading": 279,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-middle-1",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "middle",
-      "at": [-111.97, -102.81],
-      "heading": 109,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-middle-2",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "middle",
-      "at": [-103.36, -76.18],
-      "heading": 105,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-middle-3",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "middle",
-      "at": [-62.6, -60.82],
-      "heading": 281,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-middle-4",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "middle",
-      "at": [-69.38, -87.93],
-      "heading": 289,
-      "description": "street lamp"
-    },
-    {
-      "id": "merlion-park/street-lamp-middle-5",
-      "type": "lamp post",
-      "kind": "road",
-      "area": "middle",
-      "at": [-77.77, -114.64],
-      "heading": 287,
-      "description": "street lamp"
     },
     {
       "id": "merlion-park/street-lamp-south-1",
@@ -1018,70 +870,22 @@
       "type": "road bridge",
       "area": "north",
       "description": "Esplanade Bridge, low and wide, carrying Esplanade Drive",
-      "path": [[-74, -14], [-53, 90], [-36, 180], [-21, 268]],
-      "width": 41,
-      "deck": 5.0,
-      "piers": [[-60.5, 52], [-52.5, 92], [-45, 132], [-37.5, 172], [-30, 212]],
-      "colour": "pale grey"
-    },
-    {
-      "id": "merlion-park/cover-1",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-83.34, -34.92],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-2",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-77.0, -39.03],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-3",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-79.44, -15.93],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-4",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-58.37, -21.33],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-5",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-64.76, -41.35],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-6",
-      "type": "cover",
-      "kind": "double",
-      "description": "double utility cover in the paving",
-      "at": [-55.33, -30.16],
-      "heading": 70.4,
-      "area": "north"
+      "path": [[-69.5, -9.0], [-44.6, 129.0], [-24.2, 241.8], [-18.6, 272.9]],
+      "width": 38.2,
+      "deck": [4.85, 5.7, 4.98, 4.2],
+      "piers": [[-59.2, 48], [-52.0, 88], [-44.8, 128], [-37.6, 168], [-30.3, 208]],
+      "colour": "pale grey",
+      "thickness": 0.8,
+      "footways": [3.5, 3.5],
+      "lanes": [4, 4],
+      "median": 3.8,
+      "lamp_every": 30,
+      "flowers": true,
+      "passage": [[-90.4, 36.5], [-84.2, 31.7], [-42.2, 2.0], [-40, 0.4]],
+      "banks": [
+        [[-88.4, -5.59], [-82.75, 25.75], [-48.33, 0.13], [-50.6, -12.42]],
+        [[-42.95, 246.09], [-37.5, 276.31], [0.31, 269.5], [-4.99, 240.1]]
+      ]
     },
     {
       "id": "merlion-park/cover-7",
@@ -1098,24 +902,6 @@
       "kind": "square",
       "description": "square utility cover in the paving",
       "at": [-60.26, 11.93],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-9",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the paving",
-      "at": [-71.26, -3.74],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-10",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the paving",
-      "at": [-56.48, -17.56],
       "heading": 70.4,
       "area": "north"
     },
@@ -1147,15 +933,6 @@
       "area": "north"
     },
     {
-      "id": "merlion-park/cover-14",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the paving",
-      "at": [-80.2, 10.59],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
       "id": "merlion-park/cover-15",
       "type": "cover",
       "kind": "square",
@@ -1170,15 +947,6 @@
       "kind": "double",
       "description": "double utility cover in the paving",
       "at": [-84.51, 33.13],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-17",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the paving",
-      "at": [-58.96, 5.05],
       "heading": 70.4,
       "area": "north"
     },
@@ -1206,15 +974,6 @@
       "kind": "hydrant",
       "description": "hydrant utility cover in the paving",
       "at": [-43.87, -30.39],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-21",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the paving",
-      "at": [-63.39, -10.8],
       "heading": 70.4,
       "area": "north"
     },
@@ -1273,38 +1032,11 @@
       "area": "north"
     },
     {
-      "id": "merlion-park/cover-28",
-      "type": "cover",
-      "kind": "hydrant",
-      "description": "hydrant utility cover in the paving",
-      "at": [-53.26, -8.59],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-29",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the paving",
-      "at": [-57.16, -37.4],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
       "id": "merlion-park/cover-30",
       "type": "cover",
       "kind": "square",
       "description": "square utility cover in the paving",
       "at": [-0.31, 8.35],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-31",
-      "type": "cover",
-      "kind": "hydrant",
-      "description": "hydrant utility cover in the paving",
-      "at": [-58.01, -45.27],
       "heading": 70.4,
       "area": "north"
     },
@@ -1354,129 +1086,11 @@
       "area": "north"
     },
     {
-      "id": "merlion-park/cover-37",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the paving",
-      "at": [-66.93, 1.77],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-38",
-      "type": "cover",
-      "kind": "double",
-      "description": "double utility cover in the paving",
-      "at": [-79.49, -11.1],
-      "heading": 70.4,
-      "area": "north"
-    },
-    {
-      "id": "merlion-park/cover-39",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-78.09, -91.69],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-40",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-103.45, -104.27],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-41",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-95.22, -53.51],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-42",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-83.85, -78.14],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-43",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-101.5, -91.29],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
       "id": "merlion-park/cover-44",
       "type": "cover",
       "kind": "round",
       "description": "round utility cover in the road",
       "at": [-109.12, -113.66],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-45",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-78.21, -60.13],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-46",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-90.84, -109.87],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-47",
-      "type": "cover",
-      "kind": "round",
-      "description": "round utility cover in the road",
-      "at": [-89.18, -117.23],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-48",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-95.49, -103.55],
-      "heading": 90.0,
-      "raised": -0.13,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-49",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the road",
-      "at": [-85.79, -55.02],
       "heading": 90.0,
       "raised": -0.13,
       "area": "middle"
@@ -1542,15 +1156,6 @@
       "description": "square utility cover in the paving",
       "at": [-29.43, -87.51],
       "heading": 20.1,
-      "area": "middle"
-    },
-    {
-      "id": "merlion-park/cover-57",
-      "type": "cover",
-      "kind": "square",
-      "description": "square utility cover in the paving",
-      "at": [-65.65, -78.58],
-      "heading": 19.5,
       "area": "middle"
     },
     {
@@ -2155,15 +1760,6 @@
       "description": "rain tree on the plaza"
     },
     {
-      "id": "merlion-park/tree-2",
-      "type": "tree",
-      "area": "north",
-      "at": [-50.0, -8.0],
-      "species": "broadleaf",
-      "height": 8.0,
-      "description": "tree by the steps"
-    },
-    {
       "id": "merlion-park/bench-1",
       "type": "bench",
       "area": "north",
@@ -2522,6 +2118,37 @@
         [-154.24, -205.97], [-155.69, -205.37]
       ],
       "surface": "asphalt"
+    },
+    {
+      "id": "merlion-park/esplanade-drive",
+      "type": "road bridge",
+      "area": "north",
+      "name": "Esplanade Drive",
+      "description": "Esplanade Drive rising from the Fullerton Hotel to its bridge, with a stone wall towards One Fullerton",
+      "path": [[-96.2, -115.95], [-86.2, -85.55], [-77.6, -57.05], [-74.65, -41.25], [-71.85, -28.55], [-67.8, -9.25]],
+      "width": [37.56, 37.61, 36.18, 35.4, 33.62, 34.67],
+      "deck": [3.22, 3.7, 4.15, 4.39, 4.57, 4.85],
+      "thickness": 0.8,
+      "footways": [0, 3.5],
+      "parapets": [false, true],
+      "lanes": [4, 4],
+      "median": 3.8,
+      "lamp_every": 27,
+      "flowers": true,
+      "colour": "pale grey",
+      "banks": [
+        [[-114.14, -110.06], [-95.28, -52.73], [-92.1, -37.7], [-88.39, -24.99], [-84.87, -5.66], [-50.73, -12.82], [-55.31, -32.11], [-57.29, -45.43], [-59.89, -61.36], [-68.16, -91.24], [-78.26, -121.86]]
+      ]
+    },
+    {
+      "id": "merlion-park/railing-passage",
+      "type": "railing",
+      "area": "north",
+      "kind": "rails",
+      "colour": "steel",
+      "height": 1.05,
+      "description": "railing along the river under Esplanade Bridge",
+      "path": [[-87.92, 38.46], [-82.28, 34.17], [-42.69, 5.42], [-41.5, 5.85]]
     }
   ]
 }

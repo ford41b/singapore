@@ -48,8 +48,7 @@
      "of": {
       "is": "group",
       "required": [
-       "outline",
-       "height"
+       "outline"
       ],
       "properties": {
        "about": {
@@ -71,6 +70,10 @@
         "min": 2,
         "max": 60,
         "about": "metres over which the ground returns to its own height"
+       },
+       "slope": {
+        "is": "anything",
+        "about": "instead of height: [[x, y, height], [x, y, height]], an even slope from one point to the other"
        }
       },
       "about": "one level area"
@@ -211,10 +214,8 @@
         "about": "middle line"
        },
        "height": {
-        "is": "number",
-        "min": -5,
-        "max": 80,
-        "about": "metres above the river"
+        "is": "anything",
+        "about": "metres above the river, or a list with one height for each point of the path"
        },
        "speed": {
         "is": "number",

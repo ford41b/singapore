@@ -2489,15 +2489,16 @@
     {
       "id": "marina-bay-sands/floating-stage",
       "type": "floating stage",
-      "area": "landmarks",
+      "area": "float",
       "name": "The Float",
       "description": "The Float at Marina Bay: floating stage and grandstand, as it was until 2022",
       "at": [503, 176],
-      "heading": 177,
+      "heading": 180,
       "stage": [120, 78],
       "stand": 196,
       "height": 21,
-      "height_source": "estimate"
+      "height_source": "estimate",
+      "gap": 35
     },
     {
       "id": "marina-bay-sands/promenade-terrace-1",
@@ -3712,9 +3713,45 @@
         [495.37, -323.59], [495.45, -323.62], [495.11, -325.57]
       ],
       "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/helix-steps-north",
+      "type": "steps",
+      "area": "float",
+      "description": "broad steps from the park up to the north end of the Helix Bridge",
+      "at": [659.8, 214.86],
+      "heading": 162.9,
+      "width": 6.0,
+      "count": 32,
+      "rise": 0.1589,
+      "tread": 0.32,
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/bayfront-bridge",
+      "type": "road bridge",
+      "area": "float",
+      "name": "Bayfront Bridge",
+      "description": "Bayfront Bridge, the road bridge beside the Helix",
+      "path": [[712.5, 303], [712, 262], [710.8, 205], [706.5, 28], [702.5, -47], [702, -149], [699, -212]],
+      "width": 39,
+      "deck": [2.41, 4.4, 6.8, 6.8, 6.8, 5.6, 2.41],
+      "piers": [[710, 160], [709, 112], [707.7, 64], [706, 16], [703.5, -30], [702.3, -80], [702, -128]],
+      "colour": "pale grey",
+      "source": "osm way 1160851851",
+      "thickness": 1.1,
+      "footways": [3, 3],
+      "lanes": [3, 3],
+      "median": 2.4,
+      "lamp_every": 32,
+      "flowers": true,
+      "banks": [
+        [[691.42, 216.0], [692.39, 262.33], [692.89, 303.24], [732.1, 302.77], [731.61, 261.67], [730.65, 216.0]],
+        [[679.41, -211.07], [681.94, -158.0], [721.2, -158.0], [718.59, -212.94]]
+      ]
     }
   ],
-  "always_areas": ["landmarks"],
+  "always_areas": ["float", "landmarks"],
   "seen_from": 760,
   "probe_spacing": 26,
   "places": [

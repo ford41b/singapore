@@ -1,6 +1,7 @@
 """Finds objects from a plain description.
    npm run world:find "red shophouse near the bridge"      words match ids, names, descriptions and properties; near/by/next to/behind looks around other objects
    "tallest", "lowest" and "largest" sort what matches; objects marked "hidden" are only listed when the words include "hidden"
+   an ID or the start of one works too: "boat-quay/shophouse-44", "boat-quay/lamp-south"
    --district boat-quay   --type tree   --n 30   --full (print the whole record)"""
 import sys, os, json, re, signal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,7 +23,7 @@ def score(o, words):
     for w in words:
         w = SAME.get(w, w)
         if w in FAMILY: s += 4 if col in FAMILY[w] or col == w else 2.5 if col in CLOSE.get(w, []) else 1 if any(c in rest for c in FAMILY[w]) else -2; continue
-        d, i = o['id'].split('/'); word = rf'\b{re.escape(w)}'
+        d, i = o['id'].split('/'); word = rf'\b{re.escape(w)}' + (r'\b' if w.isdigit() else '')
         if re.search(word, o['type']): s += 6 if o['type'] == w or o['type'].endswith(w) else 5
         elif re.search(word, head): s += 4
         elif re.search(word, i.replace('-', ' ')): s += 3.5
@@ -30,6 +31,7 @@ def score(o, words):
         elif re.search(rf'\b{re.escape(w)}', body): s += 3
         elif w in rest: s += 1
         else: s -= 2
+    if words and sorted(re.split(r'[-/]', o['id'])) == sorted(words): s += 4             # "shophouse 44 boat quay" is an ID in other words
     return s
 STREET = re.compile(r'([a-z]+(?:-[a-z]+)?-(?:street|road|quay|lane|hill))(?:-|$)')
 def streets(obs):
@@ -64,9 +66,16 @@ def main():
         elif a[0].startswith('--'): opt[a[0][2:]] = a[1]; a = a[2:]
         else: q.append(a[0]); a = a[1:]
     obs = [o for d in worldio.districts() if opt.get('district') in (None, d) for o in worldio.read(d)['objects'] if opt.get('type') in (None, o['type'])]; q = ' '.join(q); gone = bool(re.search(r'\bhidden\b', q, re.I)); q = re.sub(r'\bhidden\b', ' ', q, flags=re.I); obs = [o for o in obs if bool(o.get('hidden')) == gone]
-    by = next(((r, f) for r, f in SIZE if re.search(rf'\b(?:{r})\b', q, re.I)), None); q = re.sub(rf'\b(?:{by[0]})\b', ' ', q, flags=re.I) if by else q; H = search(q, obs) if q.strip() else [(0, 0, o) for o in obs]; n = int(opt.get('n', 12))
+    if re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]*', q.strip()):                      # an ID, whole or cut short
+        i = q.strip(); H = [o for o in obs if o['id'] == i] or [o for o in obs if o['id'].startswith(i)]; stem = re.sub(r'-?\d+$', '', i); kin = [o['id'] for o in obs if re.sub(r'-?\d+$', '', o['id']) == stem]
+        if not H: print(f'There is no {i}.' + (f" With that name there are {', '.join(sorted(kin, key=lambda k: int(re.search(r'(\d+)$', k)[1]) if re.search(r'\d$', k) else 0))}" if kin else f" Districts: {', '.join(worldio.districts())}")); sys.exit(1)
+        show([(0, 0, o) for o in H], opt); return
+    by = next(((r, f) for r, f in SIZE if re.search(rf'\b(?:{r})\b', q, re.I)), None); q = re.sub(rf'\b(?:{by[0]})\b', ' ', q, flags=re.I) if by else q; H = search(q, obs) if q.strip() else [(0, 0, o) for o in obs]
     if by: m = min((h[1] for h in H), default=0); H = sorted((h for h in H if h[1] <= m + 150), key=lambda h: by[1](h[2]))      # "near" still counts
     if not H: print('Nothing matches. Types in the city: ' + ', '.join(sorted({o['type'] for o in obs}))); sys.exit(1)
+    show(H, opt)
+def show(H, opt):
+    n = int(opt.get('n', 12))
     for s, d, o in H[:n]:
         p = where(o); print(f"{o['id']}   {o['name'] + ' - ' if o.get('name') and o['name'] not in o['description'] else ''}{o['description']}" + (f'   at [{p[0]:.0f}, {p[1]:.0f}]' if p is not None else '') + (f', {d:.0f} m away' if d else ''))
         if 'full' in opt: print(worldio.dumps(o))

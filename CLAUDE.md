@@ -65,7 +65,7 @@ Useful picture options: `--at all` (every fixed view) or `--at merlion,bay`, `--
 
 ### Recolour a building
 ```bash
-npm run world:find "shophouse 14 boat quay"
+npm run world:find "shophouse 44 boat quay"
 ```
 In `city/world/districts/boat-quay.json` find that `id` and change plain words:
 ```json

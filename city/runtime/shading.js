@@ -80,7 +80,7 @@ export const finish = ( S, color, P ) => vec4( min( hazeOver( S, color, P ).mul(
 
 /** what a solid surface is made of at one point, before any light falls on it; rain: 1 = open to the sky. Call inside Fn(). */
 export function surface( S, v, P, n, rain ) {
-	const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = step( 0, A.w ).toVar(), bright = abs( A.w );
+	const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).mul( smoothstep( .45, .75, n.z ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = step( 0, A.w ).toVar(), bright = abs( A.w );
 	const layer = int( A.x );
 	const uv = v.uv.mul( vec2( A.y, A.y.negate() ) ).toVar(), tex = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar();
 	// broad variation, dirt and streaks from one noise texture at several scales
@@ -94,6 +94,12 @@ export function surface( S, v, P, n, rain ) {
 	base.assign( mix( base, vec3( lum.mul( .55 ).add( .11 ) ).mul( vec3( 1.04, 1, .93 ) ), flake.mul( .5 ) ) );
 	const hag = P.y.sub( v.base ), foot = exp( max( hag, 0 ).div( - .32 ) ).mul( step( - 50, v.base ) ).mul( float( 1 ).sub( ground ) ), dirt = clamp( foot.mul( .85 ).add( v.grime.mul( .55 ) ).mul( mid.g.mul( 1.3 ).add( big.r.mul( .5 ) ) ).mul( C.x ), 0, 1 ).toVar();
 	base.mulAssign( mix( vec3( 1 ), vec3( .42, .38, .32 ), dirt.mul( .75 ) ) );
+	// within reach of the walker: the unevenness of the trowel and a greyer band where hands and bags rub along
+	const dent = vec2( 0 ).toVar(), arm = smoothstep( 16, 5, cameraPosition.sub( P ).length() ).mul( float( 1 ).sub( ground ) ).mul( paint ).mul( float( 1 ).sub( Bm.z ) ).mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ).toVar();
+	If( arm.greaterThan( .01 ), () => {
+		const touch = exp( hag.sub( 1.12 ).mul( hag.sub( 1.12 ) ).mul( - 5 ) ).mul( step( - 50, v.base ) ).mul( mid.g.mul( .8 ).add( fine.r.mul( .4 ) ) ).mul( C.x ).mul( arm ); base.mulAssign( mix( vec3( 1 ), vec3( .62, .58, .52 ), touch.mul( .5 ) ) );
+		dent.assign( S.noise.sample( wall.mul( 2.9 ).add( .11 ) ).rg.sub( .5 ).mul( .10 ).add( S.noise.sample( wall.mul( .83 ).add( .71 ) ).rg.sub( .5 ).mul( .09 ) ).mul( arm ) );
+	} );
 	const run = S.noise.sample( wall.mul( vec2( .33, .035 ) ) ).b, run2 = S.noise.sample( wall.mul( vec2( 1.1, .07 ) ).add( .21 ) ).b, streak = clamp( smoothstep( .5, .85, run.mul( .7 ).add( run2.mul( .3 ) ) ).mul( smoothstep( .35, .7, big.b.mul( .6 ).add( mid.r.mul( .4 ) ) ) ).mul( v.streak ).mul( C.y ), 0, 1 ).toVar(); base.mulAssign( mix( vec3( 1 ), vec3( .45, .43, .40 ), streak.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( .5 ) ) ) ) );
 	// water: damp stone is darker, puddles sit in low spots and joints
 	const open = clamp( rain, 0, 1 ).mul( S.wet ).toVar(), height = tex.a, low = big.g.mul( .55 ).add( S.noise.sample( P.xz.mul( .11 ) ).r.mul( .45 ) ).toVar();
@@ -108,7 +114,7 @@ export function surface( S, v, P, n, rain ) {
 	} );
 	base.mulAssign( mix( float( 1 ), mix( float( .55 ), float( .36 ), ground ), damp ) );
 	const rough = mix( Bm.x, Bm.y, nr.z ).add( dirt.mul( .12 ) ).toVar(); rough.assign( mix( rough, nr.z, atlas.mul( select( glow.greaterThan( int( 0 ) ), float( 0 ), float( 1 ) ) ) ) ); rough.assign( mix( rough, rough.mul( .42 ), damp.mul( .85 ) ) ); rough.assign( mix( rough, .13, film.mul( .8 ) ) ); rough.assign( mix( rough, .025, pool ) );
-	const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .3 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
+	const nt = vec3( nr.xy.mul( 2 ).sub( 1 ).mul( A.z ).add( dent ), 1 ).toVar(); nt.xy.mulAssign( mix( float( 1 ), float( .3 ), film ).mul( float( 1 ).sub( pool.mul( .985 ) ) ) ); nt.assign( normalize( nt ) );
 	return { tex, nr, tint, base, rough, nt, pool, turf, open, glow, atlas, ground, metal: Bm.z };
 }
 

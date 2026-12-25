@@ -11,7 +11,7 @@ import walkable as walk
 from world import CITY, WORLD, surfaces, load, colour, to_linear
 B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0; FORMAT = 1      # raise FORMAT when the shape files are written in another way
 # draft: quick light for the areas that changed. final: clean light, also for neighbours and for areas still at draft quality
-Q = {'draft': dict(spp=8, dir=3, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=0, size=1024)}
+Q = {'draft': dict(spp=8, dir=0, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=0, size=1024)}
 def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
 @contextlib.contextmanager
 def only_one():

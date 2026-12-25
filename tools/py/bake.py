@@ -114,7 +114,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
     if 'map' in obs: im = bpy.data.images.new('light', W, H, float_buffer=True, is_data=True, alpha=True); [bscene.bake_into(m, im) for m in obs['map'].data.materials]
     if 'vert' in obs: a = obs['vert'].data.attributes.new('light', 'FLOAT_COLOR', 'POINT'); obs['vert'].data.color_attributes.active_color = a
     out = {}; res = {k: [] for k in obs}
-    for p in range(4 if dir_spp else 1):                                       # dir_spp 0: rough light without direction, four times faster
+    for p in range(4 if dir_spp else 1):                                       # dir_spp 0: sky and bounced light come from everywhere, only lamps keep their direction. Four times faster
         d = (0, 0, 1) if p == 0 else BASIS[p - 1]; bscene.tilt(*map(float, d)); q = spp if p == 0 else dir_spp
         t1 = time.time(); tm = 0                                             # every shared sample is baked at three points, so it needs fewer rays
         if 'map' in obs:
@@ -125,7 +125,7 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
     t1 = time.time(); white = 2 ** state['exposure']['ev']; X, Y = texels(g, sheet) if 'map' in obs else (np.zeros((0, 0, 3)),) * 2; on = (res['map'][0][1] & np.isfinite(X[..., 0])) if 'map' in obs else np.zeros((0, 0), bool); nm = int(on.sum()); D = lamps.direct(np.concatenate([X[on].reshape(-1, 3)] + ([Ps] if 'vert' in obs else [])), np.concatenate([Y[on].reshape(-1, 3)] + ([Ns] if 'vert' in obs else [])), lampsrc, blockers, BASIS, white * (3.5 if spp <= 8 else 1)); log(f'  lamps {time.time() - t1:.0f}s', flush=True)
     if 'map' in obs:
         def with_lamps(k, e): v = np.zeros((H, W, 3), np.float32); v[on] = D[:nm, k]; return e + np.maximum(oidn.denoise(fill(v, on)), 0)
-        mask = res['map'][0][1]; soft_light = calm([oidn.denoise(fill(despike(a, m), m)) for a, m in res['map']], X, Y, mask); E = [with_lamps(k, a) for k, a in enumerate(soft_light)]; E = [np.maximum(fill(e, mask), 0) for e in E]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5 if dir_spp else np.ones((*mask.shape, 3), np.float32); r /= r.sum(-1, keepdims=True); out['map'], out['map_dir'] = E[0], r[..., :2].astype(np.float32); out['mask'] = mask
+        mask = res['map'][0][1]; soft_light = calm([oidn.denoise(fill(despike(a, m), m)) for a, m in res['map'][:4 if dir_spp else 1]], X, Y, mask) * (1 if dir_spp else 4); E = [with_lamps(k, a) for k, a in enumerate(soft_light)]; E = [np.maximum(fill(e, mask), 0) for e in E]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5; r /= r.sum(-1, keepdims=True); out['map'], out['map_dir'] = E[0], r[..., :2].astype(np.float32); out['mask'] = mask
     else: out.update(map=np.zeros((H, W, 3), np.float32), map_dir=np.full((H, W, 2), 1 / 3, np.float32), mask=np.zeros((H, W), bool))
     V = np.zeros((len(g['P']), 3), np.float32); R = np.full((len(g['P']), 2), 1 / 3, np.float32)
     if 'vert' in obs:
@@ -134,7 +134,8 @@ def bake(g, sheet, state, context=(), spp=64, dir_spp=24, leaves=None, log=print
             for on, rad in ((soft, .85), (~soft, .17)):
                 if on.any(): a[on] = smooth_vertices(Ps[on], Ns[on], a[on], rad)
             if (~soft).any(): a[~soft] = smooth_sparse(Ps[~soft], Ns[~soft], a[~soft])
-        E = [borrow(Ps, Ns, hid, a + D[nm:, k], shade=.88)[inv] for k, a in enumerate(res['vert'])]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5 if dir_spp else np.ones((len(E[0]), 3), np.float32); r /= r.sum(-1, keepdims=True); V[uv_] = np.maximum(E[0], 0); R[uv_] = r[:, :2]
+        if not dir_spp: res['vert'] = res['vert'] * 4
+        E = [borrow(Ps, Ns, hid, a + D[nm:, k], shade=.88)[inv] for k, a in enumerate(res['vert'])]; r = np.stack([e @ LUMA for e in E[1:]], -1) + 1e-5; r /= r.sum(-1, keepdims=True); V[uv_] = np.maximum(E[0], 0); R[uv_] = r[:, :2]
     out['vert'], out['vert_dir'] = V, R; log(f'  baked {W}x{H}, {len(Fv)} small tris in {time.time() - t0:.0f}s', flush=True); return out
 if __name__ == '__main__':
     import compile as comp, worldio, atlas, fnmatch

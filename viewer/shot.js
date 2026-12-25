@@ -17,7 +17,7 @@ export async function run( { renderer, camera, city, look, THREE }, q ) {
 	async function shoot( name ) {
 		await city.stream( camera.position ); const t0 = performance.now();
 		for ( let i = 0; i < frames; i ++ ) {
-			renderer.setRenderTarget( target ); look.render( 1 / 60 ); renderer.setRenderTarget( null ); if ( ( i === 2 || i === 5 ) && ! look.metering ) { await look.measure(); if ( look.wantAdapt !== undefined ) look.adapt = look.wantAdapt * city.auto; }          // the exposure of this view, not of the one before
+			renderer.setRenderTarget( target ); look.render( 1 / 60 ); renderer.setRenderTarget( null ); if ( ( i === 2 || i === 5 ) && ! look.metering ) { await look.measure(); if ( look.wantAdapt !== undefined ) look.adapt = look.aim; }          // the exposure of this view, not of the one before
 			await renderer.backend.device.queue.onSubmittedWorkDone(); await new Promise( r => requestAnimationFrame( r ) ); console.log( `frame ${i} ${( ( performance.now() - t0 ) / 1000 ).toFixed( 1 )}s` );
 		}
 		const px = await renderer.readRenderTargetPixelsAsync( target, 0, 0, W, H ), c = document.createElement( 'canvas' ); c.width = W; c.height = H; const g = c.getContext( '2d' ), im = g.createImageData( W, H ), stride = px.length / H;

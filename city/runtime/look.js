@@ -47,9 +47,11 @@ export class Look {
 		};
 	}
 	/** cost follows this: share of full resolution that is really drawn */
+	// how far to open or close: bright rooms and stalls are toned down more readily than the dark is brightened
+	get aim() { const w = this.wantAdapt ?? 0; return w * Math.min( 1, this.city.auto * ( w < 0 ? 1.6 : 1 ) ); }
 	setScale( s ) { if ( Math.abs( s - this.scale ) > .004 ) { this.scale = s; this.pass.setResolutionScale( s ); } }
 	render( dt ) {
-		const S = this.city.shared, r = this.renderer, c = this.camera; const auto = this.city.auto; this.adapt += ( ( this.wantAdapt ?? 0 ) * auto - this.adapt ) * Math.min( 1, dt * 1.2 );
+		const S = this.city.shared, r = this.renderer, c = this.camera; this.adapt += ( this.aim - this.adapt ) * Math.min( 1, dt * 1.2 );
 		this.contrast.value = this.city.contrast; this.saturation.value = this.city.saturation; this.balance.value.fromArray( this.city.balance ); this.lastExposure.value = S.exposure.value; S.exposure.value = 1 / ( 1.2 * 2 ** ( this.city.ev - this.adapt ) );
 		c.updateMatrixWorld(); this.viewProj ||= new THREE.Matrix4(); S.prevViewProj.value.copy( this.viewProj ); S.viewProj.value.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse ); S.prevTime.value = S.time.value; this.city.update( c, dt );
 		this.lastColor.value = this.pass.getTexture( 'output' ); this.lastInfo.value = this.pass.getTexture( 'velocity' ); this.frame.value = ( this.frame.value + 1 ) % 1024;

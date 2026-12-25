@@ -15,7 +15,7 @@ import numpy as np
 import mapbox_earcut as earcut
 from shapely.geometry import Polygon
 
-GLOWS = {'lamp', 'street lamp', 'neon', 'floodlight', 'lit sign 0', 'lit sign 1', 'lit sign 2', 'lit sign 3'}
+GLOWS = {'lamp', 'street lamp', 'neon', 'floodlight', *(f'lit sign {i}' for i in range(32))}
 MAP_MIN = 0.42            # faces whose smaller side is above this get lightmap texels
 UP = np.array([0., 0., 1.])
 

@@ -742,9 +742,65 @@
       ],
       "floors": 2,
       "floor_height": 4.4,
-      "roof": {"overhang": 2.6, "rise": 2.4, "direction": 70, "colour": "pale grey"},
+      "roof": {"overhang": 2.6, "rise": 2.4, "direction": 70, "colour": "pale grey", "ribs": 3.2},
       "height": 12,
-      "height_source": "OSM"
+      "height_source": "OSM",
+      "signs": [
+        {
+          "text": "Quay & Ember",
+          "ground": "charcoal",
+          "ink": "#f0c987",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Saltwater Room",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "THE LOW TIDE",
+          "ground": "#e8dccb",
+          "ink": "#3a2a22",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lime & Lantern",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Mariner Coffee",
+          "ground": "#5b3a2a",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Nutmeg House",
+          "ground": "#171717",
+          "ink": "gold",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ]
     },
     {
       "id": "merlion-park/one-fullerton-middle",
@@ -757,9 +813,65 @@
       ],
       "floors": 2,
       "floor_height": 4.4,
-      "roof": {"overhang": 2.2, "rise": 1.8, "direction": 70, "colour": "pale grey"},
+      "roof": {"overhang": 2.2, "rise": 1.8, "direction": 70, "colour": "pale grey", "ribs": 3.2},
       "height": 12,
-      "height_source": "OSM"
+      "height_source": "OSM",
+      "signs": [
+        {
+          "text": "THE LOW TIDE",
+          "ground": "#e8dccb",
+          "ink": "#3a2a22",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lime & Lantern",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Mariner Coffee",
+          "ground": "#5b3a2a",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Nutmeg House",
+          "ground": "#171717",
+          "ink": "gold",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Quay & Ember",
+          "ground": "charcoal",
+          "ink": "#f0c987",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Saltwater Room",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ]
     },
     {
       "id": "merlion-park/one-fullerton-link",
@@ -769,9 +881,65 @@
       "outline": [[-67, -100.8], [-60.7, -83.9], [-42.5, -92.1], [-48.8, -109.6]],
       "floors": 1,
       "floor_height": 5.2,
-      "roof": {"overhang": 0.6, "thickness": 0.35, "colour": "pale grey"},
+      "roof": {"overhang": 0.6, "thickness": 0.35, "colour": "pale grey", "ribs": 3.2},
       "height": 6,
-      "height_source": "photo estimate"
+      "height_source": "photo estimate",
+      "signs": [
+        {
+          "text": "Mariner Coffee",
+          "ground": "#5b3a2a",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Nutmeg House",
+          "ground": "#171717",
+          "ink": "gold",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Quay & Ember",
+          "ground": "charcoal",
+          "ink": "#f0c987",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Saltwater Room",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "THE LOW TIDE",
+          "ground": "#e8dccb",
+          "ink": "#3a2a22",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lime & Lantern",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ]
     },
     {
       "id": "merlion-park/one-fullerton-south",
@@ -785,9 +953,65 @@
       ],
       "floors": 2,
       "floor_height": 4.4,
-      "roof": {"overhang": 2.2, "rise": 2.0, "waves": 2, "direction": 20, "colour": "pale grey"},
+      "roof": {"overhang": 2.2, "rise": 2.0, "waves": 2, "direction": 20, "colour": "pale grey", "ribs": 3.2},
       "height": 12,
-      "height_source": "OSM"
+      "height_source": "OSM",
+      "signs": [
+        {
+          "text": "Quay & Ember",
+          "ground": "charcoal",
+          "ink": "#f0c987",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Saltwater Room",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "THE LOW TIDE",
+          "ground": "#e8dccb",
+          "ink": "#3a2a22",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lime & Lantern",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Mariner Coffee",
+          "ground": "#5b3a2a",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Nutmeg House",
+          "ground": "#171717",
+          "ink": "gold",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ]
     },
     {
       "id": "merlion-park/esplanade-bridge",
@@ -1889,7 +2113,9 @@
       "species": "palm",
       "height": 11.4,
       "grate": true,
-      "description": "palm on the waterfront promenade"
+      "description": "palm on the waterfront promenade",
+      "hidden": true,
+      "note": "its crown would grow into the eaves of One Fullerton"
     },
     {
       "id": "merlion-park/palm-light-10",
@@ -2214,6 +2440,88 @@
       "height": 1.05,
       "description": "steel railing round the viewing pier",
       "path": [[-11.11, 16.67], [-41.5, 5.85]]
+    },
+    {
+      "type": "terrace",
+      "spacing": 3.1,
+      "chairs": "dining_chair_02",
+      "light": "#ffc285",
+      "id": "merlion-park/waterfront-tables-1",
+      "path": [[-58.46, -168.82], [-60.93, -175.58]],
+      "width": 3.4,
+      "colours": ["charcoal"],
+      "area": "south",
+      "description": "restaurant tables under parasols, facing the bay"
+    },
+    {
+      "type": "terrace",
+      "spacing": 3.1,
+      "chairs": "dining_chair_02",
+      "light": "#ffc285",
+      "id": "merlion-park/waterfront-tables-2",
+      "path": [[-63.23, -181.98], [-65.7, -188.75]],
+      "width": 3.4,
+      "colours": ["cream"],
+      "area": "south",
+      "description": "restaurant tables under parasols, facing the bay"
+    },
+    {
+      "type": "terrace",
+      "spacing": 3.1,
+      "chairs": "dining_chair_02",
+      "light": "#ffc285",
+      "id": "merlion-park/waterfront-tables-3",
+      "path": [[-42.18, -124.31], [-44.64, -131.08]],
+      "width": 3.4,
+      "colours": ["#23402f"],
+      "area": "middle",
+      "description": "restaurant tables under parasols, facing the bay"
+    },
+    {
+      "id": "merlion-park/paving-fill-1",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [[-42.5, -92.05], [-35.82, -95.04], [-42.77, -114.05], [-48.81, -109.59]],
+      "surface": "granite slabs",
+      "colour": "#b4aa9f"
+    },
+    {
+      "id": "merlion-park/paving-fill-2",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "south",
+      "outline": [[-113.66, -200.7], [-118.3, -213.62], [-121.66, -213.0], [-124.44, -211.53], [-119.66, -198.61]],
+      "surface": "asphalt"
+    },
+    {
+      "id": "merlion-park/paving-fill-3",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "north",
+      "outline": [[-3.04, -40.77], [0.9, -29.06], [4.46, -30.24], [0.52, -41.95]],
+      "surface": "granite slabs",
+      "colour": "#b4aa9f"
+    },
+    {
+      "id": "merlion-park/paving-fill-4",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [[-66.98, -100.8], [-68.28, -100.26], [-62.22, -83.19], [-60.68, -83.88]],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "merlion-park/paving-fill-5",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "south",
+      "outline": [
+        [-156.86, -205.08], [-156.85, -204.98], [-149.98, -204.98], [-149.98, -211.85], [-150.08, -211.86],
+        [-150.37, -210.69], [-150.97, -209.24], [-151.37, -208.57], [-152.37, -207.36], [-153.57, -206.37],
+        [-154.24, -205.97], [-155.69, -205.37]
+      ],
+      "surface": "asphalt"
     }
   ]
 }

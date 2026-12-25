@@ -70,8 +70,15 @@
      "max": 60,
      "about": "height of the ground here in metres above the river; leave out to follow the terrain"
     },
-    "detail": {"is": "one of", "options": ["full", "far"], "about": "far = a light version without interior, louvres and small fittings, for houses nobody can walk up to; leave out for a full house"},
-      "floors": {
+    "detail": {
+     "is": "one of",
+     "options": [
+      "full",
+      "far"
+     ],
+     "about": "far = a light version without interior, louvres and small fittings, for houses nobody can walk up to; leave out for a full house"
+    },
+    "floors": {
      "is": "whole number",
      "min": 1,
      "max": 5,
@@ -898,9 +905,65 @@
       "soffit_colour": {
        "is": "colour",
        "about": "underside colour"
+      },
+      "masts": {
+       "is": "number",
+       "min": 3,
+       "max": 30,
+       "about": "metres between leaning pairs of white masts that hold up the eave"
+      },
+      "ribs": {
+       "is": "number",
+       "min": 0.5,
+       "max": 12,
+       "about": "metres between ribs under the eave"
       }
      },
      "about": "roof"
+    },
+    "signs": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "properties": {
+       "text": {
+        "is": "text",
+        "about": "invented shop name"
+       },
+       "ground": {
+        "is": "colour",
+        "about": "background, also colours the shopfront"
+       },
+       "ink": {
+        "is": "colour",
+        "about": "letters"
+       },
+       "font": {
+        "is": "text",
+        "about": "roman, sans, script..."
+       },
+       "border": {
+        "is": "yes or no",
+        "about": "thin line around the sign"
+       },
+       "lit": {
+        "is": "yes or no",
+        "about": "lit from inside"
+       },
+       "aspect": {
+        "is": "number",
+        "min": 0.05,
+        "max": 1,
+        "about": "height divided by width"
+       }
+      },
+      "about": "one shop"
+     },
+     "about": "shopfronts along the ground floor, used in turn"
+    },
+    "sun_blades": {
+     "is": "colour",
+     "about": "slim blades that shade the upper floors, in this colour"
     }
    }
   },
@@ -925,6 +988,12 @@
      "min": 0.05,
      "max": 2,
      "about": "1 = 8.6 m"
+    },
+    "stain": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "how dark the dirt in the hollows is, 0 = freshly cleaned"
     },
     "ground": {
      "is": "number",
@@ -1493,6 +1562,10 @@
     "bands": {
      "is": "anything",
      "about": "stripes: list of {path, width, surface}"
+    },
+    "walk": {
+     "is": "yes or no",
+     "about": "false = nobody can walk here, for example a pool"
     }
    }
   },

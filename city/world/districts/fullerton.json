@@ -1919,6 +1919,50 @@
       "colour": "charcoal",
       "description": "litter bin",
       "area": "east"
+    },
+    {
+      "id": "fullerton/paving-fill-1",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [[-180.9, -6.01], [-173.8, -10.67], [-194.78, -46.11], [-208.03, -38.37]],
+      "holes": [[[-199.45, -31.25], [-193.19, -35.29], [-180.07, -13.47], [-183.24, -11.9]]],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "fullerton/paving-fill-2",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-242.96, -207.95], [-242.94, -207.86], [-235.81, -208.31], [-236.5, -215.41], [-236.59, -215.42],
+        [-236.78, -214.17], [-237.26, -212.65], [-237.61, -211.93], [-238.52, -210.62], [-239.67, -209.52],
+        [-240.33, -209.05], [-241.76, -208.34]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "fullerton/paving-fill-3",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-166.71, -209.13], [-166.79, -209.09], [-165.24, -204.98], [-160.85, -204.98], [-160.84, -205.07],
+        [-162.83, -205.67], [-164.24, -206.45], [-165.46, -207.49]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "fullerton/paving-fill-4",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-221.47, -209.47], [-221.56, -209.43], [-220.3, -205.57], [-217.08, -205.4], [-217.06, -204.98],
+        [-215.44, -204.98], [-215.43, -205.08], [-217.09, -205.52], [-217.99, -205.94], [-219.28, -206.78],
+        [-220.38, -207.86]
+      ],
+      "surface": "granite slabs"
     }
   ]
 }

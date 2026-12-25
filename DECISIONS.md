@@ -83,7 +83,21 @@ Written as they were made. Newest at the bottom of each section.
 - **Colour textures and transparency.** Height is stored in the fourth channel of the colour pictures. Shrinking them as pictures with transparency turned timber black. Channels are now shrunk one by one, and the build stops if a colour picture comes out black.
 - **Sound** is made in the browser from noise and tones, no recordings: traffic, water against the quay, insects, drips, the Merlion's jet. Each follows the nearest source.
 
+- **Level ground under large buildings.** Terrain is blended from points, so a wide building could stand on a slope with its doors buried on one side and hanging on the other. `terrain.json` now has `level` areas (One Fullerton, the Fullerton Hotel, the Asian Civilisations Museum, Victoria Theatre).
+- **No holes between pavement and walls.** Some courtyards and back lanes showed only the lowered background ground. They are now real paving (`paving-fill-*`, `back-lane-fill-*`): the stone of the neighbouring pavement, worn concrete in lanes, asphalt where a lane is as wide as a street. Lanes whose houses are simplified have `"walk": false`.
+- **Plain blocks beside the walk were remodelled.** Twelve buildings from the background district touched pavement people walk on (temple and mosque wings, a corner hotel, Parliament's halls, the Hong Lim podium). They are full buildings in their own district now; the old entries stay hidden with a note. Their storeys follow the map, their facades are invented in the style of the street.
+- **Buildings mapped twice.** Four towers existed both on their own and as part of a larger entry, which flickers on a graphics card. The doubles are hidden, and `world:check` now finds this.
+- **The Merlion** was modelled from its published height and general knowledge of its shape, not from measurements. The tail, waves and snout were reshaped once because they read wrongly in profile.
+- **The Shoppes** has a simplified front: leaning masts, ribbed eave, sun blades and framed shops, not a copy of the real roof structure.
+- **Afternoon haze and exposure.** At 6.5 km visibility the skyline washed out and the picture looked flat. Now 17 km and a slightly shorter exposure: still humid, but the towers hold their edges.
+- **Every world file has a schema**, not only the districts (`schema/files.json`). A misspelt property in a lighting or terrain file is reported like any other.
+- **Light depends only on surfaces an area uses.** Before, adding one new surface would have re-lit the whole city.
+- **Undo is quick.** Final light that gets replaced is kept (60 newest). When the same shape comes back, its light comes back too.
+
 - **Photo mode: tried and removed.** A path-traced still with `C` was built on `three-gpu-pathtracer` 0.0.31 (its WebGPU version) using the real materials. It drew a correct but noisy picture. Reasons to drop it: it needed a patched copy of the library to accept the compressed texture arrays; it kept a second copy of the city in memory (3.5 million triangles, 446 MB for a radius of 90 m, before its search tree); about one pixel in eight never finished, so a picture never completed; and it could not be shown to look clearly better than standing still for a second, which already refines the normal picture to full resolution. The test ran on a software renderer only, so its speed on a real graphics card is unknown.
+
+## Comparing with photos
+- Wikimedia Commons and Openverse both limited the shared address this was built from, so apart from a few pictures of Cavenagh Bridge no reference photos could be downloaded. Realism was judged by looking at the pictures critically and from general knowledge of the places, **not side by side with real photos**. That comparison is still worth doing.
 
 ## Look test
 - The 60 m of Boat Quay passed in blue hour: the brick paving, shop rooms and wet reflections hold up. Main faults found and fixed on the way: blotchy lamp light, pale stone too dark, reflections of lamps too soft.

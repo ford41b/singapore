@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from shapely import STRtree
 import worldio, schema, terrain, walkable as walk
 from world import WORLD
-BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'footbridge', 'chain bridge', 'arch bridge', 'helix bridge')
+BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); PODIUM = ('tower', 'classical', 'pavilion'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'footbridge', 'chain bridge', 'arch bridge', 'helix bridge')
 SMALL = ('lamp post', 'tree', 'bench', 'bin', 'planter', 'prop', 'street sign', 'traffic light', 'road sign', 'bus stop')
 def poly(q, holes=()): return Polygon([p[:2] for p in q], [[p[:2] for p in h] for h in holes]).buffer(0)
 def foot(o):
@@ -35,7 +35,7 @@ def main():
             if j <= i: continue
             p, h = B[j]; a = g.intersection(h).area
             if o['type'] == p['type'] == 'shophouse': a = _front(o).intersection(_front(p)).area * 9          # on a bend the backs of a row may cross, the fronts may not
-            if o['type'] == p['type'] == 'tower' and abs(o.get('height', 0) - p.get('height', 0)) > 6: continue   # a tower rising out of its podium
+            if 'tower' in (o['type'], p['type']) and o['type'] in PODIUM and p['type'] in PODIUM and abs(o.get('height', 0) - p.get('height', 0)) > 6 and (g if o.get('height', 0) < p.get('height', 0) else h).area > 1.3 * a: continue   # a tower rising out of a wider podium. The same footprint twice is a building mapped twice
             if a > max(3.0, .04 * min(g.area, h.area)): add(o, f'overlaps {p["id"]} by {a:.0f} m2. Move one of them or change its outline'); (mine(o) or add(p, f'overlaps {o["id"]} by {a:.0f} m2'))
     rt = STRtree([g for _, g in R]) if R else None; lv = {id(o): o for o in obs}
     for o in obs:                                                           # small things inside buildings or on a carriageway, or off the ground
@@ -63,6 +63,11 @@ def main():
             P = np.array(o['path'], float)[:, :2]; u, v = P[0] - P[1], P[-1] - P[-2]; g = LineString([P[0] + u / np.linalg.norm(u) * 3, *P, P[-1] + v / np.linalg.norm(v) * 3]).buffer(o.get('width', 6) / 2 - .1, cap_style=2); low = np.min(o.get('deck', 3))
             for r in obs:
                 if r['type'] == 'railing' and (c := LineString(np.array(r['path'])[:, :2]).intersection(g)).length > .4 and low - terrain_at([c.centroid.coords[0]]) < 1.6: add(r, f'crosses the way onto {o["id"]} for {c.length:.1f} m. Split its path so people can walk through')
+    over = [(o, LineString(np.array(o['path'], float)[:, :2]).buffer(o.get('width', 9) / 2)) for o in obs if o['type'] in BRIDGE] + [(o, g.buffer(o.get('roof', {}).get('overhang', 2.2))) for o, g in B if o['type'] == 'pavilion']
+    for o in obs:                                                           # trees that grow into something above them
+        if o['type'] == 'tree' and mine(o) and o.get('height', 10) > 5:
+            for q, g in over:
+                if g.contains(Point(o['at'][:2])): add(o, f'grows into {q["id"]}. Move it or give it "hidden": true')
     covered(D, only, out); paths(D, obs, only, out); walls(D, obs, only); report(out, t0)
 def covered(D, only, out):
     """floodlights that something lies on top of shine at nothing"""

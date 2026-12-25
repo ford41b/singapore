@@ -9,9 +9,9 @@ A first-person walk through Singapore in the browser. The city is **plain text f
 | `city/world/districts/*.json` | Every object: buildings, streets, trees, lamps. **This is what you edit.** |
 | `city/world/lighting/*.json` | One file per lighting state: `blue-hour` (default), `afternoon`, `night` |
 | `city/world/materials/*.json` | `colours` (names you can use), `surfaces`, `facades`, `rooms` (seen behind windows), `props` |
-| `city/world/schema/objects.json` | What each type may contain, with a short explanation of every property. **Read the entry of a type before writing one.** |
+| `city/world/schema/objects.json`, `files.json` | What each type of object, and every other world file, may contain, with a short explanation of every property. **Read the entry of a type before writing one.** |
 | `city/world/viewpoints.json` | The 12 fixed views used to judge the look |
-| `city/world/terrain.json`, `traffic.json` | Ground heights, roads with moving car lights |
+| `city/world/terrain.json`, `traffic.json` | Ground heights (`"level"` makes the ground flat under a large building), roads with moving car lights |
 | `city/kit/*.py` | Generators: turn a type into shapes. Edit to change how *all* shophouses, lamps etc. look |
 | `city/runtime/` | The city in the browser. `loadCity()` in `city.js` is the only entry point |
 | `city/source/` | Downloaded map data, textures, skies. Never edited |
@@ -95,7 +95,7 @@ Edit `city/world/lighting/<state>.json`:
 
 | Want | Change | Needs new light? |
 |---|---|---|
-| Dry ground | `"wetness": 0, "puddles": 0` | no |
+| Dry ground | `"wetness": 0, "puddles": 0` | looks right without; light bouncing off dry ground is a little brighter, which the next full build puts right |
 | Fog | `"haze": {"visibility_m": 900}` | no |
 | Wind in the trees | `"wind"` 0 to 1 | no |
 | Brighter or darker picture | `"exposure": {"ev"}` lower = brighter | no |
@@ -108,7 +108,7 @@ Changes that need no new light are ready after `npm run world:build -- --draft -
 Give it `"floodlights": "#ffb84d"` and `"floodlight_strength": 0.75` (`world/schema/objects.json` lists which types take them; the Merlion's lamps are placed one by one in `floodlights_at`). The lamps are real objects that shine on whatever stands there, so build before judging. `world:check` reports lamps that something covers.
 
 ### Add a street
-In the district file add, along the same path: one `paving` with `"surface": "asphalt", "raised": -0.13` (the road), `kerb` on each side, `lines` (`"kind": "double yellow"`), `paving` for the footpaths, then `lamp post`, `tree`, `street sign`. Paving pieces must meet without overlapping. `world:check` reports gaps.
+In the district file add, along the same path: one `paving` with `"surface": "asphalt", "raised": -0.13` (the road), `kerb` on each side, `lines` (`"kind": "double yellow"`), `paving` for the footpaths, then `lamp post`, `tree`, `street sign`. Paving pieces must meet without overlapping. `world:check` reports gaps. `"walk": false` on a `paving` keeps people out, for example of a pool or a lane whose houses are only `"detail": "far"`.
 
 ### Add a district
 ```bash
@@ -129,7 +129,9 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - A district can say `"seen_from": 760`: its areas then load from that many metres away (260 if left out). Used for waterfronts seen across the bay. `"always_areas"` never unload. `"distant": true` marks a district nobody walks up to; its light takes a quarter of the time.
 - Pictures from `world:look` use a slow software renderer when there is no graphics card. They show how it looks, **never how fast it runs**. Speed: open `/?benchmark` on a real computer (`?benchmark=long` for three rounds, which shows the effect of heat). Its route is in `city/world/viewpoints.json`.
 - The city behind the walk (district `skyline`: towers, the civic buildings, parks and trees nobody walks up to) uses `"detail": "far"` or `"distant"`: few triangles, always loaded. When a new street brings walkers near one of them, take `detail` out and it becomes a full object.
-- `shophouse` also takes `"detail": "far"` for streets nobody walks into. Take it out when a new street reaches them.
+- `shophouse` also takes `"detail": "far"` for streets nobody walks into. Take it out when a new street reaches them, and `"walk": false` out of the lane.
+- A glass building (`pavilion`) becomes a mall or a row of restaurants with `"signs"` (one shopfront per entry, used in turn), `"sun_blades"`, and `masts` and `ribs` under `roof`.
+- Undoing a change is quick: replaced final light is kept in `city/build/cache/light` and comes back when the same shape returns.
 - `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.
 - `--before` unpacks the last commit to `/.before`. It can be deleted at any time.
 - Grass blades appear by themselves on any surface that has `"blades"` (height in metres) in `surfaces.json`.

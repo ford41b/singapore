@@ -13,7 +13,7 @@ SRC = os.path.join(CITY, 'source/textures'); TMP = os.path.join(CITY, 'build/cac
 lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 srgb = lambda a: np.where(a <= .0031308, a * 12.92, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - .055)
 def im(p, mode='RGB', size=2048): return np.asarray(Image.open(p).convert(mode).resize((size, size), Image.LANCZOS), np.float32) / 255
-MORE = ('foliage', 'drain_grate', 'tactile', 'tactile_bars')
+MORE = ('foliage', 'palm_frond', 'drain_grate', 'tactile', 'tactile_bars')
 def layers():
     """texture name -> layer number, in the order surfaces first use them"""
     out = {}

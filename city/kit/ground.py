@@ -17,13 +17,13 @@ def drape(b, g, dz=0.0, cell=8.0, z=None, **k):
     from shapely import affinity
     if g.is_empty or g.area < .002: return
     q = np.array(g.minimum_rotated_rectangle.exterior.coords) if hasattr(g.minimum_rotated_rectangle, 'exterior') else np.array([(0, 0), (1, 0)]); e = np.diff(q, axis=0); e = e[np.argmax(np.linalg.norm(e, axis=1))]; ang = math.atan2(e[1], e[0]); ca, sa = math.cos(ang), math.sin(ang); g = affinity.rotate(g, -math.degrees(ang), origin=(0, 0)); back = np.array([[ca, sa], [-sa, ca]])
-    x0, y0, x1, y1 = g.bounds; big = cell * 8; key = object()
+    x0, y0, x1, y1 = g.bounds; big = cell * 8; b.drapes = key = getattr(b, 'drapes', 0) + 1     # a running number: two shapes must never share a light sheet
     for i in range(math.floor(x0 / cell), math.ceil(x1 / cell)):
         for j in range(math.floor(y0 / cell), math.ceil(y1 / cell)):
             for p in polys(g.intersection(sbox(i * cell, j * cell, (i + 1) * cell, (j + 1) * cell))):
                 if p.area < .002: continue
                 p = p.normalize(); H = lambda q: [(x, y, 0) for x, y in list(q.coords)[:-1]]; e = p.exterior if p.exterior.is_ccw else p.exterior.reverse()
-                bi, bj = i // 8, j // 8; a0, c0 = max(x0, bi * big), max(y0, bj * big); a1, c1 = min(x1, (bi + 1) * big), min(y1, (bj + 1) * big); _poly(b, H(e), [H(r) for r in p.interiors], z, dz, dict(k, sheet=((id(key), bi, bj), a0, c0, a1 - a0, c1 - c0)), back)
+                bi, bj = i // 8, j // 8; a0, c0 = max(x0, bi * big), max(y0, bj * big); a1, c1 = min(x1, (bi + 1) * big), min(y1, (bj + 1) * big); _poly(b, H(e), [H(r) for r in p.interiors], z, dz, dict(k, sheet=((key, bi, bj), a0, c0, a1 - a0, c1 - c0)), back)
 def _poly(b, ext, holes, z, dz, k, back):
     import mapbox_earcut as earcut
     P = np.vstack([np.array(ext)] + [np.array(h) for h in holes]); F = earcut.triangulate_float64(P[:, :2], np.cumsum([len(ext)] + [len(h) for h in holes]).astype(np.uint32)).reshape(-1, 3).astype(int)

@@ -3459,7 +3459,9 @@
         }
       ],
       "source": "osm/172915347",
-      "detail": "far"
+      "detail": "far",
+      "hidden": true,
+      "note": "mapped twice: the same building is already part of raffles-place/one-raffles-quay"
     },
     {
       "id": "raffles-place/ntuc-centre",
@@ -3682,7 +3684,9 @@
         }
       ],
       "source": "osm/325793778",
-      "detail": "far"
+      "detail": "far",
+      "hidden": true,
+      "note": "mapped twice: the same building is already part of raffles-place/one-shenton"
     },
     {
       "id": "raffles-place/block-326926571",
@@ -4518,7 +4522,9 @@
         }
       ],
       "source": "osm/463857986",
-      "detail": "far"
+      "detail": "far",
+      "hidden": true,
+      "note": "mapped twice: the same building is already part of raffles-place/ascott-raffles-place"
     },
     {
       "id": "raffles-place/marina-one-residences-garden-tower",
@@ -4752,7 +4758,9 @@
         }
       ],
       "source": "osm/560229136",
-      "detail": "far"
+      "detail": "far",
+      "hidden": true,
+      "note": "mapped twice: the same building is already part of raffles-place/v-on-shenton"
     },
     {
       "id": "raffles-place/shenton-house",

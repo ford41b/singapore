@@ -39,10 +39,12 @@ def check_value(v, r, n):
             from shapely.validation import explain_validity
             g = Polygon([p[:2] for p in v]); return [] if g.is_valid and g.area > .01 else bad(f'crosses itself or has no area ({explain_validity(g)})')
         return []
+    if k == 'colour code': return [] if isinstance(v, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v) else bad(f'is {json.dumps(v)[:40]}, but should be a code like "#c04030"')
+    if k == 'entries': return [('.' + a + p, t) for a, x in v.items() for p, t in check_value(x, r['of'], n)] if isinstance(v, dict) else bad('should be a group in { }')
     if k == 'list': return [(f'[{i}]' + p, t) for i, x in enumerate(v) for p, t in check_value(x, r['of'], n)] if isinstance(v, list) else bad('should be a list in [ ]')
     if k == 'group':
         if not isinstance(v, dict): return bad('should be a group in { }')
-        out = []
+        out = [('.' + a, f'is missing: {r["properties"][a].get("about", "")}') for a in r.get('required', []) if a not in v]
         for a, x in v.items(): out += [('.' + a, f'is not a known property here.{near(a, r["properties"])} Known: {some(r["properties"])}')] if a not in r['properties'] else [('.' + a + p, t) for p, t in check_value(x, r['properties'][a], n)]
         return out
     return []
@@ -76,18 +78,14 @@ def check(only=None):
             if not only or q in only: out += [f'{f}, {q}: "{p}" {t}' for p, t in check_object(o, n)]
         for i, p in enumerate(D.get('places', [])):
             for k in ('id', 'name', 'at', 'heading'): k in p or out.append(f'{f}: place number {i + 1} has no "{k}"')
-    for s in ('surfaces', 'colours', 'facades', 'rooms'): _load(f'materials/{s}.json')
-    for l in sorted(os.listdir(os.path.join(WORLD, 'lighting'))):
-        L = _load('lighting/' + l); f = 'city/world/lighting/' + l
-        for k in ('id', 'name', 'sky', 'glow', 'wetness', 'puddles', 'haze', 'exposure', 'wind'): k in L or out.append(f'{f}: "{k}" is missing')
-        for k, lo, hi in (('wetness', 0, 1), ('puddles', 0, 1), ('wind', 0, 3), ('office_lit', 0, 1)):
-            if k in L and not (num(L[k]) and lo <= L[k] <= hi): out.append(f'{f}: "{k}" is {L[k]}, but should be between {lo} and {hi}')
-        for k, v in (L.get('grade') or {}).items():
-            if k == 'tint':
-                if not (isinstance(v, list) and len(v) == 3 and all(num(x) and .3 <= x <= 3 for x in v)): out.append(f'{f}: "grade.tint" is {v}, but should be three numbers for red, green and blue around 1')
-            elif k not in ('contrast', 'saturation'): out.append(f'{f}: "grade" has "{k}", but only "contrast", "saturation" and "tint" exist')
-            elif not (num(v) and 0 <= v <= 3): out.append(f'{f}: "grade.{k}" is {v}, but should be between 0 and 3 (1 = neutral)')
-        if L.get('id') != l[:-5]: out.append(f'{f}: "id" must be "{l[:-5]}"')
+    F = _load('schema/files.json')['files']                                # every other world file
+    names = sorted(os.path.relpath(os.path.join(a, x), WORLD).replace(os.sep, '/') for a, _, c in os.walk(WORLD) for x in c if x.endswith('.json'))
+    for p in names:
+        if p.startswith(('districts/', 'schema/')): continue
+        r = F.get(p) or F.get(os.path.dirname(p) + '/*'); f = 'city/world/' + p
+        if not r: out.append(f'{f}: this file is not known. Known: {some(F)}'); continue
+        L = _load(p); out += [f'{f}: "{q.lstrip(".")}" {t}' if q else f'{f}: {t}' for q, t in check_value(L, r, n)]
+        if p.startswith('lighting/') and L.get('id') != os.path.basename(p)[:-5]: out.append(f'{f}: "id" must be "{os.path.basename(p)[:-5]}"')
     return out
 if __name__ == '__main__':
     p = check(); print('\n'.join(p) or 'All world files are valid.'); sys.exit(1 if p else 0)

@@ -19,12 +19,12 @@ export class Grass {
 		this.city = city; this.group = new THREE.Group(); this.group.name = 'grass'; this.lawns = new Map(); this.last = new THREE.Vector3( 1e9, 0, 0 ); this.heights = new Map(); city.manifest.surfaces.forEach( ( s, i ) => s.blades && this.heights.set( i, [ s.blades, s.layer, 1 / s.tile ] ) );
 		const S = city.shared, m = this.material = new THREE.MeshBasicNodeMaterial( { name: 'city grass', side: THREE.DoubleSide } ), L = lightTextures( S ), at = attribute( 'place', 'vec4' ), k = attribute( 'extra', 'vec4' ); m.fog = false; m.toneMapped = false;
 		const a = k.z.mul( 6.2832 ), p = positionLocal, turn = v => vec3( v.x.mul( cos( a ) ).sub( v.z.mul( sin( a ) ) ), v.y, v.x.mul( sin( a ) ).add( v.z.mul( cos( a ) ) ) ), near = smoothstep( NEAR, NEAR * .55, at.xyz.distance( cameraPosition ) ), sway = sin( S.time.mul( 1.7 ).add( at.x.mul( 1.3 ) ).add( at.z ) ).mul( .006 ).mul( S.wind ).mul( p.y.mul( p.y ) );
-		m.positionNode = turn( vec3( p.x, p.y.mul( at.w ), p.z ) ).mul( vec3( 1, near, 1 ) ).add( at.xyz ).add( vec3( sway, 0, sway ) ); const t = varying( p.y ), luv = varying( k.xy ), rnd = varying( k.z ), n = varying( turn( normalLocal ) );
+		m.positionNode = turn( vec3( p.x, p.y.mul( at.w ), p.z ) ).mul( vec3( 1, near, 1 ) ).add( at.xyz ).add( vec3( sway, 0, sway ) ); const t = varying( p.y ), luv = varying( k.xy ), rnd = varying( k.z ), n = varying( turn( normalLocal ) ), close = varying( smoothstep( 8, 2.5, at.xyz.distance( cameraPosition ) ) );      // far tips are thinner than a pixel, so they lose their contrast
 		m.colorNode = Fn( () => {
 			const P = positionWorld, E = mix( L.mapA.sample( luv ).level( 0 ).rgb, L.mapB.sample( luv ).level( 0 ).rgb, S.mixAB ), V = normalize( cameraPosition.sub( P ) ), [ , layer, scale ] = [ ...this.heights.values() ][ 0 ] || [ 0, 0, 1 ];
 			const c = S.color.sample( P.xz.mul( scale ) ).depth( layer ).level( 3 ).rgb, tone = fract( rnd.mul( 7.31 ) ), base = c.mul( mix( vec3( .30, .50, .17 ), vec3( .56, .66, .27 ), tone.mul( tone ) ) );
-			const up = clamp( normalize( n ).y, 0, 1 ), spec = S.probe( 0, vec3( V.x.negate(), .55, V.z.negate() ), float( .6 ) ).mul( .022 ).mul( t ).mul( clamp( luminance( E ).mul( .3 ), .02, 1 ) );
-			return finish( S, base.mul( E ).mul( t.mul( .95 ).add( .22 ) ).mul( up.mul( .5 ).add( .5 ) ).add( spec ), P );
+			const up = clamp( normalize( n ).y, 0, 1 ), spec = S.probe( 0, vec3( V.x.negate(), .55, V.z.negate() ), float( .6 ) ).mul( mix( .004, .018, close ) ).mul( t ).mul( clamp( luminance( E ).mul( .3 ), .02, 1 ) );
+			return finish( S, base.mul( E ).mul( t.mul( mix( .42, .92, close ) ).add( mix( .30, .22, close ) ) ).mul( up.mul( .5 ).add( .5 ) ).add( spec ), P );
 		} )();
 		this.shape = tuft();
 	}

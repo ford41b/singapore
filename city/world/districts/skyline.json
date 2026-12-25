@@ -20501,7 +20501,9 @@
           "outline": [[-736.3, 53.4], [-724.9, 71.8], [-702.8, 58.8], [-711.7, 42.7], [-717.5, 41.8]]
         }
       ],
-      "source": "osm/172021057"
+      "source": "osm/172021057",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/north-canal-offices"
     },
     {
       "id": "skyline/dynasty-travel-hub",
@@ -21765,7 +21767,9 @@
           ]
         }
       ],
-      "source": "osm/2304417"
+      "source": "osm/2304417",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/hong-lim-podium"
     },
     {
       "id": "skyline/block-172768792",
@@ -22227,7 +22231,9 @@
           "outline": [[-620.7, 104.5], [-621.2, 109.7], [-600.7, 114.1], [-600.9, 109.5]]
         }
       ],
-      "source": "osm/172775369"
+      "source": "osm/172775369",
+      "hidden": true,
+      "note": "now modelled in full as boat-quay/circular-road-corner-shop"
     },
     {
       "id": "skyline/block-172775371",
@@ -22270,7 +22276,9 @@
           ]
         }
       ],
-      "source": "osm/474991675"
+      "source": "osm/474991675",
+      "hidden": true,
+      "note": "now modelled in full as empress-place/parliament-front-hall"
     },
     {
       "id": "skyline/chamber",
@@ -22292,7 +22300,9 @@
           ]
         }
       ],
-      "source": "osm/474991677"
+      "source": "osm/474991677",
+      "hidden": true,
+      "note": "now modelled in full as empress-place/parliament-chamber"
     },
     {
       "id": "skyline/block-172892195",
@@ -22434,7 +22444,9 @@
           ]
         }
       ],
-      "source": "osm/47298566"
+      "source": "osm/47298566",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/temple-centre"
     },
     {
       "id": "skyline/lucky-chinatown",
@@ -22475,7 +22487,9 @@
           ]
         }
       ],
-      "source": "osm/166552679"
+      "source": "osm/166552679",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/trengganu-market-house"
     },
     {
       "id": "skyline/block-172270396",
@@ -22747,7 +22761,9 @@
           "outline": [[-955.0, -366.5], [-968.3, -389.1], [-991.1, -375.8], [-977.7, -353.2]]
         }
       ],
-      "source": "osm/172768839"
+      "source": "osm/172768839",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/corner-hotel"
     },
     {
       "id": "skyline/block-172768857",
@@ -22766,7 +22782,9 @@
           "outline": [[-931.2, -416.4], [-932.9, -420.2], [-954.6, -406.9], [-950.8, -404.5]]
         }
       ],
-      "source": "osm/172768857"
+      "source": "osm/172768857",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/south-bridge-road-corner-shop"
     },
     {
       "id": "skyline/block-172768865",
@@ -24729,7 +24747,9 @@
           "outline": [[-873.1, -262.6], [-872.0, -260.7], [-850.7, -273.2], [-851.9, -275.2]]
         }
       ],
-      "source": "osm/172904573"
+      "source": "osm/172904573",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/chin-chew-corner-shop"
     },
     {
       "id": "skyline/block-172904584",
@@ -25188,7 +25208,9 @@
           ]
         }
       ],
-      "source": "osm/504562059"
+      "source": "osm/504562059",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/mosque-annexe"
     },
     {
       "id": "skyline/capri-by-fraser",
@@ -25230,7 +25252,9 @@
           ]
         }
       ],
-      "source": "osm/692228306"
+      "source": "osm/692228306",
+      "hidden": true,
+      "note": "now modelled in full as chinatown/temple-kitchen-wing"
     },
     {
       "id": "skyline/block-746734821",
@@ -33742,7 +33766,9 @@
       "area": "parks-north-west",
       "at": [-560.4, 267.7],
       "height": 10.0,
-      "description": "broadleaf, seen from afar"
+      "description": "broadleaf, seen from afar",
+      "hidden": true,
+      "note": "its crown would grow into Elgin Bridge"
     },
     {
       "id": "skyline/tree-761",
@@ -37742,7 +37768,9 @@
       "area": "parks-north-west",
       "at": [-555.1, 275.4],
       "height": 14.4,
-      "description": "rain tree, seen from afar"
+      "description": "rain tree, seen from afar",
+      "hidden": true,
+      "note": "its crown would grow into Elgin Bridge"
     },
     {
       "id": "skyline/tree-1161",

@@ -79,6 +79,22 @@ def foliage(S=2048):
     for k, c in enumerate(cells):
         al = c[..., 3:4]; m = c[..., :3][al[..., 0] > .6].mean(0); col = c[..., :3]; blur = [np.asarray(Image.fromarray((np.clip(np.dstack([col * al, al])[..., i], 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), np.float32) / 255 for i in range(4)]; near = np.dstack(blur[:3]) / np.maximum(blur[3][..., None], .02); bg = np.where(blur[3][..., None] > .03, near, m); col = col * al + bg * (1 - al); y, x = (k // 2) * C, (k % 2) * C; can[y:y + C, x:x + C] = np.dstack([col, al, np.where(al[..., 0] > .1, c[..., 4], .7)])
     return np.clip(can[..., :3], 0, 1), can[..., 3], np.dstack([np.full((S, S), .5)] * 2 + [np.ones((S, S))]), np.full((S, S), .5), np.clip(can[..., 4], .2, 1)
+def palm_frond(S=2048):
+    """one feather leaf of a royal palm, stem in the middle from left to right, drawn leaflet by leaflet with sky between them"""
+    r = np.random.default_rng(8); K = S * 2; big = Image.new('RGBA', (K, K), (0, 0, 0, 0)); d = ImageDraw.Draw(big); n = 62; q = lambda c: tuple(int(255 * min(1, max(0, v))) for v in c) + (255,); order = [(i, side) for i in range(n) for side in (-1, 1)]; r.shuffle(order)
+    for i, side in order:
+        s = .055 + .925 * (i + (.5 if side > 0 else 0) + r.uniform(-.18, .18)) / n
+        if r.random() < .05: continue
+        full = min(1, .35 + s * 3.4) * (1 - max(0, s - .45) / .55 * .62); L = K * .53 * full * r.uniform(.86, 1.05); a = math.radians(68 - 40 * s ** 1.3 + r.uniform(-7, 7)); w = K * .0041 * (.75 + .25 * full) * r.uniform(.85, 1.15); droop = r.uniform(.12, .5); P = [np.array([K * s * .85, K * .5])]; A = []
+        for j in range(12): e = a - droop * (j / 11) ** 1.6; A.append(e); P.append(P[-1] + L / 12 * np.array([math.cos(e), side * math.sin(e)]))
+        P = np.clip(np.array(P), 8, K - 8); A.append(A[-1]); t = np.linspace(0, 1, 13); W = w * np.clip(np.minimum(.45 + t * 5, (1 - t) ** .55 * 1.35), .06, 1); nn = np.column_stack([-np.sin(A), side * np.cos(A)]); up, dn = P + nn * W[:, None], P - nn * W[:, None]
+        dry = r.random() < .035; g = r.uniform(.72, 1.14); col = np.array([.47, .39, .17] if dry else [.25, .36, .11]) * g; tipc = np.array([.46, .40, .18]) * g if r.random() < .3 else col * 1.06
+        for j in range(12): f = np.clip((t[j] - .72) / .28, 0, 1); c = col * (1 - f) + tipc * f; d.polygon([tuple(up[j]), tuple(up[j + 1]), tuple(P[j + 1]), tuple(P[j])], fill=q(c * .86)); d.polygon([tuple(P[j]), tuple(P[j + 1]), tuple(dn[j + 1]), tuple(dn[j])], fill=q(c * 1.08))       # folded along the middle: one half darker
+        d.line([tuple(p) for p in P[:11]], fill=q(col * 1.3), width=3)
+    for j in range(40): x0, x1 = K * j / 40 * .84, K * (j + 1) / 40 * .84; w = K * (.0085 * (1 - j / 40) + .0016); d.rectangle([x0, K * .5 - w, x1, K * .5 + w], fill=q((.42, .46, .20))); d.rectangle([x0, K * .5 - w * .4, x1, K * .5 + w * .4], fill=q((.50, .54, .26)))
+    x = np.asarray(big.resize((S, S), Image.LANCZOS), np.float32) / 255; pre = np.asarray(Image.fromarray((np.asarray(big, np.float32)[..., :3] * (np.asarray(big)[..., 3:4] > 0)).astype(np.uint8)).resize((S, S), Image.BOX), np.float32) / 255; al = np.clip(x[..., 3], 0, 1); col = pre / np.maximum(al[..., None], .02)
+    m = col[al > .6].mean(0); near = np.dstack([np.asarray(Image.fromarray((np.clip((col * al[..., None])[..., i], 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), np.float32) / 255 for i in range(3)]); wide = np.asarray(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)), np.float32)[..., None] / 255; bg = np.where(wide > .03, near / np.maximum(wide, .02), m); col = np.clip(col, 0, 1) * al[..., None] + bg * (1 - al[..., None])
+    return np.clip(col, 0, 1), al, np.dstack([np.full((S, S), .5)] * 2 + [np.ones((S, S))]), np.full((S, S), .5), np.clip(.75 + .25 * np.abs(np.linspace(-1, 1, S))[:, None] * np.ones((1, S)), .2, 1)
 def _nh(h, k):
     dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k; n = np.dstack([-dx, dy, np.ones_like(h)]); return n / np.linalg.norm(n, axis=2, keepdims=True) * .5 + .5
 def _noise(S, k, seed):
@@ -149,6 +165,6 @@ def goods(S=2048):
             pattern(d, int(r.integers(6)), c, mix(c, e, .3)); [d.rectangle((0, y, K, y + 30), fill=e) for y in (0, 58, K - 88, K - 30)]; [text(d, (x, K / 2), str(r.choice(ZH)), 'MaShan.ttf', 190, w) for x in (128, 384)]; g = .18
         im = im.resize((q, q), Image.LANCZOS); out.paste(im, (col * q, row * q)); rough[row * q:row * q + q, col * q:col * q + q] = g
     C = np.asarray(out, np.float32) / 255; C = C * .86 + .02; h = np.full((S, S), .5, np.float32); return C, h, np.dstack([np.full((S, S), .5)] * 2 + [np.ones((S, S))]), rough, np.ones((S, S))
-MADE = dict(goods=goods, foliage=foliage, drain_grate=drain_grate, tactile=tactile, tactile_bars=lambda: tactile(bars=True))
+MADE = dict(goods=goods, foliage=foliage, palm_frond=palm_frond, drain_grate=drain_grate, tactile=tactile, tactile_bars=lambda: tactile(bars=True))
 if __name__ == '__main__':
-    import sys; c, h, n, r, a = MADE[sys.argv[1]](); k = h[..., None] if sys.argv[1] == 'foliage' else 1; Image.fromarray((np.clip(c * k + (1 - k) * .5, 0, 1) * 255).astype(np.uint8)).resize((1200, 1200)).save(sys.argv[2])
+    import sys; c, h, n, r, a = MADE[sys.argv[1]](); k = h[..., None] if sys.argv[1] in ('foliage', 'palm_frond') else 1; Image.fromarray((np.clip(c * k + (1 - k) * .5, 0, 1) * 255).astype(np.uint8)).resize((1200, 1200)).save(sys.argv[2])

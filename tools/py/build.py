@@ -77,17 +77,18 @@ def main():
     def facts(cid):
         """(low corner, high corner, light key) or None for an area without anything to see"""
         c = C.get(cid, {})
-        if same(cid) and 'light_key' in c: return np.array(c['lo']), np.array(c['hi']), c['light_key']
+        if same(cid) and 'light_key' in c and 'uses' in c: return np.array(c['lo']), np.array(c['hi']), c['light_key'], c['uses']
         g, rs = shape_of(cid)
-        return None if g['P'] is None else (np.round(g['P'].min(0), 2), np.round(g['P'].max(0), 2), sha(*[r['light_key'] for r in rs]))
+        return None if g['P'] is None else (np.round(g['P'].min(0), 2), np.round(g['P'].max(0), 2), sha(*[r['light_key'] for r in rs]), sorted(int(i) for i in np.unique(g['M'])))
     F = {cid: f for cid in areas if (f := facts(cid)) is not None}; from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
-    looks = json.dumps({k: [v.get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')] for k, v in surfaces().items()}, sort_keys=True)
+    surf = list(surfaces().items()); mean = average_albedo()
+    def looks(*use): return json.dumps([[surf[i][0], [surf[i][1].get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')], [round(x, 3) for x in mean[surf[i][0]]]] for i in sorted(set().union(*use))])      # only the surfaces that are really there: a new surface elsewhere changes nothing here
     for cid in todo:
         c = C.setdefault(cid, {}); light = c.setdefault('light', {}); size = max(q0['size'], c.get('size', 0)); lo, hi = F[cid][0] - LIGHT_RADIUS, F[cid][1] + LIGHT_RADIUS
         near = sorted(k for k in F if k != cid and not moving(k) and not moving(cid) and (far(k) or not far(cid)) and (F[k][0][:2] < hi[:2]).all() and (F[k][1][:2] > lo[:2]).all()); work, notes = {}, {}
         for st in states:
-            S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks)
-            own = sha(F[cid][2], S, size, BAKE_VERSION, json.dumps({k: [round(x, 3) for x in v] for k, v in average_albedo().items()})); full = sha(own, *[F[k][2] for k in near]); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
+            S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, BAKE_VERSION, looks(F[cid][3], *[F[k][3] for k in near]))
+            own = sha(F[cid][2], S, size, BAKE_VERSION, looks(F[cid][3])); full = sha(own, *[F[k][2] for k in near], looks(*[F[k][3] for k in near])); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
             if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
             if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
             work[st] = notes[st]
@@ -95,7 +96,7 @@ def main():
         g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
         if not fits: work = {st: n for st, n in notes.items() if st in work or st in light}                                               # light is stored corner by corner, so a new order of corners needs it again even when nothing looks different
         perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up triangles, {meta['bytes'] / 1e6:.1f} MB", flush=True)
-        entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
+        entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], uses=F[cid][3], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
         jets = [j for r in rs for j in r.get('extra', {}).get('jets', [])]
         if jets: entry['jets'] = jets
         if moving(cid): entry.update(route=areas[cid][0]['route'], speed=areas[cid][0].get('speed', 1.6))

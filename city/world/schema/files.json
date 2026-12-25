@@ -1,0 +1,974 @@
+{
+ "about": "What every world file except the districts may contain (districts: objects.json). npm run world:check compares the files with this.",
+ "files": {
+  "terrain.json": {
+   "is": "group",
+   "required": [
+    "bounds",
+    "cell",
+    "soften",
+    "points"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "bounds": {
+     "is": "list",
+     "of": {
+      "is": "number",
+      "min": -9000,
+      "max": 9000,
+      "about": ""
+     },
+     "about": "west, south, east, north in metres"
+    },
+    "cell": {
+     "is": "number",
+     "min": 1,
+     "max": 20,
+     "about": "metres between grid points"
+    },
+    "soften": {
+     "is": "number",
+     "min": 1,
+     "max": 200,
+     "about": "how softly heights blend, metres"
+    },
+    "points": {
+     "is": "list",
+     "of": {
+      "is": "point"
+     },
+     "about": "known heights: [east, north, height]"
+    },
+    "level": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "required": [
+       "outline",
+       "height"
+      ],
+      "properties": {
+       "about": {
+        "is": "text",
+        "about": "what stands here"
+       },
+       "outline": {
+        "is": "outline",
+        "about": "the level area"
+       },
+       "height": {
+        "is": "number",
+        "min": -2,
+        "max": 60,
+        "about": "metres above the river"
+       },
+       "margin": {
+        "is": "number",
+        "min": 2,
+        "max": 60,
+        "about": "metres over which the ground returns to its own height"
+       }
+      },
+      "about": "one level area"
+     },
+     "about": "areas made level, for example under a large building"
+    }
+   },
+   "about": "ground heights"
+  },
+  "viewpoints.json": {
+   "is": "group",
+   "required": [
+    "viewpoints"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "benchmark_about": {
+     "is": "text",
+     "about": "about the speed test"
+    },
+    "viewpoints": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "required": [
+       "id",
+       "name",
+       "eye",
+       "look"
+      ],
+      "properties": {
+       "id": {
+        "is": "text",
+        "about": "short name for --at"
+       },
+       "name": {
+        "is": "text",
+        "about": "plain name"
+       },
+       "eye": {
+        "is": "point",
+        "about": "[east, north, height]"
+       },
+       "look": {
+        "is": "point",
+        "about": "[east, north, height]"
+       },
+       "fov": {
+        "is": "number",
+        "min": 10,
+        "max": 110,
+        "about": "lens: degrees from top to bottom"
+       }
+      },
+      "about": "one view"
+     },
+     "about": "the views used to judge the city"
+    },
+    "benchmark": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "required": [
+       "name",
+       "from",
+       "to",
+       "seconds"
+      ],
+      "properties": {
+       "name": {
+        "is": "text",
+        "about": "plain name"
+       },
+       "from": {
+        "is": "point",
+        "about": "start"
+       },
+       "to": {
+        "is": "point",
+        "about": "end"
+       },
+       "seconds": {
+        "is": "number",
+        "min": 1,
+        "max": 120,
+        "about": "how long it takes"
+       }
+      },
+      "about": "one stretch"
+     },
+     "about": "stretches walked by the speed test"
+    }
+   },
+   "about": "fixed views"
+  },
+  "traffic.json": {
+   "is": "group",
+   "required": [
+    "cars_per_km",
+    "roads"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "cars_per_km": {
+     "is": "number",
+     "min": 0,
+     "max": 200,
+     "about": "per lane"
+    },
+    "hide_within": {
+     "is": "number",
+     "min": 0,
+     "max": 500,
+     "about": "metres around the walker without cars"
+    },
+    "roads": {
+     "is": "list",
+     "of": {
+      "is": "group",
+      "required": [
+       "id",
+       "path",
+       "height"
+      ],
+      "properties": {
+       "id": {
+        "is": "text",
+        "about": "name"
+       },
+       "path": {
+        "is": "line",
+        "about": "middle line"
+       },
+       "height": {
+        "is": "number",
+        "min": -5,
+        "max": 80,
+        "about": "metres above the river"
+       },
+       "speed": {
+        "is": "number",
+        "min": 1,
+        "max": 40,
+        "about": "metres a second"
+       },
+       "one_way": {
+        "is": "yes or no",
+        "about": "traffic in one direction only"
+       },
+       "lanes": {
+        "is": "whole number",
+        "min": 1,
+        "max": 12,
+        "about": "lanes in all"
+       },
+       "length": {
+        "is": "number",
+        "min": 1,
+        "max": 20000,
+        "about": "metres"
+       }
+      },
+      "about": "one road"
+     },
+     "about": "roads"
+    }
+   },
+   "about": "moving car lights"
+  },
+  "materials/surfaces.json": {
+   "is": "group",
+   "required": [
+    "surfaces"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "surfaces": {
+     "is": "entries",
+     "of": {
+      "is": "group",
+      "required": [
+       "texture",
+       "tile"
+      ],
+      "properties": {
+       "texture": {
+        "is": "text",
+        "about": "folder in source/textures, or a sheet made by the build"
+       },
+       "tile": {
+        "is": "number",
+        "min": 0.05,
+        "max": 40,
+        "about": "metres one repeat covers"
+       },
+       "paint": {
+        "is": "yes or no",
+        "about": "takes the colour of the object"
+       },
+       "roughness": {
+        "is": "list",
+        "of": {
+         "is": "number",
+         "min": 0,
+         "max": 1,
+         "about": ""
+        },
+        "about": "smoothest and roughest"
+       },
+       "bump": {
+        "is": "number",
+        "min": 0,
+        "max": 4,
+        "about": "depth of the relief"
+       },
+       "grime": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "dirt in corners and near the ground"
+       },
+       "streaks": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "rain streaks"
+       },
+       "variation": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "uneven tone"
+       },
+       "wet": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "how much rain shows"
+       },
+       "description": {
+        "is": "text",
+        "about": "what it is"
+       },
+       "brightness": {
+        "is": "number",
+        "min": 0.1,
+        "max": 6,
+        "about": "lightens the photo"
+       },
+       "metal": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "0 = not metal, 1 = metal"
+       },
+       "glow": {
+        "is": "text",
+        "about": "which light level of the lighting file it follows"
+       },
+       "blades": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "grass blade height"
+       },
+       "ground": {
+        "is": "yes or no",
+        "about": "ground"
+       },
+       "atlas": {
+        "is": "yes or no",
+        "about": "atlas"
+       },
+       "window": {
+        "is": "yes or no",
+        "about": "window"
+       },
+       "leaf": {
+        "is": "yes or no",
+        "about": "leaf"
+       },
+       "cards": {
+        "is": "yes or no",
+        "about": "cards"
+       },
+       "water": {
+        "is": "yes or no",
+        "about": "water"
+       }
+      },
+      "about": "one surface"
+     },
+     "about": "surfaces"
+    }
+   },
+   "about": "surfaces"
+  },
+  "materials/colours.json": {
+   "is": "group",
+   "required": [
+    "colours"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "colours": {
+     "is": "entries",
+     "of": {
+      "is": "colour code",
+      "about": "#rrggbb"
+     },
+     "about": "colours"
+    }
+   },
+   "about": "colours"
+  },
+  "materials/facades.json": {
+   "is": "group",
+   "required": [
+    "facades"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "facades": {
+     "is": "entries",
+     "of": {
+      "is": "group",
+      "required": [
+       "bay",
+       "floor"
+      ],
+      "properties": {
+       "glass": {
+        "is": "anything",
+        "about": "kind of glass, or null"
+       },
+       "bay": {
+        "is": "number",
+        "min": 0.4,
+        "max": 20,
+        "about": "metres between piers"
+       },
+       "floor": {
+        "is": "number",
+        "min": 2,
+        "max": 12,
+        "about": "metres from floor to floor"
+       },
+       "pier": {
+        "is": "number",
+        "min": 0,
+        "max": 6,
+        "about": "pier width"
+       },
+       "band": {
+        "is": "number",
+        "min": 0,
+        "max": 8,
+        "about": "floor band height"
+       },
+       "pier_out": {
+        "is": "number",
+        "min": 0,
+        "max": 4,
+        "about": "how far piers stand out"
+       },
+       "band_out": {
+        "is": "number",
+        "min": 0,
+        "max": 4,
+        "about": "how far bands stand out"
+       },
+       "surface": {
+        "is": "surface",
+        "about": "surface of piers and bands"
+       },
+       "colour": {
+        "is": "colour",
+        "about": "piers and bands"
+       },
+       "base": {
+        "is": "whole number",
+        "min": 0,
+        "max": 20,
+        "about": "storeys of the base"
+       }
+      },
+      "about": "one facade"
+     },
+     "about": "facades"
+    }
+   },
+   "about": "tower facades"
+  },
+  "materials/rooms.json": {
+   "is": "group",
+   "required": [
+    "rooms"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "rooms": {
+     "is": "entries",
+     "of": {
+      "is": "group",
+      "required": [
+       "size",
+       "wall",
+       "light"
+      ],
+      "properties": {
+       "size": {
+        "is": "list",
+        "of": {
+         "is": "number",
+         "min": 0.5,
+         "max": 60,
+         "about": ""
+        },
+        "about": "width, height, depth in metres"
+       },
+       "wall": {
+        "is": "list",
+        "of": {
+         "is": "number",
+         "min": 0,
+         "max": 20,
+         "about": ""
+        },
+        "about": "red, green, blue; 1 = neutral or full"
+       },
+       "light": {
+        "is": "list",
+        "of": {
+         "is": "number",
+         "min": 0,
+         "max": 20,
+         "about": ""
+        },
+        "about": "red, green, blue; 1 = neutral or full"
+       },
+       "strips": {
+        "is": "whole number",
+        "min": -1,
+        "max": 8,
+        "about": "light strips; -1 = lamps"
+       },
+       "lit": {
+        "is": "number",
+        "min": 0,
+        "max": 8,
+        "about": "brightness"
+       },
+       "glass": {
+        "is": "list",
+        "of": {
+         "is": "number",
+         "min": 0,
+         "max": 20,
+         "about": ""
+        },
+        "about": "red, green, blue; 1 = neutral or full"
+       },
+       "f0": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "how strongly the glass mirrors"
+       },
+       "blind": {
+        "is": "number",
+        "min": 0,
+        "max": 1,
+        "about": "share of windows with blinds"
+       }
+      },
+      "about": "one kind of room"
+     },
+     "about": "rooms"
+    }
+   },
+   "about": "rooms behind windows"
+  },
+  "materials/props.json": {
+   "is": "group",
+   "required": [
+    "props"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "props": {
+     "is": "entries",
+     "of": {
+      "is": "group",
+      "required": [],
+      "properties": {
+       "triangles": {
+        "is": "whole number",
+        "min": 50,
+        "max": 60000,
+        "about": "triangles close up"
+       },
+       "cell": {
+        "is": "whole number",
+        "min": 64,
+        "max": 2048,
+        "about": "texture size"
+       },
+       "description": {
+        "is": "text",
+        "about": "what it is"
+       },
+       "parts": {
+        "is": "list",
+        "of": {
+         "is": "text",
+         "about": "part"
+        },
+        "about": "parts of the model to use"
+       },
+       "source": {
+        "is": "text",
+        "about": "folder in source/models"
+       },
+       "leaves": {
+        "is": "yes or no",
+        "about": "a plant: moves in the wind, light shines through"
+       }
+      },
+      "about": "one model"
+     },
+     "about": "models"
+    }
+   },
+   "about": "furniture models"
+  },
+  "check-ignore.json": {
+   "is": "group",
+   "required": [
+    "ignore"
+   ],
+   "properties": {
+    "about": {
+     "is": "text",
+     "about": "what this file is for"
+    },
+    "ignore": {
+     "is": "entries",
+     "of": {
+      "is": "text",
+      "about": "reason"
+     },
+     "about": "finding and reason"
+    }
+   },
+   "about": "accepted findings"
+  },
+  "lighting/*": {
+   "is": "group",
+   "required": [
+    "id",
+    "name",
+    "sky",
+    "glow",
+    "wetness",
+    "puddles",
+    "haze",
+    "exposure",
+    "wind"
+   ],
+   "properties": {
+    "id": {
+     "is": "text",
+     "about": "same as the file name"
+    },
+    "name": {
+     "is": "text",
+     "about": "shown when switching"
+    },
+    "description": {
+     "is": "text",
+     "about": "time and weather in words"
+    },
+    "sky": {
+     "is": "group",
+     "required": [
+      "photo",
+      "lux"
+     ],
+     "properties": {
+      "photo": {
+       "is": "text",
+       "about": "folder or file in source/sky"
+      },
+      "turn": {
+       "is": "number",
+       "min": -360,
+       "max": 720,
+       "about": "degrees clockwise"
+      },
+      "lux": {
+       "is": "number",
+       "min": 0,
+       "max": 200000,
+       "about": "light from the sky on open ground"
+      },
+      "clip": {
+       "is": "number",
+       "min": 50,
+       "max": 100,
+       "about": "percentile above which the sun is cut out of the photo"
+      },
+      "saturation": {
+       "is": "number",
+       "min": 0,
+       "max": 3,
+       "about": "colour strength"
+      },
+      "contrast": {
+       "is": "number",
+       "min": 0,
+       "max": 3,
+       "about": "cloud contrast"
+      },
+      "tint": {
+       "is": "list",
+       "of": {
+        "is": "number",
+        "min": 0,
+        "max": 20,
+        "about": ""
+       },
+       "about": "red, green, blue; 1 = neutral or full"
+      },
+      "zenith_tint": {
+       "is": "list",
+       "of": {
+        "is": "number",
+        "min": 0,
+        "max": 20,
+        "about": ""
+       },
+       "about": "red, green, blue; 1 = neutral or full"
+      },
+      "glow": {
+       "is": "group",
+       "required": [],
+       "properties": {
+        "colour": {
+         "is": "list",
+         "of": {
+          "is": "number",
+          "min": 0,
+          "max": 20,
+          "about": ""
+         },
+         "about": "red, green, blue; 1 = neutral or full"
+        },
+        "nits": {
+         "is": "number",
+         "min": 0,
+         "max": 100,
+         "about": "brightness"
+        },
+        "height": {
+         "is": "number",
+         "min": 0,
+         "max": 90,
+         "about": "degrees above the horizon"
+        }
+       },
+       "about": "city glow near the horizon"
+      }
+     },
+     "about": "sky photo"
+    },
+    "sun": {
+     "is": "group",
+     "required": [
+      "azimuth",
+      "elevation",
+      "lux"
+     ],
+     "properties": {
+      "azimuth": {
+       "is": "number",
+       "min": 0,
+       "max": 360,
+       "about": "compass direction"
+      },
+      "elevation": {
+       "is": "number",
+       "min": 0,
+       "max": 90,
+       "about": "degrees above the horizon"
+      },
+      "lux": {
+       "is": "number",
+       "min": 0,
+       "max": 150000,
+       "about": "brightness"
+      },
+      "size": {
+       "is": "number",
+       "min": 0.1,
+       "max": 20,
+       "about": "degrees; larger = softer shadows"
+      },
+      "colour_rgb": {
+       "is": "list",
+       "of": {
+        "is": "number",
+        "min": 0,
+        "max": 20,
+        "about": ""
+       },
+       "about": "red, green, blue; 1 = neutral or full"
+      }
+     },
+     "about": "direct sun; leave out for none"
+    },
+    "glow": {
+     "is": "group",
+     "required": [
+      "lamps",
+      "street",
+      "signs",
+      "neon",
+      "flood",
+      "windows"
+     ],
+     "properties": {
+      "lamps": {
+       "is": "number",
+       "min": 0,
+       "max": 50000,
+       "about": "shop and room lamps"
+      },
+      "street": {
+       "is": "number",
+       "min": 0,
+       "max": 50000,
+       "about": "street lamps"
+      },
+      "signs": {
+       "is": "number",
+       "min": 0,
+       "max": 20000,
+       "about": "light-box signs"
+      },
+      "neon": {
+       "is": "number",
+       "min": 0,
+       "max": 20000,
+       "about": "neon tubes"
+      },
+      "flood": {
+       "is": "number",
+       "min": 0,
+       "max": 100000,
+       "about": "floodlights"
+      },
+      "windows": {
+       "is": "number",
+       "min": 0,
+       "max": 5000,
+       "about": "rooms behind glass"
+      }
+     },
+     "about": "brightness of light sources in this state"
+    },
+    "office_lit": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "share of office windows lit"
+    },
+    "wetness": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "0 = dry, 1 = just rained"
+    },
+    "puddles": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "how much of the low ground holds water"
+    },
+    "haze": {
+     "is": "group",
+     "required": [
+      "visibility_m"
+     ],
+     "properties": {
+      "visibility_m": {
+       "is": "number",
+       "min": 100,
+       "max": 100000,
+       "about": "metres until things fade away"
+      },
+      "colour_from": {
+       "is": "text",
+       "about": "sky"
+      }
+     },
+     "about": "humid air"
+    },
+    "exposure": {
+     "is": "group",
+     "required": [
+      "ev"
+     ],
+     "properties": {
+      "ev": {
+       "is": "number",
+       "min": -6,
+       "max": 20,
+       "about": "exposure value; one more halves the brightness"
+      },
+      "auto": {
+       "is": "number",
+       "min": 0,
+       "max": 1,
+       "about": "how much the eye adapts"
+      }
+     },
+     "about": "camera"
+    },
+    "grade": {
+     "is": "group",
+     "required": [],
+     "properties": {
+      "contrast": {
+       "is": "number",
+       "min": 0,
+       "max": 3,
+       "about": "1 = neutral"
+      },
+      "saturation": {
+       "is": "number",
+       "min": 0,
+       "max": 3,
+       "about": "1 = neutral"
+      },
+      "tint": {
+       "is": "list",
+       "of": {
+        "is": "number",
+        "min": 0,
+        "max": 20,
+        "about": ""
+       },
+       "about": "red, green, blue; 1 = neutral or full"
+      }
+     },
+     "about": "final colour"
+    },
+    "wind": {
+     "is": "number",
+     "min": 0,
+     "max": 3,
+     "about": "0 = still"
+    },
+    "traffic": {
+     "is": "number",
+     "min": 0,
+     "max": 4,
+     "about": "share of the traffic"
+    },
+    "car_light": {
+     "is": "number",
+     "min": 0,
+     "max": 4,
+     "about": "brightness of car lights"
+    }
+   },
+   "about": "a lighting state"
+  }
+ }
+}

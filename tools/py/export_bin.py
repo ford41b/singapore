@@ -19,11 +19,12 @@ def write(path, header, arrays):
     body = []; off = 0; header = dict(header, arrays={})
     for k, (a, delta) in arrays.items(): b = planes(a, delta); header['arrays'][k] = dict(type=a.dtype.name, items=1 if a.ndim == 1 else a.shape[1], count=len(a), offset=off, delta=delta); body.append(b); off += len(b)
     j = json.dumps(header, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'wb') as f: f.write(gzip.compress(np.uint32(len(j)).tobytes() + j + b''.join(body), 6, mtime=0))
+    with open(path, 'wb') as f: f.write(gzip.compress(np.uint32(len(j)).tobytes() + j + b''.join(body), 9, mtime=0))
     return os.path.getsize(path)
 sn8 = lambda v: (np.clip(np.round(v * 127), -127, 127).astype(np.int8)).view(np.uint8).astype(np.uint32)
 un8 = lambda v: np.clip(np.round(v * 255), 0, 255).astype(np.uint32)
 def half(v): return np.asarray(v, np.float32).astype(np.float16).view(np.uint16).astype(np.uint32)
+def coarse(v, bits): return (v + (1 << bits >> 1)) >> bits << bits
 def pack4(a): return a[:, 0] | a[:, 1] << 8 | a[:, 2] << 16 | a[:, 3] << 24
 KIND = {}
 def kinds():
@@ -48,7 +49,8 @@ def geometry(path, g, desc):
     size = write(path, dict(desc, origin=c.tolist(), lo=lo.tolist(), hi=hi.tolist(), groups=groups, ids=g['ids'], ranges=ranges), dict(index=(F.reshape(-1), True), pos=(q, True), nrm=(pack4(np.hstack([sn8(N[:, :3]), un8(np.zeros((len(perm), 1)))])), False), tint=(pack4(un8(T)), False), luv=(luv[:, 0] | luv[:, 1] << 16, False), uv=(uv, True), flag=(pack4(flag), True), aux=(half(g['G'][perm]) | half(g['S'][perm]) << 16, False), base=(np.round(B * 256).astype(np.int32), True)))
     return perm, dict(tris=len(F), verts=len(perm), bytes=size, groups=groups, lo=[round(float(v), 2) for v in lo], hi=[round(float(v), 2) for v in hi])
 def vertex_light(path, perm, r, rain):
-    E = np.minimum(r['vert'][perm], 60000); D = r['vert_dir'][perm]; return write(path, {}, dict(rg=(half(E[:, 0]) | half(E[:, 1]) << 16, False), b=(half(E[:, 2]), False), dir=(pack4(un8(np.stack([D[:, 0], D[:, 1], rain[perm], np.zeros(len(perm))], 1))), False)))
+    # steps of 1.6 % in brightness and 3 % in direction: nobody sees them, and the files are a third smaller
+    E = np.minimum(r['vert'][perm], 60000); D = r['vert_dir'][perm]; half = lambda v: coarse(np.asarray(v, np.float32).astype(np.float16).view(np.uint16).astype(np.uint32), 4); un8 = lambda v: np.minimum(coarse(np.clip(np.round(v * 255), 0, 255).astype(np.uint32), 3), 255); return write(path, {}, dict(rg=(half(E[:, 0]) | half(E[:, 1]) << 16, False), b=(half(E[:, 2]), False), dir=(pack4(un8(np.stack([D[:, 0], D[:, 1], rain[perm], np.zeros(len(perm))], 1))), False)))
 def exr(p, a):
     import bpy; H, W = a.shape[:2]; im = bpy.data.images.new('tmp', W, H, float_buffer=True, is_data=True); im.pixels.foreach_set(np.dstack([a[::-1], np.ones((H, W), np.float32)]).astype(np.float32).ravel()); im.filepath_raw = p; im.file_format = 'OPEN_EXR'; im.save(); bpy.data.images.remove(im)
 def ktx_hdr(img, out, mip=False):

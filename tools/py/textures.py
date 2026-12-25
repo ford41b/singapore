@@ -74,7 +74,9 @@ def main(sizes=(1024, 2048), only=None):
         h = src_hash(t); f = t.replace(':', '_'); done = old.get(t, {}).get('hash') == h and all(os.path.exists(f'{OUT}/{f}.{k}.{z}.ktx2') for k in 'cn' for z in sizes); new[t] = dict(layer=L[t], file=f, hash=h)
         if done or (only and t not in only): return
         c, n = prepare(t, paint[t]); p = f'{TMP}/{f}'; Image.fromarray((np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)).save(p + '.c.png', compress_level=1); Image.fromarray((np.clip(n, 0, 1) * 255 + .5).astype(np.uint8)).save(p + '.n.png', compress_level=1)
-        for z in sizes: encode(p + '.c.png', f'{OUT}/{f}.c.{z}.ktx2', z, False); encode(p + '.n.png', f'{OUT}/{f}.n.{z}.ktx2', z, True)
+        for z in sizes:
+            if old.get(t, {}).get('hash') == h and all(os.path.exists(f'{OUT}/{f}.{k}.{z}.ktx2') for k in 'cn'): continue        # this size is up to date
+            encode(p + '.c.png', f'{OUT}/{f}.c.{z}.ktx2', z, False); encode(p + '.n.png', f'{OUT}/{f}.n.{z}.ktx2', z, True)
         print('encoded', t, flush=True)
     with ThreadPoolExecutor(3) as ex: list(ex.map(job, L))
     json.dump(dict(sorted(new.items(), key=lambda e: (e[1]['layer'], e[0]))), open(man, 'w'), indent=0)       # always in the same order, so an edit does not touch this file

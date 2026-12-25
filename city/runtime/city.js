@@ -10,11 +10,12 @@ import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, sky
 
 const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped beyond FAR (skyline areas are always kept; a district can say "seen_from": 700)
 const CLOSE = [ 62, 100 ]; // the same for small parts: chairs, leaves, door handles
+const WAIT = 25; // small parts further away than this do not hold up the first picture
 const smooth = t => t * t * ( 3 - 2 * t );
 
-export async function loadCity( { renderer, base = '/city/build/', transcoder = '/basis/', districts = null, state = 'blue-hour', textureSize = 1024, onProgress = () => {}, show = null } ) {
+export async function loadCity( { renderer, base = '/city/build/', transcoder = '/basis/', districts = null, state = 'blue-hour', textureSize = 1024, quick = true, onProgress = () => {}, show = null } ) {
 	const manifest = await ( await fetch( base + 'manifest.json' ) ).json(); if ( ! manifest.states[ state ] ) throw new Error( `No lighting state "${state}". Available: ${Object.keys( manifest.states ).join( ', ' )}` );
-	const city = new City( renderer, base, transcoder, manifest, districts || Object.keys( manifest.districts ), textureSize, onProgress ); city.show = show; await city.start( state ); return city;
+	const city = new City( renderer, base, transcoder, manifest, districts || Object.keys( manifest.districts ), textureSize, onProgress ); city.show = show; city.quick = quick && textureSize > 512; await city.start( state ); return city;
 }
 
 class City {
@@ -24,7 +25,7 @@ class City {
 		this.places = districts.flatMap( d => ( manifest.districts[ d ].places || [] ).map( p => ( { ...p, district: d } ) ) );
 	}
 	async start( state ) {
-		const M = this.manifest, layer = k => M.textures.map( t => `textures/${t}.${k}.${this.size}.ktx2` ); let n = 0; const tick = () => this.onProgress( ++ n / ( 2 * M.textures.length + 6 ) );
+		const M = this.manifest, layer = k => this.layers( k, this.quick ? 512 : this.size ); let n = 0; const tick = () => this.onProgress( ++ n / ( 2 * M.textures.length + 6 ) );
 		const [ color, normal, sky, probes ] = await Promise.all( [ this.store.array( layer( 'c' ), { aniso: 8 }, tick ), this.store.array( layer( 'n' ), { aniso: 4 }, tick ), this.store.ktx( M.states[ state ].sky_file ), ( this.probes = new ProbeSet( this.store, M.states, this.renderer ) ).start( state ) ] );
 		const S = this.shared = new Shared( M.surfaces, M.rooms, { color, normal, probeA: probes, probeB: probes, probeInfo: this.probes.info, probeGrid: this.probes.grid } ); S.show = this.show; S.gridBox.value = this.probes.box;
 		this.skyTexture = { [ state ]: sky }; this.seen = await Seen.open( this.base, this.chunks );
@@ -36,6 +37,11 @@ class City {
 		if ( M.traffic ) { this.life = new Life( this, M.traffic ); this.group.add( this.life.group ); }
 		this.grass = new Grass( this ); this.group.add( this.grass.group );
 		this.state = this.from = this.to = state; this.applied = this.numbers( state ); this.apply( this.applied );
+	}
+	layers( kind, size ) { return this.manifest.textures.map( t => `textures/${t}.${kind}.${size}.ktx2` ); }
+	/** The first picture is drawn with smaller textures, which saves 60 MB of waiting. The full ones follow by themselves; this resolves when they are in place. */
+	finest() {
+		return this.finer ||= ( async () => { if ( ! this.quick ) return; for ( const [ kind, node, aniso ] of [ [ 'c', this.shared.color, 8 ], [ 'n', this.shared.normal, 4 ] ] ) { const t = await this.store.array( this.layers( kind, this.size ), { aniso } ), old = node.value; node.value = t; setTimeout( () => old.dispose(), 2000 ); } } )().catch( e => console.error( 'The finer textures did not load:', e ) );
 	}
 	// ---- lighting states
 	numbers( id ) { const s = this.manifest.states[ id ]; return { glow: GLOW.map( g => s.glow[ g ] ?? 0 ), wet: s.wetness, puddles: s.puddles, haze: 3 / s.haze.visibility_m, officeLit: s.office_lit, wind: s.wind, ev: s.exposure.ev, auto: s.exposure.auto ?? .3, traffic: s.traffic ?? .7, carLight: s.car_light ?? 1, contrast: s.grade?.contrast ?? 1, saturation: s.grade?.saturation ?? 1, balance: s.grade?.tint ?? [ 1, 1, 1 ] }; }
@@ -84,9 +90,9 @@ class City {
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */
 	async stream( p ) {
-		this.seen.from( p ); const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), seen = this.manifest.districts[ c.id.split( '/' )[ 0 ] ].seen_from || NEAR, [ near, far ] = c.parent ? CLOSE : [ seen, Math.max( FAR, seen * 1.25 ) ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ) + ( this.isSeen( c ) ? 0 : 1e4 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
+		this.seen.from( p ); const want = []; for ( const c of this.chunks.values() ) { const d = c.info.always ? 0 : this.distance( c, p ), seen = this.manifest.districts[ c.id.split( '/' )[ 0 ] ].seen_from || NEAR, [ near, far ] = c.parent ? CLOSE : [ seen, Math.max( FAR, seen * 1.25 ) ]; if ( c.status === 'none' && d < near ) want.push( [ d + ( c.parent ? .5 : 0 ) + ( this.isSeen( c ) && ! ( c.parent && d > WAIT ) ? 0 : 1e4 ), c ] ); else if ( c.status === 'ready' && d > far && ! this.changing ) this.drop( c ); }
 		// what can be seen from here comes first and is waited for; the rest follows quietly
-		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); let shown; const first = new Promise( done => shown = done ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ d, c ] of want ) { if ( d >= 1e4 ) shown(); if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } shown(); } ); return Promise.all( [ first, this.probes.stream( p ) ] );
+		want.sort( ( a, b ) => a[ 0 ] - b[ 0 ] ); let shown; const first = new Promise( done => shown = done ); this.queue = ( this.queue || Promise.resolve() ).then( async () => { for ( const [ d, c ] of want ) { if ( d >= 1e4 ) shown(); if ( c.status === 'none' && ( ! c.parent || c.parent.status === 'ready' ) ) await this.load( c ); } shown(); } ); first.then( () => { this.firstPicture ||= performance.now(); this.finest(); } ); return Promise.all( [ first, this.probes.stream( p ) ] );
 	}
 	/** boats and other things with a route: once round takes length / speed seconds */
 	move( c ) {

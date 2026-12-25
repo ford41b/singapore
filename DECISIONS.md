@@ -123,3 +123,12 @@ Tried in a fresh checkout: recolour a shophouse, remove one, add one, move a row
 - **Lobbies looked like pale curtains.** They now have round columns, lift doors, a desk, one of three wall finishes and a floor that mirrors the wall.
 - **Windows sparkled.** A pane's random number was read from an interpolated value, whose last digits differ from pixel to pixel. It is rounded first. Curtain folds and blinds finer than a pixel fade to their average.
 - **Hairline cracks on plaster were tried and removed.** Lines taken from noise look like contours on a map.
+- **Flickering neon now follows an integer hash.** The first version took the sine of a large number, which every graphics chip rounds differently. Checked at a calculated "off" moment: the left half of the "Seven Junks" sign dims, the right half does not.
+
+## The first picture within 150 MB
+It needed 236 MB at the starting point. Now 141 MB with `npm start`, about 10 MB less from a finished `npm run build`:
+- Textures come at 512 pixels first; the 1024 ones replace them by themselves right after the first picture (`quick: false` in `loadCity` waits for the full ones, as the picture and benchmark pages do).
+- Light per corner is stored in steps of 1.6 %, with an error below 0.8 %. A third smaller, no visible difference.
+- Chairs, handles and leaves further than 25 m away do not hold up the first picture.
+- The development server no longer adds debugging maps to three.js (24 to 11 MB).
+- `npm run world:try` measures it each time and fails above 150 MB.

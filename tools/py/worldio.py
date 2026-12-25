@@ -17,5 +17,8 @@ def dumps(v, ind=0, width=118):
     return '[\n' + ',\n'.join(pad + dumps(x, ind + 2, width) for x in v) + '\n' + ' ' * ind + ']'
 def path(d): return os.path.join(WORLD, 'districts', d + '.json')
 def read(d): return json.load(open(path(d)))
+def shown(d):
+    """the objects that are really there: everything but those marked "hidden": true"""
+    return [o for o in read(d)['objects'] if not o.get('hidden')]
 def write(d, data): os.makedirs(os.path.dirname(path(d)), exist_ok=True); open(path(d), 'w').write(dumps(data) + '\n')
 def districts(): return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(WORLD, 'districts', '*.json')))

@@ -3232,6 +3232,85 @@
       "area": "east"
     },
     {
+      "id": "empress-place/bridge-head-bollards",
+      "type": "bollards",
+      "area": "east",
+      "description": "row of bollards that keeps cars off Cavenagh Bridge",
+      "at": [[-261.41, 2.27], [-259.84, 3.16], [-258.28, 4.05], [-256.72, 4.94], [-255.15, 5.83]]
+    },
+    {
+      "id": "empress-place/bridge-head-lamp-1",
+      "type": "lamp post",
+      "area": "east",
+      "description": "heritage lamp west of the entrance to Cavenagh Bridge",
+      "at": [-264.2, 0.9],
+      "kind": "heritage",
+      "heading": 150
+    },
+    {
+      "id": "empress-place/bridge-head-lamp-2",
+      "type": "lamp post",
+      "area": "east",
+      "description": "heritage lamp east of the entrance to Cavenagh Bridge",
+      "at": [-252.0, 7.9],
+      "kind": "heritage",
+      "heading": 150
+    },
+    {
+      "id": "empress-place/bridge-head-bench",
+      "type": "bench",
+      "area": "east",
+      "description": "stone bench facing the river beside Cavenagh Bridge",
+      "at": [-239.6, 16.9],
+      "kind": "stone",
+      "heading": 150,
+      "length": 2.4
+    },
+    {
+      "id": "empress-place/bridge-head-planter-1",
+      "type": "planter",
+      "area": "east",
+      "description": "stone planter on the quay beside Cavenagh Bridge",
+      "at": [-246.6, 12.7],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 150,
+      "plants": "shrub_03",
+      "growth": 0.75
+    },
+    {
+      "id": "empress-place/bridge-head-planter-2",
+      "type": "planter",
+      "area": "east",
+      "description": "stone planter on the quay beside Cavenagh Bridge",
+      "at": [-232.6, 21.0],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 150,
+      "plants": "fern_02",
+      "growth": 0.75
+    },
+    {
+      "id": "empress-place/bridge-head-tree-1",
+      "type": "tree",
+      "area": "east",
+      "description": "young broadleaf tree in a grate beside Cavenagh Bridge",
+      "at": [-243.2, 15.4],
+      "species": "broadleaf",
+      "height": 7.0,
+      "grate": true
+    },
+    {
+      "id": "empress-place/bridge-head-tree-2",
+      "type": "tree",
+      "area": "east",
+      "description": "young broadleaf tree in a grate beside Cavenagh Bridge",
+      "at": [-235.9, 19.7],
+      "species": "broadleaf",
+      "height": 7.6,
+      "grate": true
+    },
+    {
       "id": "empress-place/parliament-chamber",
       "type": "classical",
       "area": "west",

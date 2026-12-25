@@ -30,7 +30,7 @@ def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d
 def chunks_of(d):
     """objects grouped by their 'area' (default: one per district); each area is one download"""
     out = {}
-    for o in worldio.read(d)['objects']: out.setdefault(d + '/' + ('moving-' + o['id'].split('/')[1] if o.get('route') else o.get('area', 'main')), []).append(o)       # things that move are downloads of their own
+    for o in worldio.shown(d): out.setdefault(d + '/' + ('moving-' + o['id'].split('/')[1] if o.get('route') else o.get('area', 'main')), []).append(o)       # things that move are downloads of their own
     return out
 def solid_shape(i, c):
     if c[0] == 'line': _, a, d, w, z, h = c; a, d = np.array(a[:2], float), np.array(d[:2], float); n = (d - a) / max(np.linalg.norm(d - a), 1e-6) * w; r = np.array([n[1], -n[0]]); return dict(id=i, poly=np.round([a - n + r, d + n + r, d + n - r, a - n - r], 2).tolist(), z0=round(z, 2), z1=round(z + h, 2))
@@ -149,7 +149,7 @@ def main():
         put()
     if a.list: print(f'{quiet} area(s) up to date'); return
     man['textures'] = [t.replace(':', '_') for t in textures.layers()]; man['rooms'] = [dict({k: v for k, v in r.items()}, name=n) for n, r in load('materials/rooms.json')['rooms'].items()]
-    man.pop('probes', None); man['terrain'] = terrain_table(); man['edges'] = walk.edges([o for d in worldio.districts() for o in worldio.read(d)['objects'] if not o.get('hidden') and o['type'] in ('paving', 'road')]); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['benchmark'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('benchmark'); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
+    man.pop('probes', None); man['terrain'] = terrain_table(); man['edges'] = walk.edges([o for d in worldio.districts() for o in worldio.shown(d) if o['type'] in ('paving', 'road')]); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['benchmark'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('benchmark'); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     with only_one():
@@ -169,7 +169,7 @@ def sound_table():
     """where water laps (banks, every 12 m) and where insects sing (trees, thinned out)"""
     import terrain; W, T = [], []
     for d in worldio.districts():
-        for o in worldio.read(d)['objects']:
+        for o in worldio.shown(d):
             if o['type'] == 'water':
                 from shapely.geometry import LineString; l = LineString([*o['outline'], o['outline'][0]]); W += [[round(c) for c in l.interpolate(s).coords[0]] for s in np.arange(0, l.length, 12)]
             if o['type'] == 'tree' and all(abs(o['at'][0] - q[0]) + abs(o['at'][1] - q[1]) > 14 for q in T): T.append([round(v) for v in o['at'][:2]])

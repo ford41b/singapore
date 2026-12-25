@@ -7,7 +7,7 @@ from shapely.geometry import Polygon, Point, LineString, MultiPoint
 from shapely.ops import unary_union
 from shapely import STRtree
 import worldio, schema, terrain, bridge, walkable as walk
-from world import WORLD
+from world import WORLD, CITY
 BUILDING = ('shophouse', 'tower', 'classical', 'pavilion', 'sands tower', 'lotus museum', 'spiked dome', 'temple', 'house block'); PODIUM = ('tower', 'classical', 'pavilion'); GROUND = ('paving', 'road'); BRIDGE = ('road bridge', 'footbridge', 'chain bridge', 'arch bridge', 'helix bridge')
 SMALL = ('lamp post', 'tree', 'bench', 'bin', 'planter', 'prop', 'street sign', 'traffic light', 'road sign', 'bus stop')
 def poly(q, holes=()): return Polygon([p[:2] for p in q], [[p[:2] for p in h] for h in holes]).buffer(0)
@@ -108,6 +108,14 @@ def paths(D, obs, only, out, least=400):
         for k, area, at in R.regions(least):
             if k != main_part and main_part is not None: at = [round(float(v)) for v in at]; out.append((f'island at {at}', f'{area} square metres of ground around {at} are cut off from the rest of the walk. Look for a railing, wall or high step, or set "walk": false on that paving'))
 def terrain_at(p): return float(terrain.height(*np.mean(p, 0)))
+def not_built():
+    """what the text files say and the built city does not show yet, or still shows"""
+    f = os.path.join(CITY, 'build/objects.json'); m = os.path.join(CITY, 'build/manifest.json')
+    if not (os.path.exists(f) and os.path.exists(m)): return
+    B = json.load(open(f)); done = json.load(open(m))['chunks']; W = {o['id']: o for d in worldio.districts() for o in worldio.shown(d)}; area = lambda i, o: i.split('/')[0] + '/' + ('moving-' + i.split('/')[1] if o.get('route') else o.get('area', 'main'))
+    for what, L in (('new and not built yet', [i for i, o in W.items() if i not in B and o['type'] != 'water']), ('removed or hidden, but still in the built city', [i for i in B if i not in W])):
+        if L: print(f"Note: {len(L)} object(s) {what}, such as {', '.join(L[:3])}. Run: npm run world:build -- --draft")
 def report(out, t0):
+    not_built()
     f = os.path.join(WORLD, 'check-ignore.json'); ig = json.load(open(f)) if os.path.exists(f) else {}; seen = [m for k, m in out if not any(i in m for i in ig.get('ignore', {}))]; print('\n'.join(seen) or 'The world is in order.'); print(f'{len(seen)} problem(s), {len(out) - len(seen)} accepted earlier, {time.time() - t0:.0f} s'); sys.exit(1 if seen else 0)
 if __name__ == '__main__': main()

@@ -1,7 +1,7 @@
 // The surface shader. Every solid surface in the city runs through solidMaterial(); windows and leaves have their own.
 // Units: light is in cd/m2, lengths in metres. "zu" vectors are z-up as in the world files; the scene itself is y-up.
 import * as THREE from 'three/webgpu';
-import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, vec2, vec3, vec4, float, int, uint, uvec4, mix, step, smoothstep, clamp, max, min, abs, sign, dot, cross, normalize, reflect, exp, exp2, pow, sqrt, fract, floor, sin, cos, select, cameraPosition, positionLocal, positionWorld, modelWorldMatrix, unpackHalf2x16, unpackSnorm4x8, unpackUnorm4x8, unpackUnorm2x16, dFdx, dFdy, screenCoordinate, interleavedGradientNoise, luminance, log2, time, frameId, ivec2, Loop, Break, cameraNear, uv as uvNode, frontFacing, mrt, output, velocity } from 'three/tsl';
+import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, vec2, vec3, vec4, float, int, uint, uvec4, mix, step, smoothstep, clamp, max, min, abs, sign, dot, cross, normalize, reflect, exp, exp2, pow, sqrt, fract, floor, sin, cos, select, cameraPosition, positionLocal, positionWorld, modelWorldMatrix, unpackHalf2x16, unpackSnorm4x8, unpackUnorm4x8, unpackUnorm2x16, dFdx, dFdy, screenCoordinate, interleavedGradientNoise, luminance, log2, time, ivec2, Loop, Break, cameraNear, uv as uvNode, frontFacing, mrt, output, velocity } from 'three/tsl';
 import { pixel, noiseTexture } from './textures.js';
 
 export const GLOW = [ 'lamps', 'street', 'signs', 'neon', 'flood', 'windows' ];
@@ -17,7 +17,7 @@ export class Shared {
 		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ? 1 : - ( s.bright || 1 ) ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) ) ); }
 		this.mA = uniformArray( a ); this.mB = uniformArray( b ); this.mC = uniformArray( c ); this.rooms = uniformArray( rooms.flatMap( r => [ new THREE.Vector4( ...r.size, r.f0 ), new THREE.Vector4( ...r.wall, r.lit ), new THREE.Vector4( ...r.light, r.strips ), new THREE.Vector4( ...r.glass, r.blind ) ] ) );
 		this.glow = uniformArray( GLOW.map( () => 0 ), 'float' );
-		const U = { mixAB: 0, wet: 1, puddles: .7, detail: 1, haze: 1 / 5000, exposure: 1, officeLit: .5, wind: .3, mirror: 0, jitter: 1, ssr: 1, water: 0, time: 0, darkRoom: 1 };
+		const U = { mixAB: 0, wet: 1, puddles: .7, detail: 1, haze: 1 / 5000, exposure: 1, officeLit: .5, wind: .3, mirror: 0, turn: 0, turnA: 0, turnB: 0, ssr: 1, water: 0, time: 0, darkRoom: 1 };
 		for ( const k in U ) this[ k ] = uniform( U[ k ] );
 		this.hazeTint = uniform( new THREE.Color( 1, 1, 1 ) ); this.prevViewProj = uniform( new THREE.Matrix4() ); this.viewProj = uniform( new THREE.Matrix4() ); this.prevTime = uniform( 0 ); this.prevCam = uniform( new THREE.Vector3() ); this.prevDir = uniform( new THREE.Vector3() );
 		this.color = texture( tex.color ); this.normal = texture( tex.normal ); this.noise = texture( noiseTexture() ); this.probeA = texture( tex.probeA ); this.probeB = texture( tex.probeB ); this.probeInfo = texture( tex.probeInfo ); this.probeGrid = texture( tex.probeGrid ); this.gridBox = uniform( new THREE.Vector4( 0, 0, 1, 1 ) );
@@ -61,7 +61,7 @@ export function vertexData( S, { dither = false } = {} ) {
 	if ( dither ) { const far = f.z.equal( uint( 4 ) ), near = smoothstep( 1, .82, dist ); v.fade = varying( select( far, near.sub( 2 ), near ) ); v.position = select( select( far, dist.lessThan( .82 ), dist.greaterThan( 1 ) ), vec3( 0, - 1e4, 0 ), positionLocal ); }
 	return v;
 }
-export const ditherOut = ( S, fade ) => { const n = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588238 ).mul( S.jitter ) ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ).or( S.born.lessThanEqual( n ) ) ); };
+export const ditherOut = ( S, fade ) => { const n = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turn ) ); Discard( select( fade.lessThan( - .5 ), n.lessThan( fade.add( 2 ) ), fade.lessThanEqual( n ) ).or( S.born.lessThanEqual( n ) ) ); };
 
 // tangent frame built from the normal alone, the same way the light baker does it
 export const frameOf = n => { const flat = abs( n.z ).greaterThan( .92 ), up = select( flat, vec3( 0, 1, 0 ), vec3( 0, 0, 1 ) ), T = normalize( cross( up, n ) ).toVar(), B = cross( n, T ).toVar(); return { T, B }; };
@@ -211,7 +211,7 @@ export function waterMaterial( S, mirrorTexture, mirrorMatrix ) {
 		const calm = S.noise.sample( P.xz.mul( .0045 ).add( t.mul( .0006 ) ) ).r.mul( .7 ).add( .55 ), s = g( .021, .0045, 1, .4 ).mul( .030 ).add( g( .115, .017, .6, - .8 ).mul( .042 ) ).add( g( .62, .06, - .3, .9 ).mul( .034 ) ).add( g( 2.3, .17, .8, .5 ).mul( float( .050 ).mul( clamp( float( 1 ).sub( dist.div( 34 ) ), 0, 1 ) ) ) ).mul( calm ).mul( S.wind.mul( .8 ).add( .72 ) ).toVar();
 		const N = normalize( vec3( s.x, 1, s.y ) ).toVar(), nv = clamp( dot( N, V ), .01, 1 ), F = float( .02 ).add( float( .98 ).mul( pow( float( 1 ).sub( nv ), 5 ) ) );
 		// the mirrored view, pulled apart vertically the way small ripples smear a reflection
-		const clip = mirrorMatrix.mul( vec4( P.add( vec3( s.x, 0, s.y ).mul( min( dist, 60 ).mul( mix( float( 1.5 ), float( .42 ), smoothstep( 6, 48, dist ) ) ) ) ), 1 ) ), base = clip.xy.div( clip.w ).toVar(), uv0 = vec2( base.x, float( 1 ).sub( base.y ) ), jit = interleavedGradientNoise( screenCoordinate.xy.add( float( frameId.mod( 32 ) ).mul( 5.588 ).mul( S.jitter ) ) ).sub( .5 ), spread = float( .008 ).add( float( .030 ).mul( clamp( dist.div( 40 ), 0, 1 ) ).div( dist.mul( .02 ).add( 1 ) ) ), acc = vec3( 0 ).toVar();
+		const clip = mirrorMatrix.mul( vec4( P.add( vec3( s.x, 0, s.y ).mul( min( dist, 60 ).mul( mix( float( 1.5 ), float( .42 ), smoothstep( 6, 48, dist ) ) ) ) ), 1 ) ), base = clip.xy.div( clip.w ).toVar(), uv0 = vec2( base.x, float( 1 ).sub( base.y ) ), jit = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turn ) ).sub( .5 ), spread = float( .008 ).add( float( .030 ).mul( clamp( dist.div( 40 ), 0, 1 ) ).div( dist.mul( .02 ).add( 1 ) ) ), acc = vec3( 0 ).toVar();
 		for ( let i = 0; i < 8; i ++ ) { const k = jit.add( i - 3.5 ).div( 4 ); acc.addAssign( min( mir.sample( clamp( uv0.add( vec2( k.mul( spread ).mul( .12 ), k.mul( spread ) ) ), .002, .998 ) ).level( 0 ).rgb, 60 ).mul( [ .055, .105, .155, .185, .185, .155, .105, .055 ][ i ] ) ); }
 		const E = bakedLight( S, v, S._lt || ( S._lt = lightTextures( S ) ) ).E, deep = vec3( .030, .040, .030 ).mul( E ).mul( S.exposure ), out = acc.mul( F ).add( deep.mul( float( 1 ).sub( F ) ) ).toVar();
 		const l = dist, f = float( 1 ).sub( exp( l.mul( S.haze ).negate() ) ); return vec4( mix( out, S.probe( int( 0 ), vec3( V.x.negate(), .035, V.z.negate() ), float( .6 ) ).mul( S.exposure ), f ), 1 );

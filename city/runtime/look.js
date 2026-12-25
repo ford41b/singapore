@@ -1,6 +1,6 @@
 // The picture: temporal upscaling, wet-ground reflections, bloom, exposure, film curve and grain.
 import * as THREE from 'three/webgpu';
-import { cameraPosition, Fn, If, Loop, Break, pass, mrt, output, velocity, uniform, texture, vec2, vec3, vec4, float, int, mix, max, min, clamp, step, smoothstep, dot, cross, normalize, reflect, sqrt, cos, sin, select, abs, pow, fract, luminance, screenCoordinate, screenUV, interleavedGradientNoise, frameId, positionView, renderOutput, log2, exp2, uv, convertToTexture } from 'three/tsl';
+import { cameraPosition, Fn, If, Loop, Break, pass, mrt, output, velocity, uniform, texture, vec2, vec3, vec4, float, int, mix, max, min, clamp, step, smoothstep, dot, cross, normalize, reflect, sqrt, cos, sin, select, abs, pow, fract, luminance, screenCoordinate, screenUV, interleavedGradientNoise, positionView, renderOutput, log2, exp2, uv, convertToTexture } from 'three/tsl';
 import { taau } from 'three/addons/tsl/display/TAAUNode.js';
 import { sharpen } from 'three/addons/tsl/display/SharpenNode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
@@ -12,7 +12,7 @@ export class Look {
 		const p = this.pass = pass( scene, camera ); p.setMRT( mrt( { output, velocity: vec4( velocity.xy, positionView.z.negate(), 1 ) } ) ); p.setResolutionScale( this.scale );
 		const color = p.getTextureNode( 'output' ), depth = p.getTextureNode( 'depth' ), vel = p.getTextureNode( 'velocity' ); p.getTexture( 'velocity' ).type = THREE.HalfFloatType; p.getPreviousTextureNode( 'output' ); p.getPreviousTextureNode( 'velocity' );
 		this.lastColor = texture( p.getTexture( 'output' ) ); this.lastInfo = texture( p.getTexture( 'velocity' ) ); this.lastExposure = uniform( 1 ); S.trace = this.trace( S );
-		const up = this.up = taau( color, depth, vel, camera ), sharp = sharpen( up.getTextureNode(), .25 ), glow = this.bloom = bloom( up.getTextureNode(), .09, .72, .9 );
+		const up = this.up = taau( color, depth, vel, camera ); up.currentFrameWeight = this.share = uniform( .025 ); const sharp = sharpen( up.getTextureNode(), .25 ), glow = this.bloom = bloom( up.getTextureNode(), .09, .72, .9 );
 		this.grain = uniform( .5 ); this.frame = uniform( 0 ); this.fade = uniform( 1 ); this.contrast = uniform( 1 ); this.saturation = uniform( 1 ); this.balance = uniform( new THREE.Vector3( 1, 1, 1 ) );
 		this.pipeline = new THREE.RenderPipeline( renderer ); this.pipeline.outputColorTransform = false;
 		this.pipeline.outputNode = Fn( () => {
@@ -27,7 +27,7 @@ export class Look {
 	trace( S ) {
 		return ( { P, R, N, V, rough, ground, spec } ) => {
 			If( S.ssr.mul( ground ).greaterThan( .5 ).and( rough.lessThan( .42 ) ), () => {
-				const f = float( frameId.mod( 64 ) ).mul( S.jitter ), u1 = interleavedGradientNoise( screenCoordinate.xy.add( f.mul( 5.588238 ) ) ), u2 = interleavedGradientNoise( screenCoordinate.yx.add( f.mul( 3.1171 ).add( 41.3 ) ) ), u3 = fract( u1.mul( 7.31 ).add( u2.mul( 3.7 ) ) );
+				const u1 = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turnA ) ), u2 = fract( interleavedGradientNoise( screenCoordinate.yx.add( 41.3 ) ).add( S.turnB ) ), u3 = fract( interleavedGradientNoise( screenCoordinate.xy.add( vec2( 17.7, 5.1 ) ) ).add( S.turn ) );
 				const a = rough.mul( rough ), k = u1.mul( .6 ), ct = sqrt( float( 1 ).sub( k ).div( float( 1 ).add( a.mul( a ).sub( 1 ).mul( k ) ) ) ), st = sqrt( max( float( 1 ).sub( ct.mul( ct ) ), 0 ) ), ph = u2.mul( Math.PI * 2 ), T = normalize( cross( N, vec3( .31, .2, .93 ) ) ), B = cross( N, T ), H = normalize( T.mul( cos( ph ).mul( st ) ).add( B.mul( sin( ph ).mul( st ) ) ).add( N.mul( ct ) ) ), D = reflect( V.negate(), H ).toVar(); D.y.assign( abs( D.y ).add( .002 ) );
 				const o = P.add( vec3( 0, .015, 0 ) ), t = u3.mul( .10 ).add( .10 ).toVar(), last = float( 0 ).toVar(), hit = vec3( 0 ).toVar();
 				const project = q => { const c = S.prevViewProj.mul( vec4( q, 1 ) ); return vec3( c.x.div( c.w ).mul( .5 ).add( .5 ), float( .5 ).sub( c.y.div( c.w ).mul( .5 ) ), c.w ); };
@@ -53,6 +53,10 @@ export class Look {
 		this.contrast.value = this.city.contrast; this.saturation.value = this.city.saturation; this.balance.value.fromArray( this.city.balance ); this.lastExposure.value = S.exposure.value; S.exposure.value = 1 / ( 1.2 * 2 ** ( this.city.ev - this.adapt ) );
 		c.updateMatrixWorld(); this.viewProj ||= new THREE.Matrix4(); S.prevViewProj.value.copy( this.viewProj ); S.viewProj.value.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse ); S.prevTime.value = S.time.value; this.city.update( c, dt );
 		this.lastColor.value = this.pass.getTexture( 'output' ); this.lastInfo.value = this.pass.getTexture( 'velocity' ); this.frame.value = ( this.frame.value + 1 ) % 1024;
+		const n = this.count = ( this.count || 0 ) + 1; S.turn.value = S.turnA.value = n * .5698402910 % 1; S.turnB.value = n * .6180339887 % 1;          // steps that fill the gaps between earlier ones, so noise averages out in few frames
+		// How much one new frame counts. After a jump the frames are averaged evenly, so the picture is clean within a few of them; after a walk it settles quickly; then it changes slowly.
+		const at = c.matrixWorld.elements, was = this.was ||= new Float32Array( 16 ).fill( 1e9 ), far = Math.hypot( at[ 12 ] - was[ 12 ], at[ 13 ] - was[ 13 ], at[ 14 ] - was[ 14 ] ), turned = Math.abs( at[ 8 ] - was[ 8 ] ) + Math.abs( at[ 9 ] - was[ 9 ] ) + Math.abs( at[ 10 ] - was[ 10 ] ); was.set( at );
+		const moving = far > 2e-4 || turned > 2e-5; this.age = far > 3 || turned > .5 ? 0 : Math.min( this.age + 1, moving ? 30 : 63 ); this.share.value = Math.min( 1, Math.max( .025, 1.6 / ( this.age + 1 ) ) );          // 1.6: the upscaler's filter takes a new frame for less than it is
 		this.pipeline.render(); this.viewProj.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse );
 		if ( ! this.metering && ( this.tick = ( this.tick || 0 ) + 1 ) % 12 === 0 ) this.measure();
 	}

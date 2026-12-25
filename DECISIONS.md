@@ -37,7 +37,7 @@ Written as they were made. Newest at the bottom of each section.
 - **One surface shader.** All solid surfaces share one shader and two texture arrays, so an area is one or two draw calls.
 - **Wet ground.** Reflections of what is on screen are marched against the previous frame inside the ground shader and cleaned up by the temporal upscaler. Local probes fill in where that misses. This is cheaper than a separate reflection pass.
 - **Water.** One mirrored view at half size, pulled apart by ripples.
-- **Upscaling.** three's `TAAUNode` with automatic resolution between 42% and 80% while moving, 100% when standing still.
+- **Upscaling.** three's `TAAUNode` with automatic resolution between 42% and 80% while moving, 100% when standing still. New frames are averaged evenly after a jump and the noise pattern moves in steps that fill the gaps between earlier ones (0.5698 per frame). Before that, distant tree crowns kept a visible dot pattern for more than a second. The factor 1.6 was found by simulating the upscaler's filter in numbers, then checked in pictures.
 - **Off-screen screenshots.** Software WebGPU in headless Chromium cannot draw to a window, so `world:look` renders to a texture and reads it back. Pictures only: speed is never measured there.
 - **Reflection probes are blended exactly.** The two nearest probes are mixed per pixel. Choosing one at random per pixel was cheaper but left a woven pattern in wet ground.
 - **Fine detail is a separate download** that loads within about 60 m. More than half the triangles of a busy street are chairs, leaves and door handles that only show up close.

@@ -16959,22 +16959,13 @@
       "path": [[-762.0, -70.5], [-789.85, -115.94]]
     },
     {
-      "id": "chinatown/lane-line-447713241-1-road-16",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "road-16",
-      "description": "lane marking on South Bridge Road",
-      "path": [[-1086.15, -613.97], [-1095.71, -623.33], [-1098.0, -626.55]]
-    },
-    {
       "id": "chinatown/lane-line-447713241-1-road-17",
       "type": "lines",
       "kind": "dashed white",
       "smooth": false,
       "area": "road-17",
       "description": "lane marking on South Bridge Road",
-      "path": [[-1098.0, -626.55], [-1104.8, -636.12], [-1111.79, -645.2], [-1120.68, -654.39], [-1126.74, -660.0]]
+      "path": [[-1113.43, -646.89], [-1120.68, -654.39], [-1126.74, -660.0]]
     },
     {
       "id": "chinatown/lane-line-465984283-1-road-5",
@@ -17172,7 +17163,7 @@
       "smooth": false,
       "area": "road-16",
       "description": "lane marking on South Bridge Road",
-      "path": [[-1078.59, -608.54], [-1083.4, -615.8]]
+      "path": [[-1078.59, -608.54], [-1082.86, -614.98]]
     },
     {
       "id": "chinatown/lane-line-477933139-1-road-5",

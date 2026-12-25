@@ -432,33 +432,6 @@
       "path": [[-141.33, -182.55], [-127.84, -152.14], [-119.19, -130.0]]
     },
     {
-      "id": "merlion-park/lane-line-634751407-1-middle",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "middle",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-104.62, -116.02], [-103.76, -113.47]]
-    },
-    {
-      "id": "merlion-park/lane-line-634751407-2-middle",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "middle",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-107.84, -114.93], [-106.99, -112.41]]
-    },
-    {
-      "id": "merlion-park/lane-line-634751407-3-middle",
-      "type": "lines",
-      "kind": "dashed white",
-      "smooth": false,
-      "area": "middle",
-      "description": "lane marking on Fullerton Road",
-      "path": [[-111.06, -113.84], [-110.22, -111.35]]
-    },
-    {
       "id": "merlion-park/lane-line-635276800-1-south",
       "type": "lines",
       "kind": "dashed white",

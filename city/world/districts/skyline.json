@@ -455,7 +455,7 @@
       "type": "tower",
       "area": "south-west",
       "name": "One Raffles Place Tower 2",
-      "description": "One Raffles Place Tower 2, 209 m, seen from afar",
+      "description": "the taller half of One Raffles Place Tower 2; it is now part of raffles-place/one-raffles-place-tower-2",
       "height": 209.0,
       "height_source": "osm height",
       "detail": "far",
@@ -467,7 +467,8 @@
           "outline": [[-397.3, -211.6], [-401.7, -254.4], [-447.4, -249.8], [-432.6, -238.5]]
         }
       ],
-      "source": "osm/407705559"
+      "source": "osm/407705559",
+      "hidden": true
     },
     {
       "id": "skyline/keppel-south-central",

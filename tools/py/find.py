@@ -16,6 +16,8 @@ def texts(o):
     head = f"{o['type']} {o.get('name', '')} {(o.get('shop') or {}).get('name', '')}".lower(); body = f"{o.get('description', '')} {o.get('area', '')} {o.get('species', '')} {o.get('kind', '')} {o.get('style', '')}".lower(); return head, body, str(o.get('colour', '')).lower(), json.dumps({k: v for k, v in o.items() if k not in ('outline', 'path', 'front', 'holes', 'parts')}).lower()
 def score(o, words):
     head, body, col, rest = texts(o); s = 0
+    for w, part in zip(words, words[1:]):                                    # "green shutters": the shutters, not the house
+        if w in FAMILY and part.rstrip('s') in ('shutter', 'door', 'roof', 'awning', 'sign'): words = [q for q in words if q not in (w, part)]; s += 6 if any(re.search(rf"{c}\w* {part.rstrip('s')}", o.get('description', '').lower()) for c in FAMILY[w]) else -3
     for w in words:
         w = SAME.get(w, w)
         if w in FAMILY: s += 4 if col in FAMILY[w] or col == w else 2.5 if col in CLOSE.get(w, []) else 1 if any(c in rest for c in FAMILY[w]) else -2; continue
@@ -39,9 +41,9 @@ def streets(obs):
     return S
 def search(q, obs):
     """[(score, metres from what was named, object)], best first"""
-    q = q.lower(); S = streets(obs); named = next((k for k in sorted(S, key=len, reverse=True) if re.search(rf'\b(?:on|in|along|of)\s+(?:the\s+)?{k}\b', q)), None)
+    q = q.lower(); S = streets(obs); front, back = (SPLIT.split(q, maxsplit=1) + [''])[:2]; link = q[len(front):len(q) - len(back)] if back else ''; named = next((k for k in sorted(S, key=len, reverse=True) if re.search(rf'\b{k}\b', front)), None)
     if named:                                                                # "street lamps on Pagoda Street": only what stands in that street
-        A = np.array(S[named]); obs = [o for o in obs if (p := where(o)) is not None and (named in o['id'].replace('-', ' ') or named in o.get('description', '').lower() or (o['type'] != 'shophouse' and np.linalg.norm(A - p, axis=1).min() < 13))]; q = re.sub(rf'\b(?:on|in|along|of)\s+(?:the\s+)?{named}\b', ' ', q)
+        A = np.array(S[named]); obs = [o for o in obs if (p := where(o)) is not None and (named in o['id'].replace('-', ' ') or named in o.get('description', '').lower() or (o['type'] != 'shophouse' and np.linalg.norm(A - p, axis=1).min() < 13))]; q = re.sub(rf'(?:\b(?:on|in|along|of)\s+(?:the\s+)?)?\b{named}\b', ' ', front) + link + back
         if not re.findall(r'[a-z]', q): return [(1, 0.0, o) for o in obs]
     parts = SPLIT.split(q); W = lambda t: [w for w in re.findall(r"[a-z0-9&'-]+", t) if w not in STOP]; first = [(score(o, W(parts[0])), 0.0, o) for o in obs]; top = max((s for s, _, _ in first), default=0); hits = [h for h in first if h[0] > 0 and h[0] >= top - (1 if len(W(parts[0])) > 1 else 0)]
     if len(parts) > 1 and W(parts[1]):

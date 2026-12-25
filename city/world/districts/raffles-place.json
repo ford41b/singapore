@@ -4053,8 +4053,8 @@
       "type": "tower",
       "area": "near",
       "name": "One Raffles Place Tower 2",
-      "description": "One Raffles Place Tower 2, 179 m, silver fins",
-      "height": 179.0,
+      "description": "One Raffles Place Tower 2, two wedges of 179 and 209 m, silver fins",
+      "height": 209.0,
       "height_source": "osm height",
       "parts": [
         {
@@ -4062,6 +4062,12 @@
           "to": 179.0,
           "facade": "silver fins",
           "outline": [[-397.32, -211.55], [-432.61, -238.48], [-447.45, -249.8], [-443.08, -206.96]]
+        },
+        {
+          "from": 0,
+          "to": 209.0,
+          "facade": "silver fins",
+          "outline": [[-397.3, -211.6], [-401.7, -254.4], [-447.4, -249.8], [-432.6, -238.5]]
         }
       ],
       "source": "osm/407705505"

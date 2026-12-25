@@ -52,7 +52,7 @@ Useful picture options: `--at all` (every fixed view) or `--at merlion,bay`, `--
 
 ## Rules
 
-1. An ID like `boat-quay/shophouse-14` never changes and is never reused. Adding or removing objects does not renumber others.
+1. An ID like `boat-quay/shophouse-44` never changes and is never reused. Adding or removing objects does not renumber others.
 2. Positions are metres: `[east, north]` from Merlion Park. Heights are metres above the river. Headings are compass degrees (0 north, 90 east).
 3. Leave `ground` out and an object stands on the terrain.
 4. `area` decides which download an object belongs to. Copy it from a neighbour.
@@ -74,7 +74,7 @@ In `city/world/districts/boat-quay.json` find that `id` and change plain words:
 Also update its `description`, because `world:find` searches it.
 ```bash
 npm run world:build -- --draft
-npm run world:look -- --object boat-quay/shophouse-14 --before
+npm run world:look -- --object boat-quay/shophouse-44 --before
 ```
 
 ### Remove a building

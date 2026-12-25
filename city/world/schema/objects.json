@@ -539,7 +539,8 @@
          "columns",
          "wall",
          "cornice",
-         "parapet"
+         "parapet",
+         "eave"
         ],
         "about": "kind of band"
        },
@@ -644,6 +645,24 @@
         "min": 0,
         "max": 12,
         "about": "solid wall at each end of a colonnade"
+       },
+       "uplights": {
+        "is": "yes or no",
+        "about": "floodlights on the terrace in front of this band"
+       },
+       "run": {
+        "is": "number",
+        "min": 0,
+        "max": 10,
+        "about": "how far an eave reaches inwards"
+       },
+       "colour": {
+        "is": "colour",
+        "about": "colour of the tiles of an eave"
+       },
+       "glow_behind": {
+        "is": "yes or no",
+        "about": "floodlights behind giant columns, on unless you say false"
        }
       },
       "about": "one horizontal band of a classical building"
@@ -1040,7 +1059,7 @@
    }
   },
   "chain bridge": {
-   "about": "Cavenagh Bridge: iron pylons and straight chains.",
+   "about": "Cavenagh Bridge: granite piers with iron caps, pairs of straight chains, a railing of rings.",
    "required": [
     "path"
    ],
@@ -1096,6 +1115,24 @@
     "floodlights": {
      "is": "colour",
      "about": "colour of the floodlights that wash it after dark; leave out for none"
+    },
+    "girders": {
+     "is": "colour",
+     "about": "colour of the steel under the deck"
+    },
+    "strip_light": {
+     "is": "colour",
+     "about": "thin lines of light along the railing and the girder, after dark"
+    },
+    "strip_strength": {
+     "is": "number",
+     "min": 0,
+     "max": 1,
+     "about": "how strong the lines of light are; 0.05 is usual"
+    },
+    "lamps": {
+     "is": "yes or no",
+     "about": "small globe lamps on the railing"
     }
    }
   },
@@ -2111,7 +2148,7 @@
      "is": "number",
      "min": 0.05,
      "max": 3,
-     "about": "plant height"
+     "about": "height of a hedge in metres; a plant model keeps its natural size"
     },
     "tint": {
      "is": "anything",

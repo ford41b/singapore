@@ -23,24 +23,29 @@ def despike(img, mask, k=2.2):
     L = np.where(mask, img @ LUMA, np.nan); H, W = L.shape; Q = np.pad(L, 2, constant_values=np.nan); N = np.stack([Q[2 + y:2 + y + H, 2 + x:2 + x + W] for y in range(-2, 3) for x in range(-2, 3) if x or y])
     n = np.isfinite(N).sum(0); N = np.sort(np.where(np.isfinite(N), N, np.inf), 0); hi = np.take_along_axis(N, np.clip((n * .72).astype(int), 0, 23)[None], 0)[0]; top = np.where((n >= 6) & np.isfinite(hi), hi * k + 1e-4, np.inf); f = np.where(mask & (L > top), top / np.maximum(L, 1e-9), 1)
     return (img * f[..., None]).astype(np.float32)
-def calm(imgs, X, Y, mask, steps=(1, 2, 4, 8, 16), reach=1.1, edge=.3):
+def calm(imgs, X, Y, mask, steps=(1, 2), reach=1.1, edge=.3, grain=.08, most=5):
     """Evens out the soft blotches that few light rays leave on plain walls. Only points on the same flat surface are averaged, real shadow edges stay,
-    and the colour of the light is smoothed more than its strength. imgs: sky and bounced light only, never the exact light of the lamps."""
+    and the colour of the light is smoothed more than its strength. The denoiser leaves patches of a few points as grainy as they came: where neighbours differ
+    without any order (grain), larger differences are averaged too. imgs: sky and bounced light only, never the exact light of the lamps."""
+    from scipy.ndimage import uniform_filter
     H, W = mask.shape; ok = mask & np.isfinite(X[..., 0]); X = np.where(ok[..., None], X, 1e6).astype(np.float32); Y = np.where(ok[..., None], Y, 0).astype(np.float32)
     L = [np.maximum(a @ LUMA, 1e-4).astype(np.float32) for a in imgs]; C = [(a / l[..., None]).astype(np.float32) for a, l in zip(imgs, L)]
+    def rough(l):                                                              # how far points lie from the middle value of their neighbours: nothing along a clean shadow edge, a lot in grain
+        Q = np.pad(np.where(ok, np.log(l), np.nan), 1, constant_values=np.nan); N = np.stack([Q[1 + y:1 + y + H, 1 + x:1 + x + W] for y in (-1, 0, 1) for x in (-1, 0, 1)]); n = np.isfinite(N).sum(0); N.sort(0)
+        mid = np.take_along_axis(N, np.maximum(n - 1, 0)[None] // 2, 0)[0]; k = ok.astype(np.float32); d = np.where(ok, np.abs(Q[1:-1, 1:-1] - mid), 0).astype(np.float32); return uniform_filter(d, 5) / np.maximum(uniform_filter(k, 5), 1e-3)
     def cut(o, n): return slice(max(0, o), n + min(0, o)), slice(max(0, -o), n + min(0, -o))
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(len(imgs)) as pool:
         for s in steps:
-            lg = [np.log(l) for l in L]; nL = [l.copy() for l in L]; nC = [c.copy() for c in C]; wL = [np.ones((H, W), np.float32) for _ in L]; wC = np.ones((H, W), np.float32)
+            lg = [np.log(l) for l in L]; ed = [edge * np.clip(rough(l) / grain, 1, most) for l in L]; nL = [l.copy() for l in L]; nC = [c.copy() for c in C]; wL = [np.ones((H, W), np.float32) for _ in L]; wC = [np.ones((H, W), np.float32) for _ in L]
             for dy in (-s, 0, s):
                 for dx in (-s, 0, s):
                     if not (dx or dy) or abs(dy) >= H or abs(dx) >= W: continue
                     (y0, y1), (x0, x1) = cut(dy, H), cut(dx, W); a, b = (y0, x0), (y1, x1); D = X[a] - X[b]; d2 = np.einsum('...i,...i', D, D); flat = np.abs(np.einsum('...i,...i', D, Y[b])) < .02 + .02 * np.sqrt(np.minimum(d2, 100)); same = np.einsum('...i,...i', Y[a], Y[b]) > .96
-                    g = np.where(flat & same & (d2 < (reach * 2) ** 2), np.exp(-d2 / reach ** 2), 0).astype(np.float32) * (.5 if dx and dy else .75); wC[b] += g
-                    def one(k): w = g * np.exp(-((lg[k][a] - lg[k][b]) / edge) ** 2); nL[k][b] += w * L[k][a]; wL[k][b] += w; nC[k][b] += g[..., None] * C[k][a]
+                    g = np.where(flat & same & (d2 < (reach * 2) ** 2), np.exp(-d2 / reach ** 2), 0).astype(np.float32) * (.5 if dx and dy else .75)
+                    def one(k): q = ((lg[k][a] - lg[k][b]) / ed[k][b]) ** 2; w, v = g * np.exp(-q), g * np.exp(-q / 9); nL[k][b] += w * L[k][a]; wL[k][b] += w; nC[k][b] += v[..., None] * C[k][a]; wC[k][b] += v
                     list(pool.map(one, range(len(imgs))))
-            L = [n / w for n, w in zip(nL, wL)]; C = [n / wC[..., None] for n in nC]
+            L = [n / w for n, w in zip(nL, wL)]; C = [n / w[..., None] for n, w in zip(nC, wC)]
     return [np.where(ok[..., None], l[..., None] * c, a).astype(np.float32) for l, c, a in zip(L, C, imgs)]
 def pane_points(P, N, F, pane):
     """the corners of a pane sit behind its frame, where it is dark: measure further in and just in front of the frame"""

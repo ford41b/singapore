@@ -540,7 +540,7 @@
       "height": 8.6,
       "height_source": "published",
       "floodlights": "#f4f6ff",
-      "floodlight_strength": 1.0,
+      "floodlight_strength": 1.5,
       "floodlights_at": [
         [2.6, 3.6, 0.07], [3.4, -2.6, 0.05], [2.4, 8.4, 0.34], [4.0, -8.2, 0.2], [-4.6, 2.2, 0.05], [-3.4, -4.4, 0.05],
         [-9.0, 6.0, 0.2], [-7.5, -8.0, 0.2]

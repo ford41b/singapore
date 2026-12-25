@@ -6,7 +6,8 @@ bands, from the ground up, each {kind, height, ...}:
   columns    giant columns in front of a recessed wall with 'floors' rows of windows
   wall       plain wall with 'floors' rows of windows, pilasters: true|false
   cornice    projecting moulding, out
-  parapet    solid | balustrade"""
+  parapet    solid | balustrade
+  eave       sloping band of roof tiles, out, run (how far it reaches inwards), colour"""
 import math
 import numpy as np
 from shapely.geometry import Polygon, Point
@@ -45,6 +46,9 @@ def build(o, ctx=None):
                     if m > 1:
                         with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): b.boxes([((q + .5) * L / m, -.32 * out, .36 * h) for q in range(m)], [(.3, .42 * out, .2 * h)], bevel=0, skip='y+ z+', light='vert', mat=mat, tint=shade(col, .95), detail=1)
             z += h; continue
+        if k == 'eave':
+            e, run = bd.get('out', 1.2), bd.get('run', 1.4); tc = colour(bd.get('colour'), '#7a2e24'); R = [tuple(p) for p in ring]; ground.sweep(b, R, [(0, -.02), (e, -.1), (e, .08)], closed=True, step=6, z=z, mat='smooth plaster', tint=shade(col, .9), base=-100); ground.sweep(b, R, [(e, .08), (-run, h)], closed=True, step=4, z=z, mat='roof tiles', tint=tc, base=-100, streak=.3)
+            z += h; continue
         if k == 'parapet':
             if bd.get('style') == 'balustrade': ground.sweep(b, [tuple(p) for p in ring], [(-.05, 0), (-.05, .18), (-.4, .18)], closed=True, step=6, z=z, mat=mat, tint=col, base=-100); ground.sweep(b, [tuple(p) for p in ring], [(-.02, h - .2), (0, h), (-.42, h), (-.42, h - .2), (-.02, h - .2)], closed=True, step=6, z=z, mat=mat, tint=col, base=-100)
             else: ground.sweep(b, [tuple(p) for p in ring], [(-.05, 0), (-.05, h), (-.45, h), (-.45, 0)], closed=True, step=6, z=z, mat=mat, tint=col, streak=.4, base=-100)
@@ -63,7 +67,7 @@ def build(o, ctx=None):
             A, B = ring[i], ring[(i + 1) % n]; L = np.linalg.norm(B - A); d = (B - A) / max(L, 1e-6)
             if L < .05: continue
             if fc is not None and L > 2.4 and k != 'parapet':                              # floodlights: on the pavement below, and on the ledge under each upper storey
-                led = o['bands'][bi - 1].get('out', .9) if bi and o['bands'][bi - 1]['kind'] == 'cornice' else 0; nf = max(1, round(L / (bay if k == 'base' else bay * 1.0)))
+                led = o['bands'][bi - 1].get('out', .9) if bi and o['bands'][bi - 1]['kind'] == 'cornice' else .8 if bd.get('uplights') else 0; nf = max(1, round(L / (bay if k == 'base' else bay * 1.0)))
                 if k == 'base' or led > .3:
                     with b.at(*A, z, rz=math.degrees(math.atan2(d[1], d[0]))): 
                         for q in range(nf):
@@ -89,6 +93,7 @@ def build(o, ctx=None):
                         for x0, x1 in ((0, e), (L - e, L)): b.quad((x0, 0, 0), (x1, 0, 0), (x1, 0, h - cap), (x0, 0, h - cap)); b.quad((x1, 0, 0), (x1, rec, 0), (x1, rec, h - cap), (x1, 0, h - cap)) if x0 == 0 else b.quad((x0, rec, 0), (x0, 0, 0), (x0, 0, h - cap), (x0, rec, h - cap))
                         nc = max(1, round((L - 2 * e) / bay)) ; [column(b, e + q * (L - 2 * e) / nc, rad * .9, 0, h - cap, rad, mat, col) for q in range(1, nc)]
                         b.box(0, .02, 0, L, .22, .9, bevel=.01, light='vert', detail=1) if bd.get('rail') else None
+                        if fc is not None and bd.get('glow_behind', True): [props.uplight(b, e + (q + .5) * (L - 2 * e) / nc, rec * .5, .04, fc, fs * .55) for q in range(nc)]              # light behind the columns
                     else:
                         b.wall(0, L, 0, h, ops, depth=.27); [window(b, (p['x0'] + p['x1']) / 2, p['z0'], p['z1'], w, .28, r.random(), 1 if r.random() < lit else 0, fr, (2, 4 if fh > 3.4 else 3), rk) for p in ops]
                         for p in ops: b.box(p['x0'] - .15, -.14, p['z0'] - .16, p['x1'] + .15, .02, p['z0'], bevel=.01, light='vert', skip='y+')

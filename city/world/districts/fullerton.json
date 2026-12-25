@@ -1049,7 +1049,7 @@
       "id": "fullerton/fullerton-hotel",
       "type": "classical",
       "area": "east",
-      "description": "The Fullerton Hotel: grey granite, giant Doric columns, built 1928 as the General Post Office",
+      "description": "The Fullerton Hotel: grey granite, giant Doric columns lit from behind, a band of dark red roof tiles and a plain set-back top, built 1928 as the General Post Office",
       "outline": [
         [-198.81, -67.16], [-198.91, -59.92], [-199.01, -52.68], [-194.79, -46.09], [-179.37, -20.05],
         [-173.82, -10.67], [-168.16, -4.34], [-149.8, -4.92], [-141.31, -9.88], [-141.18, -14.61], [-138.67, -15.15],
@@ -1059,14 +1059,14 @@
         [-157.0, -130.46], [-166.89, -132.46], [-167.79, -127.51], [-171.82, -128.39], [-177.83, -115.25],
         [-180.48, -116.47], [-198.4, -76.87], [-194.57, -74.66]
       ],
-      "colour": "#cfc9bd",
+      "colour": "#b4aea2",
       "surface": "facade stone",
       "frames": "dark green",
       "bay": 4.4,
       "lit": 0.55,
       "light_density": 5,
       "height": 25,
-      "height_source": "OSM, checked against published 36.6 m for the tower",
+      "height_source": "published 36.6 m",
       "base_steps": true,
       "bands": [
         {"kind": "base", "height": 6.6, "opening": "arch", "width": 2.3, "sill": 1.0, "head": 5.2, "doors": 3},
@@ -1083,32 +1083,66 @@
           "surround": true
         },
         {"kind": "cornice", "height": 1.5, "out": 1.25},
-        {"kind": "wall", "height": 3.4, "floors": 1, "width": 1.6, "pilasters": true},
-        {"kind": "cornice", "height": 0.6, "out": 0.6},
         {"kind": "parapet", "height": 1.1, "style": "balustrade"}
       ],
       "upper": [
         {
-          "outline": [[-159.7, -20.0], [-157.5, -108.6], [-177.8, -115.3], [-195.0, -76.9], [-195.0, -59.9], [-191.8, -48.1]],
-          "bands": [
-            {"kind": "wall", "height": 3.6, "floors": 1, "width": 1.6},
-            {"kind": "cornice", "height": 0.6, "out": 0.5},
-            {"kind": "parapet", "height": 0.9}
+          "outline": [
+            [-196.42, -66.51], [-196.6, -53.37], [-171.87, -12.09], [-167.12, -6.77], [-150.48, -7.3],
+            [-143.67, -11.28], [-143.53, -16.56], [-141.0, -17.1], [-140.2, -40.26], [-134.83, -40.23],
+            [-134.92, -45.79], [-125.8, -45.93], [-123.24, -51.74], [-122.2, -60.37], [-122.67, -71.28],
+            [-125.88, -80.16], [-135.21, -80.09], [-135.39, -85.5], [-141.36, -85.49], [-143.47, -115.96],
+            [-146.01, -116.11], [-146.43, -121.14], [-150.79, -121.26], [-149.83, -126.57], [-164.97, -129.62],
+            [-165.87, -124.63], [-170.44, -125.63], [-176.65, -112.06], [-179.29, -113.28], [-195.32, -77.86],
+            [-191.31, -75.55]
           ],
-          "lift": -1.2
+          "lift": -1.1,
+          "bands": [
+            {
+              "kind": "wall",
+              "height": 3.3,
+              "floors": 1,
+              "width": 1.6,
+              "sill": 0.3,
+              "head": 0.8,
+              "pilasters": true,
+              "uplights": true
+            },
+            {"kind": "eave", "height": 2.2, "out": 1.35, "run": 1.7, "colour": "#74291f"}
+          ]
         },
         {
-          "outline": [[-159.6, -56.7], [-169.2, -56.8], [-169.1, -76.5], [-159.4, -76.5]],
-          "bands": [
-            {"kind": "wall", "height": 5.2, "floors": 1, "width": 1.5},
-            {"kind": "cornice", "height": 0.7, "out": 0.6},
-            {"kind": "parapet", "height": 1.0}
+          "outline": [
+            [-195.02, -66.14], [-195.19, -53.77], [-170.74, -12.93], [-166.51, -8.19], [-150.88, -8.69],
+            [-145.05, -12.1], [-144.9, -17.7], [-142.36, -18.24], [-141.55, -41.67], [-136.25, -41.64],
+            [-136.34, -47.17], [-126.72, -47.31], [-124.6, -52.12], [-123.6, -60.43], [-124.06, -71.0],
+            [-126.86, -78.75], [-136.57, -78.68], [-136.74, -84.09], [-142.67, -84.08], [-144.78, -114.63],
+            [-147.3, -114.78], [-147.72, -119.77], [-152.45, -119.9], [-151.45, -125.47], [-163.84, -127.97],
+            [-164.76, -122.96], [-169.64, -124.02], [-175.96, -110.21], [-178.59, -111.42], [-193.52, -78.44],
+            [-189.41, -76.07]
           ],
-          "lift": 3.0
+          "lift": 4.35,
+          "bands": [
+            {"kind": "wall", "height": 3.2, "floors": 1, "width": 1.5, "sill": 0.7, "head": 0.7},
+            {"kind": "cornice", "height": 0.5, "out": 0.5},
+            {"kind": "parapet", "height": 0.8}
+          ]
+        },
+        {
+          "outline": [
+            [-190.34, -64.87], [-190.48, -55.11], [-166.93, -15.72], [-164.47, -12.96], [-152.22, -13.35],
+            [-149.68, -14.84], [-149.49, -21.52], [-146.93, -22.07], [-146.09, -46.39], [-141.03, -46.37],
+            [-141.12, -51.81], [-129.81, -51.97], [-128.31, -60.61], [-128.73, -70.08], [-130.15, -74.03],
+            [-141.12, -73.95], [-141.3, -79.39], [-147.05, -79.38], [-149.18, -110.18], [-151.64, -110.32],
+            [-152.05, -115.19], [-158.05, -115.35], [-156.89, -121.77], [-160.08, -122.41], [-161.0, -117.33],
+            [-166.94, -118.62], [-173.64, -103.97], [-176.26, -105.17], [-187.48, -80.38], [-183.02, -77.81]
+          ],
+          "lift": 7.2,
+          "bands": [{"kind": "parapet", "height": 4.4}, {"kind": "cornice", "height": 0.5, "out": 0.45}]
         }
       ],
       "floodlights": "#ffb84d",
-      "floodlight_strength": 0.75
+      "floodlight_strength": 1.35
     },
     {
       "id": "fullerton/waterboat-house",
@@ -1151,12 +1185,15 @@
       "id": "fullerton/cavenagh-bridge",
       "type": "chain bridge",
       "area": "west",
-      "description": "Cavenagh Bridge, 1869: pale iron pylons, straight chains and lattice parapets, walkers only",
+      "description": "Cavenagh Bridge of 1869: granite piers with white iron caps, pairs of straight chains, a railing of rings lit in blue; walkers only",
       "path": [[-256.2, 0.4], [-222.8, -58.2]],
       "width": 9.5,
       "deck": 2.6,
       "colour": "off white",
-      "floodlights": "#8fb4ff"
+      "floodlights": "#9fb8ff",
+      "girders": "#37455c",
+      "strip_light": "#2f5cff",
+      "strip_strength": 0.05
     },
     {
       "id": "fullerton/cover-1",

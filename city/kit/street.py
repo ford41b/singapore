@@ -49,9 +49,11 @@ def planter(b, o):
     with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
         with b.using(mat=m, tint=c, base=0, grime=.4): b.box(-L / 2, -W / 2, 0, L / 2, -W / 2 + t, H, bevel=.01); b.box(-L / 2, W / 2 - t, 0, L / 2, W / 2, H, bevel=.01); b.box(-L / 2, -W / 2, 0, -L / 2 + t, W / 2, H, bevel=.01); b.box(L / 2 - t, -W / 2, 0, L / 2, W / 2, H, bevel=.01)
         b.quad((-L / 2 + t, -W / 2 + t, H - .06), (L / 2 - t, -W / 2 + t, H - .06), (L / 2 - t, W / 2 - t, H - .06), (-L / 2 + t, W / 2 - t, H - .06), mat='worn concrete', tint=(.16, .11, .07), light='vert'); p = o.get('plants', 'hedge')
-        if p == 'hedge': leaf_mass(b, -L / 2 + .04, L / 2 - .04, -W / 2, W / 2, H - .05, H + o.get('growth', .45), r, int(330 * L), o.get('tint', (.42, .52, .32)), size=(.14, .24))
+        if p == 'hedge': leaf_mass(b, -L / 2 + .04, L / 2 - .04, -W / 2, W / 2, H - (.2 if k == 'stone' else .05), H + o.get('growth', .45), r, int((430 if k == 'stone' else 330) * L), o.get('tint', (.42, .52, .32)), size=(.14, .24))
         elif p != 'none':
-            for i in range(max(1, int(L / .45))): props.prop(b, p, -L / 2 + (i + .5) * L / max(1, int(L / .45)) + r.uniform(-.05, .05), r.uniform(-.05, .05), H - .1, rz=r.uniform(0, 360), scale=r.uniform(.8, 1.15))
+            if L * W > .9: leaf_mass(b, -L / 2 + .05, L / 2 - .05, -W / 2 + .03, W / 2 - .03, H - .08, H + .16, r, int(300 * L * W), o.get('tint', (.34, .45, .27)), size=(.09, .17))      # low plants that cover the soil
+            n = max(1, int(L / .5)); big = 1.65 if L * W > .9 else 1
+            for i in range(n): props.prop(b, p, -L / 2 + (i + .5) * L / n + r.uniform(-.05, .05), r.uniform(-.22, .22) * W, H - .1, rz=r.uniform(0, 360), scale=r.uniform(.85, 1.15) * big)
     d = math.radians(o.get('heading', 0)); c, s = math.cos(d), math.sin(d); b.colliders.append(('poly', [(x + u * c + v * s, y - u * s + v * c) for u, v in ((-L / 2, -W / 2), (L / 2, -W / 2), (L / 2, W / 2), (-L / 2, W / 2))], gz(x, y), gz(x, y) + H + .3))
 def hedge(b, o):
     p = np.array(o['path'], float); w, h = o.get('width', .7), o.get('height', .8)

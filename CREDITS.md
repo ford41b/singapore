@@ -7,7 +7,7 @@ Everything in this project is either self-made, public domain (CC0), or open dat
 | Building outlines, roads, water, trees, names (`city/source/osm`) | © OpenStreetMap contributors, fetched 24 December 2026 through public Overpass mirrors | [ODbL 1.0](https://www.openstreetmap.org/copyright). Show "© OpenStreetMap contributors" wherever the city is published. |
 | Surface textures (`city/source/textures`) | [Poly Haven](https://polyhaven.com); names in `city/source/assets.json` | CC0 |
 | Small props and plants (`city/source/models`) | [Poly Haven](https://polyhaven.com); names in `city/source/assets.json` | CC0 |
-| Skies (`city/source/skies`) | [Poly Haven](https://polyhaven.com): industrial_sunset_puresky, kloofendal_28d_misty_puresky, kloppenheim_07_puresky | CC0 |
+| Skies (`city/source/skies`) | [Poly Haven](https://polyhaven.com): industrial_sunset_puresky, sunflowers_puresky, kloppenheim_07_puresky | CC0 |
 | Lettering on signs (`city/source/fonts`) | Google Fonts: Abril Fatface, Bebas Neue, Lobster, Pacifico, Cinzel, ZCOOL XiaoWei, Ma Shan Zheng, ZCOOL HuangYou, Righteous, Josefin Sans, Poiret One, Limelight, Overpass, Noto Serif TC | SIL Open Font License 1.1 |
 | Encaustic, flower and majolica tiles, shop signs, noise, sounds | Drawn or synthesised by code in this repository | Part of this project |
 | Rendering | [three.js](https://threejs.org) r188 | MIT |

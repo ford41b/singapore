@@ -29,9 +29,9 @@ export function noiseTexture( size = 512 ) {
 		for ( let y = 0, i = 0; y < size; y ++ ) { const v = y / size * fy, y0 = Math.floor( v ), ty = v - y0, sy = ty * ty * ( 3 - 2 * ty ), a = ( y0 % fy ) * fx, b = ( ( y0 + 1 ) % fy ) * fx;
 			for ( let x = 0; x < size; x ++, i ++ ) { const u = x / size * fx, x0 = Math.floor( u ), tx = u - x0, sx = tx * tx * ( 3 - 2 * tx ), p = x0 % fx, q = ( x0 + 1 ) % fx; out[ i ] += amp * ( ( g[ a + p ] * ( 1 - sx ) + g[ a + q ] * sx ) * ( 1 - sy ) + ( g[ b + p ] * ( 1 - sx ) + g[ b + q ] * sx ) * sy ); } } };
 	for ( let o = 0; o < 5; o ++ ) { layer( ch[ 0 ], 4 << o, 4 << o, .5 ** o, 11 + o ); layer( ch[ 1 ], 16 << Math.min( o, 4 ), 16 << Math.min( o, 4 ), .62 ** o, 31 + o ); layer( ch[ 2 ], 32 << Math.min( o, 3 ), 2 << Math.min( o, 3 ), .6 ** o, 51 + o ); }
-	const d = new Uint8Array( N * 4 ), r = rng( 5 );
-	ch.forEach( ( c, k ) => { let lo = 1e9, hi = - 1e9; for ( const v of c ) { lo = Math.min( lo, v ); hi = Math.max( hi, v ); } for ( let i = 0; i < N; i ++ ) d[ i * 4 + k ] = ( c[ i ] - lo ) / ( hi - lo ) * 255; } );
-	for ( let i = 0; i < N; i ++ ) d[ i * 4 + 3 ] = r() * 256;
-	const t = new THREE.DataTexture( d, size, size, THREE.RGBAFormat ); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
+	const d = new Uint16Array( N * 4 ), r = rng( 5 ), H = THREE.DataUtils.toHalfFloat;          // 16 bits: with 8, wide ripples show contour lines
+	ch.forEach( ( c, k ) => { let lo = 1e9, hi = - 1e9; for ( const v of c ) { lo = Math.min( lo, v ); hi = Math.max( hi, v ); } for ( let i = 0; i < N; i ++ ) d[ i * 4 + k ] = H( ( c[ i ] - lo ) / ( hi - lo ) ); } );
+	for ( let i = 0; i < N; i ++ ) d[ i * 4 + 3 ] = H( r() );
+	const t = new THREE.DataTexture( d, size, size, THREE.RGBAFormat, THREE.HalfFloatType ); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
 export function pixel( r, g, b, a = 1 ) { const h = THREE.DataUtils.toHalfFloat, t = new THREE.DataTexture( new Uint16Array( [ h( r ), h( g ), h( b ), h( a ) ] ), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType ); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }

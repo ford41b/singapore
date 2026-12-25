@@ -132,3 +132,19 @@ It needed 236 MB at the starting point. Now 141 MB with `npm start`, about 10 MB
 - Chairs, handles and leaves further than 25 m away do not hold up the first picture.
 - The development server no longer adds debugging maps to three.js (24 to 11 MB).
 - `npm run world:try` measures it each time and fails above 150 MB.
+
+## Third look at slice 1, next to real photos
+
+Two photos of Cavenagh Bridge (Wikimedia Commons, looked at for comparison only, nothing of them is in the repo) showed what someone who knows the place would have noticed at once:
+
+- **Cavenagh Bridge** had lattice masts. The real ones are heavy granite piers with white iron caps, the railing is a row of cast-iron rings with crosses, the chains are pairs of round rods, and the girders are lit blue at night. Rebuilt that way (`chain bridge` in `city/kit/bridge.py`).
+- **Fullerton Hotel** was too pale and ended too plainly. It is now grey granite with a sloping band of dark red tiles, a set-back top at the published 36.6 m, and golden light behind the giant columns.
+- **UOB Plaza, Six Battery Road and the Bank of China** had long bands of glass. The real ones have separate windows in stone, so there are three new or changed patterns in `facades.json`.
+- **Blue hour** was too pale. The sky is now 5 lux instead of 8.5 and the picture is exposed half a stop longer, so the lamps win.
+- **Afternoon** had an empty sky. It now has piles of cumulus over a white horizon (Poly Haven, *sunflowers*, CC0), and the sun stands at 32 degrees, about 5 pm.
+- **Night** clouds were too bright and had flat, clipped patches. They are softer now.
+
+Two flaws of the renderer came up on the way:
+
+- **Speckled river.** Ripples finer than a pixel made each pixel flip between sky and building. They are now filtered out and widen the blur of the reflection by the same amount. The ripple texture has 16 bits, because 8 bits left contour lines.
+- **Blotches in dark corners.** A bake with 700 rays per point served as the truth. Against it the old smoothing made flat walls worse, not better (error of the worst 5 %: 12.6 % with it, 7.2 % without), and it left small patches grainy. The new one measures how grainy each spot is and smooths only that much: 5.5 % on lit walls, and a quarter less error in the darkest strips. Two further ideas (replacing stray points by their neighbours, plain averaging inside grain) measured worse and were dropped. What is left is a lack of rays, so the afternoon gets 40 per point instead of 24.

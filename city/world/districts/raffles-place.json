@@ -1479,14 +1479,14 @@
       "type": "tower",
       "area": "near",
       "name": "BOC",
-      "description": "BOC, 168 m, concrete bands",
+      "description": "Bank of China: the old white tower in front, the taller grey one behind",
       "height": 168.0,
       "height_source": "osm height",
       "parts": [
         {
           "from": 0,
           "to": 168.0,
-          "facade": "concrete bands",
+          "facade": "aluminium curtain",
           "outline": [
             [-255.94, -136.83], [-261.35, -134.48], [-263.64, -129.65], [-264.77, -130.19], [-267.42, -124.74],
             [-266.15, -124.13], [-267.51, -121.24], [-264.77, -119.98], [-260.94, -110.2], [-262.66, -106.83],
@@ -1498,7 +1498,7 @@
         {
           "from": 0,
           "to": 11.7,
-          "facade": "concrete bands",
+          "facade": "white punched",
           "outline": [
             [-234.4, -115.63], [-225.79, -132.98], [-227.65, -142.31], [-242.17, -149.43], [-243.17, -147.41],
             [-229.22, -140.56], [-227.46, -132.76], [-235.66, -116.25]
@@ -1507,7 +1507,7 @@
         {
           "from": 0,
           "to": 27.3,
-          "facade": "concrete bands",
+          "facade": "white punched",
           "outline": [
             [-264.77, -130.19], [-263.64, -129.65], [-261.35, -134.48], [-255.94, -136.83], [-252.5, -135.22],
             [-252.86, -130.51], [-250.14, -129.23], [-241.07, -146.38], [-253.86, -152.64]
@@ -1516,7 +1516,7 @@
         {
           "from": 0,
           "to": 62.4,
-          "facade": "concrete bands",
+          "facade": "white punched",
           "outline": [
             [-233.16, -121.28], [-227.46, -132.76], [-229.22, -140.56], [-241.07, -146.38], [-250.14, -129.23],
             [-241.29, -125.1], [-238.2, -128.69], [-234.76, -127.09]
@@ -1525,7 +1525,7 @@
         {
           "from": 0,
           "to": 23.4,
-          "facade": "concrete bands",
+          "facade": "white punched",
           "outline": [
             [-262.66, -106.83], [-260.94, -110.2], [-264.77, -119.98], [-267.51, -121.24], [-266.15, -124.13],
             [-267.42, -124.74], [-273.58, -112.07]
@@ -1534,7 +1534,7 @@
         {
           "from": 0,
           "to": 23.4,
-          "facade": "concrete bands",
+          "facade": "white punched",
           "outline": [
             [-236.94, -110.12], [-238.39, -110.82], [-239.54, -108.34], [-243.69, -110.26], [-255.73, -107.47],
             [-257.34, -104.27], [-243.1, -97.45]
@@ -3566,14 +3566,14 @@
       "type": "tower",
       "area": "near",
       "name": "Six Battery Road",
-      "description": "Six Battery Road, 174 m, pale stone bands",
+      "description": "Six Battery Road, 174 m, brown granite with separate windows",
       "height": 174.0,
       "height_source": "osm height",
       "parts": [
         {
           "from": 0,
           "to": 174.0,
-          "facade": "pale stone bands",
+          "facade": "brown granite",
           "outline": [[-254.76, -154.81], [-331.14, -189.12], [-336.39, -186.56], [-332.73, -136.02], [-275.19, -109.29]]
         }
       ],

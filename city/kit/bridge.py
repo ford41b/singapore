@@ -8,40 +8,52 @@ import terrain, ground
 def build(o, ctx=None):
     b = Builder(o['id'], 8.0); {'chain bridge': chain, 'road bridge': road, 'footbridge': foot}[o['type']](b, o); return b
 def chain(b, o):
-    A, B = np.array(o['path'][0], float), np.array(o['path'][-1], float); L = np.linalg.norm(B - A); d = (B - A) / L; W = o.get('width', 9.5); zd = o.get('deck', 3.4); rise = o.get('camber', .55); col = colour(o.get('colour'), 'off white'); m = 'painted metal'; inner = W / 2 - 1.75; H = o.get('pylon', 6.4); inset = o.get('inset', 9.0); warm = colour(o.get('light'), '#ffc98a'); zf = lambda x: zd + rise * (1 - (2 * x / L - 1) ** 2)
+    A, B = np.array(o['path'][0], float), np.array(o['path'][-1], float); L = np.linalg.norm(B - A); d = (B - A) / L; W = o.get('width', 9.5); zd = o.get('deck', 3.4); rise = o.get('camber', .55); col = colour(o.get('colour'), 'off white'); m = 'painted metal'; inner = W / 2 - 1.75; H = o.get('pylon', 7.6); inset = o.get('inset', 3.6); gird = colour(o.get('girders'), '#5d6f86'); strip = o.get('strip_light'); warm = colour(o.get('light'), '#ffc98a'); zf = lambda x: zd + rise * (1 - (2 * x / L - 1) ** 2)
     with b.at(A[0], A[1], 0, rz=math.degrees(math.atan2(d[1], d[0]))), b.using(mat=m, tint=col, base=-100, grime=.3, streak=.3):
         xs = np.linspace(0, L, int(L / 2.5) + 1)
         for x0, x1 in zip(xs, xs[1:]):
             z0, z1 = zf(x0), zf(x1)
             b.quad((x0, -inner + .15, z0), (x1, -inner + .15, z1), (x1, inner - .15, z1), (x0, inner - .15, z0), mat='granite slabs', tint=(.86, .8, .74), base=-100)
             for s in (-1, 1): e0, e1 = (inner + .2) * s, (W / 2) * s; lo, hi = min(e0, e1), max(e0, e1); b.quad((x0, lo, z0), (x1, lo, z1), (x1, hi, z1), (x0, hi, z0), mat='granite slabs', tint=(.86, .8, .74), base=-100); b.box(x0, (inner) * s - .16, z0 - .05, x1 + .01, inner * s + .16, z0 + .12, bevel=.01, light='vert')
-            b.quad((x0, W / 2, z0 - .5), (x1, W / 2, z1 - .5), (x1, -W / 2, z1 - .5), (x0, -W / 2, z0 - .5), tint=shade(col, .7)); b.box(x0 - .08, -W / 2, z0 - .85, x0 + .08, W / 2, z0 - .5, bevel=0, light='vert', detail=1, tint=shade(col, .7))
+            b.quad((x0, W / 2, z0 - .5), (x1, W / 2, z1 - .5), (x1, -W / 2, z1 - .5), (x0, -W / 2, z0 - .5), tint=shade(gird, .8)); b.box(x0 - .1, -W / 2 - .5, z0 - .98, x0 + .1, W / 2 + .5, z0 - .6, bevel=0, light='vert', tint=gird)                      # cross beams that stick out on both sides
             for s in (-1, 1):                                              # riveted edge girder
-                y = W / 2 * s; q = [(x0, y, z0 - .85), (x1, y, z1 - .85), (x1, y, z1 + .06), (x0, y, z0 + .06)]; q2 = [(p[0], y + .03 * s, p[2]) for p in q]; b.quad(*(q2 if s < 0 else [q2[1], q2[0], q2[3], q2[2]])); b.quad(*([q[1], q[0], q[3], q[2]] if s < 0 else q)); [b.box(x0, y - .12, z0 + k, x1 + .005, y + .12, z0 + k + .05, bevel=0, light='vert') for k in (-.87, .04)]
-        for s in (-1, 1):                                                  # lattice parapet
-            y = W / 2 * s - .02 * s; h = 1.12; n = int(L / .42); X = np.linspace(0, L, n + 1); b.tube([(x, y, zf(x) + h) for x in xs], .04, 8); b.tube([(x, y, zf(x) + .16) for x in xs], .025, 6)
-            for x0, x1 in zip(X, X[1:]): z0, z1 = zf(x0), zf(x1); b.tube([(x0, y, z0 + .16), (x1, y, z1 + h)], .012, 4, detail=1); b.tube([(x1, y, z1 + .16), (x0, y, z0 + h)], .012, 4, detail=1)
-            for x in X[::6]: b.box(x - .03, y - .03, zf(x) + .05, x + .03, y + .03, zf(x) + h + .02, bevel=.005, light='vert')
+                y = W / 2 * s; q = [(x0, y, z0 - .85), (x1, y, z1 - .85), (x1, y, z1 + .06), (x0, y, z0 + .06)]; q2 = [(p[0], y + .03 * s, p[2]) for p in q]; b.quad(*(q2 if s < 0 else [q2[1], q2[0], q2[3], q2[2]]), tint=gird); b.quad(*([q[1], q[0], q[3], q[2]] if s < 0 else q), tint=gird); [b.box(x0, y - .12, z0 + k, x1 + .005, y + .12, z0 + k + .05, bevel=0, light='vert', tint=gird) for k in (-.87, .04)]
+                if strip:                                                  # a thin line of light at the foot of the railing and one on the girder's lower lip, both facing up
+                    for k in (.092, -.818): e0, e1 = sorted((y + .045 * s, y + .105 * s)); b.quad((x0, e0, z0 + k), (x1, e0, z1 + k), (x1, e1, z1 + k), (x0, e1, z0 + k), mat='floodlight', tint=colour(strip), glow=o.get('strip_strength', .05), light='vert')
+        for s in (-1, 1):                                                  # cast iron parapet: a ring and a cross in every panel
+            y = W / 2 * s - .02 * s; h = 1.14; n = int(L / 1.02); X = np.linspace(0, L, n + 1)
+            for hh, w in ((h, .045), (.14, .035)):
+                for x0, x1 in zip(xs, xs[1:]): b.tube([(x0, y, zf(x0) + hh), (x1, y, zf(x1) + hh)], w * .8, 6)
+            lo, hi = .16, h - .02; R = (hi - lo) / 2; a = np.linspace(0, 2 * math.pi, 19)
+            for x0, x1 in zip(X, X[1:]):
+                xm, z = (x0 + x1) / 2, zf((x0 + x1) / 2) + (lo + hi) / 2; b.tube([(xm + math.cos(q) * R, y, z + math.sin(q) * R) for q in a], .02, 5, light='vert'); b.tube([(xm + math.cos(q) * .1, y, z + math.sin(q) * .1) for q in a[::2]], .016, 4, detail=1, light='vert')
+                for sx in (-1, 1): c = (x1 - x0) / 2; b.tube([(xm - c, y, z - R * sx), (xm + c, y, z + R * sx)], .015, 4, detail=1, light='vert')
+            for x in X: b.box(x - .028, y - .034, zf(x) + .05, x + .028, y + .034, zf(x) + h + .03, bevel=.005, light='vert')
         tops = []
         for px in (inset, L - inset):
             for s in (-1, 1):
                 y = inner * s; z0 = zf(px)
-                with b.at(px, y, z0):                                       # open iron pylon with moulded cap
-                    b.box(-.62, -.42, -2.4, .62, .42, .5, bevel=.03, light='vert'); b.box(-.7, -.5, .5, .7, .5, .62, bevel=.02, light='vert')
-                    for sx in (-1, 1):
-                        for sy in (-1, 1): b.boxes([(sx * .42, sy * .24, (H + .62) / 2)], [(.16, .14, H - .62)], bevel=.012, light='vert')
-                    for k in np.arange(1.0, H - .5, .62):
-                        for sy in (-1, 1): b.tube([(-.4, sy * .24, k), (.4, sy * .24, k + .6)], .022, 4, detail=1); b.tube([(.4, sy * .24, k), (-.4, sy * .24, k + .6)], .022, 4, detail=1)
-                        for sx in (-1, 1): b.tube([(sx * .42, -.22, k), (sx * .42, .22, k + .6)], .018, 4, detail=1)
-                    b.box(-.66, -.46, H, .66, .46, H + .16, bevel=.02, light='vert'); b.box(-.78, -.56, H + .16, .78, .56, H + .3, bevel=.03, light='vert'); b.box(-.5, -.36, H + .3, .5, .36, H + .62, bevel=.04, light='vert'); b.lathe([(.3, H + .62), (.34, H + .7), (.2, H + .84), (.12, H + .9), (.17, H + 1.05), (.1, H + 1.2), (.001, H + 1.25)], 14)
-                    b.quad((-.3, -.1, .64), (.3, -.1, .64), (.3, .1, .64), (-.3, .1, .64), mat='floodlight', tint=colour(o.get('floodlights'), '#ffb765'), glow=.35, light='vert')
-                tops.append((px, y, z0 + H - .2)); mid = L / 2
-                for sg, reach in ((1, L / 2 - inset), (-1, inset)):              # straight stays made of flat eyebars
+                with b.at(px, y, z0):                                       # granite pier with an iron cap, as heavy as it looks
+                    stone = dict(mat='stone blocks', tint=(.80, .77, .72), grime=.35, streak=.5, base=0); iron = dict(mat='painted metal', tint=col, light='vert')
+                    b.box(-1.18, -.98, -3.2, 1.18, .98, .85, bevel=.04, **stone); b.box(-1.24, -1.04, .85, 1.24, 1.04, 1.02, bevel=.04, light='vert', **stone); b.box(-1.0, -.8, 1.02, 1.0, .8, H * .66, bevel=.05, **stone)
+                    for k in np.arange(1.02 + .56, H * .66 - .2, .56):       # deep joints between the courses
+                        b.box(-1.012, -.812, k - .018, 1.012, .812, k + .018, bevel=0, light='vert', detail=1, mat='stone blocks', tint=(.42, .40, .37))
+                    b.box(-1.1, -.9, H * .66, 1.1, .9, H * .66 + .16, bevel=.03, **iron); b.box(-.94, -.74, H * .66 + .16, .94, .74, H - .18, bevel=.02, **iron)
+                    for sy in (-1, 1): b.box(*((-.66, -.80, H * .66 + .42, .66, -.735, H - .42) if sy < 0 else (-.66, .735, H * .66 + .42, .66, .80, H - .42)), bevel=.02, **iron)      # panels on the four faces
+                    for sx in (-1, 1): b.box(*((-1.0, -.48, H * .66 + .42, -.935, .48, H - .42) if sx < 0 else (.935, -.48, H * .66 + .42, 1.0, .48, H - .42)), bevel=.02, **iron)
+                    b.box(-1.06, -.86, H - .18, 1.06, .86, H - .02, bevel=.03, **iron); b.box(-1.24, -1.04, H - .02, 1.24, 1.04, H + .16, bevel=.04, **iron); b.box(-.98, -.78, H + .16, .98, .78, H + .34, bevel=.05, **iron)
+                    for (x0, y0), (x1, y1) in zip([(-.9, -.7), (.9, -.7), (.9, .7), (-.9, .7)], [(.9, -.7), (.9, .7), (-.9, .7), (-.9, -.7)]): b.quad((x0, y0, H + .34), (x1, y1, H + .34), (x1 * .22, y1 * .28, H + .86), (x0 * .22, y0 * .28, H + .86), **iron)
+                    b.lathe([(.2, H + .84), (.24, H + .92), (.1, H + 1.02), (.07, H + 1.1), (.15, H + 1.24), (.15, H + 1.32), (.04, H + 1.46), (.02, H + 1.9), (.001, H + 1.95)], 14, **iron)
+                    if o.get('floodlights'):
+                        for sx in (-1, 1): b.quad(*[(sx * 1.45 + u, v, .06 + .02) for u, v in ((-.14, -.3), (.14, -.3), (.14, .3), (-.14, .3))], mat='floodlight', tint=colour(o['floodlights']), glow=.3, light='vert')
+                w = b.world([[px, y, 0]])[0]; c, sn = d; b.colliders.append(('poly', [(w[0] + u * c - v * sn, w[1] + u * sn + v * c) for u, v in ((-1.2, -1), (1.2, -1), (1.2, 1), (-1.2, 1))], z0 - 1, z0 + H))
+                tops.append((px, y, z0 + H - .5)); mid = L / 2
+                for sg, reach in ((1, L / 2 - inset), (-1, inset + 4.5)):        # straight stays: pairs of round rods with a joint every few metres
                     for f in ((.28, .52, .76, 1.0) if sg > 0 else (1.0, .62)):
-                        ex = px + sg * reach * f; end = np.array([ex, y, zf(ex) + .1]); st = np.array([px + sg * .3, y, z0 + H - .25 - .16 * (1 - f)]); nseg = max(2, int(np.linalg.norm(end - st) / 3.2)); t = np.linspace(0, 1, nseg + 1)[:, None]; p = st * (1 - t) + end * t
-                        for off in (-.07, .07): b.tube(p + [0, off, 0], .035, 5)
-                        for q in p[1:-1]: b.box(q[0] - .1, q[1] - .11, q[2] - .1, q[0] + .1, q[1] + .11, q[2] + .1, bevel=.02, light='vert', detail=1)
-        for x in np.arange(3, L - 2, 6.2):                                   # small lamps along the parapet
+                        ex = px + sg * reach * f; end = np.array([ex, y, zf(ex) + .1 if 0 < ex < L else zf(0) - .5]); st = np.array([px + sg * .9, y, z0 + H - .45 - .55 * (1 - f)]); nseg = max(2, int(np.linalg.norm(end - st) / 3.2)); t = np.linspace(0, 1, nseg + 1)[:, None]; p = st * (1 - t) + end * t
+                        for off in (-.11, .11): b.tube(p + [0, off, 0], .05, 7)
+                        for q in p[1:-1]: b.box(q[0] - .11, q[1] - .18, q[2] - .11, q[0] + .11, q[1] + .18, q[2] + .11, bevel=.03, light='vert')
+        for x in np.arange(3, L - 2, 6.2) if o.get('lamps') else ():         # small lamps along the parapet
             for s in (-1, 1):
                 with b.at(x, W / 2 * s - .02 * s, zf(x) + 1.16): b.lathe([(.05, 0), (.03, .05), (.025, .32), (.07, .36)], 8); b.lathe([(.07, .36), (.13, .47), (.13, .56), (.05, .68), (.001, .7)], 10, mat='lamp', tint=warm, glow=.16)
     ab = o.get('abutment', 5.0)

@@ -3275,8 +3275,9 @@
       "kind": "stone",
       "size": [2.6, 0.9],
       "heading": 150,
-      "plants": "shrub_03",
-      "growth": 0.75
+      "plants": "hedge",
+      "growth": 0.62,
+      "tint": [0.4, 0.54, 0.28]
     },
     {
       "id": "empress-place/bridge-head-planter-2",
@@ -3287,8 +3288,9 @@
       "kind": "stone",
       "size": [2.6, 0.9],
       "heading": 150,
-      "plants": "fern_02",
-      "growth": 0.75
+      "plants": "hedge",
+      "growth": 0.5,
+      "tint": [0.46, 0.5, 0.3]
     },
     {
       "id": "empress-place/bridge-head-tree-1",

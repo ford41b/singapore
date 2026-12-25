@@ -5,13 +5,13 @@
  "sky": {
   "photo": "industrial_sunset_puresky",
   "turn": 159,
-  "lux": 8.5,
+  "lux": 5.0,
   "clip": 99.6,
   "saturation": 0.95,
   "contrast": 1.05,
   "tint": [
-   0.62,
-   0.86,
+   0.55,
+   0.87,
    1.5
   ],
   "zenith_tint": [
@@ -32,10 +32,10 @@
  "glow": {
   "lamps": 3400,
   "street": 3400,
-  "signs": 62,
+  "signs": 56,
   "neon": 300,
-  "flood": 9000,
-  "windows": 26
+  "flood": 11000,
+  "windows": 22
  },
  "office_lit": 0.55,
  "wetness": 1.0,
@@ -45,10 +45,19 @@
   "colour_from": "sky"
  },
  "exposure": {
-  "ev": 2.95,
+  "ev": 2.45,
   "auto": 0.35
  },
  "wind": 0.35,
  "traffic": 0.8,
- "car_light": 1
+ "car_light": 1,
+ "grade": {
+  "contrast": 1.06,
+  "saturation": 1.1,
+  "tint": [
+   1,
+   1,
+   1
+  ]
+ }
 }

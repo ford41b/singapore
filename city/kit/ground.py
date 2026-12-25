@@ -101,6 +101,14 @@ def tactile(b, o): sweep(b, o['path'], [(o.get('width', .6) / 2, .004), (-o.get(
 def river_wall(b, o):
     """wall down to the water with a stone coping; water on the right of travel"""
     c = o.get('coping', .5); top = colour(o.get('coping_colour'), 'pale stone'); s = o.get('surface', 'river wall'); wl = colour(o.get('colour'), 'white'); z = o.get('ground')
+    if o.get('detail') == 'far':                                             # a shore nobody walks along: coping, wall and a dark foot
+        p, _ = resample(o['path'], 9.0); H = terrain.height(p[:, 0], p[:, 1])
+        for a, d, h0, h1 in zip(p, p[1:], H, H[1:]):
+            if np.linalg.norm(d - a) < .05: continue
+            n = unit(d - a); n = np.array([-n[1], n[0]]) * 1.2; k = dict(mat=s, light='vert', step=9, base=.15)
+            b.quad((*a, .45), (*d, .45), (*d, h1 + .06), (*a, h0 + .06), tint=wl, streak=.8, grime=.5, **k); b.quad((*a, -.25), (*d, -.25), (*d, .45), (*a, .45), tint=tuple(np.array((.45, .47, .38)) * wl), grime=.9, **k)
+            b.quad((*a, h0 + .06), (*d, h1 + .06), (*(d + n), h1 + .06), (*(a + n), h0 + .06), mat='pale granite', tint=top, light='vert', step=9)
+        return
     P = o['path']; sweep(b, P, [(-c, .0), (-c, .06), (-c + .02, .08), (.05, .08), (.07, .06), (.07, -.12), (.05, -.14), (0, -.14)][::-1], step=2.4, z=z, mat='pale granite', tint=top, base=-100, density=12, streak=.3)
     p, _ = resample(P, 3.0); H = terrain.height(p[:, 0], p[:, 1]) if z is None else np.full(len(p), z)
     for i in range(len(p) - 1):

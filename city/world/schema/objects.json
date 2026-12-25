@@ -1795,6 +1795,14 @@
     "solid": {
      "is": "yes or no",
      "about": "stops walkers"
+    },
+    "detail": {
+     "is": "one of",
+     "options": [
+      "full",
+      "far"
+     ],
+     "about": "\"far\" for a shore nobody walks along"
     }
    }
   },

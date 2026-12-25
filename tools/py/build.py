@@ -1,7 +1,7 @@
 """Builds the city: geometry, light and textures. Only what changed since last time is redone.
 
     build.py [--draft|--final] [--district name] [--state name] [--no-light]"""
-import functools, sys, os, json, time, glob, hashlib, argparse, shutil
+import contextlib, functools, sys, os, json, time, glob, hashlib, argparse, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BAKE_VERSION = 'light 9'      # raise this when bake.py changes the way light looks
@@ -13,11 +13,20 @@ B = os.path.join(CITY, 'build'); LIGHT_RADIUS = 45.0; FORMAT = 1      # raise FO
 # draft: quick light for the areas that changed. final: clean light, also for neighbours and for areas still at draft quality
 Q = {'draft': dict(spp=8, dir=3, size=1024), 'final': dict(spp=48, dir=16, size=1024), 'rough': dict(spp=3, dir=0, size=1024)}
 def sha(*p): return hashlib.sha1('\0'.join(map(str, p)).encode()).hexdigest()[:14]
+@contextlib.contextmanager
+def only_one():
+    """two builds may run side by side, for example on different districts: they take turns when they write the shared files"""
+    os.makedirs(os.path.join(B, 'cache'), exist_ok=True)
+    with open(os.path.join(B, 'cache/lock'), 'w') as f:
+        try: import fcntl; fcntl.flock(f, fcntl.LOCK_EX)
+        except ImportError: pass
+        yield
 def save_manifest(man, mine, done=True):
     """done=False: in the middle of a long build only the finished area is written, so settings changed meanwhile are not rolled back"""
-    p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, chunks=ch) if not done else dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
+    with only_one():
+        p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, chunks=ch) if not done else dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
 def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
-def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else (open(p + '.new', 'w').write(t), os.replace(p + '.new', p)))
+def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); (None if os.path.exists(p) and open(p).read() == t else (open(p + f'.{os.getpid()}.new', 'w').write(t), os.replace(p + f'.{os.getpid()}.new', p)))
 def chunks_of(d):
     """objects grouped by their 'area' (default: one per district); each area is one download"""
     out = {}
@@ -141,7 +150,10 @@ def main():
     man.pop('probes', None); man['terrain'] = terrain_table(); man['edges'] = walk.edges([o for d in worldio.districts() for o in worldio.read(d)['objects'] if not o.get('hidden') and o['type'] in ('paving', 'road')]); man['sounds'] = sound_table(); man['viewpoints'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('viewpoints', []); man['benchmark'] = J(os.path.join(WORLD, 'viewpoints.json'), {}).get('benchmark'); man['traffic'] = J(os.path.join(WORLD, 'traffic.json'))
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
-    json.dump(where, open(os.path.join(B, 'objects.json'), 'w'), separators=(',', ':')); save_manifest(man, set(todo)); sweep(man)
+    with only_one():
+        p = os.path.join(B, 'objects.json'); mine = {o['id'] for cid in todo for o in areas[cid]}; every = {o['id'] for obs in areas.values() for o in obs}; now = {k: v for k, v in {**where, **J(p, {}), **{k: v for k, v in where.items() if k in mine}}.items() if k in every}
+        open(p + '.new', 'w').write(json.dumps(now, separators=(',', ':'))); os.replace(p + '.new', p)
+    save_manifest(man, set(todo)); sweep(J(os.path.join(B, 'manifest.json')))
     if quiet: print(f'{quiet} area(s) unchanged')
     if later: print('Light from the change has not reached these neighbours yet (npm run world:build -- --final does that):\n  ' + '\n  '.join(later))
     print('built in', round(time.time() - t0), 's')

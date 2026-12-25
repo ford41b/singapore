@@ -89,7 +89,8 @@ def lines(b, o):
             for a in np.arange(.3, L.length - .4, 1.2): strip(a, a + .6, ww=o.get('width', 3))
         elif kind == 'stop': strip(0, L.length, ww=.3)
 def kerb(b, o):
-    """granite kerb along a path, road on the right of travel"""
+    """granite kerb along a path, road on the right of travel; "flush": an edging stone level with both sides"""
+    if o.get('flush'): sweep(b, o['path'], [(.075, .003), (-.075, .003)], closed=o.get('closed', False), step=2.4, mat=o.get('surface', 'pale granite'), tint=colour(o.get('colour'), 'pale stone'), base=-100, grime=.5, caps=False); return
     sweep(b, o['path'], [(.0, -.14), (.0, -.015), (-.015, 0), (-.16, 0)], closed=o.get('closed', False), step=2.4, mat=o.get('surface', 'pale granite'), tint=colour(o.get('colour'), 'pale stone'), base=-100, grime=.5, caps=False)
 def drain(b, o):
     w = o.get('width', .36); sweep(b, o['path'], [(-w / 2, .001), (-w / 2 - .06, .001)], step=3, mat='pale granite', tint=(.7, .7, .7), base=-100, caps=False); sweep(b, o['path'], [(w / 2 + .06, .001), (w / 2, .001)], step=3, mat='pale granite', tint=(.7, .7, .7), base=-100, caps=False)

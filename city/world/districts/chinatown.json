@@ -28687,6 +28687,563 @@
       "area": "road-11",
       "outline": [[-929.99, -379.27], [-932.03, -377.98], [-929.99, -377.98]],
       "surface": "granite slabs"
+    },
+    {
+      "id": "chinatown/lane-edge-1",
+      "type": "kerb",
+      "flush": true,
+      "area": "b1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -341.78], [-1200.0, -341.71], [-1200.0, -338.31], [-1199.89, -338.13]]
+    },
+    {
+      "id": "chinatown/lane-edge-2",
+      "type": "kerb",
+      "flush": true,
+      "area": "c3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -474.38], [-1200.0, -474.32], [-1200.0, -470.98], [-1199.89, -470.79]]
+    },
+    {
+      "id": "chinatown/lane-edge-3",
+      "type": "kerb",
+      "flush": true,
+      "area": "c4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -517.58], [-1200.0, -517.52], [-1200.0, -511.57], [-1199.89, -511.37]]
+    },
+    {
+      "id": "chinatown/lane-edge-4",
+      "type": "kerb",
+      "flush": true,
+      "area": "b1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.9, -346.89], [-1200.0, -346.83], [-1200.0, -341.72], [-1199.89, -341.79]]
+    },
+    {
+      "id": "chinatown/lane-edge-5",
+      "type": "kerb",
+      "flush": true,
+      "area": "b1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -338.11], [-1200.0, -338.29], [-1200.0, -332.13], [-1199.89, -332.19]]
+    },
+    {
+      "id": "chinatown/lane-edge-6",
+      "type": "kerb",
+      "flush": true,
+      "area": "b2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1200.0, -407.63], [-1200.0, -403.65], [-1196.0, -406.25]]
+    },
+    {
+      "id": "chinatown/lane-edge-7",
+      "type": "kerb",
+      "flush": true,
+      "area": "b2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.9, -416.04], [-1200.0, -415.98], [-1200.0, -412.62]]
+    },
+    {
+      "id": "chinatown/lane-edge-8",
+      "type": "kerb",
+      "flush": true,
+      "area": "b2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1160.2, -390.0], [-1160.33, -390.0], [-1160.75, -389.5], [-1161.36, -388.95]]
+    },
+    {
+      "id": "chinatown/lane-edge-9",
+      "type": "kerb",
+      "flush": true,
+      "area": "b2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-1167.84, -402.0], [-1167.98, -402.0], [-1167.43, -401.1], [-1166.28, -401.25], [-1165.68, -401.24],
+        [-1165.09, -401.17], [-1164.0, -400.88], [-1164.0, -401.0]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-10",
+      "type": "kerb",
+      "flush": true,
+      "area": "c1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1087.05, -375.58], [-1086.99, -375.48], [-1083.05, -377.73], [-1083.08, -377.79]]
+    },
+    {
+      "id": "chinatown/lane-edge-11",
+      "type": "kerb",
+      "flush": true,
+      "area": "c2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1170.0, -405.36], [-1167.98, -402.0], [-1167.84, -402.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-12",
+      "type": "kerb",
+      "flush": true,
+      "area": "c2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-1164.0, -401.0], [-1164.0, -400.88], [-1162.87, -400.32], [-1162.38, -399.98], [-1161.72, -399.36],
+        [-1161.91, -399.68]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-13",
+      "type": "kerb",
+      "flush": true,
+      "area": "c2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-1159.24, -395.26], [-1159.47, -395.64], [-1159.17, -394.43], [-1159.13, -393.25], [-1159.2, -392.66],
+        [-1159.5, -391.51], [-1159.74, -390.96], [-1160.33, -390.0], [-1160.2, -390.0]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-14",
+      "type": "kerb",
+      "flush": true,
+      "area": "c3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-1195.69, -498.0], [-1195.82, -498.0], [-1190.7, -488.95], [-1190.77, -487.75], [-1191.19, -486.46],
+        [-1191.96, -485.2], [-1200.0, -480.51], [-1200.0, -474.33], [-1199.89, -474.39]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-15",
+      "type": "kerb",
+      "flush": true,
+      "area": "c3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -470.77], [-1200.0, -470.96], [-1200.0, -467.13], [-1199.89, -467.19]]
+    },
+    {
+      "id": "chinatown/lane-edge-16",
+      "type": "kerb",
+      "flush": true,
+      "area": "c3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -460.13], [-1200.0, -460.33], [-1200.0, -451.94], [-1199.89, -451.75]]
+    },
+    {
+      "id": "chinatown/lane-edge-17",
+      "type": "kerb",
+      "flush": true,
+      "area": "c4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1200.0, -530.6], [-1200.0, -517.53], [-1199.89, -517.59]]
+    },
+    {
+      "id": "chinatown/lane-edge-18",
+      "type": "kerb",
+      "flush": true,
+      "area": "c4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1199.89, -511.35], [-1200.0, -511.55], [-1200.0, -505.39], [-1195.82, -498.0], [-1195.69, -498.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-19",
+      "type": "kerb",
+      "flush": true,
+      "area": "d1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1060.11, -391.0], [-1060.05, -390.9], [-1040.39, -402.15], [-1040.42, -402.27]]
+    },
+    {
+      "id": "chinatown/lane-edge-20",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-690.0, 96.12], [-690.0, 96.0], [-690.6, 96.0], [-699.45, 101.83], [-695.32, 108.38]]
+    },
+    {
+      "id": "chinatown/lane-edge-21",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-692.96, 112.09], [-690.8, 115.47], [-684.0, 111.0], [-684.0, 110.86]]
+    },
+    {
+      "id": "chinatown/lane-edge-22",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-732.0, 32.81], [-732.0, 32.68], [-736.75, 35.27], [-733.43, 41.34]]
+    },
+    {
+      "id": "chinatown/lane-edge-23",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-731.35, 45.15], [-729.25, 48.99]]
+    },
+    {
+      "id": "chinatown/lane-edge-24",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-952.22, -330.0], [-952.33, -330.0], [-948.0, -322.13], [-948.0, -322.34]]
+    },
+    {
+      "id": "chinatown/lane-edge-25",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-903.79, -246.0], [-903.94, -246.0], [-900.0, -239.51], [-900.0, -239.7]]
+    },
+    {
+      "id": "chinatown/lane-edge-26",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-945.61, -318.0], [-945.73, -318.0], [-942.0, -311.22], [-942.0, -311.44]]
+    },
+    {
+      "id": "chinatown/lane-edge-27",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-872.7, -193.83], [-872.8, -193.77], [-870.39, -189.73]]
+    },
+    {
+      "id": "chinatown/lane-edge-28",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-866.65, -183.46], [-864.0, -179.12], [-864.0, -179.36]]
+    },
+    {
+      "id": "chinatown/lane-edge-29",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-896.56, -234.0], [-896.68, -234.0], [-895.24, -231.58], [-895.14, -231.64]]
+    },
+    {
+      "id": "chinatown/lane-edge-30",
+      "type": "kerb",
+      "flush": true,
+      "area": "e1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-962.59, -348.0], [-962.73, -348.0], [-961.75, -346.38]]
+    },
+    {
+      "id": "chinatown/lane-edge-31",
+      "type": "kerb",
+      "flush": true,
+      "area": "e3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1033.33, -580.69], [-1034.83, -583.12], [-1034.93, -583.06]]
+    },
+    {
+      "id": "chinatown/lane-edge-32",
+      "type": "kerb",
+      "flush": true,
+      "area": "e4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-1060.04, -623.46], [-1061.01, -624.92], [-1061.55, -625.93], [-1062.83, -629.56], [-1064.16, -632.31],
+        [-1065.37, -634.26]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-33",
+      "type": "kerb",
+      "flush": true,
+      "area": "e4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1062.0, -612.59], [-1062.0, -612.45], [-1055.73, -616.95], [-1057.81, -620.1]]
+    },
+    {
+      "id": "chinatown/lane-edge-34",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-606.5, 169.0], [-606.03, 166.78], [-607.23, 166.33], [-604.39, 155.95], [-603.0, 151.24], [-603.0, 150.65],
+        [-606.53, 144.95], [-607.59, 143.35], [-607.62, 143.51]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-35",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-1",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-623.02, 120.91], [-622.99, 120.78], [-623.53, 120.0], [-623.66, 120.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-36",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-10",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [
+        [-892.83, -296.07], [-893.19, -298.76], [-891.77, -301.65], [-879.0, -309.02], [-880.82, -312.04],
+        [-883.57, -317.04], [-883.67, -316.98]
+      ]
+    },
+    {
+      "id": "chinatown/lane-edge-37",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-954.0, -333.65], [-954.0, -333.01], [-952.33, -330.0], [-952.22, -330.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-38",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-948.0, -322.34], [-948.0, -322.13], [-945.73, -318.0], [-945.61, -318.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-39",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-942.0, -311.44], [-942.0, -311.22], [-940.43, -308.36]]
+    },
+    {
+      "id": "chinatown/lane-edge-40",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-905.67, -356.97], [-905.57, -357.03], [-906.82, -359.28]]
+    },
+    {
+      "id": "chinatown/lane-edge-41",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-916.01, -375.11], [-921.65, -384.38], [-921.76, -384.31]]
+    },
+    {
+      "id": "chinatown/lane-edge-42",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-11",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-960.87, -349.76], [-963.06, -348.55], [-962.73, -348.0], [-962.59, -348.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-43",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-12",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-933.51, -403.88], [-938.4, -411.97]]
+    },
+    {
+      "id": "chinatown/lane-edge-44",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-12",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-984.0, -384.07], [-984.0, -383.03], [-982.65, -380.79]]
+    },
+    {
+      "id": "chinatown/lane-edge-45",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-12",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-991.48, -396.12], [-991.42, -396.0], [-990.0, -396.0], [-990.0, -393.44], [-988.18, -390.14]]
+    },
+    {
+      "id": "chinatown/lane-edge-46",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-13",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-958.18, -447.36], [-958.12, -447.4], [-958.6, -448.27]]
+    },
+    {
+      "id": "chinatown/lane-edge-47",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-16",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1069.68, -606.94], [-1062.0, -612.45], [-1062.0, -612.59]]
+    },
+    {
+      "id": "chinatown/lane-edge-48",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-17",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-1092.0, -659.89], [-1092.0, -660.0], [-1107.15, -660.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-49",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-642.18, 126.78], [-652.34, 107.41], [-656.24, 101.16], [-658.66, 95.9], [-662.4, 89.74]]
+    },
+    {
+      "id": "chinatown/lane-edge-50",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-630.63, 109.39], [-633.2, 105.38], [-636.27, 125.48], [-636.38, 125.51]]
+    },
+    {
+      "id": "chinatown/lane-edge-51",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-684.0, 110.86], [-684.0, 111.0], [-679.4, 107.97], [-674.77, 108.57], [-670.38, 116.08]]
+    },
+    {
+      "id": "chinatown/lane-edge-52",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-685.3, 90.0], [-685.42, 90.0], [-686.48, 93.29], [-690.0, 95.61], [-690.0, 96.12]]
+    },
+    {
+      "id": "chinatown/lane-edge-53",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-623.66, 120.0], [-623.53, 120.0], [-624.72, 118.26]]
+    },
+    {
+      "id": "chinatown/lane-edge-54",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-2",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-649.6, 79.66], [-650.02, 79.0], [-649.88, 79.66]]
+    },
+    {
+      "id": "chinatown/lane-edge-55",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-3",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-684.89, 88.07], [-684.83, 88.17], [-685.42, 90.0], [-685.3, 90.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-56",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-726.69, 20.96], [-725.06, 23.47], [-726.27, 29.55], [-732.0, 32.68], [-732.0, 32.81]]
+    },
+    {
+      "id": "chinatown/lane-edge-57",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-4",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-699.9, 22.49], [-699.95, 22.39], [-701.32, 22.92]]
+    },
+    {
+      "id": "chinatown/lane-edge-58",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-5",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-767.02, -19.87], [-764.45, -15.19], [-754.53, -19.94], [-751.1, -18.76], [-751.04, -18.66]]
+    },
+    {
+      "id": "chinatown/lane-edge-59",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-5",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-718.05, -42.89], [-718.6, -43.88]]
+    },
+    {
+      "id": "chinatown/lane-edge-60",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-7",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-845.96, -149.74], [-846.0, -149.6], [-844.5, -147.14]]
+    },
+    {
+      "id": "chinatown/lane-edge-61",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-7",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-797.16, -173.21], [-799.08, -176.38], [-799.18, -176.32]]
+    },
+    {
+      "id": "chinatown/lane-edge-62",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-8",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-818.78, -208.47], [-818.68, -208.53], [-823.56, -216.62], [-823.66, -216.57]]
+    },
+    {
+      "id": "chinatown/lane-edge-63",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-8",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-864.0, -179.36], [-864.0, -179.12], [-863.52, -178.33], [-863.41, -178.39]]
+    },
+    {
+      "id": "chinatown/lane-edge-64",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-8",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-830.63, -228.41], [-830.58, -228.44], [-833.88, -234.0], [-834.02, -234.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-65",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-9",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-900.0, -239.7], [-900.0, -239.51], [-896.68, -234.0], [-896.56, -234.0]]
+    },
+    {
+      "id": "chinatown/lane-edge-66",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-9",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-843.38, -249.9], [-843.33, -249.93], [-851.3, -263.35], [-855.53, -270.31]]
+    },
+    {
+      "id": "chinatown/lane-edge-67",
+      "type": "kerb",
+      "flush": true,
+      "area": "road-9",
+      "description": "flush granite edging at the mouth of a back lane",
+      "path": [[-834.02, -234.0], [-833.88, -234.0], [-836.54, -238.47]]
     }
   ],
   "probe_spacing": 26,

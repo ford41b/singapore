@@ -137,7 +137,7 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - A palm's leaves use the surface `palm fronds`; the Merlion's dirt in its hollows is `"stain"` (0 to 1).
 - Car lights on a bridge follow its deck: `height` in `traffic.json` can be a list, one for each point of the path.
 - `rooms.json` says what is behind the glass and how many rooms are lit (`lit`). Pictures follow at once with `--no-light`; the glow on neighbouring walls follows with the next new light.
-- After adding streets from the map, `.venv/bin/python tools/py/seed_lanes.py` removes lane markings that lie over each other.
+- After adding streets from the map, `.venv/bin/python tools/py/seed_lanes.py` removes lane markings that lie over each other. `tools/py/seed_edges.py <district>` lays a flush edging stone where pavement meets the asphalt of a back lane.
 - After a tiny change next to large finished areas, `world:build -- --final --keep-light` keeps the neighbours' light instead of making it again.
 - Undoing a change is quick: replaced final light is kept in `city/build/cache/light` and comes back when the same shape returns.
 - `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.

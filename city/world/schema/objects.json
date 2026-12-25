@@ -1710,6 +1710,10 @@
      "is": "yes or no",
      "about": "join the ends"
     },
+    "flush": {
+     "is": "yes or no",
+     "about": "an edging stone level with the ground on both sides, as at the mouth of a back lane"
+    },
     "surface": {
      "is": "surface",
      "about": "surface"

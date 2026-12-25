@@ -90,7 +90,9 @@ def site_mesh(p, n, mat):
     up = np.where(np.abs(n[:, 2:3]) > .9, [[1., 0, 0]], [[0, 0, 1.]]); T = np.cross(up, n); T /= np.linalg.norm(T, axis=1, keepdims=True); B = np.cross(n, T); r = .004; m = len(p); V = np.stack([p + T * r, p - T * r * .5 + B * r * .87, p - T * r * .5 - B * r * .87], 1).reshape(-1, 3); ob = bscene.mesh('sites', V, np.arange(m * 3).reshape(-1, 3), np.repeat(n, 3, 0), np.full((m * 3, 3), .5), np.zeros((m * 3, 3)), mat=mat)
     for k in ('visible_diffuse', 'visible_glossy', 'visible_shadow', 'visible_transmission', 'visible_camera', 'visible_volume_scatter'): setattr(ob, k, False)
     return ob
-def sort_lamps(g, emi, pane, lampsrc, blockers): F = g['F']; on = (emi[F].max((1, 2)) > .5) & ~pane[F[:, 0]]; lampsrc.append((g['P'], F[on], emi)); blockers.append((g['P'], F[~on]))
+def sort_lamps(g, emi, pane, lampsrc, blockers):
+    F = g['F']; on = (emi[F].max((1, 2)) > .5) & ~pane[F[:, 0]]; far = on & (g['D'][F[:, 0]] == 4); F, on = F[~far], on[~far]      # the far stand-ins of neon tubes would count twice
+    lampsrc.append((g['P'], F[on], emi)); blockers.append((g['P'], F[~on]))
 def texels(g, sheet):
     """place and normal of every point of the light map"""
     import build; q = dict(g); X = build.texel_positions(g, sheet); q['P'] = g['N']; Y = build.texel_positions(q, sheet); return X, Y / np.maximum(np.linalg.norm(Y, axis=-1, keepdims=True), 1e-9)

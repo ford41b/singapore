@@ -165,7 +165,8 @@ class House:
         sg = shop.get('sign')
         if sg:
             u = props.sign_uv(shop.get('name', '')); lit = sg.get('lit', True); where = sg.get('place', 'beam')
-            if where == 'beam': w = min(W - .9, sg.get('width', 3.2)); h = w * u['aspect']; props.sign_board(b, W / 2, -.03, gh - .30, w, min(h, .62), u, lit, colour(sg.get('frame'), 'charcoal'))
+            if sg.get('neon'): at = (W / 2, -.03, gh - .30, W - .9, .62) if where == 'beam' else (W / 2, f - .03, st + 3.2, W - 1.2, .55); props.neon_board(b, *at[:3], min(at[3], sg.get('width', 3.2)), at[4], sg.get('text', shop.get('name', '')), sg.get('font', 'round'), colour(sg['neon']), colour(sg.get('frame'), 'charcoal'), colour(sg['neon_border']) if sg.get('neon_border') else None)
+            elif where == 'beam': w = min(W - .9, sg.get('width', 3.2)); h = w * u['aspect']; props.sign_board(b, W / 2, -.03, gh - .30, w, min(h, .62), u, lit, colour(sg.get('frame'), 'charcoal'))
             elif where == 'inner': w = min(W - 1.2, sg.get('width', 2.6)); h = min(.55, w * u['aspect']); props.sign_board(b, W / 2, f - .03, st + 3.2, w, h, u, lit, colour(sg.get('frame'), 'charcoal'))
             if sg.get('blade'):
                 v = props.sign_uv(shop.get('name', '') + '|blade'); props.blade_sign(b, sg.get('blade_x', W - .35), gh + .55, v, lit, colour(sg.get('frame'), 'charcoal'))

@@ -1,6 +1,12 @@
 {
  "about": "Plain colour names used in the world files. Any value may also be written as #rrggbb.",
  "colours": {
+  "neon red": "#ff1f1f",
+  "neon pink": "#ff2f7e",
+  "neon blue": "#2f9bff",
+  "neon green": "#35ff86",
+  "neon amber": "#ff8a1c",
+  "neon white": "#ffe3bd",
   "white": "#e9e6de",
   "cream": "#e8dcc0",
   "ivory": "#e6dfcd",

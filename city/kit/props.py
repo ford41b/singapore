@@ -53,6 +53,37 @@ def sign_board(b, x, y, z, w, h, u, lit, frame):
         for q in np.linspace(x0 + w2 * .2, x1 - w2 * .2, 3):                      # swan-neck lamps wash a painted board
             b.tube([(q, y - .02, z1 + .04), (q, y - .14, z1 + .2), (q, y - .3, z1 + .22), (q, y - .36, z1 + .16)], .009, 6, mat='painted metal', tint=(.08, .08, .08), detail=1)
             with b.at(q, y - .37, z1 + .15, rx=-35): b.lathe([(.055, -.06), (.05, -.02), (.018, .01), (.001, .012)], 10, mat='painted metal', tint=(.08, .08, .08), detail=1, double=True); b.lathe([(.001, -.045), (.04, -.045)][::-1], 8, mat='lamp', tint=(1, .8, .55), glow=1.4)
+_FONTS = dict(serif='Abril', condensed='Bebas', script='Lobster', brush='Pacifico', roman='Cinzel', round='Righteous', clean='Josefin', thin='Poiret', deco='Limelight')
+@functools.lru_cache(None)
+def letter_lines(text, font):
+    """the outlines of a line of text as closed lines, one unit high from the lowest to the highest point, starting at x = 0"""
+    from fontTools.ttLib import TTFont; from fontTools.pens.basePen import BasePen
+    f = TTFont(os.path.join(CITY, 'source/fonts', _FONTS.get(font, 'Righteous') + '.ttf')); G = f.getGlyphSet(); names = f.getBestCmap(); out = []; x = 0
+    class Lines(BasePen):
+        def _moveTo(s, p): s.l = [p]
+        def _lineTo(s, p): s.l.append(p)
+        def _curveToOne(s, a, c, d): p = np.array(s.l[-1], float); q = np.linspace(0, 1, 9)[1:, None]; s.l += list((1 - q) ** 3 * p + 3 * (1 - q) ** 2 * q * np.array(a) + 3 * (1 - q) * q * q * np.array(c) + q ** 3 * np.array(d))
+        def _closePath(s): out.append(np.array(s.l, float) + (x, 0))
+    for ch in text:
+        g = G[names.get(ord(ch), '.notdef')]; g.draw(Lines(G)); x += g.width
+    A = np.concatenate(out); lo, hi = A.min(0), A.max(0); return [(l - lo) / (hi[1] - lo[1]) for l in out], (hi[0] - lo[0]) / (hi[1] - lo[1])
+def _glass(b, line, y, tint):
+    """one bent glass tube along a closed line in the plane of the wall; from afar a flat strip that shines the same"""
+    from shapely.geometry import LineString
+    r = .0065; L = LineString(np.vstack([line, line[:1]]))
+    if L.length < .05: return
+    q = np.array(L.simplify(.0008).segmentize(.05).coords)[:-1]; b.tube(np.column_stack([q[:, 0], np.full(len(q), y), q[:, 1]]), r, 6, closed=True, mat='neon', tint=tint, light='vert', detail=3)
+    q = np.array(L.simplify(.007).coords)
+    for a, c in zip(q, q[1:]):
+        d = c - a; n = np.array([-d[1], d[0]]) / max(np.hypot(*d), 1e-6) * r * 1.1; P = [a - n, c - n, c + n, a + n]; b.quad(*[(p[0], y - r, p[1]) for p in P], mat='neon', tint=tint, light='vert', detail=4)
+def neon_board(b, x, y, z, w, h, text, font, tint, frame, border=None):
+    """letters bent from glowing glass tube on a dark board, face towards -y; border: colour of a tube running round the edge"""
+    lines, wide = letter_lines(text, font); s = min((w - .22) / wide, h - .2); w, h = wide * s + .26, s + .2; x0, z0 = x - wide * s / 2, z - s / 2; t = .07
+    b.box(x - w / 2, y - t, z - h / 2, x + w / 2, y, z + h / 2, bevel=.012, mat='painted metal', tint=frame, light='vert', skip='y-'); b.quad((x - w / 2, y - t, z - h / 2), (x + w / 2, y - t, z - h / 2), (x + w / 2, y - t, z + h / 2), (x - w / 2, y - t, z + h / 2), mat='painted metal', tint=frame, light='vert', step=.12)
+    for l in lines: _glass(b, l * s + (x0, z0), y - t - .028, tint)
+    if border is not None:
+        c = .06; q = [(np.cos(a), np.sin(a)) for a in np.radians(np.arange(0, 360, 15))]; W, H = w / 2 - .045 - c, h / 2 - .045 - c; _glass(b, np.array([(x + np.sign(round(u, 6) or -np.sign(v)) * W + u * c, z + np.sign(round(v, 6) or np.sign(u)) * H + v * c) for u, v in q]), y - t - .028, border)
+    b.box(x + w / 2 - .16, y - .06, z - h / 2 - .085, x + w / 2 - .04, y, z - h / 2 - .005, bevel=.006, mat='painted metal', tint=(.16, .16, .17), light='vert', detail=2)      # the transformer
 def blade_sign(b, x, z, u, lit, frame):
     """sign hung at right angles to the front"""
     h = 1.5 if u['aspect'] > 1.2 else .8; w = h / u['aspect']; y1 = -.22; y0 = y1 - w; t = .06

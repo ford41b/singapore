@@ -107,3 +107,5 @@ Written as they were made. Newest at the bottom of each section.
 
 ## Look test
 - The 60 m of Boat Quay passed in blue hour: the brick paving, shop rooms and wet reflections hold up. Main faults found and fixed on the way: blotchy lamp light, pale stone too dark, reflections of lamps too soft.
+- **Neon signs are bent tubes, not pictures.** A shop sign with `"neon": "neon red"` gets letters of thin glass tube that follow the outlines of its font, on a dark board, and a flat strip version for the distance. Their light is part of the bake, so the wall around them turns red or blue. About a third of them flicker now and then, and about one light box in thirty has a failing tube. Fourteen shops have neon; more would turn a restored conservation street into a cliche.
+- **Shop interiors follow the name.** The first layout gave tailors and frame shops a cafe interior. `kind` now matches the trade in the name.

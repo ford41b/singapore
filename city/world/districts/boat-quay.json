@@ -829,7 +829,9 @@
           "aspect": 0.2,
           "width": 3.1,
           "chinese": "七帆",
-          "chinese_font": "chinese"
+          "chinese_font": "chinese",
+          "neon": "neon red",
+          "neon_border": "neon amber"
         }
       },
       "roof": {"type": "pitched"},
@@ -1201,11 +1203,12 @@
           "ground": "cream",
           "ink": "oxblood",
           "font": "clean",
-          "lit": false,
+          "lit": true,
           "place": "beam",
           "aspect": 0.2,
           "width": 2.4,
-          "blade": true
+          "blade": true,
+          "neon": "neon blue"
         }
       },
       "roof": {"type": "pitched"},
@@ -1372,11 +1375,12 @@
           "ground": "bottle green",
           "ink": "gold",
           "font": "script",
-          "lit": false,
+          "lit": true,
           "place": "beam",
           "aspect": 0.2,
           "width": 3.2,
-          "blade": true
+          "blade": true,
+          "neon": "neon amber"
         }
       },
       "roof": {"type": "parapet", "year": "1928", "steps": 2, "height": 0.9},

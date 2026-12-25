@@ -281,6 +281,14 @@
          "is": "yes or no",
          "about": "lit from inside"
         },
+        "neon": {
+         "is": "colour",
+         "about": "letters of bent glass tube shining in this colour (neon red, neon pink, neon blue, neon green, neon amber, neon white) instead of a painted or lit board; some of them flicker"
+        },
+        "neon_border": {
+         "is": "colour",
+         "about": "a second tube running round the edge of a neon sign"
+        },
         "place": {
          "is": "text",
          "about": "fascia or inner"

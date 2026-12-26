@@ -1,7 +1,7 @@
 // The surface shader. Every solid surface in the city runs through solidMaterial(); windows and leaves have their own.
 // Units: light is in cd/m2, lengths in metres. "zu" vectors are z-up as in the world files; the scene itself is y-up.
 import * as THREE from 'three/webgpu';
-import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, vec2, vec3, vec4, float, int, uint, uvec4, mix, step, smoothstep, clamp, max, min, abs, sign, dot, cross, normalize, reflect, exp, exp2, pow, sqrt, fract, floor, sin, cos, select, cameraPosition, positionLocal, positionWorld, modelWorldMatrix, unpackHalf2x16, unpackSnorm4x8, unpackUnorm4x8, unpackUnorm2x16, dFdx, dFdy, screenCoordinate, interleavedGradientNoise, luminance, log2, time, ivec2, Loop, Break, cameraNear, uv as uvNode, frontFacing, mrt, output, velocity, fwidth, hash as sameHash } from 'three/tsl';
+import { Fn, If, Discard, attribute, varying, uniform, uniformArray, texture, vec2, vec3, vec4, float, int, uint, uvec4, mix, step, smoothstep, clamp, max, min, abs, sign, dot, cross, normalize, reflect, exp, exp2, pow, sqrt, fract, floor, sin, cos, select, cameraPosition, positionLocal, positionWorld, normalWorld, modelWorldMatrix, unpackHalf2x16, unpackSnorm4x8, unpackUnorm4x8, unpackUnorm2x16, dFdx, dFdy, screenCoordinate, interleavedGradientNoise, luminance, log2, time, ivec2, Loop, Break, cameraNear, uv as uvNode, frontFacing, mrt, output, velocity, fwidth, hash as sameHash } from 'three/tsl';
 import { pixel, noiseTexture } from './textures.js';
 
 export const GLOW = [ 'lamps', 'street', 'signs', 'neon', 'flood', 'windows' ];
@@ -28,14 +28,14 @@ export class Shared {
 	get born() { return this._born ||= uniform( 1 ).onObjectUpdate( ( { object }, self ) => { self.value = object.userData.light?.born ?? 1; } ); }
 	chunkTexture( key, fallback ) { return texture( this[ fallback ] ).onObjectUpdate( ( { object }, self ) => { self.value = object.userData.light?.[ key ] || this[ fallback ]; } ); }
 	probe( layer, dir, rough ) { return mix( sampleProbe( this.probeA, layer, dir, rough ), sampleProbe( this.probeB, layer, dir, rough ), this.mixAB ); }
-	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account */
+	/** light arriving along R (scene space) at P, from the nearest probe with its box taken into account; E: baked light at P, which corrects the probe where it stands in other light */
 	reflect( P, R, rough, E ) {
 		return Fn( () => {
 			// two nearest probes, blended; the blend is exact because a dithered choice shows up as a weave on wet ground
-			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), low = select( P.y.lessThan( 16 ), int( 1 ), int( 0 ) ), k = g.z.div( 255 ).toVar(), here = luminance( E ), d = normalize( R ).toVar();
+			const g = this.probeGrid.sample( P.xz.sub( this.gridBox.xy ).mul( this.gridBox.zw ) ).level( 0 ).mul( 255 ).toVar(), low = select( P.y.lessThan( 16 ), int( 1 ), int( 0 ) ), k = g.z.div( 255 ).toVar(), here = E && luminance( E ), d = normalize( R ).toVar();
 			const one = which => { const id = int( which.add( .5 ) ).mul( low ).toVar(), dir = d.toVar(), info = row => this.probeInfo.load( ivec2( id, row ) ), c = info( 0 ).toVar(), lo = info( 1 ).toVar(), hi = info( 2 ).toVar();
 				If( id.greaterThan( int( 0 ) ), () => { const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t = max( lo.xyz.sub( P ).mul( inv ), hi.xyz.sub( P ).mul( inv ) ), far = max( min( min( t.x, t.y ), t.z ), 0 ); dir.assign( P.add( d.mul( far ) ).sub( c.xyz ) ); } );
-				const there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 ); return this.probe( id, dir, rough ).mul( clamp( here.div( there ), .12, mix( float( 1.15 ), float( 2 ), rough ) ) ); };
+				const there = max( mix( lo.w, hi.w, this.mixAB ), 1e-4 ); if ( ! here ) return this.probe( id, dir, rough ); return this.probe( id, dir, rough ).mul( clamp( here.div( there ), .12, mix( float( 1.15 ), float( 2 ), rough ) ) ); };
 			const out = one( g.x ).toVar(); If( k.greaterThan( .04 ).and( g.x.notEqual( g.y ) ), () => { out.assign( mix( out, one( g.y ), k ) ); } ); return out;
 		} )();
 	}
@@ -218,6 +218,17 @@ export function windowMaterial( S, { arriving = false } = {} ) {
 	return m;
 }
 const light0 = ( S, v ) => { const L = S._lt || ( S._lt = lightTextures( S ) ); return bakedLight( S, v, L ).E; };
+
+// ---- things of your own ---------------------------------------------------------------------------
+/** a material for objects that are not part of the city: lit and mirrored by the nearest reflection points, in every lighting state */
+export function ownMaterial( S, { color = 0xffffff, map = null, roughness = .6, metalness = 0 } = {} ) {
+	const m = new THREE.MeshBasicNodeMaterial( { name: 'lit by the city' } ), paint = uniform( new THREE.Color( color ) ), rough = uniform( roughness ), metal = uniform( metalness ); m.fog = false; m.toneMapped = false;
+	m.colorNode = Fn( () => {
+		const P = positionWorld, N = normalize( normalWorld ).toVar(), V = normalize( cameraPosition.sub( P ) ).toVar(), base = ( map ? texture( map ).rgb.mul( paint ) : paint.mul( 1 ) ).toVar(), f0 = mix( vec3( .04 ), base, metal );
+		const light = S.reflect( P, N, float( 1 ) ), mirror = S.reflect( P, reflect( V.negate(), N ), rough ); return finish( S, base.mul( float( 1 ).sub( metal ) ).mul( light ).add( mirror.mul( envBRDF( f0, rough, clamp( dot( N, V ), 0, 1 ) ) ) ), P );
+	} )();
+	return m;
+}
 
 // ---- leaves ---------------------------------------------------------------------------------------
 export function leafMaterial( S ) {

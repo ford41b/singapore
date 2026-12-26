@@ -6,7 +6,7 @@ import { ProbeSet } from './probes.js';
 import { Seen } from './seen.js';
 import { TextureStore, pixel } from './textures.js';
 import { Grass } from './grass.js';
-import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, GLOW, DETAIL, PROBE } from './shading.js';
+import { Shared, solidMaterial, windowMaterial, leafMaterial, waterMaterial, skyMaterial, ownMaterial, GLOW, DETAIL, PROBE } from './shading.js';
 
 const NEAR = 260, FAR = 420; // metres: areas load inside NEAR and are dropped beyond FAR (skyline areas are always kept; a district can say "seen_from": 700)
 const CLOSE = [ 62, 100 ]; // the same for small parts: chairs, leaves, door handles
@@ -133,6 +133,8 @@ class City {
 	}
 	rangeBox( p, ix, s, e ) { const b = new THREE.Box3(), v = new THREE.Vector3(); for ( let i = s * 3; i < e * 3; i ++ ) b.expandByPoint( v.fromArray( p, ix[ i ] * 3 ) ); return b; }
 	/** ground height in metres above the river at x east, y north */
+	/** a material for things of your own that takes the city's light: { color, map, roughness, metalness } */
+	material( look ) { return ownMaterial( this.shared, look ); }
 	groundHeight( x, y ) { const t = this.manifest.terrain; if ( ! t ) return 0; this._z ||= new Int16Array( Uint8Array.from( atob( t.data ), c => c.charCodeAt( 0 ) ).buffer ); const u = Math.max( 0, Math.min( t.w - 1.001, ( x - t.x ) / t.cell ) ), v = Math.max( 0, Math.min( t.h - 1.001, ( y - t.y ) / t.cell ) ), i = Math.floor( u ), j = Math.floor( v ), a = u - i, b = v - j, Z = ( p, q ) => this._z[ q * t.w + p ] / 100; return ( Z( i, j ) * ( 1 - a ) + Z( i + 1, j ) * a ) * ( 1 - b ) + ( Z( i, j + 1 ) * ( 1 - a ) + Z( i + 1, j + 1 ) * a ) * b; }
 	/** an open spot to look at something of a given size from: tries a ring of directions and keeps the clearest */
 	nearestOpen( c, size ) {

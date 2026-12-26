@@ -36,5 +36,5 @@ else {
 	let last = performance.now(), slow = 16.7, moving = .6; const LOW = .42, HIGH = .8;
 	const pace = ms => { slow += ( ms - slow ) * .04; if ( slow > 18.5 ) moving = Math.max( LOW, moving - .0025 ); else if ( slow < 17.2 ) moving = Math.min( HIGH, moving + .0008 ); look.setScale( Math.round( moving * 50 ) / 50 ); };
 	if ( q.has( 'benchmark' ) ) { $( 'start' ).classList.add( 'gone' ); ( await import( './benchmark.js' ) ).run( window.app, pace ); } else
-	renderer.setAnimationLoop( () => { const now = performance.now(), ms = Math.min( 100, now - last ); last = now; const dt = ms / 1000; walker.update( dt ); sound.update( camera.position.x, - camera.position.z, walker.yaw, dt ); if ( walker.stillFor < 1 ) pace( ms ); else look.setScale( Math.min( 1, look.scale + dt * .8 ) ); look.render( dt ); } );
+	renderer.setAnimationLoop( () => { if ( look.behind ) return; const now = performance.now(), ms = Math.min( 100, now - last ); last = now; const dt = ms / 1000; walker.update( dt ); sound.update( camera.position.x, - camera.position.z, walker.yaw, dt ); if ( walker.stillFor < 1 ) pace( ms ); else look.setScale( Math.min( 1, look.scale + dt * .8 ) ); look.render( dt ); } );
 }

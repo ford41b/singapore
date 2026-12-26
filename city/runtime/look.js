@@ -8,7 +8,7 @@ import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 const STEPS = 22;
 export class Look {
 	constructor( renderer, scene, camera, city ) {
-		Object.assign( this, { renderer, scene, camera, city } ); const S = city.shared; city.scene = scene; this.scale = .6; this.adapt = 0; this.wantScale = .6;
+		Object.assign( this, { renderer, scene, camera, city } ); const S = city.shared; city.scene = scene; this.scale = .6; this.adapt = 0; this.wantScale = .6; this.inFlight = 0; this.most = 6;
 		const p = this.pass = pass( scene, camera ); p.setMRT( mrt( { output, velocity: vec4( velocity.xy, positionView.z.negate(), 1 ) } ) ); p.setResolutionScale( this.scale );
 		const color = p.getTextureNode( 'output' ), depth = p.getTextureNode( 'depth' ), vel = p.getTextureNode( 'velocity' ); p.getTexture( 'velocity' ).type = THREE.HalfFloatType; p.getPreviousTextureNode( 'output' ); p.getPreviousTextureNode( 'velocity' );
 		this.lastColor = texture( p.getTexture( 'output' ) ); this.lastInfo = texture( p.getTexture( 'velocity' ) ); this.lastExposure = uniform( 1 ); S.trace = this.trace( S );
@@ -50,7 +50,10 @@ export class Look {
 	// how far to open or close: bright rooms and stalls are toned down more readily than the dark is brightened
 	get aim() { const w = this.wantAdapt ?? 0; return w * Math.min( 1, this.city.auto * ( w < 0 ? 1.9 : 1 ) ); }
 	setScale( s ) { if ( Math.abs( s - this.scale ) > .004 ) { this.scale = s; this.pass.setResolutionScale( s ); } }
+	/** the graphics chip is this far behind: draw nothing new until it has caught up, or unfinished frames pile up in its memory */
+	get behind() { return this.inFlight >= this.most; }
 	render( dt ) {
+		if ( this.behind ) return;
 		const S = this.city.shared, r = this.renderer, c = this.camera; this.adapt += ( this.aim - this.adapt ) * Math.min( 1, dt * 1.2 );
 		this.contrast.value = this.city.contrast; this.saturation.value = this.city.saturation; this.balance.value.fromArray( this.city.balance ); this.lastExposure.value = S.exposure.value; S.exposure.value = 1 / ( 1.2 * 2 ** ( this.city.ev - this.adapt ) );
 		c.updateMatrixWorld(); this.viewProj ||= new THREE.Matrix4(); S.prevViewProj.value.copy( this.viewProj ); S.viewProj.value.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse ); S.prevTime.value = S.time.value; this.city.update( c, dt );
@@ -59,7 +62,7 @@ export class Look {
 		// How much one new frame counts. After a jump the frames are averaged evenly, so the picture is clean within a few of them; after a walk it settles quickly; then it changes slowly.
 		const at = c.matrixWorld.elements, was = this.was ||= new Float32Array( 16 ).fill( 1e9 ), far = Math.hypot( at[ 12 ] - was[ 12 ], at[ 13 ] - was[ 13 ], at[ 14 ] - was[ 14 ] ), turned = Math.abs( at[ 8 ] - was[ 8 ] ) + Math.abs( at[ 9 ] - was[ 9 ] ) + Math.abs( at[ 10 ] - was[ 10 ] ); was.set( at );
 		const moving = far > 2e-4 || turned > 2e-5; this.age = far > 3 || turned > .5 ? 0 : Math.min( this.age + 1, moving ? 30 : 63 ); this.share.value = Math.min( 1, Math.max( .025, 1.6 / ( this.age + 1 ) ) );          // 1.6: the upscaler's filter takes a new frame for less than it is
-		this.pipeline.render(); this.viewProj.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse );
+		this.pipeline.render(); this.inFlight ++; const done = () => { this.inFlight --; }; r.backend.device.queue.onSubmittedWorkDone().then( done, done ); this.viewProj.multiplyMatrices( c.projectionMatrix, c.matrixWorldInverse );
 		if ( ! this.metering && ( this.tick = ( this.tick || 0 ) + 1 ) % 12 === 0 ) this.measure();
 	}
 	async measure() {

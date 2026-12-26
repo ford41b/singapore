@@ -123,8 +123,10 @@ The box is west,south,east,north in metres. It writes roads, kerbs, paving, tree
 
 ### Start another project from the city
 Copy `starter/`. `loadCity( { renderer, districts, state } )` returns the city:
-`group` (add it to your scene), `stream( position )`, `update( camera, dt )` (called for you by `Look`), `setState( id )`, `places`, `colliders`, `walkable`, `groundHeight( east, north )`, `pick( raycaster )`.
+`group` (add it to your scene), `stream( position )`, `update( camera, dt )` (called for you by `Look`), `setState( id )`, `places`, `colliders`, `walkable`, `groundHeight( east, north )`, `pick( raycaster )`, `material( look )`.
 In the scene x is east, y is up and z is **minus** north.
+
+There are no three.js lights in the city, so ordinary lit materials stay black. Give your own objects `city.material( { color, map, roughness, metalness } )`: it takes light and reflections from the nearest reflection point and follows `setState`. It does not get direct sun, and your objects throw no shadow on the city, because the city's light is calculated ahead of time.
 
 ### Add a new kind of thing
 Write a function in a file in `city/kit` that fills a `Builder` (see `street.py` for short ones), add the type to `TYPES` in `tools/py/compile.py` and describe its properties in `city/world/schema/objects.json`.

@@ -17,7 +17,7 @@ const look = new Look( renderer, scene, camera, city ); // haze, bloom, exposure
 
 // something of your own, standing on the real ground at a named place
 const [ x, y ] = city.places.find( p => p.id === 'boat-quay' ).at, ground = city.groundHeight( x, y );
-const ball = new THREE.Mesh( new THREE.SphereGeometry( .5, 48, 24 ), new THREE.MeshBasicNodeMaterial( { color: 0xffb24d } ) );
+const ball = new THREE.Mesh( new THREE.SphereGeometry( .5, 48, 24 ), city.material( { color: 0xffb24d, roughness: .35 } ) ); // takes the light of the city
 ball.position.set( x, ground + 1.2, - y ); scene.add( ball ); // x = east, y = up, z = minus north
 
 // also there for you: city.colliders (shapes to bump into), city.walkable (where people can go), city.setState( 'night' )

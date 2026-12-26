@@ -52,7 +52,7 @@
  "traffic": 0.8,
  "car_light": 1,
  "grade": {
-  "contrast": 1.06,
+  "contrast": 1.14,
   "saturation": 1.1,
   "tint": [
    1,

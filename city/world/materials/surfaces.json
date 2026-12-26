@@ -834,6 +834,7 @@
   "distant ground": {
    "texture": "asphalt_02",
    "tile": 2.6,
+   "shade": 0.3,
    "paint": false,
    "roughness": [
     0.85,
@@ -845,7 +846,7 @@
    "variation": 0.8,
    "wet": 0.3,
    "ground": true,
-   "description": "plain damp ground under the distant city, never walked on"
+   "description": "plain damp ground under the distant city, never walked on; its shade makes the joints between paving dark"
   },
   "palm fronds": {
    "texture": "made:palm_frond",

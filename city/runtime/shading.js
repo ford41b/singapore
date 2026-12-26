@@ -14,7 +14,7 @@ export class Shared {
 	/** tex: { color, normal: surface arrays, probeA, probeB: reflection probe arrays, probeInfo, probeGrid } */
 	constructor( table, rooms, tex ) {
 		this.table = table; const a = [], b = [], c = [];
-		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ? 1 : - ( s.bright || 1 ) ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) ) ); }
+		for ( const s of table ) { a.push( new THREE.Vector4( s.layer, 1 / s.tile, s.bump, s.paint ? 1 : - ( s.bright || 1 ) * ( s.shade ?? 1 ) ) ); b.push( new THREE.Vector4( s.rough[ 0 ], s.rough[ 1 ], s.metal, s.wet ) ); c.push( new THREE.Vector4( s.grime, s.streaks, s.variation, s.ground + 2 * s.atlas + 4 * ( s.glow ? GLOW.indexOf( s.glow ) + 1 : 0 ) + ( s.blades ? 256 : 0 ) ) ); }
 		this.mA = uniformArray( a ); this.mB = uniformArray( b ); this.mC = uniformArray( c ); this.rooms = uniformArray( rooms.flatMap( r => [ new THREE.Vector4( ...r.size, r.f0 ), new THREE.Vector4( ...r.wall, r.lit ), new THREE.Vector4( ...r.light, r.strips ), new THREE.Vector4( ...r.glass, r.blind ) ] ) );
 		this.glow = uniformArray( GLOW.map( () => 0 ), 'float' );
 		const U = { mixAB: 0, wet: 1, puddles: .7, detail: 1, haze: 1 / 5000, exposure: 1, officeLit: .5, wind: .3, mirror: 0, turn: 0, turnA: 0, turnB: 0, ssr: 1, water: 0, time: 0, darkRoom: 1 };
@@ -80,7 +80,7 @@ export const finish = ( S, color, P ) => vec4( min( hazeOver( S, color, P ).mul(
 
 /** what a solid surface is made of at one point, before any light falls on it; rain: 1 = open to the sky. Call inside Fn(). */
 export function surface( S, v, P, n, rain ) {
-	const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).mul( smoothstep( .45, .75, n.z ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).toVar(), paint = step( 0, A.w ).toVar(), bright = abs( A.w );
+	const A = S.mA.element( v.mat ).toVar(), Bm = S.mB.element( v.mat ).toVar(), C = S.mC.element( v.mat ).toVar(), flags = int( C.w ).toVar(), ground = float( flags.bitAnd( 1 ) ).mul( smoothstep( .45, .75, n.z ) ).toVar(), atlas = float( flags.shiftRight( 1 ).bitAnd( 1 ) ).toVar(), glow = flags.shiftRight( 2 ).bitAnd( 63 ).toVar(), paint = step( 0, A.w ).toVar(), bright = abs( A.w );
 	const layer = int( A.x );
 	const uv = v.uv.mul( vec2( A.y, A.y.negate() ) ).toVar(), tex = S.color.sample( uv ).depth( layer ).toVar(), nr = S.normal.sample( uv ).depth( layer ).toVar();
 	// broad variation, dirt and streaks from one noise texture at several scales
@@ -104,7 +104,7 @@ export function surface( S, v, P, n, rain ) {
 	// water: damp stone is darker, puddles sit in low spots and joints
 	const open = clamp( rain, 0, 1 ).mul( S.wet ).toVar(), height = tex.a, low = big.g.mul( .55 ).add( S.noise.sample( P.xz.mul( .11 ) ).r.mul( .45 ) ).toVar();
 	// grass swallows water: no puddles, little gloss, and it stays green in blue light
-	const turf = float( 1 ).sub( step( .79, Bm.x ).mul( step( .99, Bm.y ) ) ).toVar(); base.mulAssign( mix( vec3( .82, 1.18, .55 ), vec3( 1 ), turf ) );
+	const turf = float( 1 ).sub( step( 256, C.w ) ).toVar(); base.mulAssign( mix( vec3( .82, 1.18, .55 ), vec3( 1 ), turf ) );
 	const wetUp = mix( smoothstep( - .2, .8, n.z ).mul( .75 ).add( .25 ), 1, ground ), damp = open.mul( wetUp ).mul( Bm.w ).toVar(), pool = smoothstep( .47, .6, low.add( float( .5 ).sub( height ).mul( .16 ) ).add( S.puddles.sub( .7 ).mul( .3 ) ) ).mul( open ).mul( ground ).mul( turf ).toVar(), film = clamp( damp.mul( smoothstep( .75, .25, height ).mul( .5 ).add( .5 ) ), 0, 1 ).mul( ground ).toVar();
 	// what years of feet and food stalls leave on paving: spills, trodden chewing gum, pale tide marks where puddles dried
 	If( ground.mul( turf ).greaterThan( .5 ), () => {

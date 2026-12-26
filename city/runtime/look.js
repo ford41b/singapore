@@ -12,7 +12,7 @@ export class Look {
 		const p = this.pass = pass( scene, camera ); p.setMRT( mrt( { output, velocity: vec4( velocity.xy, positionView.z.negate(), 1 ) } ) ); p.setResolutionScale( this.scale );
 		const color = p.getTextureNode( 'output' ), depth = p.getTextureNode( 'depth' ), vel = p.getTextureNode( 'velocity' ); p.getTexture( 'velocity' ).type = THREE.HalfFloatType; p.getPreviousTextureNode( 'output' ); p.getPreviousTextureNode( 'velocity' );
 		this.lastColor = texture( p.getTexture( 'output' ) ); this.lastInfo = texture( p.getTexture( 'velocity' ) ); this.lastExposure = uniform( 1 ); S.trace = this.trace( S );
-		const up = this.up = taau( color, depth, vel, camera ); up.currentFrameWeight = this.share = uniform( .025 ); const sharp = sharpen( up.getTextureNode(), .25 ), glow = this.bloom = bloom( up.getTextureNode(), .09, .72, .9 );
+		const up = this.up = taau( color, depth, vel, camera ); up.currentFrameWeight = this.share = uniform( .025 ); const sharp = sharpen( up.getTextureNode(), .25 ), glow = this.bloom = bloom( up.getTextureNode(), .055, .6, 1.2 );
 		this.grain = uniform( .5 ); this.frame = uniform( 0 ); this.fade = uniform( 1 ); this.contrast = uniform( 1 ); this.saturation = uniform( 1 ); this.balance = uniform( new THREE.Vector3( 1, 1, 1 ) );
 		this.pipeline = new THREE.RenderPipeline( renderer ); this.pipeline.outputColorTransform = false;
 		this.pipeline.outputNode = Fn( () => {

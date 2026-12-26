@@ -122,7 +122,7 @@ def main():
             else: quiet += 1
             continue
         if same(cid) and (a.no_light or not work): quiet += 1; continue
-        g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape and all(st in light for st in states)
+        g, rs = shape_of(cid); sh = atlas.layout(g, size); f = chunk_file(cid); geo = os.path.join(B, f + '.geo.gz'); near_geo = os.path.join(B, f + '.close.geo.gz'); shape = sha(g['F'].tobytes(), g['LUV'].tobytes(), g['D'].tobytes(), g['M'].tobytes(), len(g['P'])); fits = c.get('shape') == shape       # a state that is merely missing says nothing about the light of the others
         if not fits: work = {st: n for st, n in notes.items() if st in work or st in light}                                               # light is stored corner by corner, so a new order of corners needs it again even when nothing looks different
         perm, meta = ex.geometry(geo + '.new', ex.part(g, False), dict(id=cid, sheet=[sh['w'], sh['h']])); g2 = ex.part(g, True); perm2, meta2 = ex.geometry(near_geo + '.new', g2, dict(id=cid)) if len(g2['F']) else (None, None); print(cid, f"{meta['tris']} + {meta2['tris'] if meta2 else 0} close-up triangles, {meta['bytes'] / 1e6:.1f} MB", flush=True)
         entry = dict(meta, size=size, file=f + '.geo.gz', sheet=[sh['w'], sh['h']], defs=defs[cid], shape=shape, light_key=F[cid][2], uses=F[cid][3], always=far(cid) or moving(cid), colliders=[solid_shape(r['id'], x) for r in rs for x in r['colliders']], walkable=[w for o in areas[cid] for w in walk.areas_of(o)], eaves=[e for o in areas[cid] for e in eaves_of(o)])
@@ -138,9 +138,10 @@ def main():
             for z in (geo, near_geo):
                 if os.path.exists(z + '.new'): os.replace(z + '.new', z)
             c.clear(); c.update(entry, light=light); mine.setdefault(cid, set()).update(lit); save_manifest(man, {cid: mine[cid]}, areas, done=False)
-        if fits and a.no_light: put(); continue
+        if fits and a.no_light: work = {st: n for st, n in work.items() if st not in light}
+        if fits and a.no_light and not work: put(); continue
         for st in [st for st in light if not fits and st not in states]: print(f'  {st} needs new light too, because the shape changed: run world:build without --state'); del light[st]          # light is stored per corner
-        if a.no_light: print('  new shape: it gets a quick rough light'); work = {st: dict(hash='', own='', text='', quality='rough') for st in work}
+        if a.no_light: print('  new shape or a state without light: it gets a quick rough light'); work = {st: dict(hash='', own='', text='', quality='rough') for st in work}
         q = dict(Q['rough']) if a.no_light else q0; lit |= set(work)
         for st in work:
             if st in light: stash(light[st], c.get('shape'))
@@ -209,7 +210,7 @@ def always(cid):
 def terrain_table():
     import terrain, base64; x0, y0, c, Z = terrain.grid(); return dict(x=x0, y=y0, cell=c, w=Z.shape[1], h=Z.shape[0], data=base64.b64encode(np.round(Z * 100).astype(np.int16).tobytes()).decode())
 def surface_table():
-    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], bright=s.get('brightness', 1), metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf'))), blades=s.get('blades', 0)) for k, s in surfaces().items()]
+    from textures import layers; L = layers(); return [dict(name=k, layer=L[s['texture']], tile=s['tile'], paint=int(bool(s.get('paint'))), rough=s['roughness'], bump=s['bump'], bright=s.get('brightness', 1), metal=s.get('metal', 0), grime=s['grime'], streaks=s['streaks'], variation=s['variation'], wet=s['wet'], ground=int(bool(s.get('ground'))), atlas=int(bool(s.get('atlas'))), glow=s.get('glow'), leaf=int(bool(s.get('leaf'))), blades=s.get('blades', 0), **({'shade': s['shade']} if 'shade' in s else {})) for k, s in surfaces().items()]
 def probe_table(S):
     """probe 0 is the sky; the rest come from the last run of tools/probes.mjs"""
     import probes; f = f"probes/{S['id']}.sky.ktx2"; os.makedirs(os.path.join(B, 'probes'), exist_ok=True); m = probes.sky_probe(S, os.path.join(B, f)); return dict(probes=dict(sky=f, sky_light=round(m, 4), local=J(os.path.join(B, 'probes', S['id'] + '.json'), {}).get('probes', [])))

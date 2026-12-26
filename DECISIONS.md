@@ -148,3 +148,11 @@ Two flaws of the renderer came up on the way:
 
 - **Speckled river.** Ripples finer than a pixel made each pixel flip between sky and building. They are now filtered out and widen the blur of the reflection by the same amount. The ripple texture has 16 bits, because 8 bits left contour lines.
 - **Blotches in dark corners.** A bake with 700 rays per point served as the truth. Against it the old smoothing made flat walls worse, not better (error of the worst 5 %: 12.6 % with it, 7.2 % without), and it left small patches grainy. The new one measures how grainy each spot is and smooths only that much: 5.5 % on lit walls, and a quarter less error in the darkest strips. Two further ideas (replacing stray points by their neighbours, plain averaging inside grain) measured worse and were dropped. What is left is a lack of rays, so the afternoon gets 40 per point instead of 24.
+
+## Slice 2 in all three lighting states
+
+- **Two builds side by side lost each other's work.** Each wrote the whole manifest from what it knew at its own start, so areas the other had just added dropped out: 24 finished Chinatown areas stood black or missing. A build now writes only what it made itself and takes the rest from the current file. Everything lost was recovered from disk and from the git history, without baking again, by comparing shapes and checksums.
+- **Baking one state could throw away the others.** A state that was merely missing counted as "the shape changed". It no longer does.
+- **Grass is recognised by its `blades`,** no longer by its roughness. The plain ground under the city has the same roughness as a lawn and shone green through the joints between paving. It also has a `shade` now, because the bottom of a joint is dark.
+- **Exposure closes readily and opens reluctantly.** Bright rooms and market stalls are toned down almost fully, dark places are brightened only about half. Pictures from `world:look` measure each view for itself; before, a view could inherit the exposure of the one before it.
+- **Less glare around lamps** and slightly more contrast in the blue hour. The meter showed that the pale market stall was not overexposed (its bright parts were no brighter than the lit Merlion). It was veiled by the glow of its own bulb.

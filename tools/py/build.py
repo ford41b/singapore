@@ -21,10 +21,14 @@ def only_one():
         try: import fcntl; fcntl.flock(f, fcntl.LOCK_EX)
         except ImportError: pass
         yield
-def save_manifest(man, mine, done=True):
-    """done=False: in the middle of a long build only the finished area is written, so settings changed meanwhile are not rolled back"""
+def save_manifest(man, mine, alive, done=True):
+    """mine: {area: lighting states made by this build}. Everything else is taken from the file as it is now, because another build may have added areas or light meanwhile.
+    alive: areas that exist in the world. done=False: in the middle of a long build only the finished area is written, so settings changed meanwhile are not rolled back"""
     with only_one():
-        p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: (man['chunks'][k] if k in mine or k not in old['chunks'] else old['chunks'][k]) for k in man['chunks']}; save(p, dict(old, chunks=ch) if not done else dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
+        p = os.path.join(B, 'manifest.json'); old = J(p, dict(chunks={}, states={})); ch = {k: v for k, v in old['chunks'].items() if k in alive}
+        for k, states in mine.items():
+            new, was = man['chunks'][k], ch.get(k, {}); others = {s: l for s, l in was.get('light', {}).items() if s not in states} if was.get('shape') == new.get('shape') else {}; ch[k] = dict(new, light={**new.get('light', {}), **others})
+        save(p, dict(old, chunks=ch) if not done else dict(old, **dict(man, chunks=ch, states=dict(old.get('states', {}), **man['states']))))
 def J(p, d=None): return json.load(open(p)) if os.path.exists(p) else d
 def save(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); t = json.dumps(d, indent=1); t = t if len(t) < 1e6 else json.dumps(d, separators=(',', ':')); (None if os.path.exists(p) and open(p).read() == t else (open(p + f'.{os.getpid()}.new', 'w').write(t), os.replace(p + f'.{os.getpid()}.new', p)))
 def chunks_of(d):
@@ -100,7 +104,7 @@ def main():
     if len(fresh) > 5: print(f'measuring {len(fresh)} areas anew: the generators in city/kit changed since they were built. This happens once and takes a few minutes', flush=True)
     F = {cid: f for cid in areas if (f := facts(cid)) is not None}
     if len(seen) > known: os.makedirs(os.path.dirname(book), exist_ok=True); save(book, dict(list({**J(book, {}), **seen}.items())[-1500:]))
-    from bscene import light_state, average_albedo; far = always; later, quiet = [], 0; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
+    from bscene import light_state, average_albedo; far = always; later, quiet, mine = [], 0, {}; todo = [k for k in F if (not a.district or k.startswith(a.district + '/')) and (not a.area or k.endswith('/' + a.area)) and (not a.only or k in a.only)]
     surf = list(surfaces().items()); mean = average_albedo()
     def looks(*use): return json.dumps([[surf[i][0], [surf[i][1].get(x) for x in ('texture', 'paint', 'brightness', 'metal', 'window', 'glow')], [round(x, 3) for x in mean[surf[i][0]]]] for i in sorted(set().union(*use))])      # only the surfaces that are really there: a new surface elsewhere changes nothing here
     for cid in todo:
@@ -109,8 +113,8 @@ def main():
         for st in states:
             S = json.dumps({k: light_state(st).get(k) for k in ('sky', 'sun', 'glow', 'office_lit', 'wetness')}, sort_keys=True); had = light.get(st, {}); there = os.path.exists(os.path.join(B, had.get('map', '?'))); text = sha(defs[cid], *[defs[k] for k in near], S, size, version(light_state(st)), looks(F[cid][3], *[F[k][3] for k in near]))
             own = sha(F[cid][2], S, size, version(light_state(st)), looks(F[cid][3])); full = sha(own, *[F[k][2] for k in near], looks(*[F[k][3] for k in near])); good = there and not (a.final and had.get('quality') != 'final'); notes[st] = dict(hash=full, own=own, text=text, quality='final' if a.final else 'draft')
-            if good and (had.get('text') == text or had.get('hash') == full): had['text'] = text; continue
-            if a.keep_light and there and had.get('own') == own and had.get('quality') == 'final': had.update(hash=full, text=text); continue
+            if good and (had.get('text') == text or had.get('hash') == full): (had.get('text') != text and mine.setdefault(cid, set()).add(st)); had['text'] = text; continue
+            if a.keep_light and there and had.get('own') == own and had.get('quality') == 'final': had.update(hash=full, text=text); mine.setdefault(cid, set()).add(st); continue
             if there and had.get('own') == own and not a.final: later.append(f'{cid} ({st})'); continue
             work[st] = notes[st]
         if a.list:
@@ -128,15 +132,16 @@ def main():
         if meta2: entry['close'] = dict(file=f + '.close.geo.gz', bytes=meta2['bytes'], tris=meta2['tris'])
         for r in rs:
             if r['geo'] is not None and len(r['geo']['P']): where[r['id']] = [cid, *[[round(float(v), 1) for v in e] for e in (r['geo']['P'].min(0), r['geo']['P'].max(0))]]
+        lit = set()
         def put():
             """new shape and new light appear together"""
             for z in (geo, near_geo):
                 if os.path.exists(z + '.new'): os.replace(z + '.new', z)
-            c.clear(); c.update(entry, light=light); save_manifest(man, {cid}, done=False)
+            c.clear(); c.update(entry, light=light); mine.setdefault(cid, set()).update(lit); save_manifest(man, {cid: mine[cid]}, areas, done=False)
         if fits and a.no_light: put(); continue
         for st in [st for st in light if not fits and st not in states]: print(f'  {st} needs new light too, because the shape changed: run world:build without --state'); del light[st]          # light is stored per corner
         if a.no_light: print('  new shape: it gets a quick rough light'); work = {st: dict(hash='', own='', text='', quality='rough') for st in work}
-        q = dict(Q['rough']) if a.no_light else q0
+        q = dict(Q['rough']) if a.no_light else q0; lit |= set(work)
         for st in work:
             if st in light: stash(light[st], c.get('shape'))
         for st in list(work):                                                      # the same place with the same surroundings was lit before
@@ -155,9 +160,9 @@ def main():
     man['surfaces'] = surface_table(); man['districts'] = {d: {k: v for k, v in worldio.read(d).items() if k != 'objects'} for d in worldio.districts()}
     for st in states: man['states'][st] = state_table(light_state(st))
     with only_one():
-        p = os.path.join(B, 'objects.json'); mine = {o['id'] for cid in todo for o in areas[cid]}; every = {o['id'] for obs in areas.values() for o in obs}; now = {k: v for k, v in {**where, **J(p, {}), **{k: v for k, v in where.items() if k in mine}}.items() if k in every}
+        p = os.path.join(B, 'objects.json'); built = {o['id'] for cid in todo for o in areas[cid]}; every = {o['id'] for obs in areas.values() for o in obs}; now = {k: v for k, v in {**where, **J(p, {}), **{k: v for k, v in where.items() if k in built}}.items() if k in every}
         open(p + '.new', 'w').write(json.dumps(now, separators=(',', ':'))); os.replace(p + '.new', p)
-    save_manifest(man, set(todo)); sweep(J(os.path.join(B, 'manifest.json')))
+    save_manifest(man, mine, areas); sweep(J(os.path.join(B, 'manifest.json')))
     if quiet: print(f'{quiet} area(s) unchanged')
     if later: print('Light from the change has not reached these neighbours yet (npm run world:build -- --final does that):\n  ' + '\n  '.join(later))
     print('built in', round(time.time() - t0), 's')

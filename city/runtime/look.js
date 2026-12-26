@@ -48,7 +48,7 @@ export class Look {
 	}
 	/** cost follows this: share of full resolution that is really drawn */
 	// how far to open or close: bright rooms and stalls are toned down more readily than the dark is brightened
-	get aim() { const w = this.wantAdapt ?? 0; return w * Math.min( 1, this.city.auto * ( w < 0 ? 1.6 : 1 ) ); }
+	get aim() { const w = this.wantAdapt ?? 0; return w * Math.min( 1, this.city.auto * ( w < 0 ? 1.9 : 1 ) ); }
 	setScale( s ) { if ( Math.abs( s - this.scale ) > .004 ) { this.scale = s; this.pass.setResolutionScale( s ); } }
 	render( dt ) {
 		const S = this.city.shared, r = this.renderer, c = this.camera; this.adapt += ( this.aim - this.adapt ) * Math.min( 1, dt * 1.2 );

@@ -139,7 +139,7 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - A glass building (`pavilion`) becomes a mall or a row of restaurants with `"signs"` (one shopfront per entry, used in turn), `"sun_blades"`, and `masts` and `ribs` under `roof`.
 - A palm's leaves use the surface `palm fronds`; the Merlion's dirt in its hollows is `"stain"` (0 to 1).
 - Car lights on a bridge follow its deck: `height` in `traffic.json` can be a list, one for each point of the path.
-- `rooms.json` says what is behind the glass and how many rooms are lit (`lit`). Pictures follow at once with `--no-light`; the glow on neighbouring walls follows with the next new light.
+- `rooms.json` says what is behind the glass and how many rooms are lit (`lit`). `strips` picks what the room looks like: hotel room, lived-in room, office, lobby or shop. Pictures follow at once with `--no-light`; the glow on neighbouring walls follows with the next new light.
 - After adding streets from the map, `.venv/bin/python tools/py/seed_lanes.py` removes lane markings that lie over each other. `tools/py/seed_edges.py <district>` lays a flush edging stone where pavement meets the asphalt of a back lane.
 - After a tiny change next to large finished areas, `world:build -- --final --keep-light` keeps the neighbours' light instead of making it again.
 - **Undo everything since the last commit:** `git checkout -- city`. It brings back the text and the built city together, with no build. To take back one change among several, change the text back and build: replaced final light is kept in `city/build/cache/light` on this computer and returns when the same shape does.

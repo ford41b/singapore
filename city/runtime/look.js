@@ -28,7 +28,7 @@ export class Look {
 		return ( { P, R, N, V, rough, ground, spec } ) => {
 			If( S.ssr.mul( ground ).greaterThan( .5 ).and( rough.lessThan( .42 ) ), () => {
 				const u1 = fract( interleavedGradientNoise( screenCoordinate.xy ).add( S.turnA ) ), u2 = fract( interleavedGradientNoise( screenCoordinate.yx.add( 41.3 ) ).add( S.turnB ) ), u3 = fract( interleavedGradientNoise( screenCoordinate.xy.add( vec2( 17.7, 5.1 ) ) ).add( S.turn ) );
-				const a = rough.mul( rough ), k = u1.mul( .6 ), ct = sqrt( float( 1 ).sub( k ).div( float( 1 ).add( a.mul( a ).sub( 1 ).mul( k ) ) ) ), st = sqrt( max( float( 1 ).sub( ct.mul( ct ) ), 0 ) ), ph = u2.mul( Math.PI * 2 ), T = normalize( cross( N, vec3( .31, .2, .93 ) ) ), B = cross( N, T ), H = normalize( T.mul( cos( ph ).mul( st ) ).add( B.mul( sin( ph ).mul( st ) ) ).add( N.mul( ct ) ) ), D = reflect( V.negate(), H ).toVar(); D.y.assign( abs( D.y ).add( .002 ) );
+				const a = rough.mul( rough ), k = u1.mul( .36 ), ct = sqrt( float( 1 ).sub( k ).div( float( 1 ).add( a.mul( a ).sub( 1 ).mul( k ) ) ) ), st = sqrt( max( float( 1 ).sub( ct.mul( ct ) ), 0 ) ), ph = u2.mul( Math.PI * 2 ), T = normalize( cross( N, vec3( .31, .2, .93 ) ) ), B = cross( N, T ), H = normalize( T.mul( cos( ph ).mul( st ) ).add( B.mul( sin( ph ).mul( st ) ) ).add( N.mul( ct ) ) ), D = reflect( V.negate(), H ).toVar(); D.y.assign( abs( D.y ).add( .002 ) );
 				const o = P.add( vec3( 0, .015, 0 ) ), t = u3.mul( .10 ).add( .10 ).toVar(), last = float( 0 ).toVar(), hit = vec3( 0 ).toVar();
 				const project = q => { const c = S.prevViewProj.mul( vec4( q, 1 ) ); return vec3( c.x.div( c.w ).mul( .5 ).add( .5 ), float( .5 ).sub( c.y.div( c.w ).mul( .5 ) ), c.w ); };
 				Loop( STEPS, () => {
@@ -39,8 +39,8 @@ export class Look {
 				If( hit.z.greaterThan( .5 ), () => {
 					const lo = last.toVar(), hi = t.toVar(); Loop( 4, () => { const m = lo.add( hi ).mul( .5 ), s = project( o.add( D.mul( m ) ) ), z = this.lastInfo.sample( s.xy ).level( 0 ).z; const inside = s.z.greaterThan( z ); hi.assign( select( inside, m, hi ) ); lo.assign( select( inside, lo, m ) ); hit.xy.assign( s.xy ); } );
 					const e = min( min( hit.x, float( 1 ).sub( hit.x ) ).mul( 12 ), min( hit.y, float( 1 ).sub( hit.y ) ).mul( 14 ) ), w = clamp( e, 0, 1 ).mul( smoothstep( .42, .3, rough ) ); 
-					// four taps around the hit, wider for rougher ground and longer paths, so little noise is left for the temporal filter
-					const wide = rough.mul( .34 ).mul( t.div( t.add( P.distance( cameraPosition ) ) ) ).add( .0006 ), sum = vec3( 0 ).toVar(), weight = float( 0 ).toVar(); for ( let i = 0; i < 4; i ++ ) { const g = u3.add( i / 4 ).mul( Math.PI * 2 ), c = min( this.lastColor.sample( hit.xy.add( vec2( cos( g ).mul( .5 ), sin( g ) ).mul( wide ).mul( .45 + i * .22 ) ) ).level( 0 ).rgb, 18 ), k = float( 1 ).div( luminance( c ).mul( .35 ).add( 1 ) ); sum.addAssign( c.mul( k ) ); weight.addAssign( k ); }
+					// eight taps around the hit, wider for rougher ground and longer paths: taps are cheap and rays are not, so they carry most of the blur and little noise is left for the temporal filter
+					const wide = rough.mul( .5 ).mul( t.div( t.add( P.distance( cameraPosition ) ) ) ).add( .0006 ), sum = vec3( 0 ).toVar(), weight = float( 0 ).toVar(); for ( let i = 0; i < 8; i ++ ) { const g = u3.add( i * .618034 ).mul( Math.PI * 2 ), c = min( this.lastColor.sample( hit.xy.add( vec2( cos( g ).mul( .5 ), sin( g ) ).mul( wide ).mul( Math.sqrt( ( i + .5 ) / 8 ) * 1.15 ) ) ).level( 0 ).rgb, 18 ), k = float( 1 ).div( luminance( c ).mul( .35 ).add( 1 ) ); sum.addAssign( c.mul( k ) ); weight.addAssign( k ); }
 					spec.assign( mix( spec, sum.div( weight ).div( this.lastExposure ), w ) );
 				} );
 			} );

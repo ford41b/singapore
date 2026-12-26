@@ -165,3 +165,7 @@ Two flaws of the renderer came up on the way:
 - **Leaves in deep shade had a grey sheen.** They mirrored the open sky even under other leaves. Their reflection is now weighed by how much of the sky's light reaches them.
 - **Benches** were described as stone but built as timber slats, because the generator knew the word "granite" and the files said "stone". The generator now knows "stone", and the 95 benches are described as what they are: timber.
 - **One test view was wrong, not the city:** it stood inside the mall, where nobody can walk. It was replaced by one in front of the shops.
+- **Shops behind glass are shops now.** The room drawn behind a shop window used to be the same living room with a table lamp as in a flat. It is now a shop with lit shelves, a table of goods, a pendant lamp and a polished floor (`"strips": 3` in `rooms.json`). It is drawn by the shader, so it costs no download and no new light.
+- **Rooms with their lamps on also get daylight.** Before, they got only lamp light, so shopfronts and glass lobbies looked like black or grey walls in the afternoon.
+- **Reflections on wet ground** spread their blur over eight samples around each hit instead of four, and the rays themselves scatter less. Measured noise at night fell by about a fifth.
+- **The two Esplanade domes stand in line from Merlion Park.** Seen from there the theatre hides behind the concert hall. That follows from the outlines in OpenStreetMap and is not a missing dome.

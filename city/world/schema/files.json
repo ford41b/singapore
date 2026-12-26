@@ -540,7 +540,7 @@
         "is": "whole number",
         "min": -1,
         "max": 8,
-        "about": "light strips; -1 = lamps"
+        "about": "what the room looks like: -1 hotel room, 0 lived-in room with a lamp, 1 office light panels, 2 lobby, 3 shop with lit shelves"
        },
        "lit": {
         "is": "number",

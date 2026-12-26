@@ -146,7 +146,7 @@ export function room( S, v, P, V, n, { T, B }, daylight ) {
 	const cell = floor( vec2( uv.x.div( r0.x ).add( seed ), uv.y.div( r0.y ) ) ).toVar(), h1 = hash( vec3( cell, seed ) ).toVar(), h2 = hash( vec3( cell.yx, seed.add( .37 ) ) ).toVar(), h3 = hash( vec3( cell.add( 7.7 ), seed.add( .71 ) ) ).toVar();
 	const p = vec3( fract( uv.x.div( r0.x ).add( seed ) ).mul( r0.x ), fract( uv.y.div( r0.y ) ).mul( r0.y ), 0 ).toVar(), d = vec3( dot( Vw, T ).negate(), dot( Vw, B ).negate(), max( dot( Vw, n ), .02 ) ).toVar();
 	const inv = vec3( 1 ).div( select( abs( d ).lessThan( 1e-4 ), vec3( 1e-4 ), d ) ), t3 = max( p.negate().mul( inv ), vec3( r0.xyz ).sub( p ).mul( inv ) ).toVar(), t = min( min( t3.x, t3.y ), t3.z ).toVar(), q = p.add( d.mul( t ) ).toVar();
-	const strips = step( .5, r2.w ).mul( step( r2.w, 1.5 ) ).toVar(), hall = step( 1.5, r2.w ).toVar();
+	const strips = step( .5, r2.w ).mul( step( r2.w, 1.5 ) ).toVar(), hall = step( 1.5, r2.w ).mul( step( r2.w, 2.5 ) ).toVar(), shop = step( 2.5, r2.w ).toVar();
 	// offices switch on and off by tenant: a run of rooms on one floor, sometimes a whole floor, with a few exceptions
 	const zone = hash( vec3( floor( cell.x.div( 5 ).add( hash( vec3( cell.y, seed, 3.1 ) ) ) ), cell.y, seed ) ).toVar(), storey = hash( vec3( cell.y, seed.add( .13 ), 1.7 ) ).toVar(), pick = mix( h1, mix( zone, storey, step( .62, hash( vec3( seed, cell.y, 9.2 ) ) ) ), strips.mul( .74 ) ).toVar();
 	const lit = select( v.tint.x.greaterThan( .9 ), float( 1 ), select( v.tint.x.greaterThan( .1 ), step( pick, r1.w.mul( S.officeLit ) ), float( 0 ) ) ).toVar();
@@ -166,15 +166,36 @@ export function room( S, v, P, V, n, { T, B }, daylight ) {
 		const rl = max( px, .07 ), dots = vec2( fract( q.x.div( 1.8 ) ).sub( .5 ), fract( q.z.div( 1.8 ) ).sub( .5 ) ).mul( 1.8 ).length(), R = select( ceil.greaterThan( .5 ), vec3( .13 ).add( smoothstep( rl.mul( 1.3 ), rl.mul( .7 ), dots ).mul( float( .07 ).div( rl ).pow( 2 ).mul( 12 ) ) ), select( flr.greaterThan( .5 ), vec3( .085, .076, .066 ).mul( fall.add( .3 ) ).add( face.mul( .34 ) ), face ) ).toVar();
 		const tk = r0.z.mul( .7 ).div( d.z ), k = p.add( d.mul( tk ) ), desk = step( tk, t ).mul( step( abs( k.x.sub( r0.x.mul( h1.mul( .4 ).add( .3 ) ) ) ), 2.1 ) ).mul( step( k.y, 1.1 ) ).mul( step( 0, k.y ) ); R.assign( mix( R, mix( vec3( .11, .075, .045 ), vec3( 1.1 ), step( 1.02, k.y ) ).mul( .5 ), desk ) );
 		const tc = r0.z.mul( .3 ).div( d.z ), c = p.add( d.mul( tc ) ), cx = fract( c.x.div( 6 ) ).sub( .5 ).mul( 6 ).div( .42 ).toVar(), column = step( tc, t ).mul( step( abs( cx ), 1 ) ).mul( step( 0, c.y ) ).mul( step( c.y, r0.y ) ); R.assign( mix( R, r1.rgb.mul( sqrt( max( float( 1 ).sub( cx.mul( cx ) ), 0 ) ).mul( .5 ).add( .12 ) ).mul( exp( c.y.sub( r0.y ).mul( .22 ) ).mul( .55 ).add( .2 ) ), column ) );
-		room.assign( warm.mul( R ).mul( h3.mul( .6 ).add( .5 ) ) );
+		room.assign( warm.mul( R ).mul( h3.mul( .6 ).add( .5 ) ) ); wall.assign( min( R, vec3( .8 ) ) );
+	} );
+	// shops: lit shelves full of goods along the walls, a table of them in the middle under a pendant lamp, spots in a pale ceiling
+	If( shop.greaterThan( .5 ), () => {
+		const c1 = cos( h2.add( vec3( 0, .33, .67 ) ).mul( Math.PI * 2 ) ).mul( .1 ).add( vec3( .2, .185, .17 ) ).toVar(), c2 = vec3( .5, .45, .37 ), c3 = vec3( .03, .028, .028 ), wood = mix( vec3( .13, .075, .04 ), vec3( .33, .27, .2 ), step( .5, h1 ) ).toVar(), fin = finer( .12 ).toVar();
+		// what stands at x, y metres above a board: colour, and 1 where something is
+		const goods = ( x, y, id, wide, tall ) => { const c = floor( x.div( wide ) ), a = hash( vec3( c, id, h2 ) ), b = hash( vec3( id, c, h1.add( .3 ) ) ), f = fract( x.div( wide ) ).sub( .5 ), col = select( b.lessThan( .45 ), c1, select( b.lessThan( .82 ), c2, c3 ) ).mul( a.mul( .6 ).add( .6 ) ).mul( float( 1.15 ).sub( f.mul( f ).mul( 2.6 ) ) ), on = step( y, a.mul( .65 ).add( .35 ).mul( tall ) ).mul( step( 0, y ) ).mul( step( abs( f ), b.mul( .14 ).add( .33 ) ) ).mul( step( .1, b ) ); return vec4( mix( c1.add( c2 ).mul( .42 ), col, fin ), mix( float( .5 ).mul( step( y, float( tall * .7 ) ) ).mul( step( 0, y ) ), on, fin ) ); };
+		// a polished floor shows the wall behind it upside down
+		const away = min( t3.x, t3.z ).toVar(), w0 = p.add( d.mul( select( flr.greaterThan( .5 ), away, t ) ) ).toVar(), X = select( select( flr.greaterThan( .5 ), t3.x.lessThan( t3.z ), side.greaterThan( .5 ) ), w0.z.add( 3.3 ), w0.x ).toVar(), Y = abs( w0.y ).toVar(), row = floor( Y.sub( .36 ).div( .46 ) ).toVar(), ly = Y.sub( .36 ).sub( row.mul( .46 ) ).toVar(), bay = floor( X.div( 1.15 ) ).toVar(), what = hash( vec3( bay, h3, seed ) ).toVar(), glow = exp( ly.sub( .46 ).mul( 7 ) ).mul( .95 ).add( .22 ), spot = exp( abs( fract( X.div( 1.15 ) ).sub( .5 ) ).mul( - 3.2 ).mul( float( 1.4 ).sub( Y.div( r0.y ) ) ) ).mul( .8 ).add( .25 );
+		const plain = mix( r1.rgb.mul( .75 ), c1.mul( .9 ), step( .6, h3 ) ).mul( exp( Y.sub( r0.y ).mul( .5 ) ).mul( .75 ).add( .2 ) ).mul( spot ).toVar(), g = goods( X, ly.sub( .035 ), row.add( bay.mul( 7 ) ), .19, .3 ).toVar(), upright = step( .47, abs( fract( X.div( 1.15 ) ).sub( .5 ) ) );
+		const shelf = mix( mix( plain.mul( glow ), g.rgb.mul( glow.mul( .5 ).add( .6 ) ), g.w ), wood.mul( .8 ), max( step( ly, .035 ).mul( finer( .07 ).mul( .7 ).add( .3 ) ), upright ) ), print = step( abs( fract( X.div( 1.15 ) ).sub( .5 ) ), .36 ).mul( step( abs( Y.sub( 1.55 ) ), .62 ) );
+		const poster = mix( plain, mix( c1.mul( 1.5 ), c2, smoothstep( .1, - .1, Y.sub( 1.4 ).add( sin( X.mul( 4 ).add( h1.mul( 9 ) ) ).mul( .2 ) ) ) ), print ), face = select( Y.greaterThan( 2.66 ), plain, select( what.greaterThan( .74 ), poster, select( Y.lessThan( .36 ), wood.mul( .45 ), shelf ) ) ).toVar();
+		const rl = max( px, .05 ), dots = vec2( fract( q.x.div( 1.5 ) ).sub( .5 ), fract( q.z.div( 1.25 ) ).sub( .5 ) ).mul( vec2( 1.5, 1.25 ) ).length(), R = select( ceil.greaterThan( .5 ), vec3( .17 ).add( smoothstep( rl.mul( 1.3 ), rl.mul( .7 ), dots ).mul( float( .05 ).div( rl ).pow( 2 ).mul( 11 ) ) ), select( flr.greaterThan( .5 ), wood.mul( .5 ).mul( fall.mul( .7 ).add( .2 ) ).add( face.mul( .16 ) ), face ) ).toVar();
+		// corners get less light
+		const cn = min( min( q.x, r0.x.sub( q.x ) ).add( side.mul( 9 ) ), min( min( q.y, r0.y.sub( q.y ) ).add( ceil.add( flr ).mul( 9 ) ), r0.z.sub( q.z ).add( back.mul( 9 ) ) ) ); R.mulAssign( float( 1 ).sub( exp( cn.max( 0 ).mul( - 2.6 ) ).mul( .55 ) ) );
+		// the table: its front, its top as seen from above, and what lies on it
+		const zt = r0.z.mul( .36 ).toVar(), mx = r0.x.mul( h1.mul( .3 ).add( .35 ) ).toVar(), tf = zt.div( d.z ), kf = p.add( d.mul( tf ) ), tt = p.y.sub( .82 ).div( max( d.y.negate(), 1e-3 ) ), kt = p.add( d.mul( tt ) ), tg = zt.add( .35 ).div( d.z ), kg = p.add( d.mul( tg ) ).toVar();
+		R.assign( mix( R, wood.mul( 1.9 ), step( tt, t ).mul( step( abs( kt.x.sub( mx ) ), .8 ) ).mul( step( abs( kt.z.sub( zt ).sub( .35 ) ), .35 ) ).mul( step( d.y, 0 ) ) ) );
+		R.assign( mix( R, wood.mul( mix( float( .28 ), float( .8 ), step( .77, kf.y ) ) ), step( tf, t ).mul( step( abs( kf.x.sub( mx ) ), .8 ) ).mul( step( kf.y, .82 ) ).mul( step( 0, kf.y ) ) ) );
+		const o = goods( kg.x.sub( mx ).add( 9 ), kg.y.sub( .82 ), h3.mul( 40 ).add( 3 ), .27, .34 ).toVar(), near = step( tg, t ).toVar(); R.assign( mix( R, o.rgb.mul( 1.1 ), o.w.mul( near ).mul( step( abs( kg.x.sub( mx ) ), .68 ) ) ) );
+		const lx = kg.x.sub( mx ).toVar(), lamp = near.mul( smoothstep( .015, 0, abs( kg.y.sub( 2.18 ) ).sub( .11 ) ) ).mul( smoothstep( .015, 0, abs( lx ).sub( float( .17 ).sub( kg.y.sub( 2.18 ).mul( .7 ) ) ) ) ), cord = near.mul( step( abs( lx ), .008 ) ).mul( step( 2.28, kg.y ) ).mul( finer( .03 ) ); R.assign( mix( R, vec3( .03 ), cord ) ); R.assign( mix( R, vec3( 3.2 ), lamp ) );
+		room.assign( warm.mul( R ).mul( h3.mul( .35 ).add( .75 ) ) ); wall.assign( min( R, vec3( .8 ) ) );
 	} );
 	// furniture at mid depth, seen as soft dark shapes
-	const tm = r0.z.mul( .42 ).div( d.z ), qm = p.add( d.mul( tm ) ), fh = hash( vec3( floor( qm.x.div( .55 ) ), h1, h3 ) ), inFront = step( tm, t ).mul( mix( float( 1 ), 0, hall ) ); room.mulAssign( mix( float( 1 ), float( .22 ), inFront.mul( smoothstep( .03, 0, qm.y.sub( fh.mul( .55 ).add( .42 ) ) ) ) ) );
+	const tm = r0.z.mul( .42 ).div( d.z ), qm = p.add( d.mul( tm ) ), fh = hash( vec3( floor( qm.x.div( .55 ) ), h1, h3 ) ), inFront = step( tm, t ).mul( float( 1 ).sub( max( hall, shop ) ) ); room.mulAssign( mix( float( 1 ), float( .22 ), inFront.mul( smoothstep( .03, 0, qm.y.sub( fh.mul( .55 ).add( .42 ) ) ) ) ) );
 	// a table lamp in most lived-in rooms, and its glow on the wall behind
-	const homely = float( 1 ).sub( strips ).mul( float( 1 ).sub( hall ) ).toVar(), tl = r0.z.mul( .62 ).div( d.z ), ql = p.add( d.mul( tl ) ).sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.28, 0 ) ), shadeUp = smoothstep( .02, 0, abs( ql.y ).sub( .15 ) ).mul( smoothstep( .02, 0, abs( ql.x ).sub( float( .19 ).sub( ql.y.mul( .22 ) ) ) ) ), halo = exp( dot( q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ), q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ) ).mul( - .55 ) );
+	const homely = float( 1 ).sub( strips ).mul( float( 1 ).sub( max( hall, shop ) ) ).toVar(), tl = r0.z.mul( .62 ).div( d.z ), ql = p.add( d.mul( tl ) ).sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.28, 0 ) ), shadeUp = smoothstep( .02, 0, abs( ql.y ).sub( .15 ) ).mul( smoothstep( .02, 0, abs( ql.x ).sub( float( .19 ).sub( ql.y.mul( .22 ) ) ) ) ), halo = exp( dot( q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ), q.sub( vec3( r0.x.mul( h1.mul( .5 ).add( .25 ) ), 1.5, r0.z.mul( .66 ) ) ) ).mul( - .55 ) );
 	room.mulAssign( mix( float( 1 ), halo.mul( 2.2 ).add( .55 ), homely ) ); room.addAssign( warm.mul( shadeUp ).mul( step( tl, t ) ).mul( homely ).mul( 3.4 ) );
-	const dim = wall.mul( daylight ).mul( exp( q.z.mul( - .55 ) ) ).mul( .3 );
-	const inside = mix( dim, room.mul( S.glow.element( 5 ) ), lit ).toVar();
+	const dim = wall.mul( daylight ).mul( exp( q.z.mul( mix( float( - .55 ), float( - .16 ), hall ) ) ) ).mul( mix( float( .3 ), float( .55 ), hall ) );
+	const inside = dim.add( room.mul( S.glow.element( 5 ) ).mul( lit ) ).toVar();          // daylight reaches a room whether its lamps are on or not
 	// blinds or curtains in some rooms
 	const drop = r0.y.mul( mix( float( .15 ), float( 1 ), h3 ) ), hasBlind = step( h2, r3.w ).mul( step( r0.y.sub( drop ), p.y.add( d.y.mul( .06 ) ) ) ), slat = mix( float( .875 ), fract( p.y.mul( 28 ) ).mul( .35 ).add( .7 ), finer( .07 ) ); inside.assign( mix( inside, mix( daylight.mul( .45 ), warm.mul( S.glow.element( 5 ) ).mul( .55 ), lit ).mul( slat ), hasBlind.mul( .93 ) ) );
 	// hotel rooms: a sheer curtain across some windows, heavy drapes gathered at both sides
@@ -191,7 +212,7 @@ export function windowMaterial( S, { arriving = false } = {} ) {
 	m.colorNode = Fn( () => {
 		if ( arriving ) ditherOut( S, float( 1 ) );
 		const P = positionWorld, V = normalize( cameraPosition.sub( P ) ).toVar(), n = normalize( v.nrm ).toVar(), daylight = light0( S, v ).toVar(), { inside, Ns, f, seed, uv } = room( S, v, P, V, n, frameOf( n ), daylight );
-		const spec = S.reflect( P, reflect( V.negate(), Ns ), float( .03 ), daylight.mul( 1.6 ) ), dust = clamp( v.grime.add( v.streak.mul( .3 ) ).mul( S.noise.sample( uv.mul( .23 ).add( seed ) ).g.mul( .8 ).add( .1 ) ), 0, 1 ).mul( .16 ).toVar();
+		const spec = S.reflect( P, reflect( V.negate(), Ns ), float( .03 ), daylight.mul( 1.6 ) ), dust = clamp( v.grime.add( v.streak.mul( .3 ) ).mul( S.noise.sample( uv.mul( .23 ).add( seed ) ).g.mul( .8 ).add( .1 ) ), 0, 1 ).mul( .08 ).toVar();
 		return finish( S, inside.mul( float( 1 ).sub( f ) ).mul( float( 1 ).sub( dust ) ).add( spec.mul( f ) ).add( daylight.mul( dust ).mul( .5 ) ), P );
 	} )();
 	return m;

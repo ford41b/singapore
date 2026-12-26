@@ -27,7 +27,7 @@ def fit(d, text, name, w, h):
     return f, (x0, y0, x1, y1)
 def put(d, text, name, box, fill):
     name = covers(name, text)
-    x, y, w, h = box; f, (a, b, c, e) = fit(d, text, name, w, h); d.text((x + (w - (c - a)) / 2 - a, y + (h - (e - b)) / 2 - b), text, font=f, fill=fill)
+    x, y, w, h = box; f, (a, b, c, e) = fit(d, text, name, w, h); d.text((x + (w - (c - a)) / 2 - a, y + (h - (e - b)) / 2 - b), text, font=f, fill=fill, stroke_width=max(1, int(f.size * .02)) if name in ('clean', 'deco') else 0, stroke_fill=fill)          # hairline letters drown in the glow of a lit sign
 def board(sg, name, w, h):
     im = Image.new('RGB', (w * 2, h * 2), rgb(sg.get('ground', 'charcoal'))); d = ImageDraw.Draw(im); ink = rgb(sg.get('ink', 'cream')); W, H = im.size
     text = sg.get('text', name); zh = sg.get('chinese'); sub = sg.get('line'); m = H * .12; fn = sg.get('font', 'serif')

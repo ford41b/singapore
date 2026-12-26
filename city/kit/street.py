@@ -153,9 +153,15 @@ def _cloth(b, x0, x1, y, top, h, c, r):
     n = 5; X = np.linspace(x0, x1, n + 1); Y = y + np.array([0 if i % 2 else .028 for i in range(n + 1)]) + r.uniform(-.006, .006, n + 1)
     for i in range(n): p, q = (X[i], Y[i]), (X[i + 1], Y[i + 1]); b.quad((*p, top - h), (*q, top - h), (*q, top), (*p, top), uv=_cell(c, i / n, 0, (i + 1) / n, 1), detail=1, **PRINT); b.quad((q[0], q[1] + .003, top - h), (p[0], p[1] + .003, top - h), (p[0], p[1] + .003, top), (q[0], q[1] + .003, top), uv=_cell(c, i / n, 0, (i + 1) / n, 1), detail=1, **PRINT)
 def _shirt(b, x, y, top, w, tint, c):
-    """a T-shirt on a hanger with a printed front"""
-    q = [(-.3, -1.35), (.3, -1.35), (.3, -.36), (.47, -.5), (.5, -.3), (.22, -.03), (.09, 0), (0, -.06), (-.09, 0), (-.22, -.03), (-.5, -.3), (-.47, -.5), (-.3, -.36)]; P = [(x + a * w, y + .02 * math.cos(a * 9), top - .06 + z * w) for a, z in q]
-    b.poly(P, mat='canvas', tint=tint, light='vert', detail=1); b.poly([(a, e + .012, z) for a, e, z in P[::-1]], mat='canvas', tint=tint, light='vert', detail=1); s = .17 * w; b.quad((x - s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w), (x + s, y - .004, top - .06 - .85 * w + 2 * s), (x - s, y - .004, top - .06 - .85 * w + 2 * s), uv=_cell(c, .08, .08, .92, .92), detail=1, **PRINT)
+    """a T-shirt on a hanger, falling in soft folds, with a printed front that follows them"""
+    A = np.linspace(-.3, .3, 9); ph = float(b.rng.uniform(0, 6.28)); Z = top - .06; neck = lambda a: float(np.interp(abs(a), (0, .09, .22, .3), (-.06, 0, -.03, -.085))); k = dict(mat='canvas', tint=tint, light='vert', detail=1)
+    fold = lambda a, z: y + (.016 * math.cos(a * 23 + ph) + .009 * math.cos(a * 41 + 2 * ph)) * min(1, max(0, -z - .1) * 1.1) * w / .45; at = lambda a, z, off=0: (x + a * w, fold(a, z) + off, Z + z * w)
+    for a, e in zip(A, A[1:]):
+        rows = [(neck(a), neck(e)), (-.42, -.42), (-.72, -.72), (-1.35, -1.35)]
+        for i, ((h0, h1), (l0, l1)) in enumerate(zip(rows, rows[1:])):
+            b.quad(at(a, l0), at(e, l1), at(e, h1), at(a, h0), **k); b.quad(at(e, l1, .012), at(a, l0, .012), at(a, h0, .012), at(e, h1, .012), **k)
+            if i == 1 and abs(a + e) < .3: b.quad(at(a, l0, -.003), at(e, l1, -.003), at(e, h1, -.003), at(a, h0, -.003), uv=_cell(c, .08 + .84 * (a + .15) / .3, .08, .08 + .84 * (e + .15) / .3, .92), detail=1, **PRINT)
+    for s in (-1, 1): P = [at(s * u, v) for u, v in ((.3, -.36), (.47, -.5), (.5, -.3), (.3, -.085))][::s]; b.poly(P, **k); b.poly([(u, v + .012, z) for u, v, z in P[::-1]], **k)
     b.tube([(x - .2 * w, y + .006, top - .075), (x, y + .006, top - .04), (x + .2 * w, y + .006, top - .075)], .004, 4, mat='painted timber', tint=(.5, .35, .2), light='vert', detail=2); b.tube([(x, y + .006, top - .04), (x, y + .006, top)], .0025, 4, mat='bare metal', tint=(.6, .6, .6), light='vert', detail=2)
 GOODS = {'souvenirs': [(.75, .15, .12), (.9, .72, .2), (.15, .4, .65), (.9, .88, .82), (.2, .5, .35), (.85, .4, .55)], 'fruit': [(.85, .45, .1), (.8, .7, .15), (.6, .12, .1), (.35, .5, .15), (.75, .25, .3)], 'cloth': [(.7, .12, .2), (.15, .3, .5), (.85, .75, .5), (.1, .4, .35), (.5, .2, .45)], 'snacks': [(.65, .45, .22), (.8, .65, .4), (.55, .3, .15), (.85, .8, .7)]}
 def fruit(b, kind, q, tint, r):
@@ -169,6 +175,15 @@ def fruit(b, kind, q, tint, r):
         for i in range(11):
             t = i * 2.4; z = q * long * (-.62 + 1.45 * i / 10); w = q * math.sqrt(max(.05, 1 - (z / (q * long)) ** 2)); u, v = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0]); c = u * w * .97 + [0, 0, z]; tip = u * (w + q * .42) + [0, 0, z + q * .62]; s = q * .26
             b.quad(c - v * s, c + v * s, tip + v * .001, tip - v * .001, mat='plastic', tint=(.45, .55, .2), **k); b.quad(c + v * s, c - v * s, tip - v * .001, tip + v * .001, mat='plastic', tint=(.6, .4, .3), **k)
+def _skirt(b, path, z0, z1, tint, r):
+    """cloth pinned round a table: flat at the top edge, in folds at the hem. The path runs with the outside on its right"""
+    k = dict(mat='canvas', tint=tint, light='vert')
+    for p, q in zip(path, path[1:]):
+        p, q = np.array(p, float), np.array(q, float); l = float(np.linalg.norm(q - p)); d = (q - p) / l; n = np.array([d[1], -d[0]]); m = max(4, int(l / .075)); S = np.linspace(0, 1, m + 1); wave = np.array([(1 if i % 2 else -1) * r.uniform(.5, 1.2) for i in range(m + 1)]); wave[[0, -1]] = 0; hem = r.uniform(-.012, .012, m + 1)
+        at = lambda i, v: (*(p + (q - p) * S[i] + n * (.006 + wave[i] * (.021 - .017 * v) + .012 * (1 - v))), z0 + (z1 - z0) * v + hem[i] * (1 - v))
+        for i in range(m):
+            for v0, v1 in ((0, .55), (.55, 1)): b.quad(at(i, v0), at(i + 1, v0), at(i + 1, v1), at(i, v1), **k)
+            b.quad(at(i + 1, 0), at(i, 0), at(i, 1), at(i + 1, 1), **k)
 def market_stall(b, o):
     """a street market stall: canvas roof on poles, a table and shelves crowded with goods, one bright lamp"""
     L, D, H = o.get('length', 2.6), o.get('depth', 1.7), o.get('height', 2.5); x, y = o['at']; r = b.rng; c1, c2 = colour(o.get('colour'), 'chinese red'), colour(o.get('stripe'), 'cream'); pal = GOODS[o.get('goods', 'souvenirs')]; pick = lambda: pal[int(r.integers(len(pal)))]
@@ -180,7 +195,7 @@ def market_stall(b, o):
             a, e = -L / 2 - .15 + (L + .3) * i / n, -L / 2 - .15 + (L + .3) * (i + 1) / n; c = c1 if i % 2 == 0 or o.get('plain') else c2
             for v0, v1 in ((0, .33), (.33, .66), (.66, 1)): (y0, z0), (y1, z1) = f(v0), f(v1); sg = -.03; b.quad((a, y0, z0 + (sg if v0 else 0)), (e, y0, z0 + (sg if v0 else 0)), (e, y1, z1 + (sg if v1 < 1 else 0)), (a, y1, z1 + (sg if v1 < 1 else 0)), mat='canvas', tint=c, light='vert'); b.quad((a, y1, z1 - .012), (e, y1, z1 - .012), (e, y0, z0 - .012), (a, y0, z0 - .012), mat='canvas', tint=c, light='vert')
             y0, z0 = f(0); w = .17 if i % 2 else .21; b.quad((a, y0 - .01, z0 - w), (e, y0 - .01, z0 - w), (e, y0, z0), (a, y0, z0), mat='canvas', tint=c, light='vert'); b.quad((e, y0 + .004, z0 - w), (a, y0 + .004, z0 - w), (a, y0 + .006, z0), (e, y0 + .006, z0), mat='canvas', tint=c, light='vert')
-        b.box(-L / 2, -D / 2, .78, L / 2, D / 2 - .5, .82, bevel=.005, mat='timber boards', tint=(.8, .7, .55), light='vert'); b.box(-L / 2 + .01, -D / 2 - .005, .12, L / 2 - .01, -D / 2 + .01, .8, bevel=0, mat='canvas', tint=shade(c1, .7), light='vert')
+        b.box(-L / 2, -D / 2, .78, L / 2, D / 2 - .5, .82, bevel=.005, mat='timber boards', tint=(.8, .7, .55), light='vert'); _skirt(b, [(-L / 2 + .01, D / 2 - .52), (-L / 2 + .01, -D / 2), (L / 2 - .01, -D / 2), (L / 2 - .01, D / 2 - .52)], .1, .8, shade(c1, .7), r)
         k = o.get('goods', 'souvenirs'); shelf = lambda z: b.box(-L / 2 + .05, D / 2 - .34, z, L / 2 - .05, D / 2 - .06, z + .02, bevel=0, mat='timber boards', tint=(.7, .6, .45), light='vert')
         X = -L / 2 + .06; y0, y1 = -D / 2 + .05, D / 2 - .56                      # the table, bay by bay; each bay sells one thing
         while X < L / 2 - .25:

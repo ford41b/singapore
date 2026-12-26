@@ -175,3 +175,10 @@ Two flaws of the renderer came up on the way:
 - **Fixed** by that one report when an area is dropped (`drop` in `city/runtime/city.js`, same for grass). Three identical rounds past 12 places now end at 1425, 1424 and 1425 MB; before, at 3775, 6257 and 8741 MB.
 - **Guarded:** `npm run world:try` goes away, comes back and compares the memory.
 - **Graphics memory** in Chinatown, the fullest part, stayed between 0.7 and 1.6 GB while reflections were taken at 128 pixels. The full-size picture adds its own buffers to that.
+
+## Last look at the 12 viewpoints
+- **Afternoon reflections were far too dark.** The Helix Bridge looked like painted iron. Surfaces are cut off at 90 after exposure, and the pictures for reflections were taken at a fixed exposure that suited the evening: everything brighter than 720 was cut off, while the afternoon sky averages 4,100. The capture now sets its exposure from the brightness of the sky (`viewer/probes.js`). All 696 afternoon points were taken again. Blue hour and night were not affected.
+- **Pictures of sunny states carry a new name,** because the first test silently kept the old files: same place, same name, so nothing seemed to change.
+- **Market stalls:** table cloths and hanging shirts were flat boards. They now fall in folds, and the print follows them.
+- **Only the 11 areas with stalls got new light,** not the 57 around them (`--keep-light`). The folds move the cloth by two centimetres, which does not change the light next door.
+- **Hairline letters on lit signs** ("Clay Pot" on Trengganu Street) drowned in the glow of the board. The two thinnest typefaces are drawn slightly bolder.

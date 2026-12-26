@@ -81,7 +81,7 @@ def boxes(at, reach=70.0):
     R = np.stack([D + U * b + S * a for a, b in ((0, 0), (.3, .1), (-.3, .1), (.1, .3), (-.1, -.25))], 1); R /= np.linalg.norm(R, axis=-1, keepdims=True); V = np.broadcast_to(R[None], (len(X), 6, 5, 3)).reshape(-1, 3); O = np.repeat(X, 30, 0)
     h = np.minimum(s.run(O.astype(np.float32), V.astype(np.float32), query='DISTANCE'), 400).reshape(len(X), 6, 5); return np.round(np.sort(h, -1)[..., 2], 2).tolist()
 def key(p, man, state): 
-    c = [m['light'].get(state, {}).get('hash', '') for k, m in sorted(man['chunks'].items()) if m['lo'][0] - 25 < p[1] < m['hi'][0] + 25 and m['lo'][1] - 25 < p[2] < m['hi'][1] + 25]; return hashlib.sha1(json.dumps([[round(v, 1) for v in p[1:]], c]).encode()).hexdigest()[:12]
+    c = [m['light'].get(state, {}).get('hash', '') for k, m in sorted(man['chunks'].items()) if m['lo'][0] - 25 < p[1] < m['hi'][0] + 25 and m['lo'][1] - 25 < p[2] < m['hi'][1] + 25]; sunny = ['exposed for the sun'] if man['states'][state]['probes']['sky_light'] > 80 else []; return hashlib.sha1(json.dumps([[round(v, 1) for v in p[1:]], c + sunny]).encode()).hexdigest()[:12]          # a new way of taking pictures needs a new name, or the old ones stay
 def run(mode, state, only='', near=''):
     import export_bin as ex; from world import CITY; from bscene import light_state; B = os.path.join(CITY, 'build'); man = json.load(open(B + '/manifest.json')); C = f'{B}/cache/probes/{state}'; P = positions(); K = [key(p, man, state) for p in P]
     if mode == 'place':
@@ -103,5 +103,5 @@ def run(mode, state, only='', near=''):
         if 'probes/' + os.path.basename(g) not in keep and not g.endswith('.sky.ktx2'): os.remove(g)
     json.dump(dict(probes=listed), open(f, 'w'), separators=(',', ':')); print(f'{len(todo)} new, {len(listed)} of {len(P)} points for {state}')
 def _filter(p):
-    a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; j['box'] = [max(v, 2.0) for v in j['box']]; s = prefilter(cube_sampler(np.minimum(a, 3000))); return s, mean_light(s), j['box']
+    a = np.fromfile(p + '.bin', np.float16).reshape(6, 128, 128, 4)[..., :3].astype(np.float32); j = json.load(open(p + '.json')); a = np.nan_to_num(a) * j['scale']; j['box'] = [max(v, 2.0) for v in j['box']]; s = prefilter(cube_sampler(np.minimum(a, 90 * j['scale']))); return s, mean_light(s), j['box']
 if __name__ == '__main__': run(*sys.argv[1:])

@@ -170,7 +170,7 @@ export function room( S, v, P, V, n, { T, B }, daylight ) {
 	} );
 	// shops: lit shelves full of goods along the walls, a table of them in the middle under a pendant lamp, spots in a pale ceiling
 	If( shop.greaterThan( .5 ), () => {
-		const c1 = cos( h2.add( vec3( 0, .33, .67 ) ).mul( Math.PI * 2 ) ).mul( .1 ).add( vec3( .2, .185, .17 ) ).toVar(), c2 = vec3( .5, .45, .37 ), c3 = vec3( .03, .028, .028 ), wood = mix( vec3( .13, .075, .04 ), vec3( .33, .27, .2 ), step( .5, h1 ) ).toVar(), fin = finer( .12 ).toVar();
+		const c1 = cos( h2.add( vec3( 0, .33, .67 ) ).mul( Math.PI * 2 ) ).mul( .07 ).add( vec3( .2, .185, .17 ) ).toVar(), c2 = vec3( .5, .45, .37 ), c3 = vec3( .03, .028, .028 ), wood = mix( vec3( .13, .075, .04 ), vec3( .33, .27, .2 ), step( .5, h1 ) ).toVar(), fin = finer( .12 ).toVar();
 		// what stands at x, y metres above a board: colour, and 1 where something is
 		const goods = ( x, y, id, wide, tall ) => { const c = floor( x.div( wide ) ), a = hash( vec3( c, id, h2 ) ), b = hash( vec3( id, c, h1.add( .3 ) ) ), f = fract( x.div( wide ) ).sub( .5 ), col = select( b.lessThan( .45 ), c1, select( b.lessThan( .82 ), c2, c3 ) ).mul( a.mul( .6 ).add( .6 ) ).mul( float( 1.15 ).sub( f.mul( f ).mul( 2.6 ) ) ), on = step( y, a.mul( .65 ).add( .35 ).mul( tall ) ).mul( step( 0, y ) ).mul( step( abs( f ), b.mul( .14 ).add( .33 ) ) ).mul( step( .1, b ) ); return vec4( mix( c1.add( c2 ).mul( .42 ), col, fin ), mix( float( .5 ).mul( step( y, float( tall * .7 ) ) ).mul( step( 0, y ) ), on, fin ) ); };
 		// a polished floor shows the wall behind it upside down

@@ -3,8 +3,18 @@
 A first-person walk through Singapore in the browser, at true scale, built from open map data and code. No game engine, no paid assets.
 
 ```bash
+git clone --depth 1 https://github.com/ford41b/singapore.git
+```
+
+```bash
+cd singapore
+```
+
+```bash
 npm install && npm start
 ```
+
+`--depth 1` matters: the finished light is part of the repository, and without it every earlier version of the light is downloaded too.
 
 Open the address it prints in Chrome, Edge or Safari 26+. The built city is in the repository, so nothing else is needed to walk.
 

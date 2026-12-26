@@ -51,9 +51,9 @@ export class Grass {
 				}
 			}
 			const n = place.length / 4; if ( ! n ) { if ( l.mesh ) l.mesh.visible = false; continue; }
-			if ( ! l.mesh || l.room < n ) { if ( l.mesh ) { this.group.remove( l.mesh ); l.mesh.geometry.dispose(); } l.room = Math.min( MAX, Math.ceil( n * 1.4 ) ); const g = new THREE.InstancedBufferGeometry(), s = this.shape; g.setAttribute( 'position', new THREE.BufferAttribute( s.P, 3 ) ); g.setAttribute( 'normal', new THREE.BufferAttribute( s.N, 3 ) ); g.setIndex( s.I ); g.setAttribute( 'place', new THREE.InstancedBufferAttribute( new Float32Array( l.room * 4 ), 4 ) ); g.setAttribute( 'extra', new THREE.InstancedBufferAttribute( new Float32Array( l.room * 4 ), 4 ) ); l.mesh = new THREE.Mesh( g, this.material ); l.mesh.frustumCulled = false; l.mesh.userData = { light: l.light, grass: true }; this.group.add( l.mesh ); }
+			if ( ! l.mesh || l.room < n ) { if ( l.mesh ) { this.group.remove( l.mesh ); l.mesh.geometry.dispose(); l.mesh.dispatchEvent( { type: 'dispose' } ); } l.room = Math.min( MAX, Math.ceil( n * 1.4 ) ); const g = new THREE.InstancedBufferGeometry(), s = this.shape; g.setAttribute( 'position', new THREE.BufferAttribute( s.P, 3 ) ); g.setAttribute( 'normal', new THREE.BufferAttribute( s.N, 3 ) ); g.setIndex( s.I ); g.setAttribute( 'place', new THREE.InstancedBufferAttribute( new Float32Array( l.room * 4 ), 4 ) ); g.setAttribute( 'extra', new THREE.InstancedBufferAttribute( new Float32Array( l.room * 4 ), 4 ) ); l.mesh = new THREE.Mesh( g, this.material ); l.mesh.frustumCulled = false; l.mesh.userData = { light: l.light, grass: true }; this.group.add( l.mesh ); }
 			const g = l.mesh.geometry; g.attributes.place.array.set( place ); g.attributes.extra.array.set( extra ); g.attributes.place.needsUpdate = g.attributes.extra.needsUpdate = true; g.instanceCount = n; l.mesh.visible = true;
 		}
 	}
-	drop( id ) { const l = this.lawns.get( id ); if ( l?.mesh ) { this.group.remove( l.mesh ); l.mesh.geometry.dispose(); } this.lawns.delete( id ); }
+	drop( id ) { const l = this.lawns.get( id ); if ( l?.mesh ) { this.group.remove( l.mesh ); l.mesh.geometry.dispose(); l.mesh.dispatchEvent( { type: 'dispose' } ); } this.lawns.delete( id ); }
 }

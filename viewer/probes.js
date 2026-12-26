@@ -8,7 +8,7 @@ export async function run( { renderer, scene, camera, city, look, THREE }, q ) {
 			cam.position.copy( p ); cam.up.set( ...ups[ f ] ); cam.lookAt( p.x + dirs[ f ][ 0 ], p.y + dirs[ f ][ 1 ], p.z + dirs[ f ][ 2 ] ); cam.updateMatrixWorld(); city.update( cam, 0 ); renderer.setRenderTarget( rt ); renderer.render( scene, cam ); renderer.setRenderTarget( null );
 			const px = await renderer.readRenderTargetPixelsAsync( rt, 0, 0, N, N ), st = px.length / N; for ( let y = 0; y < N; y ++ ) out.set( px.subarray( y * st, y * st + N * 4 ), ( f * N + y ) * N * 4 );
 		}
-		let s = ''; const b = new Uint8Array( out.buffer ); for ( let k = 0; k < b.length; k += 32768 ) s += String.fromCharCode( ...b.subarray( k, k + 32768 ) ); await window.probeDone( i, btoa( s ), JSON.stringify( { box: list[ i ].box, scale: 8 } ) ); console.log( `frame ${i}0 ` );
+		let s = ''; const b = new Uint8Array( out.buffer ); for ( let k = 0; k < b.length; k += 32768 ) s += String.fromCharCode( ...b.subarray( k, k + 32768 ) ); await window.probeDone( i, btoa( s ), JSON.stringify( { box: list[ i ].box, scale: 8 } ) ); const m = renderer.info.memory; console.log( `frame ${i}0 graphics memory ${( m.total / 1048576 ).toFixed( 0 )} MB: shapes ${( ( m.attributesSize + m.indexAttributesSize ) / 1048576 ).toFixed( 0 )}, textures ${( m.texturesSize / 1048576 ).toFixed( 0 )}, areas ${[ ...city.chunks.values() ].filter( c => c.status === 'ready' ).length}` );
 	}
 	document.title = 'ready';
 }

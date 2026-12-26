@@ -169,3 +169,9 @@ Two flaws of the renderer came up on the way:
 - **Rooms with their lamps on also get daylight.** Before, they got only lamp light, so shopfronts and glass lobbies looked like black or grey walls in the afternoon.
 - **Reflections on wet ground** spread their blur over eight samples around each hit instead of four, and the rays themselves scatter less. Measured noise at night fell by about a fifth.
 - **The two Esplanade domes stand in line from Merlion Park.** Seen from there the theatre hides behind the concert hall. That follows from the outlines in OpenStreetMap and is not a missing dome.
+
+## Memory on long walks
+- **Found:** the page kept every area ever visited, about 2.5 GB more for each round through Chinatown, until the browser gave up. three.js lists each drawn mesh with its material until the mesh reports that it is gone, and all areas share a few materials that live as long as the city does.
+- **Fixed** by that one report when an area is dropped (`drop` in `city/runtime/city.js`, same for grass). Three identical rounds past 12 places now end at 1425, 1424 and 1425 MB; before, at 3775, 6257 and 8741 MB.
+- **Guarded:** `npm run world:try` goes away, comes back and compares the memory.
+- **Graphics memory** in Chinatown, the fullest part, stayed between 0.7 and 1.6 GB while reflections were taken at 128 pixels. The full-size picture adds its own buffers to that.

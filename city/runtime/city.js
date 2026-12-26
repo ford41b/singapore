@@ -85,7 +85,8 @@ class City {
 		for ( let i = 0; i < N; i ++ ) { d[ i * 3 ] = a.rg[ i ]; d[ i * 3 + 1 ] = a.b[ i ]; d[ i * 3 + 2 ] = a.dir[ i ]; } at.needsUpdate = true; if ( map ) { c.light[ 'map' + slot ] = map; c.light[ 'dir' + slot ] = dir; }
 	}
 	swap( c ) { const a = c.geometry.attributes, L = c.light; a.lightA.array.set( a.lightB.array ); a.lightA.needsUpdate = true; if ( c.parent ) return; if ( L.mapA !== L.mapB ) { L.mapA?.dispose(); L.dirA?.dispose(); L.mapA = L.mapB; L.dirA = L.dirB; } }
-	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); } c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ]?.dispose?.(); c.meshes = []; c.geometry = null; c.status = 'none'; }
+	drop( c ) { for ( const m of c.meshes ) { this.group.remove( m ); m.geometry.dispose(); m.dispatchEvent( { type: 'dispose' } ); }          // the last one matters: three.js keeps every mesh ever drawn on the list of its material, with all its data, until the mesh says it is gone
+		 c.geometry.dispose(); if ( ! c.parent ) for ( const k in c.light ) c.light[ k ]?.dispose?.(); c.meshes = []; c.geometry = null; c.status = 'none'; }
 	isSeen( c ) { return !! c.curve || !! c.info.route || this.seen.has( ( c.parent || c ).id ); }
 	distance( c, p ) { const { lo, hi } = c.info, dx = Math.max( lo[ 0 ] - p.x, 0, p.x - hi[ 0 ] ), dy = Math.max( lo[ 1 ] + p.z, 0, - p.z - hi[ 1 ] ); return Math.hypot( dx, dy ); }
 	/** loads what is near, drops what is far. Resolves when everything near is in place. */

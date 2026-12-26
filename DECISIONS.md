@@ -156,3 +156,12 @@ Two flaws of the renderer came up on the way:
 - **Grass is recognised by its `blades`,** no longer by its roughness. The plain ground under the city has the same roughness as a lawn and shone green through the joints between paving. It also has a `shade` now, because the bottom of a joint is dark.
 - **Exposure closes readily and opens reluctantly.** Bright rooms and market stalls are toned down almost fully, dark places are brightened only about half. Pictures from `world:look` measure each view for itself; before, a view could inherit the exposure of the one before it.
 - **Less glare around lamps** and slightly more contrast in the blue hour. The meter showed that the pale market stall was not overexposed (its bright parts were no brighter than the lit Merlion). It was veiled by the glow of its own bulb.
+
+## Slices 3 and 4 in all three lighting states
+- **Judged from** Jubilee Bridge, the Esplanade promenade and terrace, the floating platform, the event plaza, the ArtScience Museum, the Helix Bridge and the shopfronts.
+- **Handrail light on Jubilee Bridge** was five times too strong and veiled the whole picture with glare at night. It is now a thin warm line that lights the deck.
+- **ArtScience Museum floodlights** burned out the foot of the petals. Strength 1.6 became 0.7.
+- **Bridge rods looked black in sunlight.** Their light is stored at their two ends, and both ends were buried in the kerb and the handrail. The rods now stop just clear of both.
+- **Leaves in deep shade had a grey sheen.** They mirrored the open sky even under other leaves. Their reflection is now weighed by how much of the sky's light reaches them.
+- **Benches** were described as stone but built as timber slats, because the generator knew the word "granite" and the files said "stone". The generator now knows "stone", and the 95 benches are described as what they are: timber.
+- **One test view was wrong, not the city:** it stood inside the mall, where nobody can walk. It was replaced by one in front of the shops.

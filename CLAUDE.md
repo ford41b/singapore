@@ -145,6 +145,7 @@ Write a function in a file in `city/kit` that fills a `Builder` (see `street.py`
 - **Undo everything since the last commit:** `git checkout -- city`. It brings back the text and the built city together, with no build. To take back one change among several, change the text back and build: replaced final light is kept in `city/build/cache/light` on this computer and returns when the same shape does.
 - `npm run world:build -- --final` over the whole city also works out which areas can be seen from where, so hidden streets are not drawn. After a smaller build the viewer simply draws a little more until the next full one.
 - `--before` unpacks the last commit to `/.before`. It can be deleted at any time.
+- `"shade"` on a surface in `surfaces.json` darkens it where no `colour` is given (0.3 = much darker) without needing new light.
 - Grass blades appear by themselves on any surface that has `"blades"` (height in metres) in `surfaces.json`.
 - Reflections keep their old pictures until `world:probes` is run again for that district.
 - Fine detail (`detail` 2 and 3) only loads within about 60 m, so far views do not need it.

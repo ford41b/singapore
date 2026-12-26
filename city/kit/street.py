@@ -29,7 +29,7 @@ def bench(b, o):
     x, y = o['at']; L = o.get('length', 1.7)
     with b.at(x, y, gz(x, y), rz=-o.get('heading', 0)):
         k = o.get('kind', 'timber')
-        if k == 'granite': b.box(-L / 2, -.24, 0, L / 2, .24, .43, bevel=.02, mat='pale granite', tint=(.9, .9, .88), base=0)
+        if k == 'stone': b.box(-L / 2, -.24, 0, L / 2, .24, .43, bevel=.02, mat='pale granite', tint=(.9, .9, .88), base=0)
         else:
             for q in (-L / 2 + .2, L / 2 - .2): b.box(q - .025, -.23, 0, q + .025, .23, .4, bevel=.006, mat='painted metal', tint=colour('lamp black'), base=0); (b.box(q - .025, .2, .4, q + .025, .25, .82, bevel=.006, mat='painted metal', tint=colour('lamp black')) if k == 'back' else None)
             for i in range(5): b.box(-L / 2, -.24 + i * .098, .4, L / 2, -.16 + i * .098, .44, bevel=.008, mat='painted timber', tint=shade(colour('bench wood'), b.rng.uniform(.85, 1.1)))

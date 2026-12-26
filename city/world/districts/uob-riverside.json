@@ -1204,10 +1204,10 @@
       "id": "uob-riverside/quay-bench-1",
       "type": "bench",
       "at": [-379.5, -123.83],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 9,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -1245,10 +1245,10 @@
       "id": "uob-riverside/quay-bench-2",
       "type": "bench",
       "at": [-405.18, -119.77],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 9,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -1305,10 +1305,10 @@
       "id": "uob-riverside/quay-bench-3",
       "type": "bench",
       "at": [-443.83, -112.22],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 17,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -1384,10 +1384,10 @@
       "id": "uob-riverside/quay-bench-4",
       "type": "bench",
       "at": [-263.07, -96.45],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 331,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -1425,10 +1425,10 @@
       "id": "uob-riverside/quay-bench-5",
       "type": "bench",
       "at": [-284.74, -105.81],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 332,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -1485,10 +1485,10 @@
       "id": "uob-riverside/quay-bench-6",
       "type": "bench",
       "at": [-320.57, -123.22],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 351,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -1526,10 +1526,10 @@
       "id": "uob-riverside/quay-bench-7",
       "type": "bench",
       "at": [-344.24, -129.39],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 9,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {

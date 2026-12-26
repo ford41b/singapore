@@ -39,7 +39,7 @@ def ground():
     for i, x in enumerate(np.arange(368, 636, 9.2)):
         y = 238.4 + .004 * (x - 366); a = 'shore-g' if x < 470 else 'shore-h' if x < 585 else 'shore-i'; x = round(float(x), 2)
         if i % 3 == 0: s.add(f'lamp-float-{i // 3 + 1}', type='lamp post', kind='promenade', area=a, at=[x, round(y + 2.0, 2)], heading=180, description='promenade lamp before The Float')
-        if i % 3 == 1: s.add(f'bench-float-{i // 3 + 1}', type='bench', kind='stone', area=a, at=[x, round(y + 2.3, 2)], heading=180, length=2.4, description='stone bench facing the floating stage')
+        if i % 3 == 1: s.add(f'bench-float-{i // 3 + 1}', type='bench', kind='plain', area=a, at=[x, round(y + 2.3, 2)], heading=180, length=2.4, description='timber bench facing the floating stage')
         if i % 3 == 2 and i % 2: s.add(f'bin-float-{i // 6 + 1}', type='bin', area=a, at=[x, round(y + 1.6, 2)], heading=180, colour='charcoal', description='litter bin')
     k = 0
     for g, a, n in ((lawn_w, 'shore-g', 7), (lawn_e, 'shore-i', 15)):

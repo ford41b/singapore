@@ -22,7 +22,7 @@ def shore(s, region, areas, every_palm=11, inland=6.2, lamp_every=22, kind='prom
                 k[nm] += 1; taken.append(list(c)); h = round(math.degrees(math.atan2(-nn[0], -nn[1])) % 360, 1); a = where(c); at = R2([c])[0]
                 if nm == 'palm': s.add(f'palm-{k[nm]}', type='tree', species='palm', area=a, at=at, height=round(8.5 + (hash((round(c[0]), round(c[1]))) % 30) / 10, 1), grate=True, description='palm along the water')
                 elif nm == 'lamp': s.add(f'lamp-{k[nm]}', type='lamp post', kind=kind, area=a, at=at, heading=h, description='promenade lamp')
-                else: s.add(f'bench-{k[nm]}', type='bench', kind='stone', area=a, at=at, heading=h, length=2.4, description='stone bench facing the bay')
+                else: s.add(f'bench-{k[nm]}', type='bench', kind='plain', area=a, at=at, heading=h, length=2.4, description='timber bench facing the bay')
 def esplanade():
     s = Seeder('esplanade', '', ''); first = not any(o['id'].endswith('jubilee-bridge') for o in s.data['objects']); s.data.pop('places', None)
     s.data['places'] = [dict(id='esplanade', name='Esplanade promenade', at=[60, 236], heading=20), dict(id='jubilee-bridge', name='Jubilee Bridge', at=[-7.5, 60.0], heading=20)]

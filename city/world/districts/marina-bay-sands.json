@@ -64,7 +64,7 @@
     {
       "id": "marina-bay-sands/artscience-museum",
       "floodlights": "#efe9ff",
-      "floodlight_strength": 1.6,
+      "floodlight_strength": 0.7,
       "type": "lotus museum",
       "area": "landmarks",
       "name": "ArtScience Museum",
@@ -1305,162 +1305,162 @@
     {
       "id": "marina-bay-sands/bench-1",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [477.89, -120.3],
       "heading": 242.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-2",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [490.22, -138.45],
       "heading": 243.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-3",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [495.72, -160.98],
       "heading": 277.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-4",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-c",
       "at": [492.83, -182.8],
       "heading": 277.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-5",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-c",
       "at": [480.25, -226.04],
       "heading": 325.9,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-6",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-c",
       "at": [462.22, -238.27],
       "heading": 320.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-7",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-c",
       "at": [445.2, -252.21],
       "heading": 320.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-8",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-b",
       "at": [429.59, -266.71],
       "heading": 307.1,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-9",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-b",
       "at": [417.58, -284.73],
       "heading": 299.3,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-10",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-b",
       "at": [409.13, -304.47],
       "heading": 287.9,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-11",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-b",
       "at": [405.29, -325.34],
       "heading": 273.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-12",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-b",
       "at": [402.09, -347.42],
       "heading": 282.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-13",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-a",
       "at": [391.76, -367.47],
       "heading": 304.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-14",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-a",
       "at": [379.44, -385.7],
       "heading": 304.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-15",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-a",
       "at": [367.12, -403.93],
       "heading": 304.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-16",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-a",
       "at": [338.25, -437.77],
       "heading": 325.3,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/palm-49",
@@ -1719,72 +1719,72 @@
     {
       "id": "marina-bay-sands/bench-17",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [564.26, -46.5],
       "heading": 156.9,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-18",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [576.21, -60.99],
       "heading": 278.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-19",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [517.6, -133.24],
       "heading": 291.8,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-20",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [498.66, -125.56],
       "heading": 51.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-21",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-d",
       "at": [485.89, -99.88],
       "heading": 74.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-22",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [485.62, -77.16],
       "heading": 95.6,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-23",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [497.85, -55.86],
       "heading": 222.4,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/palm-69",
@@ -1914,42 +1914,42 @@
     {
       "id": "marina-bay-sands/bench-24",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [558.42, -37.84],
       "heading": 346.4,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-25",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [502.43, -44.64],
       "heading": 135.2,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-26",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [548.32, -25.84],
       "heading": 178.1,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-27",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [570.52, -30.68],
       "heading": 197.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/palm-77",
@@ -2182,52 +2182,52 @@
     {
       "id": "marina-bay-sands/bench-28",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [675.91, -46.82],
       "heading": 17.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-29",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [654.88, -40.38],
       "heading": 17.0,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-30",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [633.86, -33.82],
       "heading": 17.5,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-31",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [624.94, -20.84],
       "heading": 18.3,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-32",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [586.05, -12.75],
       "heading": 18.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/palm-94",
@@ -2338,32 +2338,32 @@
     {
       "id": "marina-bay-sands/bench-33",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [519.57, -11.92],
       "heading": 335.3,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-34",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [500.99, -21.98],
       "heading": 316.1,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-35",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [485.8, -37.6],
       "heading": 311.4,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/palm-101",
@@ -2446,32 +2446,32 @@
     {
       "id": "marina-bay-sands/bench-36",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [587.34, -42.68],
       "heading": 238.3,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-37",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [591.89, -62.91],
       "heading": 339.7,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/bench-38",
       "type": "bench",
-      "kind": "stone",
+      "kind": "plain",
       "area": "shore-e",
       "at": [579.5, -56.18],
       "heading": 110.6,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "marina-bay-sands/helix-steps",

@@ -2628,10 +2628,10 @@
       "id": "empress-place/quay-bench-1",
       "type": "bench",
       "at": [-484.39, 173.18],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 235,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -2719,10 +2719,10 @@
       "id": "empress-place/quay-bench-2",
       "type": "bench",
       "at": [-451.6, 121.74],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 230,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -2760,10 +2760,10 @@
       "id": "empress-place/quay-bench-3",
       "type": "bench",
       "at": [-434.78, 101.92],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 230,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -2820,10 +2820,10 @@
       "id": "empress-place/quay-bench-4",
       "type": "bench",
       "at": [-409.55, 72.18],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 230,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -2861,10 +2861,10 @@
       "id": "empress-place/quay-bench-5",
       "type": "bench",
       "at": [-389.82, 48.43],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 234,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "middle"
     },
     {
@@ -2921,10 +2921,10 @@
       "id": "empress-place/quay-bench-6",
       "type": "bench",
       "at": [-366.9, 16.88],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 234,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "middle"
     },
     {
@@ -2962,10 +2962,10 @@
       "id": "empress-place/quay-bench-7",
       "type": "bench",
       "at": [-351.62, -4.16],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 234,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "middle"
     },
     {
@@ -3022,10 +3022,10 @@
       "id": "empress-place/quay-bench-8",
       "type": "bench",
       "at": [-322.96, -24.75],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 194,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "middle"
     },
     {
@@ -3054,10 +3054,10 @@
       "id": "empress-place/quay-bench-9",
       "type": "bench",
       "at": [-299.23, -26.26],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 160,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "middle"
     },
     {
@@ -3114,10 +3114,10 @@
       "id": "empress-place/quay-bench-10",
       "type": "bench",
       "at": [-207.62, 50.42],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 131,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -3155,10 +3155,10 @@
       "id": "empress-place/quay-bench-11",
       "type": "bench",
       "at": [-276.61, -16.07],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 149,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -3215,10 +3215,10 @@
       "id": "empress-place/quay-bench-12",
       "type": "bench",
       "at": [-286.59, 144.66],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 128,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {
@@ -3260,9 +3260,9 @@
       "id": "empress-place/bridge-head-bench",
       "type": "bench",
       "area": "east",
-      "description": "stone bench facing the river beside Cavenagh Bridge",
+      "description": "timber bench facing the river beside Cavenagh Bridge",
       "at": [-239.6, 16.9],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 150,
       "length": 2.4
     },

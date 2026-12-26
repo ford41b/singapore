@@ -1737,40 +1737,40 @@
       "type": "bench",
       "area": "north",
       "at": [-7.93, -12.43],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 33,
       "length": 2.6,
-      "description": "stone bench facing the Merlion"
+      "description": "timber bench facing the Merlion"
     },
     {
       "id": "merlion-park/bench-2",
       "type": "bench",
       "area": "north",
       "at": [-12.03, -7.36],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 59,
       "length": 2.6,
-      "description": "stone bench facing the Merlion"
+      "description": "timber bench facing the Merlion"
     },
     {
       "id": "merlion-park/bench-3",
       "type": "bench",
       "area": "north",
       "at": [-13.5, -1.0],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 86,
       "length": 2.6,
-      "description": "stone bench facing the Merlion"
+      "description": "timber bench facing the Merlion"
     },
     {
       "id": "merlion-park/bench-4",
       "type": "bench",
       "area": "north",
       "at": [-12.03, 5.36],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 114,
       "length": 2.6,
-      "description": "stone bench facing the Merlion"
+      "description": "timber bench facing the Merlion"
     },
     {
       "id": "merlion-park/lamp-1",
@@ -1795,10 +1795,10 @@
       "type": "bench",
       "area": "middle",
       "at": [-22.49, -78.17],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 109,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "merlion-park/lamp-3",
@@ -1823,10 +1823,10 @@
       "type": "bench",
       "area": "middle",
       "at": [-30.89, -102.17],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 109,
       "length": 2.4,
-      "description": "stone bench facing the bay"
+      "description": "timber bench facing the bay"
     },
     {
       "id": "merlion-park/lamp-5",

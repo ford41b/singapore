@@ -1821,10 +1821,10 @@
       "id": "fullerton/quay-bench-1",
       "type": "bench",
       "at": [-180.63, -2.52],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 318,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "west"
     },
     {
@@ -1900,10 +1900,10 @@
       "id": "fullerton/quay-bench-2",
       "type": "bench",
       "at": [-155.16, 20.68],
-      "kind": "stone",
+      "kind": "plain",
       "heading": 317,
       "length": 2.4,
-      "description": "stone bench facing the river",
+      "description": "timber bench facing the river",
       "area": "east"
     },
     {

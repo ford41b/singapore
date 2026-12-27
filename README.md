@@ -35,6 +35,8 @@ Stand still for a second and the picture refines to full quality.
 
 **Use the city elsewhere.** `npm run starter` shows the smallest project that loads a district. The code is in `starter/main.js`.
 
+**Put it online.** `npm run build` writes the finished site, city included, to `dist` (about 1.3 GB). Any host for plain files can serve it. On Vercel, import the GitHub repository; `vercel.json` holds the settings. It is one static site: `tools/py` builds the city on your own computer and does not run online.
+
 **Pictures.** `pictures/viewpoints` holds the 12 fixed viewpoints in all three lighting states, taken without a graphics card.
 
 Why things are the way they are: [DECISIONS.md](DECISIONS.md). Sources and licences: [CREDITS.md](CREDITS.md). Map data © OpenStreetMap contributors.

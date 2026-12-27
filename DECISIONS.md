@@ -185,3 +185,8 @@ Two flaws of the renderer came up on the way:
 - **Unfinished frames piled up.** Where nothing slows the drawing down, frames were handed over faster than the chip could finish them: 1,332 were waiting after two minutes, and the graphics process grew to 10 GB and crashed. A window normally slows drawing by itself, but the page no longer relies on that: at most six frames may wait (`behind` in `city/runtime/look.js`). `world:try` checks it. Memory now stays level through the whole benchmark.
 - **The benchmark counts only frames that were really drawn.** Before, it could have counted faster than the chip draws and shown numbers that were too good.
 - **Things of your own can take the city's light.** Ordinary lit three.js materials stay black, because the city has no three.js lights. `city.material( { color, map, roughness, metalness } )` lights them from the nearest reflection point. It leaves out direct sun, and they throw no shadow on the city.
+
+## Putting it online
+- **One static site, not several services.** Vercel suggested running `tools/py` as a second service. Those scripts build the city with Blender on a computer; the page never calls them. So `vercel.json` describes one Vite site without services or bindings.
+- **`npm run build` now copies the city into `dist`.** Before, the finished site held only the page, because the city was served by the development server alone.
+- **No long caching.** Most city files keep their name when they are built again, so browsers ask each time whether a file changed.

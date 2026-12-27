@@ -1,0 +1,63 @@
+{
+ "id": "blue-hour",
+ "name": "Blue hour, just after rain",
+ "description": "About 7.25 pm. The rain has moved off, everything drips, shop lights are on and the sky is deep blue with a last glow in the west.",
+ "sky": {
+  "photo": "industrial_sunset_puresky",
+  "turn": 159,
+  "lux": 5.0,
+  "clip": 99.6,
+  "saturation": 0.95,
+  "contrast": 1.05,
+  "tint": [
+   0.55,
+   0.87,
+   1.5
+  ],
+  "zenith_tint": [
+   0.62,
+   0.78,
+   1.05
+  ],
+  "glow": {
+   "colour": [
+    1.0,
+    0.62,
+    0.36
+   ],
+   "nits": 0.3,
+   "height": 9
+  }
+ },
+ "glow": {
+  "lamps": 3400,
+  "street": 3400,
+  "signs": 56,
+  "neon": 300,
+  "flood": 11000,
+  "windows": 22
+ },
+ "office_lit": 0.55,
+ "wetness": 1.0,
+ "puddles": 0.85,
+ "haze": {
+  "visibility_m": 9000,
+  "colour_from": "sky"
+ },
+ "exposure": {
+  "ev": 2.45,
+  "auto": 0.55
+ },
+ "wind": 0.35,
+ "traffic": 0.8,
+ "car_light": 1,
+ "grade": {
+  "contrast": 1.14,
+  "saturation": 1.1,
+  "tint": [
+   1,
+   1,
+   1
+  ]
+ }
+}

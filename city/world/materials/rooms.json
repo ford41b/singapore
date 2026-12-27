@@ -1,0 +1,16 @@
+{
+ "about": "What is seen behind windows. size: room width, height, depth in metres. lit: share of rooms with the light on (multiplied by office_lit of the lighting state). light: colour of the lamps. strips: 0 = one lamp, 1 = rows of office light panels, 2 = a lobby with stone walls and downlights, 3 = a shop with lit shelves, a table of goods and a pendant lamp. glass: tint of the pane, f0: how mirror-like it is (0.08 plain, 0.3 coated). blind: share of windows with a blind.",
+ "rooms": {
+  "shop interior": {"size": [4.5, 3.6, 5], "wall": [0.55, 0.45, 0.35], "light": [1.0, 0.66, 0.36], "strips": 3, "lit": 1, "glass": [0.95, 0.97, 0.95], "f0": 0.06, "blind": 0},
+  "upstairs room": {"size": [3.2, 3.4, 4], "wall": [0.6, 0.52, 0.42], "light": [1.0, 0.7, 0.42], "strips": 0, "lit": 0.5, "glass": [0.93, 0.96, 0.93], "f0": 0.07, "blind": 0.35},
+  "back office": {"size": [3.6, 3.2, 5], "wall": [0.62, 0.62, 0.58], "light": [1.0, 0.86, 0.7], "strips": 0, "lit": 0.5, "glass": [0.92, 0.96, 0.95], "f0": 0.07, "blind": 0.5},
+  "office": {"size": [6, 3.9, 8], "wall": [0.62, 0.62, 0.6], "light": [1.0, 0.89, 0.72], "strips": 1, "lit": 0.62, "glass": [0.72, 0.82, 0.8], "f0": 0.14, "blind": 0.25},
+  "coated office": {"size": [7.5, 4.0, 9], "wall": [0.6, 0.6, 0.6], "light": [1.0, 0.92, 0.77], "strips": 1, "lit": 0.6, "glass": [0.5, 0.62, 0.66], "f0": 0.24, "blind": 0.15},
+  "dark office": {"size": [6, 3.9, 8], "wall": [0.55, 0.55, 0.55], "light": [1.0, 0.86, 0.66], "strips": 1, "lit": 0.5, "glass": [0.42, 0.45, 0.45], "f0": 0.18, "blind": 0.2},
+  "hotel room": {"size": [4, 3.2, 6], "wall": [0.6, 0.5, 0.4], "light": [1.0, 0.72, 0.42], "strips": -1, "lit": 0.45, "glass": [0.8, 0.86, 0.86], "f0": 0.12, "blind": 0},
+  "sands room": {"size": [4.2, 3.44, 7], "wall": [0.6, 0.52, 0.44], "light": [2.1, 1.38, 0.7], "strips": -1, "lit": 0.62, "glass": [0.6, 0.72, 0.76], "f0": 0.2, "blind": 0.15},
+  "concert foyer": {"size": [9, 6, 14], "wall": [0.6, 0.48, 0.34], "light": [1.0, 0.74, 0.44], "strips": 2, "lit": 0.9, "glass": [0.8, 0.86, 0.86], "f0": 0.12, "blind": 0},
+  "temple hall": {"size": [9, 5, 9], "wall": [0.5, 0.12, 0.06], "light": [1.0, 0.68, 0.32], "strips": 0, "lit": 0.8, "glass": [0.98, 0.95, 0.9], "f0": 0.03, "blind": 0},
+  "lobby": {"size": [18, 7.6, 11], "wall": [0.5, 0.45, 0.38], "light": [1.0, 0.8, 0.56], "strips": 2, "lit": 1.6, "glass": [0.9, 0.95, 0.94], "f0": 0.08, "blind": 0}
+ }
+}

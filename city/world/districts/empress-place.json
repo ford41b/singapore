@@ -1,0 +1,3761 @@
+{
+  "district": "empress-place",
+  "name": "Empress Place",
+  "description": "The north bank: lawns and rain trees around the Asian Civilisations Museum and the old Parliament.",
+  "probe_spacing": 60,
+  "objects": [
+    {
+      "id": "empress-place/road-west",
+      "type": "paving",
+      "area": "west",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-410.9, 172.6], [-410.77, 171.83], [-410.48, 171.07], [-410.27, 170.69], [-409.76, 170.06], [-409.15, 169.54],
+        [-403.68, 165.82], [-403.47, 165.55], [-403.43, 165.26], [-403.53, 164.99], [-405.83, 161.6], [-406.1, 161.38],
+        [-406.39, 161.34], [-406.67, 161.44], [-414.26, 166.62], [-414.86, 167.28], [-415.85, 169.05],
+        [-416.04, 169.92], [-417.28, 190.0], [-411.97, 190.0]
+      ]
+    },
+    {
+      "id": "empress-place/paving-west",
+      "type": "paving",
+      "area": "west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-395.0, 49.62], [-456.01, 121.52], [-452.9, 123.83], [-458.77, 131.12], [-489.54, 174.37], [-473.47, 187.22],
+        [-444.23, 166.23], [-440.11, 171.9], [-431.29, 165.57], [-429.13, 168.53], [-426.07, 166.33],
+        [-418.12, 177.25], [-421.28, 179.52], [-418.15, 183.83], [-422.86, 187.21], [-421.21, 190.0], [-417.28, 190.0],
+        [-416.04, 169.92], [-415.85, 169.05], [-414.86, 167.28], [-414.26, 166.62], [-406.67, 161.44],
+        [-406.33, 161.34], [-406.05, 161.41], [-405.83, 161.6], [-403.53, 164.99], [-403.43, 165.2], [-403.43, 165.44],
+        [-403.52, 165.66], [-403.68, 165.82], [-409.47, 169.78], [-409.79, 170.08], [-410.27, 170.69],
+        [-410.65, 171.44], [-410.85, 172.19], [-410.9, 172.62], [-411.97, 190.0], [-400.97, 190.0], [-405.06, 184.69],
+        [-402.78, 182.95], [-407.86, 176.34], [-397.84, 168.73], [-395.0, 172.42], [-395.0, 152.14], [-397.02, 153.5],
+        [-422.69, 120.88], [-417.32, 115.84], [-412.84, 121.18], [-408.96, 117.32], [-399.4, 129.77], [-395.0, 126.27],
+        [-395.0, 112.37], [-395.59, 112.78], [-401.67, 104.19], [-395.0, 99.53], [-395.0, 97.79], [-401.37, 88.8],
+        [-395.0, 84.35], [-395.0, 74.12], [-399.49, 67.78], [-395.0, 64.64]
+      ]
+    },
+    {
+      "id": "empress-place/kerb-west-1",
+      "type": "kerb",
+      "area": "west",
+      "description": "granite kerb",
+      "path": [
+        [-412.02, 190.0], [-410.9, 172.62], [-410.65, 171.44], [-410.27, 170.69], [-409.47, 169.78], [-403.68, 165.82],
+        [-403.43, 165.44], [-403.53, 164.99], [-405.83, 161.6], [-406.22, 161.35], [-406.67, 161.44],
+        [-414.26, 166.62], [-414.86, 167.28], [-415.85, 169.05], [-416.04, 169.92], [-417.28, 190.0], [-417.23, 190.0]
+      ]
+    },
+    {
+      "id": "empress-place/double-yellow-west-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "west",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-412.32, 189.55], [-411.28, 172.59], [-411.01, 171.32], [-410.58, 170.47], [-409.71, 169.49],
+        [-403.91, 165.51], [-403.81, 165.37], [-403.85, 165.19], [-406.14, 161.82], [-406.29, 161.72],
+        [-406.46, 161.76], [-414.02, 166.92], [-414.54, 167.48], [-415.5, 169.19], [-415.66, 169.94],
+        [-416.87, 189.55]
+      ]
+    },
+    {
+      "id": "empress-place/river-wall-west-1",
+      "type": "river wall",
+      "area": "west",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-489.57, 174.41], [-458.77, 131.12], [-452.9, 123.83], [-456.01, 121.52], [-395.0, 49.62]],
+      "solid": false
+    },
+    {
+      "id": "empress-place/railing-west-1",
+      "type": "railing",
+      "area": "west",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-489.32, 174.58], [-458.53, 131.3], [-452.47, 123.77], [-455.57, 121.47], [-394.77, 49.81]]
+    },
+    {
+      "id": "empress-place/road-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-379.24, 140.92], [-379.32, 141.13], [-379.33, 141.35], [-376.79, 156.43], [-376.59, 157.14],
+        [-376.21, 157.84], [-353.62, 190.0], [-345.67, 190.0], [-354.75, 177.08], [-355.17, 177.37], [-365.74, 162.07],
+        [-365.44, 161.86], [-370.17, 155.1], [-370.47, 154.46], [-370.64, 153.79], [-372.21, 144.45],
+        [-372.27, 143.66], [-372.23, 143.22], [-372.04, 142.46], [-371.87, 142.05], [-371.46, 141.38],
+        [-371.2, 141.07], [-370.57, 140.52], [-325.29, 108.61], [-319.15, 104.44], [-290.0, 83.81], [-290.0, 75.84],
+        [-322.84, 99.09], [-328.97, 103.25], [-377.79, 137.65], [-378.01, 137.96], [-378.12, 138.86], [-378.35, 139.6],
+        [-378.71, 140.26]
+      ]
+    },
+    {
+      "id": "empress-place/grass-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-300.44, 135.95], [-300.29, 136.02], [-300.12, 135.98], [-292.48, 131.07], [-290.0, 129.92], [-290.0, 83.81],
+        [-319.14, 104.44], [-323.71, 107.54], [-323.82, 107.7], [-323.76, 107.91]
+      ]
+    },
+    {
+      "id": "empress-place/paving-middle",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-352.2, -9.31], [-395.0, 49.62], [-395.0, 64.64], [-391.54, 62.22], [-378.68, 80.35], [-366.17, 71.61],
+        [-373.25, 61.62], [-361.2, 53.18], [-350.32, 68.52], [-324.72, 50.62], [-327.78, 46.34], [-347.93, 60.35],
+        [-362.7, 39.4], [-342.54, 25.39], [-348.83, 16.58], [-333.83, 6.1], [-316.75, 30.22], [-303.56, 21.0],
+        [-300.57, 25.21], [-294.47, 20.95], [-290.0, 27.25], [-290.0, -26.62], [-300.79, -30.55], [-316.78, -29.88],
+        [-337.16, -24.85]
+      ]
+    },
+    {
+      "id": "empress-place/paving-middle-2",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-353.62, 190.0], [-376.2, 157.85], [-376.49, 157.38], [-376.79, 156.43], [-379.34, 141.29], [-379.27, 140.97],
+        [-378.71, 140.26], [-378.34, 139.58], [-378.12, 138.86], [-378.0, 137.91], [-377.79, 137.65],
+        [-328.97, 103.25], [-322.84, 99.09], [-290.0, 75.84], [-290.0, 45.98], [-300.8, 53.54], [-296.13, 60.14],
+        [-310.74, 70.35], [-315.19, 64.06], [-335.92, 78.56], [-323.76, 95.73], [-328.76, 99.23], [-333.05, 93.16],
+        [-344.98, 101.51], [-356.13, 85.78], [-374.74, 98.66], [-359.24, 120.53], [-373.06, 130.19], [-388.78, 108.02],
+        [-395.0, 112.37], [-395.0, 126.27], [-394.93, 126.22], [-390.16, 132.15], [-394.63, 136.0], [-383.59, 151.12],
+        [-389.86, 155.86], [-393.72, 151.27], [-395.0, 152.14], [-395.0, 172.42], [-392.45, 175.74], [-387.2, 171.75],
+        [-377.24, 184.71], [-372.22, 180.91], [-365.23, 190.0]
+      ]
+    },
+    {
+      "id": "empress-place/paving-middle-3",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-371.18, 141.05], [-371.67, 141.69], [-372.03, 142.43], [-372.23, 143.22], [-372.26, 144.03],
+        [-370.56, 154.14], [-370.32, 154.81], [-369.97, 155.41], [-365.44, 161.86], [-360.01, 158.15],
+        [-363.57, 153.01], [-331.16, 130.91], [-332.91, 128.37], [-325.47, 123.31], [-320.72, 130.19],
+        [-315.16, 126.4], [-306.38, 139.11], [-312.19, 143.07], [-296.82, 165.32], [-290.63, 161.11], [-290.0, 162.02],
+        [-290.0, 129.92], [-292.48, 131.07], [-300.12, 135.98], [-300.26, 136.02], [-300.4, 135.98], [-323.76, 107.91],
+        [-323.82, 107.72], [-323.71, 107.54], [-370.57, 140.52]
+      ]
+    },
+    {
+      "id": "empress-place/paving-middle-4",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[-312.91, 165.61], [-318.07, 158.11], [-329.32, 165.74], [-324.16, 173.24]]
+    },
+    {
+      "id": "empress-place/paving-middle-5",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-345.67, 190.0], [-338.42, 190.0], [-341.81, 185.09], [-340.29, 184.05], [-345.19, 176.96], [-347.36, 178.44],
+        [-350.37, 174.1], [-354.75, 177.08]
+      ]
+    },
+    {
+      "id": "empress-place/paving-middle-6",
+      "type": "paving",
+      "area": "middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[-390.16, 80.96], [-395.0, 74.12], [-395.0, 84.35]]
+    },
+    {
+      "id": "empress-place/kerb-middle-1",
+      "type": "kerb",
+      "area": "middle",
+      "description": "granite kerb",
+      "path": [
+        [-290.0, 75.84], [-322.84, 99.09], [-328.97, 103.25], [-377.79, 137.65], [-377.97, 137.86], [-378.13, 138.89],
+        [-378.34, 139.58], [-378.71, 140.26], [-379.27, 140.97], [-379.34, 141.29], [-376.79, 156.43],
+        [-376.49, 157.38], [-353.57, 190.0]
+      ]
+    },
+    {
+      "id": "empress-place/kerb-middle-2",
+      "type": "kerb",
+      "area": "middle",
+      "description": "granite kerb",
+      "path": [
+        [-365.48, 161.89], [-365.44, 161.86], [-369.97, 155.41], [-370.32, 154.81], [-370.56, 154.14],
+        [-372.26, 144.03], [-372.23, 143.22], [-372.03, 142.43], [-371.67, 141.69], [-371.18, 141.05],
+        [-370.57, 140.52], [-325.29, 108.61], [-319.15, 104.44], [-290.0, 83.81]
+      ]
+    },
+    {
+      "id": "empress-place/kerb-middle-3",
+      "type": "kerb",
+      "area": "middle",
+      "description": "granite kerb",
+      "path": [[-345.73, 190.0], [-345.67, 190.0], [-354.75, 177.08], [-355.19, 177.33]]
+    },
+    {
+      "id": "empress-place/double-yellow-middle-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "middle",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-290.0, 76.31], [-322.62, 99.4], [-328.75, 103.57], [-377.64, 138.04], [-377.76, 138.97], [-377.99, 139.72],
+        [-378.96, 141.27], [-376.41, 156.37], [-376.14, 157.21], [-353.47, 189.55]
+      ]
+    },
+    {
+      "id": "empress-place/double-yellow-middle-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "middle",
+      "description": "double yellow line, no parking",
+      "path": [
+        [-366.01, 161.71], [-370.29, 155.62], [-370.68, 154.95], [-370.94, 154.21], [-372.64, 144.04],
+        [-372.6, 143.17], [-372.39, 142.3], [-372.0, 141.49], [-371.46, 140.79], [-370.79, 140.21], [-325.51, 108.3],
+        [-319.36, 104.12], [-290.0, 83.34]
+      ]
+    },
+    {
+      "id": "empress-place/double-yellow-middle-3",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "middle",
+      "description": "double yellow line, no parking",
+      "path": [[-346.45, 189.55], [-354.8, 177.67]]
+    },
+    {
+      "id": "empress-place/river-wall-middle-1",
+      "type": "river wall",
+      "area": "middle",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-395.0, 49.62], [-352.2, -9.31], [-337.16, -24.85], [-316.78, -29.88], [-300.79, -30.55], [-290.0, -26.62]],
+      "solid": false
+    },
+    {
+      "id": "empress-place/railing-middle-1",
+      "type": "railing",
+      "area": "middle",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-394.76, 49.79], [-351.97, -9.12], [-337.0, -24.58], [-316.74, -29.58], [-300.83, -30.25], [-290.1, -26.33]]
+    },
+    {
+      "id": "empress-place/road-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [-265.88, 66.73], [-265.72, 66.56], [-265.63, 66.34], [-265.64, 66.11], [-265.74, 65.9], [-268.83, 61.52],
+        [-269.13, 61.34], [-269.48, 61.35], [-290.0, 75.84], [-290.0, 83.81]
+      ]
+    },
+    {
+      "id": "empress-place/grass-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-289.04, 129.47], [-285.29, 128.92], [-281.52, 129.46], [-278.08, 131.05], [-275.39, 133.38],
+        [-273.43, 136.35], [-272.34, 139.73], [-272.24, 143.47], [-273.22, 147.1], [-275.19, 150.28],
+        [-284.36, 157.29], [-284.46, 157.48], [-284.41, 157.64], [-275.36, 170.29], [-275.25, 170.38],
+        [-275.08, 170.38], [-261.82, 165.64], [-253.29, 152.63], [-253.84, 138.32], [-252.44, 127.72],
+        [-250.93, 117.94], [-247.33, 99.93], [-247.16, 99.58], [-239.73, 88.58], [-231.45, 79.43], [-231.5, 79.21],
+        [-237.05, 72.53], [-237.21, 72.46], [-237.37, 72.51], [-252.42, 83.45], [-252.87, 83.66], [-253.38, 83.68],
+        [-253.85, 83.51], [-254.21, 83.18], [-266.22, 67.27], [-266.34, 67.19], [-266.48, 67.18], [-290.0, 83.81],
+        [-290.0, 129.92]
+      ]
+    },
+    {
+      "id": "empress-place/grass-east-2",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-196.93, 129.11], [-190.29, 130.27], [-190.15, 130.26], [-190.04, 130.17], [-190.0, 130.03], [-190.02, 118.8],
+        [-190.15, 118.67], [-196.68, 115.74], [-206.89, 102.37], [-207.04, 102.28], [-207.18, 102.29],
+        [-216.4, 112.86], [-221.41, 123.75], [-222.51, 131.99], [-221.23, 137.61], [-221.1, 137.76], [-220.91, 137.77]
+      ]
+    },
+    {
+      "id": "empress-place/grass-east-3",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-217.08, 141.85], [-217.25, 141.94], [-217.3, 142.13], [-216.38, 149.1], [-216.3, 149.25], [-216.12, 149.32],
+        [-194.37, 141.56], [-194.24, 141.45], [-194.2, 141.31], [-194.28, 141.14], [-194.46, 141.07]
+      ]
+    },
+    {
+      "id": "empress-place/grass-east-4",
+      "type": "paving",
+      "area": "east",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-193.13, 91.08], [-193.22, 91.24], [-193.16, 91.44], [-190.42, 94.56], [-190.27, 94.62], [-190.09, 94.56],
+        [-190.0, 94.37], [-190.0, 89.59], [-190.06, 89.43], [-190.2, 89.35], [-190.36, 89.37]
+      ]
+    },
+    {
+      "id": "empress-place/paving-east",
+      "type": "paving",
+      "area": "east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-269.58, 61.4], [-269.19, 61.33], [-268.83, 61.52], [-265.7, 65.95], [-265.63, 66.29], [-265.72, 66.56],
+        [-266.57, 67.22], [-266.38, 67.18], [-266.22, 67.27], [-254.22, 83.18], [-253.74, 83.57], [-253.11, 83.7],
+        [-252.74, 83.62], [-252.42, 83.45], [-237.28, 72.47], [-237.03, 72.55], [-231.45, 79.34], [-231.51, 79.53],
+        [-239.73, 88.58], [-247.16, 99.58], [-247.33, 99.93], [-250.93, 117.94], [-252.44, 127.72], [-253.84, 138.32],
+        [-253.29, 152.63], [-261.75, 165.57], [-261.88, 165.67], [-216.05, 149.3], [-216.26, 149.28], [-216.38, 149.1],
+        [-217.3, 142.13], [-217.26, 141.96], [-217.13, 141.86], [-194.46, 141.07], [-194.3, 141.13], [-194.21, 141.27],
+        [-194.24, 141.45], [-194.37, 141.56], [-190.0, 140.0], [-190.0, 130.03], [-190.09, 130.22], [-190.29, 130.27],
+        [-196.93, 129.11], [-220.98, 137.78], [-221.14, 137.73], [-221.23, 137.59], [-222.51, 131.97],
+        [-221.41, 123.75], [-216.42, 112.91], [-207.18, 102.29], [-207.04, 102.28], [-206.89, 102.37],
+        [-196.68, 115.74], [-190.15, 118.67], [-190.04, 118.76], [-190.0, 118.89], [-190.0, 94.37], [-190.04, 94.51],
+        [-190.15, 94.6], [-190.29, 94.62], [-190.42, 94.56], [-193.16, 91.44], [-193.23, 91.29], [-193.11, 91.07],
+        [-190.36, 89.37], [-190.11, 89.38], [-190.0, 89.59], [-190.0, 65.54], [-224.1, 25.9], [-245.0, 5.0],
+        [-249.66, -3.23], [-257.07, -8.26], [-282.98, -24.05], [-290.0, -26.62], [-290.0, 27.25], [-283.95, 35.79],
+        [-290.0, 40.01], [-290.0, 40.12], [-287.22, 44.04], [-290.0, 45.98], [-290.0, 75.84]
+      ]
+    },
+    {
+      "id": "empress-place/paving-east-2",
+      "type": "paving",
+      "area": "east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-275.08, 170.38], [-275.25, 170.38], [-275.36, 170.29], [-284.41, 157.64], [-284.46, 157.48],
+        [-284.36, 157.29], [-275.19, 150.28], [-273.22, 147.1], [-272.24, 143.47], [-272.34, 139.73],
+        [-273.43, 136.35], [-275.39, 133.38], [-278.08, 131.05], [-281.52, 129.46], [-285.29, 128.92],
+        [-289.04, 129.47], [-290.0, 129.92], [-290.0, 162.02], [-282.42, 173.01]
+      ],
+      "holes": [
+        [[-285.11, 135.03], [-283.58, 135.13], [-282.21, 136.39], [-276.49, 143.88], [-276.34, 145.01], [-276.73, 146.27], [-277.73, 147.04], [-278.78, 147.39], [-279.55, 147.26], [-280.49, 146.72], [-286.68, 138.92], [-287.06, 137.91], [-287.16, 136.68], [-286.41, 135.52]]
+      ]
+    },
+    {
+      "id": "empress-place/kerb-east-1",
+      "type": "kerb",
+      "area": "east",
+      "description": "granite kerb",
+      "path": [
+        [-290.0, 83.81], [-265.88, 66.73], [-265.65, 66.4], [-265.68, 66.0], [-268.83, 61.52], [-269.19, 61.33],
+        [-269.53, 61.37], [-290.0, 75.84]
+      ]
+    },
+    {
+      "id": "empress-place/double-yellow-east-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [[-290.0, 83.34], [-267.6, 67.5]]
+    },
+    {
+      "id": "empress-place/double-yellow-east-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "east",
+      "description": "double yellow line, no parking",
+      "path": [[-270.8, 62.75], [-290.0, 76.31]]
+    },
+    {
+      "id": "empress-place/river-wall-east-1",
+      "type": "river wall",
+      "area": "east",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-224.53, 25.4], [-189.95, 65.59]],
+      "solid": false
+    },
+    {
+      "id": "empress-place/railing-east-1",
+      "type": "railing",
+      "area": "east",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-224.76, 25.59], [-196.82, 58.07]]
+    },
+    {
+      "id": "empress-place/river-wall-east-2",
+      "type": "river wall",
+      "area": "east",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-290.0, -26.62], [-282.98, -24.05], [-257.07, -8.26], [-249.57, -3.16]],
+      "solid": false
+    },
+    {
+      "id": "empress-place/railing-east-2",
+      "type": "railing",
+      "area": "east",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-290.1, -26.33], [-283.11, -23.78], [-257.23, -8.01], [-256.89, -7.78]]
+    },
+    {
+      "id": "empress-place/river-wall-east-3",
+      "type": "river wall",
+      "area": "east",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [-276.34, 145.01], [-276.49, 143.88], [-282.21, 136.39], [-283.58, 135.13], [-285.11, 135.03],
+        [-286.41, 135.52], [-287.16, 136.68], [-287.06, 137.91], [-286.68, 138.92], [-280.49, 146.72],
+        [-279.55, 147.26], [-278.78, 147.39], [-277.73, 147.04], [-276.73, 146.27], [-276.34, 145.01]
+      ],
+      "solid": false
+    },
+    {
+      "id": "empress-place/railing-east-3",
+      "type": "railing",
+      "area": "east",
+      "kind": "rails",
+      "colour": "lamp black",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [-276.21, 143.76], [-281.99, 136.19], [-283.46, 134.84], [-285.15, 134.73], [-286.61, 135.27],
+        [-287.46, 136.6], [-287.35, 137.97], [-286.94, 139.07], [-280.69, 146.95], [-279.66, 147.55], [-278.75, 147.7],
+        [-277.59, 147.31], [-276.47, 146.45]
+      ]
+    },
+    {
+      "id": "empress-place/lane-line-299642838-1-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "middle",
+      "description": "lane marking on Empress Place",
+      "path": [[-321.02, 101.78], [-290.0, 79.82]]
+    },
+    {
+      "id": "empress-place/lane-line-299642838-1-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "east",
+      "description": "lane marking on Empress Place",
+      "path": [[-290.0, 79.82], [-267.27, 63.73]]
+    },
+    {
+      "id": "empress-place/lane-line-385202254-1-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "middle",
+      "description": "lane marking on Empress Place",
+      "path": [[-376.18, 140.49], [-327.11, 105.92], [-321.02, 101.78]]
+    },
+    {
+      "id": "empress-place/lane-line-680899528-1-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "middle",
+      "description": "lane marking on Old Parliament Lane",
+      "path": [[-349.65, 190.0], [-373.57, 155.94], [-376.18, 140.49]]
+    },
+    {
+      "id": "empress-place/tree-2618440396",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-206.1, 113.27],
+      "height": 11.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2618440398",
+      "type": "tree",
+      "species": "palm",
+      "area": "east",
+      "at": [-214.83, 117.03],
+      "height": 8.1,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-2618440399",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-198.39, 117.41],
+      "height": 15.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2618440405",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-217.35, 124.83],
+      "height": 11.8,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2618440409",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-197.96, 123.57],
+      "height": 14.4,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2618440411",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "east",
+      "at": [-192.87, 126.87],
+      "height": 9.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "empress-place/tree-2618440412",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-206.31, 122.5],
+      "height": 14.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2618440413",
+      "type": "tree",
+      "species": "palm",
+      "area": "east",
+      "at": [-213.01, 127.56],
+      "height": 9.6,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-2971097434",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "middle",
+      "at": [-336.86, -12.24],
+      "height": 8.7,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "empress-place/tree-2971097441",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "middle",
+      "at": [-345.69, -1.62],
+      "height": 13.8,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/tree-2971097445",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "middle",
+      "at": [-353.64, 5.84],
+      "height": 8.5,
+      "description": "broadleaf by the water"
+    },
+    {
+      "id": "empress-place/tree-2971097463",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-260.87, 25.02],
+      "height": 15.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2971097464",
+      "type": "tree",
+      "species": "palm",
+      "area": "east",
+      "at": [-252.55, 25.32],
+      "height": 9.0,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-2971097469",
+      "type": "tree",
+      "species": "palm",
+      "area": "east",
+      "at": [-265.7, 53.13],
+      "height": 10.2,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-2971097470",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-274.76, 60.0],
+      "height": 11.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2971097471",
+      "type": "tree",
+      "species": "palm",
+      "area": "east",
+      "at": [-212.51, 63.09],
+      "height": 9.8,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-2971097472",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-288.87, 65.0],
+      "height": 13.7,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2971097473",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "middle",
+      "at": [-295.48, 70.02],
+      "height": 15.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2971097474",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-223.95, 72.09],
+      "height": 15.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-2971097475",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "middle",
+      "at": [-302.47, 75.41],
+      "height": 13.4,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-6435167604",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "east",
+      "at": [-249.57, 59.97],
+      "height": 11.4,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-6435167733",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "middle",
+      "at": [-394.66, 62.49],
+      "height": 15.6,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/tree-6435167994",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-419.66, 100.38],
+      "height": 15.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-7769966278",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-468.95, 150.9],
+      "height": 14.9,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/tree-7769966279",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-475.66, 159.79],
+      "height": 12.5,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/tree-7770029598",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-412.38, 156.53],
+      "height": 12.7,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-7770029599",
+      "type": "tree",
+      "species": "palm",
+      "area": "west",
+      "at": [-424.24, 144.89],
+      "height": 8.9,
+      "description": "palm"
+    },
+    {
+      "id": "empress-place/tree-7770029600",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-450.14, 151.04],
+      "height": 11.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "empress-place/tree-7770029601",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-481.56, 168.53],
+      "height": 13.8,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/tree-7770029602",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "west",
+      "at": [-486.56, 176.02],
+      "height": 13.6,
+      "description": "rain tree by the water"
+    },
+    {
+      "id": "empress-place/street-lamp-west-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "west",
+      "at": [-410.66, 180.92],
+      "heading": 266,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-west-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "west",
+      "at": [-408.58, 161.84],
+      "heading": 34,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-369.85, 153.89],
+      "heading": 282,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-358.16, 132.69],
+      "heading": 215,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-335.27, 116.56],
+      "heading": 215,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-297.35, 80.12],
+      "heading": 35,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-5",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-320.2, 96.3],
+      "heading": 35,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-6",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-343.16, 112.33],
+      "heading": 35,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-7",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-366.04, 128.46],
+      "heading": 35,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-8",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-378.72, 149.5],
+      "heading": 100,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-9",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-365.91, 173.8],
+      "heading": 125,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-middle-10",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "middle",
+      "at": [-350.03, 182.5],
+      "heading": 305,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/street-lamp-east-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "east",
+      "at": [-269.1, 60.58],
+      "heading": 353,
+      "description": "street lamp"
+    },
+    {
+      "id": "empress-place/anderson-bridge",
+      "type": "arch bridge",
+      "area": "east",
+      "name": "Anderson Bridge",
+      "description": "1910 steel bridge with three arches between stone gateways",
+      "path": [[-141, 30.5], [-193.5, 70.5]],
+      "width": 24,
+      "deck": 4.0,
+      "source": "rel/9574530"
+    },
+    {
+      "id": "empress-place/asian-civilisations-museum",
+      "type": "classical",
+      "area": "middle",
+      "name": "Asian Civilisations Museum",
+      "description": "Cream neoclassical museum on the river, built 1867, with a tiled roof",
+      "outline": [
+        [-373.06, 130.19], [-359.24, 120.53], [-374.74, 98.66], [-356.13, 85.78], [-344.98, 101.51], [-333.05, 93.16],
+        [-328.76, 99.23], [-323.76, 95.73], [-335.92, 78.56], [-315.19, 64.06], [-310.74, 70.35], [-296.13, 60.14],
+        [-300.8, 53.54], [-287.22, 44.04], [-290.05, 40.05], [-283.95, 35.79], [-294.47, 20.95], [-300.57, 25.21],
+        [-303.56, 21.0], [-316.75, 30.22], [-333.83, 6.1], [-348.83, 16.58], [-342.54, 25.39], [-362.7, 39.4],
+        [-347.93, 60.35], [-327.78, 46.34], [-324.72, 50.62], [-350.32, 68.52], [-361.2, 53.18], [-373.25, 61.62],
+        [-366.17, 71.61], [-378.68, 80.35], [-391.54, 62.22], [-399.49, 67.78], [-390.16, 80.96], [-401.37, 88.8],
+        [-394.17, 98.95], [-401.67, 104.19], [-395.59, 112.78], [-388.78, 108.02]
+      ],
+      "colour": "#efe9da",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.9,
+      "lit": 0.5,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "base_steps": true,
+      "bands": [
+        {
+          "kind": "base",
+          "height": 5.4,
+          "opening": "arch",
+          "width": 1.8,
+          "sill": 0.5,
+          "head": 4.4,
+          "doors": 3,
+          "rooms": "shop interior"
+        },
+        {"kind": "cornice", "height": 0.5, "out": 0.4, "dentils": false},
+        {"kind": "wall", "height": 5.2, "floors": 1, "width": 1.6, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.0, "out": 0.9},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "upper": [],
+      "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 4.2},
+      "source": "way/46595390",
+      "floodlights": "#ffe0b0",
+      "floodlight_strength": 0.5
+    },
+    {
+      "id": "empress-place/victoria-theatre",
+      "type": "classical",
+      "area": "middle",
+      "name": "Victoria Theatre and Concert Hall",
+      "description": "White twin-winged theatre with a clock tower, finished 1905",
+      "outline": [
+        [-313.6, 206.18], [-317.51, 200.51], [-293.84, 184.41], [-290.21, 189.68], [-283.06, 184.81],
+        [-287.77, 177.99], [-281.79, 173.92], [-290.63, 161.11], [-296.82, 165.32], [-312.19, 143.07],
+        [-306.38, 139.11], [-315.16, 126.4], [-320.72, 130.19], [-325.47, 123.31], [-332.91, 128.37],
+        [-331.16, 130.91], [-363.57, 153.01], [-360.01, 158.15], [-365.74, 162.07], [-355.17, 177.37],
+        [-350.37, 174.1], [-347.36, 178.44], [-345.19, 176.96], [-340.29, 184.05], [-341.81, 185.09],
+        [-337.62, 191.17], [-342.79, 194.69], [-331.57, 210.95], [-327.03, 207.87], [-323.53, 212.94]
+      ],
+      "colour": "#f0eee6",
+      "surface": "smooth plaster",
+      "frames": "charcoal",
+      "bay": 4.0,
+      "lit": 0.6,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM; clock tower published 54 m",
+      "base_steps": true,
+      "bands": [
+        {"kind": "base", "height": 5.8, "opening": "arch", "width": 2.0, "sill": 0.3, "head": 4.9, "doors": 3},
+        {"kind": "cornice", "height": 0.5, "out": 0.45, "dentils": false},
+        {"kind": "wall", "height": 6.6, "floors": 1, "width": 2.0, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.2, "out": 1.1},
+        {"kind": "parapet", "height": 1.1, "style": "balustrade"}
+      ],
+      "upper": [
+        {
+          "outline": [[-319.8, 134.9], [-311.6, 129.3], [-306.0, 137.5], [-314.2, 143.1]],
+          "lift": -15.2,
+          "bands": [
+            {"kind": "wall", "height": 19.0, "floors": 3, "width": 1.5, "pilasters": true},
+            {"kind": "cornice", "height": 0.9, "out": 0.8},
+            {"kind": "wall", "height": 9.0, "floors": 1, "width": 1.6, "pilasters": true},
+            {"kind": "cornice", "height": 0.8, "out": 0.7},
+            {"kind": "wall", "height": 6.5, "floors": 1, "width": 1.8},
+            {"kind": "cornice", "height": 1.0, "out": 1.0},
+            {"kind": "parapet", "height": 0.9}
+          ],
+          "roof": {"slope": 48, "overhang": 0.3, "colour": "grey"}
+        }
+      ],
+      "source": "rel/3899820",
+      "floodlights": "#fff0d8",
+      "floodlight_strength": 0.55
+    },
+    {
+      "id": "empress-place/arts-house",
+      "type": "classical",
+      "area": "west",
+      "name": "The Arts House",
+      "description": "White Palladian former parliament, the oldest government building left in the city",
+      "outline": [
+        [-365.82, 236.8], [-355.97, 229.33], [-360.26, 223.76], [-356.09, 220.58], [-363.19, 211.35],
+        [-356.02, 205.92], [-360.44, 200.16], [-358.54, 198.71], [-372.22, 180.91], [-377.24, 184.71],
+        [-387.2, 171.75], [-392.45, 175.74], [-397.84, 168.73], [-407.86, 176.34], [-402.78, 182.95],
+        [-405.06, 184.69], [-395.69, 196.88], [-400.99, 200.89], [-396.52, 206.68], [-399.22, 208.73],
+        [-390.53, 220.02], [-387.66, 217.85], [-382.8, 224.18], [-379.28, 221.51], [-370.34, 233.16],
+        [-369.26, 232.34]
+      ],
+      "colour": "#f1efe8",
+      "surface": "smooth plaster",
+      "frames": "charcoal",
+      "bay": 3.8,
+      "lit": 0.5,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 5.2, "opening": "arch", "width": 1.9, "sill": 0.4, "head": 4.3, "doors": 3},
+        {"kind": "cornice", "height": 0.45, "out": 0.4, "dentils": false},
+        {"kind": "wall", "height": 5.4, "floors": 1, "width": 1.6, "pilasters": true, "surround": true},
+        {"kind": "cornice", "height": 1.0, "out": 0.9},
+        {"kind": "parapet", "height": 0.9, "style": "balustrade"}
+      ],
+      "roof": {"slope": 26, "overhang": 0.9, "colour": "white", "top": 3.4},
+      "source": "way/243427705",
+      "floodlights": "#ffe6bf",
+      "floodlight_strength": 0.45
+    },
+    {
+      "id": "empress-place/cricket-club",
+      "type": "classical",
+      "area": "east",
+      "name": "Singapore Cricket Club",
+      "description": "Cream clubhouse with verandahs and a red tiled roof by the Padang",
+      "outline": [
+        [-293.63, 267.1], [-270.99, 255.53], [-268.86, 245.13], [-256.95, 238.0], [-248.75, 241.32], [-226.65, 228.74],
+        [-229.25, 224.61], [-227.04, 223.39], [-231.54, 215.69], [-233.2, 217.48], [-235.43, 213.66],
+        [-251.43, 222.41], [-248.87, 226.3], [-255.07, 224.4], [-260.37, 214.6], [-265.94, 218.6], [-267.61, 216.92],
+        [-272.22, 219.38], [-275.09, 213.57], [-280.63, 216.53], [-277.82, 222.34], [-281.71, 224.42],
+        [-280.1, 226.89], [-287.22, 230.46], [-281.3, 239.65], [-283.12, 246.87], [-285.46, 242.6], [-301.03, 251.05],
+        [-299.48, 255.19], [-302.14, 256.87], [-296.66, 265.36], [-295.07, 264.39]
+      ],
+      "colour": "cream",
+      "surface": "smooth plaster",
+      "frames": "white",
+      "bay": 3.4,
+      "lit": 0.7,
+      "light_density": 4,
+      "height": 15,
+      "height_source": "OSM",
+      "rooms": "shop interior",
+      "bands": [
+        {
+          "kind": "base",
+          "height": 4.2,
+          "opening": "flat",
+          "width": 2.5,
+          "sill": 0.1,
+          "head": 3.3,
+          "rooms": "shop interior"
+        },
+        {"kind": "cornice", "height": 0.35, "out": 0.6, "dentils": false},
+        {"kind": "wall", "height": 4.0, "floors": 1, "width": 2.4, "sill": 0.9, "head": 0.6},
+        {"kind": "cornice", "height": 0.4, "out": 0.8, "dentils": false}
+      ],
+      "roof": {"slope": 30, "overhang": 1.2, "colour": "white", "top": 6.5},
+      "source": "way/46594820",
+      "floodlights": "#ffd9a0",
+      "floodlight_strength": 0.3
+    },
+    {
+      "id": "empress-place/old-district-court",
+      "type": "classical",
+      "area": "west",
+      "name": "",
+      "description": "Restored civil service building across the river",
+      "outline": [
+        [-383.59, 151.12], [-394.63, 136.0], [-390.16, 132.15], [-394.93, 126.22], [-399.4, 129.77], [-408.96, 117.32],
+        [-412.84, 121.18], [-417.32, 115.84], [-422.69, 120.88], [-397.02, 153.5], [-393.72, 151.27],
+        [-389.86, 155.86]
+      ],
+      "colour": "cream",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.8,
+      "lit": 0.45,
+      "light_density": 3,
+      "height": 12,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 4.4, "opening": "arch", "width": 1.7, "sill": 0.5, "head": 3.6},
+        {"kind": "wall", "height": 6.6, "floors": 2, "width": 1.5, "pilasters": true},
+        {"kind": "cornice", "height": 0.7, "out": 0.7},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "roof": {"slope": 26, "overhang": 0.7, "colour": "white", "top": 3},
+      "source": "way/243427888"
+    },
+    {
+      "id": "empress-place/parliament-office",
+      "type": "classical",
+      "area": "west",
+      "name": "",
+      "description": "Restored civil service building across the river",
+      "outline": [[-374.5, 262.29], [-395.54, 277.22], [-439.55, 216.02], [-418.5, 201.09]],
+      "colour": "off white",
+      "surface": "smooth plaster",
+      "frames": "dark green",
+      "bay": 3.8,
+      "lit": 0.45,
+      "light_density": 3,
+      "height": 14,
+      "height_source": "OSM",
+      "bands": [
+        {"kind": "base", "height": 4.4, "opening": "arch", "width": 1.7, "sill": 0.5, "head": 3.6},
+        {"kind": "wall", "height": 8.6, "floors": 2, "width": 1.5, "pilasters": true},
+        {"kind": "cornice", "height": 0.7, "out": 0.7},
+        {"kind": "parapet", "height": 0.5}
+      ],
+      "roof": {"slope": 26, "overhang": 0.7, "colour": "white", "top": 3},
+      "source": "way/474991678"
+    },
+    {
+      "id": "empress-place/cover-1",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-413.47, 178.05],
+      "heading": 176.5,
+      "raised": -0.13,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-2",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-418.27, 166.32],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-3",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-409.02, 170.76],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-4",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-439.82, 127.88],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-5",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-443.16, 162.8],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-6",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-471.0, 166.7],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-7",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-401.15, 119.93],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-8",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-456.14, 142.28],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-9",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-446.91, 151.88],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-10",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-457.39, 169.07],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-11",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-476.86, 159.23],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-12",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-414.38, 108.66],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-13",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-435.34, 151.55],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-14",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-402.79, 68.73],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-15",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-436.33, 159.44],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-16",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-442.39, 138.97],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-17",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-444.38, 109.46],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-18",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-423.35, 94.63],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-19",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-403.45, 100.72],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-20",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-420.7, 137.39],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-21",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-431.41, 128.5],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-22",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-412.39, 150.76],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-23",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-454.26, 132.39],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-24",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-400.28, 58.72],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-25",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-401.22, 79.2],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-26",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-425.85, 150.22],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-27",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-414.54, 142.28],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-28",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-398.25, 157.02],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-29",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-409.82, 115.13],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-30",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-432.1, 141.64],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-31",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-458.87, 153.86],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-32",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-416.82, 91.78],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-33",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-410.77, 83.7],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-34",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-449.2, 120.02],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-35",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-471.05, 183.62],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-36",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-437.36, 119.96],
+      "heading": 139.7,
+      "area": "west"
+    },
+    {
+      "id": "empress-place/cover-37",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-338.4, 112.14],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-38",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the road",
+      "at": [-365.91, 131.23],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-39",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-373.32, 152.89],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-40",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-321.93, 99.88],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-41",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-316.23, 16.31],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-42",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-332.54, -4.81],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-43",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-345.72, 25.44],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-44",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-363.04, 51.3],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-45",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-376.32, 76.93],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-46",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-380.41, 54.25],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-47",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-336.32, 3.95],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-48",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-301.52, 15.94],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-49",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-302.38, 1.34],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-50",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-350.23, 13.27],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-51",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-295.33, 19.5],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-52",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-327.11, 10.65],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-53",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-311.44, 5.96],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-54",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-322.67, 4.72],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-55",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-310.82, -21.97],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-56",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-319.47, -12.15],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-57",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-304.2, -28.3],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-58",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-392.31, 55.83],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-59",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-298.6, -9.68],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-60",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-371.34, 21.1],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-61",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-384.08, 39.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-62",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-361.13, 31.74],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-63",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-327.43, -18.27],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-64",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-304.86, -13.09],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-65",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-375.5, 60.67],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-66",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-340.81, -15.39],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-67",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-310.17, -2.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-68",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-340.97, 58.39],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-69",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-297.91, -23.98],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-70",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-332.95, 53.96],
+      "heading": 144.0,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-71",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-325.87, 91.08],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-72",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-387.77, 131.57],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-73",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-362.53, 109.61],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-74",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-383.81, 142.62],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-75",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-316.25, 92.07],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-76",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-389.63, 164.19],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-77",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-342.66, 105.68],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-78",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-346.57, 111.75],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-79",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-374.75, 177.19],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-80",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-308.25, 77.63],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-81",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-299.45, 77.9],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-82",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-358.81, 118.59],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-83",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-350.37, 96.06],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-84",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-386.89, 120.91],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-85",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-295.23, 54.95],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-86",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-358.62, 97.81],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-87",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-324.6, 83.54],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-88",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-377.36, 127.97],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-89",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-337.48, 98.98],
+      "heading": 125.2,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-90",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-302.85, 153.49],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-91",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-298.1, 160.43],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-92",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-304.76, 135.1],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-93",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-319.49, 123.52],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-94",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-348.12, 135.83],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-95",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-291.85, 148.89],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-96",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-366.66, 141.47],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-97",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-359.82, 147.72],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-98",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-357.0, 134.66],
+      "heading": 125.1,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-99",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-345.13, 178.75],
+      "heading": 34.6,
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/cover-100",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the road",
+      "at": [-283.87, 72.96],
+      "heading": 125.2,
+      "raised": -0.13,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-101",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-264.96, 17.73],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-102",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-223.49, 40.39],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-103",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-191.33, 81.54],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-104",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-272.43, 41.95],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-105",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-254.38, 65.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-106",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-283.18, 32.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-107",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-198.11, 88.61],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-108",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-217.24, 96.2],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-109",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-224.62, 101.67],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-110",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-238.99, 14.26],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-111",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-239.79, 143.78],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-112",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-225.38, 150.04],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-113",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-287.18, 10.98],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-114",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-274.8, 63.68],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-115",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-246.5, 64.99],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-116",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-192.77, 108.05],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-117",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-284.48, 43.41],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-118",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-218.6, 59.47],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-119",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-231.66, 44.8],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-120",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-248.16, 8.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-121",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-288.18, 61.4],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-122",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-260.83, 40.96],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-123",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-224.13, 77.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-124",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-209.51, 68.0],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-125",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-238.03, 38.66],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-126",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-261.57, -8.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-127",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-286.31, -9.79],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-128",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-230.13, 139.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-129",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-276.53, -8.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-130",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-247.02, 77.16],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-131",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-194.49, 134.47],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-132",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-200.51, 140.09],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-133",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-237.67, 99.54],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-134",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-255.62, 19.62],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-135",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-206.19, 52.84],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-136",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-241.21, 30.95],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-137",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-230.56, 105.46],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-138",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-210.38, 98.45],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-139",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-274.47, 56.22],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-140",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-240.21, 112.66],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-141",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-249.98, 48.33],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-142",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-234.74, 149.18],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-143",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-273.25, 8.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-144",
+      "type": "cover",
+      "kind": "round",
+      "description": "round utility cover in the paving",
+      "at": [-255.93, 72.72],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-145",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-202.93, 105.85],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-146",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-213.46, 45.56],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-147",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-279.6, 24.7],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-148",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-248.56, 37.34],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-149",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-267.01, -4.4],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-150",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-234.38, 69.79],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-151",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-228.13, 123.42],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-152",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-227.25, 32.32],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-153",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-236.1, 121.2],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-154",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-225.93, 90.13],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-155",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-265.51, 28.71],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-156",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-248.22, 16.19],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-157",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-234.19, 89.74],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-158",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-219.08, 86.28],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-159",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-249.81, 148.86],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-160",
+      "type": "cover",
+      "kind": "hydrant",
+      "description": "hydrant utility cover in the paving",
+      "at": [-222.91, 70.77],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-161",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-285.53, 52.92],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-162",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-247.63, 121.87],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-163",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-275.66, 135.17],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-164",
+      "type": "cover",
+      "kind": "double",
+      "description": "double utility cover in the paving",
+      "at": [-273.17, 142.83],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/cover-165",
+      "type": "cover",
+      "kind": "square",
+      "description": "square utility cover in the paving",
+      "at": [-285.32, 163.36],
+      "heading": 0.0,
+      "area": "east"
+    },
+    {
+      "id": "empress-place/bollards-road-end",
+      "type": "bollards",
+      "area": "east",
+      "description": "row of bollards where the road ends at the bridge approach",
+      "at": [[-265.3, 65.75], [-266.18, 64.56], [-267.05, 63.38], [-267.93, 62.19], [-268.8, 61.0]]
+    },
+    {
+      "id": "empress-place/quay-bench-1",
+      "type": "bench",
+      "at": [-484.39, 173.18],
+      "kind": "plain",
+      "heading": 235,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-1",
+      "type": "tree",
+      "at": [-479.49, 168.69],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-1",
+      "type": "planter",
+      "at": [-475.72, 163.39],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 235,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-1",
+      "type": "lamp post",
+      "at": [-474.56, 156.24],
+      "kind": "heritage",
+      "heading": 145,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-tree-1",
+      "type": "tree",
+      "at": [-464.41, 147.5],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-2",
+      "type": "planter",
+      "at": [-460.65, 142.21],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 235,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-2",
+      "type": "lamp post",
+      "at": [-459.48, 135.06],
+      "kind": "heritage",
+      "heading": 145,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-2",
+      "type": "tree",
+      "at": [-451.27, 133.44],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bin-1",
+      "type": "bin",
+      "at": [-448.57, 125.8],
+      "heading": 247,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-2",
+      "type": "bench",
+      "at": [-451.6, 121.74],
+      "kind": "plain",
+      "heading": 230,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-3",
+      "type": "tree",
+      "at": [-446.33, 117.69],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-3",
+      "type": "planter",
+      "at": [-442.13, 112.73],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-3",
+      "type": "lamp post",
+      "at": [-440.36, 105.71],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-3",
+      "type": "bench",
+      "at": [-434.78, 101.92],
+      "kind": "plain",
+      "heading": 230,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-tree-2",
+      "type": "tree",
+      "at": [-429.51, 97.86],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-4",
+      "type": "planter",
+      "at": [-425.3, 92.91],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-4",
+      "type": "lamp post",
+      "at": [-423.54, 85.88],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-4",
+      "type": "tree",
+      "at": [-416.89, 83.0],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bin-2",
+      "type": "bin",
+      "at": [-412.69, 78.04],
+      "heading": 230,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-4",
+      "type": "bench",
+      "at": [-409.55, 72.18],
+      "kind": "plain",
+      "heading": 230,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-palm-5",
+      "type": "tree",
+      "at": [-404.89, 67.61],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-planter-5",
+      "type": "planter",
+      "at": [-400.07, 63.17],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 230,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-lamp-5",
+      "type": "lamp post",
+      "at": [-398.31, 56.14],
+      "kind": "heritage",
+      "heading": 140,
+      "description": "quay lamp",
+      "area": "west"
+    },
+    {
+      "id": "empress-place/quay-bench-5",
+      "type": "bench",
+      "at": [-389.82, 48.43],
+      "kind": "plain",
+      "heading": 234,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-3",
+      "type": "tree",
+      "at": [-384.87, 44.0],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-6",
+      "type": "planter",
+      "at": [-381.05, 38.74],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 234,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-6",
+      "type": "lamp post",
+      "at": [-379.82, 31.6],
+      "kind": "heritage",
+      "heading": 144,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-6",
+      "type": "tree",
+      "at": [-373.41, 28.22],
+      "species": "palm",
+      "height": 10.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bin-3",
+      "type": "bin",
+      "at": [-369.59, 22.96],
+      "heading": 234,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-6",
+      "type": "bench",
+      "at": [-366.9, 16.88],
+      "kind": "plain",
+      "heading": 234,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-7",
+      "type": "tree",
+      "at": [-361.95, 12.44],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-7",
+      "type": "planter",
+      "at": [-358.13, 7.18],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 234,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-7",
+      "type": "lamp post",
+      "at": [-356.9, 0.04],
+      "kind": "heritage",
+      "heading": 144,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-7",
+      "type": "bench",
+      "at": [-351.62, -4.16],
+      "kind": "plain",
+      "heading": 234,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-4",
+      "type": "tree",
+      "at": [-346.79, -7.85],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-8",
+      "type": "planter",
+      "at": [-342.27, -12.52],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 226,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-lamp-8",
+      "type": "lamp post",
+      "at": [-340.05, -19.42],
+      "kind": "heritage",
+      "heading": 136,
+      "description": "quay lamp",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-8",
+      "type": "tree",
+      "at": [-335.25, -20.27],
+      "species": "palm",
+      "height": 11.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bin-4",
+      "type": "bin",
+      "at": [-328.94, -21.83],
+      "heading": 194,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-8",
+      "type": "bench",
+      "at": [-322.96, -24.75],
+      "kind": "plain",
+      "heading": 194,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-palm-9",
+      "type": "tree",
+      "at": [-316.32, -24.95],
+      "species": "palm",
+      "height": 10.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-9",
+      "type": "planter",
+      "at": [-310.75, -25.23],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 182,
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-9",
+      "type": "bench",
+      "at": [-299.23, -26.26],
+      "kind": "plain",
+      "heading": 160,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-tree-5",
+      "type": "tree",
+      "at": [-293.6, -22.71],
+      "species": "broadleaf",
+      "height": 7.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-planter-10",
+      "type": "planter",
+      "at": [-225.03, 31.1],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 131,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-9",
+      "type": "lamp post",
+      "at": [-218.97, 34.46],
+      "kind": "heritage",
+      "heading": 41,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-10",
+      "type": "tree",
+      "at": [-217.16, 41.48],
+      "species": "palm",
+      "height": 9.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bin-5",
+      "type": "bin",
+      "at": [-213.68, 47.06],
+      "heading": 131,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bench-10",
+      "type": "bench",
+      "at": [-207.62, 50.42],
+      "kind": "plain",
+      "heading": 131,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-11",
+      "type": "tree",
+      "at": [-204.44, 56.26],
+      "species": "palm",
+      "height": 11.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-planter-11",
+      "type": "planter",
+      "at": [-287.92, -20.64],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 160,
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-10",
+      "type": "lamp post",
+      "at": [-281.23, -20.99],
+      "kind": "heritage",
+      "heading": 59,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bench-11",
+      "type": "bench",
+      "at": [-276.61, -16.07],
+      "kind": "plain",
+      "heading": 149,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-tree-6",
+      "type": "tree",
+      "at": [-271.79, -11.5],
+      "species": "broadleaf",
+      "height": 8.5,
+      "grate": true,
+      "description": "street tree on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-planter-12",
+      "type": "planter",
+      "at": [-266.24, -8.11],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 149,
+      "plants": "shrub_03",
+      "growth": 0.75,
+      "description": "stone planter on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-lamp-11",
+      "type": "lamp post",
+      "at": [-277.52, 139.73],
+      "kind": "heritage",
+      "heading": 217,
+      "description": "quay lamp",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-12",
+      "type": "tree",
+      "at": [-279.6, 132.14],
+      "species": "palm",
+      "height": 10.6,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-bin-6",
+      "type": "bin",
+      "at": [-291.99, 137.62],
+      "heading": 95,
+      "colour": "charcoal",
+      "description": "litter bin",
+      "area": "middle"
+    },
+    {
+      "id": "empress-place/quay-bench-12",
+      "type": "bench",
+      "at": [-286.59, 144.66],
+      "kind": "plain",
+      "heading": 128,
+      "length": 2.4,
+      "description": "timber bench facing the river",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/quay-palm-13",
+      "type": "tree",
+      "at": [-281.55, 151.65],
+      "species": "palm",
+      "height": 9.7,
+      "grate": true,
+      "description": "palm on the quay",
+      "area": "east"
+    },
+    {
+      "id": "empress-place/bridge-head-bollards",
+      "type": "bollards",
+      "area": "east",
+      "description": "row of bollards that keeps cars off Cavenagh Bridge",
+      "at": [[-261.41, 2.27], [-259.84, 3.16], [-258.28, 4.05], [-256.72, 4.94], [-255.15, 5.83]]
+    },
+    {
+      "id": "empress-place/bridge-head-lamp-1",
+      "type": "lamp post",
+      "area": "east",
+      "description": "heritage lamp west of the entrance to Cavenagh Bridge",
+      "at": [-264.2, 0.9],
+      "kind": "heritage",
+      "heading": 150
+    },
+    {
+      "id": "empress-place/bridge-head-lamp-2",
+      "type": "lamp post",
+      "area": "east",
+      "description": "heritage lamp east of the entrance to Cavenagh Bridge",
+      "at": [-252.0, 7.9],
+      "kind": "heritage",
+      "heading": 150
+    },
+    {
+      "id": "empress-place/bridge-head-bench",
+      "type": "bench",
+      "area": "east",
+      "description": "timber bench facing the river beside Cavenagh Bridge",
+      "at": [-239.6, 16.9],
+      "kind": "plain",
+      "heading": 150,
+      "length": 2.4
+    },
+    {
+      "id": "empress-place/bridge-head-planter-1",
+      "type": "planter",
+      "area": "east",
+      "description": "stone planter on the quay beside Cavenagh Bridge",
+      "at": [-246.6, 12.7],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 150,
+      "plants": "hedge",
+      "growth": 0.62,
+      "tint": [0.4, 0.54, 0.28]
+    },
+    {
+      "id": "empress-place/bridge-head-planter-2",
+      "type": "planter",
+      "area": "east",
+      "description": "stone planter on the quay beside Cavenagh Bridge",
+      "at": [-232.6, 21.0],
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "heading": 150,
+      "plants": "hedge",
+      "growth": 0.5,
+      "tint": [0.46, 0.5, 0.3]
+    },
+    {
+      "id": "empress-place/bridge-head-tree-1",
+      "type": "tree",
+      "area": "east",
+      "description": "young broadleaf tree in a grate beside Cavenagh Bridge",
+      "at": [-243.2, 15.4],
+      "species": "broadleaf",
+      "height": 7.0,
+      "grate": true
+    },
+    {
+      "id": "empress-place/bridge-head-tree-2",
+      "type": "tree",
+      "area": "east",
+      "description": "young broadleaf tree in a grate beside Cavenagh Bridge",
+      "at": [-235.9, 19.7],
+      "species": "broadleaf",
+      "height": 7.6,
+      "grate": true
+    },
+    {
+      "id": "empress-place/parliament-chamber",
+      "type": "classical",
+      "area": "west",
+      "description": "Parliament House, chamber wing in pale stone",
+      "outline": [
+        [-464.5, 221.8], [-420.3, 191.5], [-422.9, 187.2], [-418.1, 183.8], [-421.3, 179.5], [-418.1, 177.2],
+        [-426.1, 166.3], [-429.1, 168.5], [-431.3, 165.6], [-440.1, 171.9], [-444.2, 166.2], [-484.1, 194.9]
+      ],
+      "colour": "#d8ccb5",
+      "frames": "#5c5347",
+      "bay": 4.2,
+      "lit": 0.35,
+      "surface": "facade stone",
+      "rooms": "office",
+      "light_density": 3,
+      "height": 15.6,
+      "height_source": "estimate from storeys; OSM says 15.0",
+      "bands": [
+        {
+          "kind": "base",
+          "height": 4.6,
+          "opening": "flat",
+          "width": 2.2,
+          "sill": 0.12,
+          "head": 3.85,
+          "doors": 2,
+          "rooms": "lobby"
+        },
+        {"kind": "cornice", "height": 0.35, "out": 0.22},
+        {
+          "kind": "columns",
+          "height": 9.2,
+          "floors": 2,
+          "recess": 2.0,
+          "radius": 0.34,
+          "min_edge": 20,
+          "rail": true,
+          "end": 2.5
+        },
+        {"kind": "cornice", "height": 0.5, "out": 0.45, "dentils": false},
+        {"kind": "parapet", "height": 0.95, "style": "solid"}
+      ],
+      "source": "osm/474991677"
+    },
+    {
+      "id": "empress-place/parliament-front-hall",
+      "type": "classical",
+      "area": "west",
+      "description": "Parliament House, front hall with a tall colonnade",
+      "outline": [
+        [-430.1, 299.9], [-414.5, 289.4], [-430.6, 267.1], [-424.5, 262.6], [-440.9, 239.0], [-447.0, 239.3],
+        [-456.9, 223.6], [-461.1, 226.5], [-484.1, 194.9], [-499.4, 206.2], [-491.2, 217.5], [-493.4, 219.1],
+        [-473.5, 249.1], [-478.0, 252.2], [-476.1, 254.9], [-479.2, 257.0], [-464.7, 278.1], [-456.1, 272.3],
+        [-458.7, 268.5], [-454.0, 265.3]
+      ],
+      "colour": "#d8ccb5",
+      "frames": "#5c5347",
+      "bay": 4.2,
+      "lit": 0.45,
+      "surface": "facade stone",
+      "rooms": "office",
+      "light_density": 3,
+      "height": 15.6,
+      "height_source": "estimate from storeys; OSM says 15.0",
+      "bands": [
+        {
+          "kind": "base",
+          "height": 4.6,
+          "opening": "flat",
+          "width": 2.2,
+          "sill": 0.12,
+          "head": 3.85,
+          "doors": 3,
+          "rooms": "lobby"
+        },
+        {"kind": "cornice", "height": 0.35, "out": 0.22},
+        {
+          "kind": "columns",
+          "height": 9.2,
+          "floors": 2,
+          "recess": 2.0,
+          "radius": 0.34,
+          "min_edge": 20,
+          "rail": true,
+          "end": 2.5
+        },
+        {"kind": "cornice", "height": 0.5, "out": 0.45, "dentils": false},
+        {"kind": "parapet", "height": 0.95, "style": "solid"}
+      ],
+      "source": "osm/474991675"
+    },
+    {
+      "id": "empress-place/paving-fill-1",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-414.75, 206.16], [-414.82, 206.23], [-394.47, 234.54], [-394.39, 234.49], [-395.06, 232.59],
+        [-395.26, 231.03], [-395.15, 229.46], [-394.74, 227.94], [-394.04, 226.54], [-393.07, 225.3],
+        [-391.88, 224.27], [-390.51, 223.5], [-389.77, 223.21], [-388.24, 222.88], [-386.66, 222.84],
+        [-385.88, 222.95], [-384.37, 223.38], [-383.65, 223.7], [-382.82, 224.18], [-382.88, 224.22],
+        [-381.33, 224.06], [-380.51, 224.1], [-378.92, 224.42], [-377.42, 225.06], [-376.73, 225.49], [-375.7, 226.29],
+        [-375.64, 226.23], [-379.28, 221.49], [-382.8, 224.16], [-387.66, 217.83], [-390.53, 220.0], [-399.2, 208.73],
+        [-396.5, 206.68], [-400.97, 200.89], [-395.67, 196.88], [-400.97, 189.98], [-407.29, 189.98],
+        [-407.31, 190.08], [-405.41, 190.63], [-404.04, 191.36], [-403.41, 191.82], [-402.31, 192.91],
+        [-401.84, 193.53], [-401.1, 194.89], [-400.83, 195.62], [-400.64, 196.38], [-400.47, 197.92],
+        [-400.61, 199.47], [-401.03, 200.94], [-401.14, 202.04], [-401.57, 203.53], [-401.89, 204.24],
+        [-402.72, 205.55], [-403.8, 206.67], [-405.07, 207.56], [-406.48, 208.19], [-407.23, 208.39],
+        [-408.77, 208.59], [-410.32, 208.48], [-411.82, 208.07], [-413.2, 207.38]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-2",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-440.93, 238.98], [-424.49, 262.64], [-424.52, 261.52], [-424.33, 259.94], [-424.11, 259.17],
+        [-423.46, 257.73], [-423.03, 257.06], [-421.98, 255.86], [-420.72, 254.9], [-420.02, 254.52],
+        [-418.53, 253.98], [-417.75, 253.82], [-416.17, 253.74], [-415.37, 253.82], [-413.84, 254.21],
+        [-413.1, 254.52], [-411.75, 255.34], [-410.79, 256.15], [-410.72, 256.09], [-431.14, 227.69],
+        [-431.22, 227.73], [-430.55, 229.67], [-430.35, 231.25], [-430.37, 232.05], [-430.65, 233.61],
+        [-430.91, 234.37], [-431.63, 235.78], [-432.1, 236.43], [-433.22, 237.56], [-433.85, 238.04],
+        [-435.25, 238.79], [-436.0, 239.06], [-437.56, 239.37], [-438.36, 239.41], [-439.94, 239.24]
+      ],
+      "surface": "granite slabs",
+      "walk": false
+    },
+    {
+      "id": "empress-place/paving-fill-3",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-450.39, 212.11], [-450.35, 212.19], [-448.41, 211.56], [-446.83, 211.4], [-445.25, 211.56],
+        [-443.73, 212.02], [-442.34, 212.78], [-441.12, 213.8], [-440.12, 215.04], [-439.56, 216.05], [-418.5, 201.11],
+        [-418.05, 201.75], [-417.97, 201.7], [-418.64, 199.77], [-418.84, 198.2], [-418.82, 197.4], [-418.54, 195.84],
+        [-417.96, 194.37], [-417.1, 193.03], [-416.57, 192.43], [-415.36, 191.42], [-413.97, 190.66],
+        [-412.01, 190.08], [-412.02, 189.98], [-421.23, 189.98], [-420.32, 191.5]
+      ],
+      "surface": "asphalt"
+    },
+    {
+      "id": "empress-place/paving-fill-4",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-280.5, 146.73], [-279.56, 147.27], [-278.78, 147.41], [-277.72, 147.05], [-276.72, 146.28],
+        [-276.32, 145.01], [-276.48, 143.87], [-282.2, 136.38], [-283.57, 135.12], [-285.11, 135.01],
+        [-286.42, 135.51], [-287.18, 136.68], [-287.07, 137.91], [-286.69, 138.93]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-5",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-464.54, 221.81], [-461.1, 226.52], [-456.9, 223.62], [-455.6, 225.69], [-455.51, 225.65], [-455.99, 224.22],
+        [-456.33, 222.35], [-456.36, 221.39], [-456.16, 219.5], [-455.92, 218.57], [-455.19, 216.81],
+        [-454.13, 215.22], [-453.13, 214.1], [-453.19, 214.03]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-6",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-358.56, 198.71], [-360.46, 200.16], [-357.67, 203.79], [-357.59, 203.74], [-358.03, 202.74],
+        [-358.45, 201.32], [-358.59, 199.85], [-358.51, 198.78], [-358.52, 197.33], [-358.23, 195.78],
+        [-357.98, 195.03], [-357.25, 193.64], [-356.78, 193.0], [-355.67, 191.87], [-355.04, 191.4], [-353.66, 190.65],
+        [-351.72, 190.08], [-351.73, 189.98], [-365.26, 189.98]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-7",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-483.14, 194.08], [-483.06, 194.17], [-473.42, 187.24], [-482.66, 179.85], [-482.76, 179.96],
+        [-481.74, 181.21], [-480.79, 182.96], [-480.21, 184.85], [-480.01, 186.83], [-480.21, 188.8], [-480.8, 190.7],
+        [-481.75, 192.44], [-482.35, 193.23]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-8",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-456.99, 272.88], [-456.94, 272.96], [-455.82, 272.55], [-454.3, 272.24], [-453.52, 272.2], [-451.98, 272.33],
+        [-451.22, 272.52], [-449.78, 273.09], [-448.48, 273.94], [-447.58, 274.73], [-447.51, 274.67],
+        [-454.0, 265.28], [-458.72, 268.5], [-456.12, 272.3]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-9",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-287.59, 243.67], [-287.54, 243.74], [-285.47, 242.62], [-283.11, 246.91], [-281.28, 239.65],
+        [-285.01, 233.87], [-285.09, 233.91], [-284.71, 235.03], [-284.43, 236.54], [-284.44, 238.09],
+        [-284.75, 239.59], [-285.34, 241.01], [-285.74, 241.68], [-286.72, 242.87]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-10",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [
+        [-348.91, 189.98], [-348.92, 190.07], [-347.68, 190.4], [-346.92, 190.68], [-345.51, 191.46],
+        [-344.29, 192.51], [-343.77, 193.12], [-343.3, 193.78], [-342.8, 194.72], [-337.6, 191.17], [-338.42, 189.98]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-11",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-258.28, 218.29], [-258.36, 218.35], [-255.08, 224.41], [-248.83, 226.33], [-251.41, 222.42],
+        [-249.02, 221.11], [-249.05, 221.02], [-250.24, 221.33], [-251.79, 221.49], [-252.58, 221.46],
+        [-254.12, 221.17], [-255.57, 220.58], [-256.24, 220.18], [-257.46, 219.19]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-12",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-478.05, 252.25], [-478.11, 253.54], [-478.29, 254.52], [-478.56, 255.49], [-479.24, 257.05],
+        [-476.08, 254.9], [-477.98, 252.2], [-473.48, 249.1], [-477.6, 242.9], [-477.73, 242.97], [-477.13, 244.5],
+        [-476.9, 245.48], [-476.76, 246.48], [-476.73, 247.48], [-476.8, 248.49], [-476.97, 249.48], [-477.24, 250.44],
+        [-477.6, 251.38]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-13",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-284.95, 229.23], [-284.89, 229.31], [-280.08, 226.9], [-281.69, 224.43], [-277.8, 222.35], [-280.29, 217.2],
+        [-280.41, 217.25], [-280.12, 218.6], [-280.09, 220.11], [-280.18, 220.86], [-280.57, 222.32],
+        [-281.22, 223.67], [-281.75, 224.46], [-282.01, 225.36], [-282.66, 226.73], [-283.55, 227.95]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-14",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-274.9, 213.85], [-274.95, 213.89], [-272.23, 219.4], [-267.61, 216.94], [-265.94, 218.62], [-262.59, 216.21],
+        [-262.63, 216.13], [-264.46, 216.78], [-265.98, 216.99], [-267.56, 216.91], [-267.51, 216.88],
+        [-268.99, 216.94], [-269.79, 216.85], [-271.34, 216.45], [-272.77, 215.74], [-274.04, 214.76]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-15",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-358.99, 216.84], [-358.91, 216.79], [-359.39, 215.67], [-359.8, 214.15], [-359.89, 213.37], [-359.83, 211.8],
+        [-359.47, 210.27], [-359.18, 209.54], [-358.39, 208.19], [-357.62, 207.23], [-357.69, 207.16],
+        [-363.21, 211.35]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-16",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [
+        [-283.88, 183.65], [-283.79, 183.6], [-284.2, 182.53], [-284.54, 181.05], [-284.59, 179.54], [-284.51, 178.78],
+        [-284.13, 177.31], [-283.83, 176.61], [-283.05, 175.31], [-282.18, 174.28], [-282.24, 174.21],
+        [-287.79, 177.99]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-17",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-426.66, 272.58], [-426.58, 272.54], [-427.05, 271.35], [-427.4, 269.79], [-427.46, 268.98],
+        [-427.33, 267.39], [-427.14, 266.6], [-426.54, 265.12], [-426.13, 264.42], [-425.13, 263.2], [-425.21, 263.11],
+        [-430.62, 267.1]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-18",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [
+        [-313.76, 205.85], [-314.29, 204.0], [-314.4, 202.49], [-314.35, 201.73], [-314.03, 200.25], [-313.44, 198.85],
+        [-312.59, 197.59], [-311.82, 196.74], [-311.88, 196.67], [-317.53, 200.51], [-313.82, 205.88]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-19",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [
+        [-299.34, 188.14], [-299.3, 188.22], [-298.09, 187.78], [-297.3, 187.59], [-295.7, 187.44], [-294.89, 187.49],
+        [-294.09, 187.63], [-292.55, 188.13], [-291.83, 188.5], [-290.34, 189.58], [-290.29, 189.53],
+        [-293.84, 184.39]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-20",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-356.65, 228.04], [-357.13, 226.55], [-357.31, 224.99], [-357.29, 224.21], [-357.0, 222.66],
+        [-356.75, 221.92], [-356.03, 220.52], [-360.28, 223.76], [-356.44, 228.74], [-356.34, 228.67]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-21",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "middle",
+      "outline": [
+        [-331.6, 210.95], [-329.66, 210.63], [-328.88, 210.62], [-327.34, 210.83], [-325.87, 211.34], [-325.18, 211.7],
+        [-323.7, 212.79], [-323.65, 212.74], [-327.03, 207.85]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-22",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-494.4, 213.07], [-494.48, 213.12], [-493.92, 214.48], [-493.46, 216.31], [-493.36, 217.25],
+        [-493.42, 219.14], [-491.18, 217.5]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-23",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-300.92, 251.31], [-300.98, 251.32], [-300.93, 253.19], [-301.2, 254.71], [-301.75, 256.15],
+        [-302.19, 256.92], [-299.46, 255.2]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-24",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-227.14, 227.12], [-227.3, 225.45], [-227.25, 224.61], [-227.01, 223.36], [-229.27, 224.6], [-226.86, 228.43],
+        [-226.81, 228.41]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-25",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [[-233.81, 214.82], [-235.44, 213.67], [-233.2, 217.51], [-231.51, 215.68], [-232.34, 215.46]],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-26",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [
+        [-448.82, 236.26], [-448.9, 236.32], [-447.01, 239.32], [-443.47, 239.14], [-443.47, 239.05],
+        [-445.35, 238.61], [-446.74, 237.97], [-447.98, 237.07]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-27",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [[-296.71, 265.37], [-295.48, 265.86], [-294.83, 266.22], [-293.58, 267.15], [-295.06, 264.37]],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-28",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [
+        [-259.38, 239.44], [-259.35, 239.52], [-258.09, 239.15], [-256.47, 238.94], [-255.65, 238.96],
+        [-254.34, 239.13], [-254.32, 239.05], [-256.95, 237.98]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-29",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "west",
+      "outline": [[-370.38, 233.17], [-369.12, 233.72], [-368.4, 234.15], [-367.3, 234.99], [-367.25, 234.93], [-369.26, 232.32]],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "empress-place/paving-fill-30",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "east",
+      "outline": [[-281.1, 173.24], [-279.45, 172.03], [-279.49, 171.94], [-282.44, 173.0], [-281.79, 173.95]],
+      "surface": "granite slabs"
+    }
+  ]
+}

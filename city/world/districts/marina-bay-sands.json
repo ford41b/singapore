@@ -1,0 +1,3762 @@
+{
+  "district": "marina-bay-sands",
+  "name": "Marina Bay Sands",
+  "description": "The three hotel towers with their SkyPark, ArtScience Museum, the Helix Bridge and the event plaza.",
+  "objects": [
+    {
+      "id": "marina-bay-sands/tower-1",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 1",
+      "description": "Hotel tower 1: two curved slabs of rooms leaning together",
+      "at": [632.5, -459.8],
+      "heading": 35,
+      "splay": 28,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/116801004"
+    },
+    {
+      "id": "marina-bay-sands/tower-2",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 2",
+      "description": "Hotel tower 2: two curved slabs of rooms leaning together",
+      "at": [689.1, -358.4],
+      "heading": 25.3,
+      "splay": 26,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/172307472"
+    },
+    {
+      "id": "marina-bay-sands/tower-3",
+      "type": "sands tower",
+      "area": "landmarks",
+      "name": "Marina Bay Sands Tower 3",
+      "description": "Hotel tower 3: two curved slabs of rooms leaning together",
+      "at": [720.5, -258.6],
+      "heading": 15.9,
+      "splay": 8,
+      "height": 193,
+      "height_source": "published 194 m, OSM 193 m",
+      "source": "way/172307471"
+    },
+    {
+      "id": "marina-bay-sands/skypark",
+      "type": "sky park",
+      "area": "landmarks",
+      "name": "SkyPark",
+      "description": "The boat-shaped roof garden across the three towers",
+      "outline": [
+        [721.46, -213.52], [725.32, -198.36], [728.32, -192.29], [732.39, -187.41], [735.63, -185.31],
+        [738.52, -184.94], [741.56, -185.7], [744.98, -188.39], [747.48, -192.01], [749.2, -197.46], [751.99, -218.43],
+        [749.02, -239.3], [745.31, -262.55], [739.66, -284.06], [733.05, -306.94], [723.39, -335.02],
+        [709.47, -366.67], [694.15, -397.9], [672.22, -433.54], [657.19, -458.32], [622.3, -502.16], [607.55, -497.77],
+        [598.16, -489.41], [592.51, -478.18], [608.75, -458.0], [632.31, -425.18], [637.23, -418.71],
+        [648.92, -399.62], [667.42, -365.37], [681.42, -334.42], [688.28, -317.37], [695.13, -299.12],
+        [706.26, -264.08], [713.9, -235.27]
+      ],
+      "height": 207,
+      "height_source": "OSM, matches published 207 m",
+      "source": "way/116800998"
+    },
+    {
+      "id": "marina-bay-sands/artscience-museum",
+      "floodlights": "#efe9ff",
+      "floodlight_strength": 0.7,
+      "type": "lotus museum",
+      "area": "landmarks",
+      "name": "ArtScience Museum",
+      "description": "White lotus-shaped museum with ten curved fingers",
+      "at": [528, -82],
+      "fingers": [
+        [0, 41.4, 25, 7.0], [24, 51.3, 24, 7.5], [62, 36.0, 28, 6.8], [98, 43.1, 34, 7.1], [134, 48.6, 45, 7.4],
+        [172, 48.8, 54, 7.4], [205, 38.1, 56, 6.9], [242, 39.1, 50, 7.0], [280, 39.9, 39, 7.0], [312, 38.5, 31, 6.9]
+      ],
+      "height": 60,
+      "height_source": "published about 60 m",
+      "source": "rel/14314416",
+      "note": "finger directions and reach come from the map outline; the height of each finger is an estimate"
+    },
+    {
+      "id": "marina-bay-sands/helix-bridge",
+      "type": "helix bridge",
+      "area": "landmarks",
+      "name": "Helix Bridge",
+      "description": "Curved footbridge wrapped in two steel spirals",
+      "path": [[641, -58], [652, -36], [662, -10], [673, 22], [679, 58], [681, 95], [679, 130], [672, 165], [660, 204]],
+      "pod_side": -1,
+      "deck": 7.5,
+      "source": "rel/18007977"
+    },
+    {
+      "id": "marina-bay-sands/the-shoppes",
+      "type": "pavilion",
+      "area": "mall",
+      "name": "The Shoppes",
+      "description": "The long glass shopping hall along the waterfront",
+      "outline": [
+        [657.47, -117.16], [637.3, -112.67], [615.43, -113.93], [603.77, -118.7], [586.33, -129.56], [579.82, -136.47],
+        [569.69, -151.02], [555.95, -180.22], [551.66, -198.44], [648.57, -278.28], [650.94, -289.19],
+        [641.86, -295.42], [545.84, -218.05], [533.26, -247.83], [493.9, -326.56], [549.35, -416.0], [523.14, -443.23],
+        [475.25, -370.92], [441.35, -421.14], [402.7, -470.8], [363.74, -514.39], [323.82, -553.61], [295.91, -523.9],
+        [329.21, -497.62], [380.28, -438.27], [437.8, -361.47], [429.77, -357.06], [471.73, -281.53], [480.43, -286.3],
+        [511.77, -219.81], [515.4, -212.58], [516.88, -212.45], [518.53, -207.01], [518.28, -200.67], [521.6, -192.41],
+        [525.38, -188.41], [538.71, -145.02], [550.41, -124.65], [558.84, -114.93], [576.31, -99.03], [587.02, -92.9],
+        [609.14, -84.33], [614.6, -67.78], [644.76, -70.89], [646.69, -72.28], [645.63, -77.66], [659.36, -80.26],
+        [681.77, -88.97], [674.06, -117.38], [665.78, -120.75]
+      ],
+      "floors": 3,
+      "floor_height": 5.2,
+      "setback": 1.6,
+      "band": "pale grey",
+      "rooms": ["shop interior", "concert foyer", "lobby"],
+      "lit": 0.85,
+      "bay": 3.0,
+      "source": "osm 2298319",
+      "signs": [
+        {
+          "text": "Sail & Thread",
+          "ground": "charcoal",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lantern House",
+          "ground": "#5b1f22",
+          "ink": "gold",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "TIDEWATER",
+          "ground": "cream",
+          "ink": "charcoal",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Monsoon Tea",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Frangipani Silk",
+          "ground": "#e8dccb",
+          "ink": "#5b3a2a",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Banyan Optics",
+          "ground": "charcoal",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Coral & Clay",
+          "ground": "#b9674a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "The Pandan Room",
+          "ground": "#1f3b33",
+          "ink": "gold",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "PALMYRA",
+          "ground": "#171717",
+          "ink": "#e9d9b0",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Harbourlight Books",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Straits Atelier",
+          "ground": "cream",
+          "ink": "#3a2a22",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Kite & Koi",
+          "ground": "#2f3a44",
+          "ink": "#f0c987",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ],
+      "sun_blades": "off white",
+      "roof": {
+        "overhang": 5.5,
+        "thickness": 0.5,
+        "masts": 9.0,
+        "ribs": 3.0,
+        "colour": "off white",
+        "soffit": "facade metal",
+        "soffit_colour": "off white"
+      }
+    },
+    {
+      "id": "marina-bay-sands/theatres",
+      "type": "tower",
+      "area": "mall",
+      "description": "theatres behind the shopping hall",
+      "height": 22,
+      "height_source": "estimate",
+      "parts": [
+        {
+          "from": 0,
+          "to": 22,
+          "facade": "plain stone",
+          "outline": [
+            [661.38, -136.87], [679.39, -137.81], [679.44, -160.63], [670.99, -223.33], [648.25, -277.15],
+            [552.35, -197.75], [556.43, -180.39], [570.17, -151.2], [580.21, -136.78], [586.62, -129.99],
+            [604.0, -119.15], [615.6, -114.42], [628.18, -112.99], [648.06, -114.86], [657.24, -117.61],
+            [666.62, -121.32], [672.87, -125.86], [668.1, -133.18], [662.01, -132.47]
+          ]
+        }
+      ],
+      "detail": "far",
+      "source": "osm 172014438"
+    },
+    {
+      "id": "marina-bay-sands/casino-roof",
+      "type": "tower",
+      "area": "mall",
+      "description": "casino roof behind the shopping hall",
+      "height": 20,
+      "height_source": "estimate",
+      "parts": [
+        {
+          "from": 0,
+          "to": 20,
+          "facade": "plain stone",
+          "outline": [
+            [549.83, -416.13], [494.62, -326.52], [533.7, -248.06], [546.45, -219.46], [641.36, -296.12],
+            [627.42, -324.62], [609.37, -355.62], [570.2, -409.73], [555.68, -423.93]
+          ]
+        }
+      ],
+      "detail": "far",
+      "source": "osm 172014442"
+    },
+    {
+      "id": "marina-bay-sands/crystal-pavilion",
+      "type": "pavilion",
+      "area": "mall",
+      "name": "Crystal Pavilion North",
+      "description": "faceted glass pavilion standing in the bay",
+      "outline": [
+        [444.9, -158.36], [432.78, -185.65], [439.98, -202.04], [447.26, -201.98], [447.46, -215.59],
+        [454.66, -215.27], [474.48, -179.1], [470.41, -170.0], [451.31, -169.87], [451.3, -158.41]
+      ],
+      "floors": 2,
+      "floor_height": 6.5,
+      "setback": 2.2,
+      "band": "pale grey",
+      "rooms": ["shop interior", "lobby"],
+      "lit": 0.95,
+      "bay": 2.2,
+      "source": "osm 172013197",
+      "roof": {"ribs": 2.2, "overhang": 2.6, "colour": "off white"}
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-a",
+      "type": "paving",
+      "area": "shore-a",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [429.33, -356.82], [429.28, -357.16], [429.49, -357.48], [437.06, -361.63], [410.2, -398.46],
+        [379.89, -437.96], [378.13, -440.0], [330.81, -440.0], [342.39, -431.99], [351.76, -422.38], [398.28, -353.53],
+        [398.4, -353.0], [431.45, -353.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-a-1",
+      "type": "river wall",
+      "area": "shore-a",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[398.4, -353.0], [398.28, -353.53], [351.76, -422.38], [342.39, -431.99], [330.81, -440.0]],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-a-1",
+      "type": "railing",
+      "area": "shore-a",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[398.69, -353.06], [398.56, -353.65], [352.0, -422.57], [342.59, -432.22], [330.98, -440.25]]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-b",
+      "type": "paving",
+      "area": "shore-b",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [480.2, -285.6], [471.97, -281.09], [471.6, -281.05], [471.32, -281.25], [431.45, -353.0], [398.4, -353.0],
+        [402.27, -335.54], [403.58, -313.81], [409.34, -295.99], [415.34, -283.78], [423.46, -270.85],
+        [427.12, -266.0], [489.5, -266.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-b-1",
+      "type": "river wall",
+      "area": "shore-b",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [427.12, -266.0], [423.46, -270.85], [415.34, -283.78], [409.34, -295.99], [403.58, -313.81],
+        [402.27, -335.54], [398.4, -353.0]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-b-1",
+      "type": "railing",
+      "area": "shore-b",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [427.36, -266.18], [423.7, -271.02], [415.61, -283.92], [409.62, -296.11], [403.88, -313.86],
+        [402.56, -335.58], [398.69, -353.06]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-c",
+      "type": "paving",
+      "area": "shore-c",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [524.93, -188.16], [521.18, -192.14], [517.81, -200.48], [517.78, -200.69], [518.03, -206.95],
+        [516.5, -211.98], [515.31, -212.08], [515.13, -212.16], [514.98, -212.31], [511.31, -219.59],
+        [506.72, -217.39], [501.94, -227.91], [506.46, -229.81], [497.91, -248.29], [492.99, -246.73],
+        [486.42, -259.93], [491.27, -262.27], [489.5, -266.0], [427.12, -266.0], [431.26, -260.52], [460.78, -236.35],
+        [480.53, -222.96], [482.43, -208.03], [489.16, -191.98], [490.92, -179.0], [527.63, -179.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-c-1",
+      "type": "river wall",
+      "area": "shore-c",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [490.92, -179.0], [489.16, -191.98], [482.43, -208.03], [480.53, -222.96], [460.78, -236.35],
+        [431.26, -260.52], [427.12, -266.0]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-c-1",
+      "type": "railing",
+      "area": "shore-c",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [491.22, -179.04], [489.45, -192.06], [482.72, -208.11], [480.81, -223.13], [460.96, -236.59],
+        [431.48, -260.73], [427.36, -266.18]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-d",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [487.39, -96.32], [491.2, -110.03], [493.29, -109.35], [492.4, -105.35], [494.56, -104.61], [496.27, -110.91],
+        [492.84, -112.55], [496.8, -119.36], [503.3, -127.52], [513.89, -136.05], [518.52, -124.48], [522.88, -120.27],
+        [526.78, -128.07], [528.31, -130.83], [539.72, -126.72], [539.7, -124.25], [538.96, -109.29],
+        [554.64, -119.01], [549.98, -124.38], [543.79, -134.03], [538.26, -144.8], [534.27, -156.5], [527.63, -179.0],
+        [490.92, -179.0], [493.51, -159.34], [490.26, -143.81], [486.31, -136.07], [477.38, -124.5], [470.61, -111.52],
+        [470.0, -108.74], [470.0, -92.0], [487.25, -92.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-d-2",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [690.0, -150.0], [680.02, -150.0], [680.11, -137.46], [680.04, -137.19], [679.82, -137.0], [661.95, -136.39],
+        [662.43, -133.05], [667.96, -133.91], [668.17, -133.9], [668.39, -133.77], [673.74, -125.98],
+        [673.76, -125.64], [673.56, -125.37], [666.84, -120.86], [674.25, -117.84], [674.51, -117.61], [681.47, -92.0],
+        [690.0, -92.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-d-3",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [573.14, -92.4], [576.1, -98.57], [566.75, -107.26], [563.64, -110.01], [562.55, -108.47], [558.85, -102.35],
+        [555.65, -98.02], [551.99, -93.64], [569.45, -93.83], [569.61, -92.0], [573.95, -92.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-d-1",
+      "type": "river wall",
+      "area": "shore-d",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [522.92, -120.24], [518.52, -124.48], [513.89, -136.05], [503.3, -127.52], [496.8, -119.36], [492.84, -112.55],
+        [496.27, -110.91], [494.56, -104.61], [492.4, -105.35], [493.29, -109.35], [491.2, -110.03], [487.39, -96.32],
+        [487.25, -92.0]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-d-1",
+      "type": "railing",
+      "area": "shore-d",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [523.13, -120.45], [518.77, -124.65], [514.02, -136.53], [503.08, -127.73], [496.55, -119.53],
+        [492.42, -112.42], [495.92, -110.75], [494.35, -105.0], [492.75, -105.55], [493.64, -109.56],
+        [490.99, -110.41], [487.09, -96.36], [486.95, -92.01]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-d-2",
+      "type": "river wall",
+      "area": "shore-d",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [469.95, -108.51], [470.61, -111.52], [477.38, -124.5], [486.31, -136.07], [490.26, -143.81],
+        [493.51, -159.34], [490.92, -179.0]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-d-2",
+      "type": "railing",
+      "area": "shore-d",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [470.24, -108.45], [470.89, -111.42], [477.63, -124.34], [486.57, -135.91], [490.55, -143.71],
+        [493.82, -159.33], [491.22, -179.04]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/paving-shore-e",
+      "type": "paving",
+      "area": "shore-e",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "colour": "#d9d2c4",
+      "outline": [
+        [514.15, -11.77], [526.78, -5.96], [531.64, -5.0], [570.19, -5.0], [571.33, -5.22], [594.94, -13.23],
+        [596.39, -8.9], [636.22, -22.03], [634.76, -26.38], [633.28, -31.12], [647.08, -35.48], [690.0, -48.63],
+        [690.0, -92.0], [681.47, -92.0], [682.27, -89.06], [682.25, -88.82], [682.09, -88.59], [670.86, -83.66],
+        [659.45, -79.77], [646.21, -77.26], [647.19, -72.18], [646.98, -71.87], [644.91, -70.42], [614.6, -67.28],
+        [614.31, -67.37], [614.13, -67.6], [613.34, -70.59], [611.16, -77.89], [608.76, -83.93], [596.74, -88.17],
+        [587.84, -92.0], [586.7, -92.0], [584.78, -86.62], [573.95, -92.0], [569.61, -92.0], [569.89, -88.97],
+        [569.83, -81.63], [567.48, -81.28], [568.96, -80.45], [567.43, -77.19], [564.37, -73.18], [560.15, -70.14],
+        [564.86, -68.22], [568.89, -68.06], [572.24, -68.36], [573.44, -63.25], [574.33, -57.32], [574.93, -48.72],
+        [571.65, -47.91], [567.4, -47.76], [563.59, -49.39], [560.11, -44.05], [555.52, -38.72], [554.41, -36.34],
+        [560.83, -34.78], [566.72, -35.38], [571.57, -36.64], [570.38, -33.16], [560.6, -30.04], [549.86, -28.19],
+        [538.89, -28.56], [527.43, -31.79], [528.59, -33.38], [526.2, -40.27], [523.96, -39.68], [526.01, -33.64],
+        [524.78, -32.64], [515.68, -36.72], [507.1, -43.38], [497.54, -52.87], [503.08, -57.86], [503.06, -60.21],
+        [501.19, -60.05], [499.63, -59.51], [497.93, -59.03], [497.83, -59.17], [496.24, -57.62], [489.48, -67.26],
+        [488.14, -76.07], [487.09, -86.82], [487.25, -92.0], [470.0, -92.0], [470.0, -63.75], [473.46, -54.02],
+        [481.09, -39.3], [489.88, -29.33], [500.58, -19.05]
+      ],
+      "holes": [
+        [[594.78, -59.28], [584.15, -42.08], [582.95, -53.83], [578.66, -65.24]],
+        [[558.22, -11.88], [548.73, -11.58], [548.29, -21.81], [557.17, -22.71], [565.31, -24.55], [574.11, -27.45], [577.47, -17.44], [568.67, -14.55]],
+        [[525.01, -24.03], [534.41, -22.03], [532.84, -12.14], [522.77, -14.92], [513.59, -18.11], [503.76, -23.05], [509.1, -31.41], [517.09, -26.93]]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-1",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [690.0, -48.63], [633.28, -31.12], [636.22, -22.03], [596.39, -8.9], [594.94, -13.23], [571.33, -5.22],
+        [570.19, -5.0]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-1",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [689.91, -48.92], [632.9, -31.32], [635.84, -22.22], [596.58, -9.27], [595.13, -13.61], [571.25, -5.52],
+        [570.14, -5.29]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-2",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [503.13, -57.9], [497.54, -52.87], [507.1, -43.38], [515.68, -36.72], [524.78, -32.64], [526.01, -33.64],
+        [523.96, -39.68], [526.2, -40.27], [528.59, -33.38], [527.43, -31.79], [538.89, -28.56], [549.86, -28.19],
+        [560.6, -30.04], [570.38, -33.16], [571.57, -36.64], [566.72, -35.38], [560.83, -34.78], [554.41, -36.34],
+        [555.49, -38.75]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-2",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [502.93, -58.12], [497.1, -52.88], [506.9, -43.16], [515.53, -36.46], [524.83, -32.29], [526.36, -33.54],
+        [524.35, -39.47], [526.01, -39.91], [528.26, -33.43], [526.94, -31.61], [538.84, -28.26], [549.88, -27.89],
+        [560.67, -29.75], [570.62, -32.92], [572.04, -37.07], [566.67, -35.67], [560.85, -35.09], [554.83, -36.55],
+        [555.76, -38.63]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-3",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [531.64, -5.0], [526.78, -5.96], [514.15, -11.77], [500.58, -19.05], [489.88, -29.33], [481.09, -39.3],
+        [473.46, -54.02], [469.95, -63.89]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-3",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [531.7, -5.29], [526.87, -6.24], [514.28, -12.04], [500.76, -19.29], [490.1, -29.54], [481.34, -39.48],
+        [473.73, -54.14], [470.23, -64.0]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-4",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[582.95, -53.83], [584.15, -42.08], [594.78, -59.28], [578.66, -65.24], [582.95, -53.83]],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-4",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[582.65, -53.76], [583.94, -41.17], [595.22, -59.44], [578.15, -65.75], [582.65, -53.76]]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-5",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [563.56, -49.42], [567.4, -47.76], [571.65, -47.91], [574.93, -48.72], [574.33, -57.32], [573.44, -63.25],
+        [572.24, -68.36], [568.89, -68.06], [564.86, -68.22], [560.15, -70.14], [564.37, -73.18], [567.43, -77.19],
+        [568.96, -80.45], [567.44, -81.3]
+      ],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-5",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [563.44, -49.15], [567.34, -47.46], [571.69, -47.61], [575.25, -48.49], [574.63, -57.35], [573.74, -63.31],
+        [572.47, -68.69], [568.88, -68.37], [564.93, -68.52], [560.77, -70.22], [564.58, -72.97], [567.69, -77.03],
+        [569.35, -80.57], [567.58, -81.56]
+      ]
+    },
+    {
+      "id": "marina-bay-sands/river-wall-shore-e-6",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[487.25, -92.0], [487.09, -86.82], [488.14, -76.07], [489.48, -67.26], [496.24, -57.62], [497.86, -59.21]],
+      "solid": false
+    },
+    {
+      "id": "marina-bay-sands/railing-shore-e-6",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "glass",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[486.95, -92.01], [486.79, -86.81], [487.84, -76.03], [489.2, -67.14], [496.2, -57.15], [498.07, -58.99]]
+    },
+    {
+      "id": "marina-bay-sands/palm-1",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [477.83, -111.31],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-2",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [481.53, -118.41],
+      "height": 10.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-3",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [485.28, -124.1],
+      "height": 10.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-4",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [490.17, -130.43],
+      "height": 9.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-5",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [494.78, -138.37],
+      "height": 9.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-6",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [497.69, -147.58],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-7",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [499.33, -155.41],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-8",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [499.26, -165.48],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-9",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [498.22, -173.41],
+      "height": 10.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-10",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [497.16, -181.37],
+      "height": 9.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-11",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [496.08, -189.3],
+      "height": 9.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-12",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [493.45, -198.56],
+      "height": 10.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-13",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [490.35, -205.94],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-14",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [488.5, -211.84],
+      "height": 9.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-15",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [487.48, -219.77],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-16",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [480.9, -230.56],
+      "height": 8.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-17",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [474.28, -235.05],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-18",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [467.66, -239.54],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-19",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [461.73, -243.98],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-20",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [455.54, -249.05],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-21",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [449.35, -254.11],
+      "height": 9.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-22",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [443.16, -259.18],
+      "height": 9.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-23",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [436.97, -264.25],
+      "height": 11.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-24",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [432.86, -269.18],
+      "height": 10.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-25",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [428.43, -275.15],
+      "height": 11.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-26",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [424.18, -281.93],
+      "height": 9.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-27",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [420.41, -288.2],
+      "height": 9.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-28",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [416.89, -295.38],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-29",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [414.26, -301.92],
+      "height": 11.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-30",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [411.79, -309.53],
+      "height": 10.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-31",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [409.98, -315.6],
+      "height": 9.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-32",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [409.5, -323.59],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-33",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [409.02, -331.57],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-34",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [407.83, -340.49],
+      "height": 9.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-35",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [406.1, -348.3],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-36",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [402.99, -358.17],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-37",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [398.51, -364.8],
+      "height": 11.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-38",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [394.03, -371.43],
+      "height": 9.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-39",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [389.55, -378.06],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-40",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [385.08, -384.68],
+      "height": 10.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-41",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [380.6, -391.31],
+      "height": 8.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-42",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [376.12, -397.94],
+      "height": 10.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-43",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [371.64, -404.57],
+      "height": 10.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-44",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [367.16, -411.2],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-45",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [362.68, -417.83],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-46",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [358.21, -424.46],
+      "height": 11.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-47",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [352.15, -431.3],
+      "height": 8.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-48",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [345.52, -437.73],
+      "height": 10.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-1",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [474.9, -112.84],
+      "heading": 242.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-2",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [487.56, -132.45],
+      "heading": 232.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-3",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [496.1, -156.08],
+      "heading": 258.2,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-4",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [493.89, -180.93],
+      "heading": 277.7,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-5",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [487.31, -204.66],
+      "heading": 292.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-6",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [479.05, -227.83],
+      "heading": 325.9,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-7",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [459.64, -241.42],
+      "heading": 320.7,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-8",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [441.07, -256.63],
+      "heading": 320.7,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-9",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [425.63, -273.4],
+      "heading": 302.1,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-10",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [413.92, -293.93],
+      "heading": 296.1,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-11",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [406.69, -315.4],
+      "heading": 273.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-12",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [404.6, -339.78],
+      "heading": 282.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-13",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [395.78, -362.95],
+      "heading": 304.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-14",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [382.34, -382.84],
+      "heading": 304.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-15",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [368.91, -402.72],
+      "heading": 304.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-16",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [355.47, -422.61],
+      "heading": 304.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-1",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [477.89, -120.3],
+      "heading": 242.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-2",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [490.22, -138.45],
+      "heading": 243.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-3",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [495.72, -160.98],
+      "heading": 277.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-4",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [492.83, -182.8],
+      "heading": 277.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-5",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [480.25, -226.04],
+      "heading": 325.9,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-6",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [462.22, -238.27],
+      "heading": 320.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-7",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [445.2, -252.21],
+      "heading": 320.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-8",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [429.59, -266.71],
+      "heading": 307.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-9",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [417.58, -284.73],
+      "heading": 299.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-10",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [409.13, -304.47],
+      "heading": 287.9,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-11",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [405.29, -325.34],
+      "heading": 273.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-12",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [402.09, -347.42],
+      "heading": 282.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-13",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [391.76, -367.47],
+      "heading": 304.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-14",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [379.44, -385.7],
+      "heading": 304.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-15",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [367.12, -403.93],
+      "heading": 304.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-16",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [338.25, -437.77],
+      "heading": 325.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/palm-49",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [569.22, -41.32],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-50",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [581.28, -51.14],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-51",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [579.0, -68.01],
+      "height": 8.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-52",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [566.4, -74.67],
+      "height": 10.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-53",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [572.22, -72.75],
+      "height": 11.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-54",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [557.21, -96.12],
+      "height": 10.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-55",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [524.38, -127.34],
+      "height": 8.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-56",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [521.4, -134.77],
+      "height": 10.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-57",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [506.68, -138.59],
+      "height": 10.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-58",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [500.45, -133.58],
+      "height": 9.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-59",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [494.21, -126.55],
+      "height": 9.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-60",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [489.17, -119.17],
+      "height": 11.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-61",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [489.92, -112.31],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-62",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [484.61, -110.61],
+      "height": 10.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-63",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [482.47, -102.9],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-64",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [480.8, -93.55],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-65",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [480.76, -84.73],
+      "height": 10.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-66",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [481.54, -76.76],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-67",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [482.72, -68.5],
+      "height": 9.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-68",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [487.46, -58.81],
+      "height": 9.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-17",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [577.3, -59.13],
+      "heading": 278.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-18",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [508.75, -136.02],
+      "heading": 38.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-19",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [492.03, -117.52],
+      "heading": 59.9,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-20",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [487.79, -109.73],
+      "heading": 74.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-21",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [484.05, -85.05],
+      "heading": 95.6,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-22",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [490.17, -60.71],
+      "heading": 125.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-17",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [564.26, -46.5],
+      "heading": 156.9,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-18",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [576.21, -60.99],
+      "heading": 278.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-19",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [517.6, -133.24],
+      "heading": 291.8,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-20",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [498.66, -125.56],
+      "heading": 51.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-21",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [485.89, -99.88],
+      "heading": 74.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-22",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [485.62, -77.16],
+      "heading": 95.6,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-23",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [497.85, -55.86],
+      "heading": 222.4,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/palm-69",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [565.08, -41.75],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-70",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [495.28, -45.96],
+      "height": 8.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-71",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [500.96, -40.32],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-72",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [507.69, -34.7],
+      "height": 9.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-73",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [515.7, -29.59],
+      "height": 10.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-74",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [529.65, -28.22],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-75",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [522.25, -31.82],
+      "height": 10.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-76",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [540.19, -22.01],
+      "height": 9.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-23",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [565.42, -38.46],
+      "heading": 5.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-24",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [503.28, -42.67],
+      "heading": 135.2,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-25",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [527.55, -30.77],
+      "heading": 219.4,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-26",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [531.78, -27.23],
+      "heading": 164.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-27",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [556.85, -26.15],
+      "heading": 189.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-24",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [558.42, -37.84],
+      "heading": 346.4,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-25",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [502.43, -44.64],
+      "heading": 135.2,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-26",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [548.32, -25.84],
+      "heading": 178.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-27",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [570.52, -30.68],
+      "heading": 197.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/palm-77",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [682.36, -53.09],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-78",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [674.71, -50.74],
+      "height": 11.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-79",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [667.06, -48.4],
+      "height": 9.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-80",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [659.41, -46.05],
+      "height": 9.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-81",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [651.76, -43.71],
+      "height": 8.9,
+      "grate": true,
+      "description": "palm along the water",
+      "hidden": true,
+      "note": "its crown would grow into the Helix Bridge"
+    },
+    {
+      "id": "marina-bay-sands/palm-82",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [644.07, -41.34],
+      "height": 10.8,
+      "grate": true,
+      "description": "palm along the water",
+      "hidden": true,
+      "note": "its crown would grow into the Helix Bridge"
+    },
+    {
+      "id": "marina-bay-sands/palm-83",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [636.44, -38.93],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-84",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [627.86, -26.66],
+      "height": 9.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-85",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [633.15, -27.86],
+      "height": 10.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-86",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [625.55, -25.36],
+      "height": 9.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-87",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [617.96, -22.85],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-88",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [610.36, -20.35],
+      "height": 9.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-89",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [602.76, -17.84],
+      "height": 11.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-90",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [595.16, -15.34],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-91",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [590.42, -18.56],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-92",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [582.84, -15.99],
+      "height": 9.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-93",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [575.26, -13.42],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-28",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [683.33, -49.93],
+      "heading": 17.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-29",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [660.38, -42.9],
+      "heading": 17.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-30",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [637.43, -35.79],
+      "heading": 17.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-31",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [626.59, -22.22],
+      "heading": 18.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-32",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [603.8, -14.71],
+      "heading": 18.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-33",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [583.9, -12.87],
+      "heading": 18.7,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-28",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [675.91, -46.82],
+      "heading": 17.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-29",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [654.88, -40.38],
+      "heading": 17.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-30",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [633.86, -33.82],
+      "heading": 17.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-31",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [624.94, -20.84],
+      "heading": 18.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-32",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [586.05, -12.75],
+      "heading": 18.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/palm-94",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [502.39, -26.33],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-95",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [496.62, -31.87],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-96",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [491.52, -37.31],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-97",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [486.45, -43.04],
+      "height": 11.4,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-98",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [483.36, -49.05],
+      "height": 8.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-99",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [479.67, -56.15],
+      "height": 8.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-100",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [477.23, -62.82],
+      "height": 8.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-34",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [527.17, -9.3],
+      "heading": 335.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-35",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [505.84, -19.86],
+      "heading": 331.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-36",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [489.04, -35.13],
+      "heading": 311.4,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-37",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [476.74, -54.63],
+      "heading": 297.4,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-33",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [519.57, -11.92],
+      "heading": 335.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-34",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [500.99, -21.98],
+      "heading": 316.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-35",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [485.8, -37.6],
+      "heading": 311.4,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/palm-101",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [577.09, -47.2],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-102",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [590.83, -40.52],
+      "height": 8.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-103",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [595.03, -47.33],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-104",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [599.23, -54.13],
+      "height": 11.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-105",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [591.44, -67.45],
+      "height": 10.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/palm-106",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [583.94, -70.22],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "marina-bay-sands/lamp-38",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [580.37, -47.54],
+      "heading": 95.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/lamp-39",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [596.43, -55.87],
+      "heading": 238.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "marina-bay-sands/bench-36",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [587.34, -42.68],
+      "heading": 238.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-37",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [591.89, -62.91],
+      "heading": 339.7,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/bench-38",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [579.5, -56.18],
+      "heading": 110.6,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "marina-bay-sands/helix-steps",
+      "type": "steps",
+      "area": "shore-e",
+      "description": "broad steps from the promenade up to the Helix Bridge",
+      "at": [633.65, -66.0],
+      "heading": 26.6,
+      "count": 32,
+      "width": 6.0,
+      "rise": 0.159,
+      "tread": 0.32,
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/floating-stage",
+      "type": "floating stage",
+      "area": "float",
+      "name": "The Float",
+      "description": "The Float at Marina Bay: floating stage and grandstand, as it was until 2022",
+      "at": [503, 176],
+      "heading": 180,
+      "stage": [120, 78],
+      "stand": 196,
+      "height": 21,
+      "height_source": "estimate",
+      "gap": 35
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-1",
+      "type": "terrace",
+      "area": "shore-a",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[376.27, -435.89], [384.09, -425.51]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-2",
+      "type": "terrace",
+      "area": "shore-a",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[389.48, -418.31], [397.27, -407.91]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["bottle green"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-3",
+      "type": "terrace",
+      "area": "shore-a",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[402.67, -400.7], [410.46, -390.3]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["oxblood"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-4",
+      "type": "terrace",
+      "area": "shore-a",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[415.86, -383.1], [423.65, -372.69]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["cream", "charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-5",
+      "type": "terrace",
+      "area": "shore-b",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[425.93, -354.5], [432.24, -343.13]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["cream"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-6",
+      "type": "terrace",
+      "area": "shore-b",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[436.62, -335.27], [442.93, -323.9]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-7",
+      "type": "terrace",
+      "area": "shore-b",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[447.3, -316.03], [453.61, -304.67]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["bottle green"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-8",
+      "type": "terrace",
+      "area": "shore-b",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[457.98, -296.8], [464.3, -285.44]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["oxblood"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-terrace-9",
+      "type": "terrace",
+      "area": "shore-b",
+      "description": "cafe terrace under parasols by the The Shoppes",
+      "path": [[478.0, -280.67], [483.54, -268.92]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["cream", "charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-1",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [403.14, -362.05],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "hedge",
+      "growth": 0.6
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-2",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [396.98, -371.17],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "fern_02",
+      "growth": 0.69
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-3",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [390.83, -380.28],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-1",
+      "type": "bin",
+      "area": "shore-a",
+      "description": "litter bin on the promenade",
+      "at": [384.67, -389.4],
+      "heading": 304,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-4",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [378.51, -398.51],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.69
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-5",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [372.35, -407.63],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.2, 0.9],
+      "plants": "hedge",
+      "growth": 0.7
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-6",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [366.2, -416.74],
+      "heading": 304,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "fern_02",
+      "growth": 0.87
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-2",
+      "type": "bin",
+      "area": "shore-a",
+      "description": "litter bin on the promenade",
+      "at": [361.28, -426.7],
+      "heading": 304,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-7",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [351.65, -435.11],
+      "heading": 314,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.9
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-8",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [431.12, -275.29],
+      "heading": 307,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.61
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-9",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [425.62, -283.95],
+      "heading": 302,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "hedge",
+      "growth": 0.58
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-10",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [420.72, -292.79],
+      "heading": 296,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "hedge",
+      "growth": 0.6
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-3",
+      "type": "bin",
+      "area": "shore-b",
+      "description": "litter bin on the promenade",
+      "at": [416.75, -301.7],
+      "heading": 288,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-11",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [413.36, -312.16],
+      "heading": 288,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.64
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-12",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [411.97, -320.83],
+      "heading": 273,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.59
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-13",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [412.8, -331.9],
+      "heading": 273,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.65
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-4",
+      "type": "bin",
+      "area": "shore-b",
+      "description": "litter bin on the promenade",
+      "at": [409.41, -343.97],
+      "heading": 282,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-14",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [498.97, -185.14],
+      "heading": 278,
+      "kind": "stone",
+      "size": [2.2, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.55
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-15",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [496.18, -197.98],
+      "heading": 293,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.67
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-16",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [491.93, -208.13],
+      "heading": 293,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "fern_02",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-5",
+      "type": "bin",
+      "area": "shore-c",
+      "description": "litter bin on the promenade",
+      "at": [490.21, -216.58],
+      "heading": 277,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-17",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [482.84, -232.03],
+      "heading": 326,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.78
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-18",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [473.73, -238.2],
+      "heading": 326,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "fern_02",
+      "growth": 0.83
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-19",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [465.31, -244.01],
+      "heading": 321,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "hedge",
+      "growth": 0.76
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-6",
+      "type": "bin",
+      "area": "shore-c",
+      "description": "litter bin on the promenade",
+      "at": [457.75, -252.14],
+      "heading": 321,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-20",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [448.29, -257.95],
+      "heading": 321,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.79
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-21",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [439.78, -264.92],
+      "heading": 321,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.55
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-22",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [525.43, -130.04],
+      "heading": 316,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.62
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-23",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [522.97, -137.04],
+      "heading": 292,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.57
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-24",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [502.34, -138.04],
+      "heading": 39,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "hedge",
+      "growth": 0.86
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-7",
+      "type": "bin",
+      "area": "shore-d",
+      "description": "litter bin on the promenade",
+      "at": [493.25, -129.03],
+      "heading": 51,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-25",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [486.37, -118.93],
+      "heading": 60,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "fern_02",
+      "growth": 0.68
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-26",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [481.22, -110.07],
+      "heading": 75,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.82
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-27",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [479.59, -101.13],
+      "heading": 74,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.68
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-28",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [484.21, -106.68],
+      "heading": 242,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "hedge",
+      "growth": 0.84
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-29",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [489.3, -116.43],
+      "heading": 242,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.85
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-30",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [490.1, -126.57],
+      "heading": 232,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "hedge",
+      "growth": 0.74
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-8",
+      "type": "bin",
+      "area": "shore-d",
+      "description": "litter bin on the promenade",
+      "at": [498.1, -136.5],
+      "heading": 243,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-31",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [500.51, -149.81],
+      "heading": 258,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-32",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [501.85, -163.47],
+      "heading": 278,
+      "kind": "stone",
+      "size": [2.2, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.74
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-33",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [501.9, -174.57],
+      "heading": 278,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.84
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-34",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [682.63, -55.57],
+      "heading": 17,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-35",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [672.11, -52.32],
+      "heading": 17,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "hedge",
+      "growth": 0.81
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-36",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [661.6, -49.08],
+      "heading": 17,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-9",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [624.67, -29.95],
+      "heading": 97,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-37",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [631.49, -29.74],
+      "heading": 18,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.64
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-38",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [621.05, -26.29],
+      "heading": 18,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "fern_02",
+      "growth": 0.62
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-39",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [610.6, -22.85],
+      "heading": 18,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.81
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-10",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [600.16, -19.4],
+      "heading": 18,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-40",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [603.18, -22.08],
+      "heading": 317,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.71
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-41",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [581.64, -19.6],
+      "heading": 19,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.57
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-42",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [571.7, -14.65],
+      "heading": 19,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.85
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-43",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [496.91, -41.1],
+      "heading": 135,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "hedge",
+      "growth": 0.79
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-44",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [505.0, -31.98],
+      "heading": 142,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.62
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-45",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [517.01, -26.48],
+      "heading": 156,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "fern_02",
+      "growth": 0.73
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-11",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [533.47, -20.94],
+      "heading": 164,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-46",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [546.37, -19.5],
+      "heading": 178,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.65
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-47",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [558.98, -20.83],
+      "heading": 190,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.87
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-48",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [570.7, -24.03],
+      "heading": 198,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.64
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-12",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [566.03, -44.29],
+      "heading": 15,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-49",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [529.58, -14.36],
+      "heading": 341,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "fern_02",
+      "growth": 0.66
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-50",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [520.37, -18.6],
+      "heading": 335,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "hedge",
+      "growth": 0.68
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-51",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [511.06, -23.41],
+      "heading": 332,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "hedge",
+      "growth": 0.55
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-13",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [496.24, -35.45],
+      "heading": 313,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-52",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [489.15, -43.48],
+      "heading": 311,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.7
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-53",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [484.81, -51.24],
+      "heading": 297,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "hedge",
+      "growth": 0.89
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-54",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [480.63, -60.11],
+      "heading": 290,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.76
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-55",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [594.21, -38.76],
+      "heading": 238,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "hedge",
+      "growth": 0.59
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-56",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [598.71, -48.91],
+      "heading": 238,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "hedge",
+      "growth": 0.82
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-57",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [594.53, -68.76],
+      "heading": 340,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "hedge",
+      "growth": 0.77
+    },
+    {
+      "id": "marina-bay-sands/promenade-bin-14",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [584.74, -73.98],
+      "heading": 340,
+      "colour": "charcoal"
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-58",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [568.38, -38.99],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "fern_02",
+      "growth": 0.82
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-59",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [583.47, -52.8],
+      "heading": 274,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.72
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-60",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [582.12, -64.61],
+      "heading": 280,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "fern_02",
+      "growth": 0.68
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-61",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [478.32, -86.95],
+      "heading": 90,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "fern_02",
+      "growth": 0.7
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-62",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [479.41, -75.03],
+      "heading": 97,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.57
+    },
+    {
+      "id": "marina-bay-sands/promenade-planter-63",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [484.6, -61.51],
+      "heading": 125,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "fern_02",
+      "growth": 0.63
+    },
+    {
+      "id": "marina-bay-sands/lily-pond",
+      "type": "paving",
+      "description": "shallow pool under the ArtScience Museum",
+      "area": "mall",
+      "outline": [
+        [429.79, -357.05], [437.82, -361.47], [423.61, -380.44], [423.42, -380.3], [437.04, -361.63],
+        [429.48, -357.49], [429.26, -357.16], [429.32, -356.82], [471.31, -281.24], [471.6, -281.03],
+        [471.97, -281.08], [480.19, -285.58], [491.25, -262.28], [486.4, -259.94], [492.98, -246.71], [497.9, -248.27],
+        [506.44, -229.82], [501.92, -227.92], [506.71, -217.37], [511.3, -219.57], [514.97, -212.3], [515.31, -212.07],
+        [516.49, -211.97], [518.01, -206.95], [517.8, -200.48], [521.17, -192.13], [524.92, -188.15], [534.26, -156.5],
+        [538.25, -144.79], [543.78, -134.02], [549.97, -124.37], [554.62, -119.01], [538.98, -109.32],
+        [539.71, -124.25], [539.74, -126.73], [528.3, -130.85], [526.77, -128.08], [522.88, -120.29],
+        [518.53, -124.49], [513.9, -136.07], [503.29, -127.53], [496.79, -119.37], [492.82, -112.54], [496.25, -110.9],
+        [494.55, -104.63], [492.42, -105.36], [493.31, -109.36], [491.19, -110.05], [487.38, -96.32], [487.07, -86.82],
+        [488.13, -76.07], [489.47, -67.25], [496.24, -57.6], [497.83, -59.15], [497.92, -59.01], [501.19, -60.04],
+        [503.05, -60.19], [503.06, -57.87], [497.52, -52.87], [507.09, -43.37], [515.67, -36.71], [524.78, -32.62],
+        [526.03, -33.63], [523.98, -39.67], [526.19, -40.25], [528.57, -33.38], [527.41, -31.78], [538.89, -28.55],
+        [549.86, -28.17], [560.6, -30.03], [570.39, -33.15], [571.59, -36.66], [566.72, -35.39], [560.83, -34.8],
+        [554.43, -36.35], [555.53, -38.71], [560.12, -44.04], [563.6, -49.37], [567.4, -47.74], [571.65, -47.9],
+        [574.95, -48.71], [574.34, -57.32], [573.45, -63.25], [572.25, -68.38], [568.89, -68.08], [564.86, -68.23],
+        [560.18, -70.14], [564.38, -73.17], [567.44, -77.18], [568.98, -80.46], [567.53, -81.27], [569.84, -81.62],
+        [569.91, -88.97], [569.46, -93.85], [552.02, -93.66], [555.66, -98.01], [558.86, -102.34], [562.56, -108.46],
+        [563.64, -109.99], [566.74, -107.25], [576.08, -98.57], [573.12, -92.39], [584.79, -86.6], [586.71, -91.98],
+        [587.84, -91.98], [596.73, -88.16], [608.75, -83.92], [610.68, -79.05], [610.87, -79.12], [609.15, -84.34],
+        [587.03, -92.91], [576.32, -99.04], [558.85, -114.94], [550.42, -124.66], [538.72, -145.03], [525.39, -188.42],
+        [521.61, -192.42], [518.3, -200.67], [518.55, -207.01], [516.89, -212.46], [515.41, -212.59],
+        [511.78, -219.82], [480.44, -286.32], [471.74, -281.55]
+      ],
+      "holes": [
+        [[516.62, -82.0], [516.67, -83.12], [516.83, -84.22], [517.11, -85.3], [517.48, -86.36], [517.96, -87.37], [518.53, -88.33], [519.2, -89.22], [519.95, -90.05], [520.78, -90.8], [521.67, -91.47], [522.63, -92.04], [523.64, -92.52], [524.7, -92.89], [525.78, -93.17], [526.88, -93.33], [528.0, -93.38], [529.12, -93.33], [530.22, -93.17], [531.3, -92.89], [532.36, -92.52], [533.37, -92.04], [534.33, -91.47], [535.22, -90.8], [536.05, -90.05], [536.8, -89.22], [537.47, -88.33], [538.04, -87.37], [538.52, -86.36], [538.89, -85.3], [539.17, -84.22], [539.33, -83.12], [539.38, -82.0], [539.33, -80.88], [539.17, -79.78], [538.89, -78.7], [538.52, -77.64], [538.04, -76.63], [537.47, -75.67], [536.8, -74.78], [536.05, -73.95], [535.22, -73.2], [534.33, -72.53], [533.37, -71.96], [532.36, -71.48], [531.3, -71.11], [530.22, -70.83], [529.12, -70.67], [528.0, -70.62], [526.88, -70.67], [525.78, -70.83], [524.7, -71.11], [523.64, -71.48], [522.63, -71.96], [521.67, -72.53], [520.78, -73.2], [519.95, -73.95], [519.2, -74.78], [518.53, -75.67], [517.96, -76.63], [517.48, -77.64], [517.11, -78.7], [516.83, -79.78], [516.67, -80.88]]
+      ],
+      "surface": "still water",
+      "colour": "#1d2a24",
+      "walk": false,
+      "border": {"surface": "granite slabs", "width": 0.7, "colour": "#d9d2c4"}
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-2",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-e",
+      "outline": [
+        [557.17, -22.72], [548.27, -21.82], [548.72, -11.56], [558.22, -11.87], [568.67, -14.54], [577.49, -17.43],
+        [574.12, -27.47], [565.31, -24.56]
+      ],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-3",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-e",
+      "outline": [
+        [517.1, -26.94], [509.09, -31.43], [503.74, -23.04], [513.58, -18.1], [522.77, -14.91], [532.85, -12.12],
+        [534.43, -22.04], [525.01, -24.04]
+      ],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-4",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-e",
+      "outline": [[582.94, -53.83], [584.14, -42.03], [594.8, -59.29], [578.63, -65.27]],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-5",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-a",
+      "outline": [
+        [362.49, -440.08], [362.5, -439.98], [378.12, -439.98], [379.88, -437.95], [395.26, -417.9], [395.45, -418.04],
+        [380.29, -438.28], [368.18, -452.36], [368.1, -452.31], [368.93, -450.46], [369.14, -449.7], [369.32, -448.13],
+        [369.19, -446.55], [368.75, -445.04], [368.42, -444.32], [367.56, -443.0], [366.45, -441.88], [365.82, -441.4],
+        [364.43, -440.65]
+      ],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-6",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-d",
+      "walk": false,
+      "outline": [
+        [637.9, -70.2], [638.31, -69.72], [644.92, -70.41], [646.99, -71.86], [647.21, -72.18], [646.23, -77.25],
+        [659.45, -79.76], [670.87, -83.65], [682.1, -88.58], [682.26, -88.81], [682.29, -89.06], [674.52, -117.62],
+        [674.26, -117.85], [666.87, -120.86], [673.57, -125.36], [673.78, -125.64], [673.75, -125.99],
+        [668.4, -133.78], [668.17, -133.91], [662.38, -133.06], [663.06, -132.58], [668.09, -133.16],
+        [672.85, -125.86], [666.61, -121.33], [663.24, -120.0], [662.45, -119.4], [662.5, -119.32], [665.78, -120.73],
+        [674.05, -117.37], [681.75, -88.98], [659.36, -80.27], [645.61, -77.67], [646.67, -72.29], [644.75, -70.9]
+      ],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-7",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "outline": [
+        [665.47, -380.86], [665.5, -380.77], [666.68, -380.99], [668.22, -381.05], [669.76, -380.81], [670.5, -380.58],
+        [671.9, -379.91], [672.55, -379.48], [673.69, -378.44], [674.45, -377.51], [674.53, -377.56],
+        [671.78, -383.38], [681.12, -387.79], [681.02, -388.01]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-8",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "outline": [
+        [639.34, -429.23], [639.4, -429.16], [645.12, -433.09], [641.14, -438.77], [641.06, -438.73],
+        [641.49, -437.58], [641.83, -436.05], [641.88, -435.26], [641.76, -433.7], [641.33, -432.19], [641.0, -431.47],
+        [640.15, -430.15]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-9",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "mall",
+      "walk": false,
+      "outline": [
+        [542.23, -226.81], [542.14, -226.76], [545.83, -218.03], [553.22, -223.98], [553.17, -224.06],
+        [552.08, -223.55], [551.1, -223.23], [546.46, -219.48], [544.13, -224.69], [542.94, -225.85]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-10",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "walk": false,
+      "outline": [
+        [741.93, -226.58], [742.02, -226.59], [742.01, -227.77], [742.21, -229.3], [742.42, -230.04],
+        [743.05, -231.44], [743.94, -232.7], [744.48, -233.26], [745.69, -234.2], [746.71, -234.79], [746.68, -234.88],
+        [740.25, -233.05]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-11",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "outline": [
+        [669.61, -441.08], [669.7, -441.12], [669.31, -442.23], [669.01, -443.73], [669.0, -445.26], [669.11, -446.02],
+        [669.54, -447.49], [669.86, -448.19], [670.69, -449.48], [671.47, -450.36], [671.4, -450.44],
+        [665.96, -446.62]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-12",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "outline": [
+        [695.97, -401.21], [695.89, -401.15], [699.09, -396.29], [704.35, -398.77], [704.32, -398.87],
+        [703.19, -398.64], [701.68, -398.54], [700.92, -398.61], [699.44, -398.95], [698.73, -399.22],
+        [697.41, -399.96]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-13",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "walk": false,
+      "outline": [
+        [716.6, -237.76], [720.9, -239.01], [719.26, -244.74], [719.17, -244.73], [719.21, -243.6], [719.06, -242.1],
+        [718.63, -240.66], [717.94, -239.32], [717.5, -238.71]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-14",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-d",
+      "walk": false,
+      "outline": [
+        [673.46, -136.86], [673.47, -136.77], [679.83, -136.99], [680.05, -137.18], [680.13, -137.46],
+        [680.08, -143.65], [679.98, -143.66], [679.71, -142.52], [679.38, -141.62], [679.38, -137.82],
+        [675.64, -137.63], [674.59, -137.18]
+      ],
+      "surface": "granite slabs",
+      "colour": "#d9d2c4"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-15",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "mall",
+      "walk": false,
+      "outline": [
+        [552.37, -197.74], [553.22, -198.45], [553.91, -199.78], [554.67, -200.82], [554.6, -200.88],
+        [551.64, -198.45], [552.52, -194.71], [552.61, -194.72], [552.69, -196.39]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/paving-fill-16",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "mall",
+      "walk": false,
+      "outline": [
+        [494.64, -326.52], [495.19, -327.42], [495.71, -329.35], [495.63, -329.38], [493.88, -326.56],
+        [495.37, -323.59], [495.45, -323.62], [495.11, -325.57]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/helix-steps-north",
+      "type": "steps",
+      "area": "float",
+      "description": "broad steps from the park up to the north end of the Helix Bridge",
+      "at": [659.8, 214.86],
+      "heading": 162.9,
+      "width": 6.0,
+      "count": 32,
+      "rise": 0.1589,
+      "tread": 0.32,
+      "surface": "granite slabs"
+    },
+    {
+      "id": "marina-bay-sands/bayfront-bridge",
+      "type": "road bridge",
+      "area": "float",
+      "name": "Bayfront Bridge",
+      "description": "Bayfront Bridge, the road bridge beside the Helix",
+      "path": [[712.5, 303], [712, 262], [710.8, 205], [706.5, 28], [702.5, -47], [702, -149], [699, -212]],
+      "width": 39,
+      "deck": [2.41, 4.4, 6.8, 6.8, 6.8, 5.6, 2.41],
+      "piers": [[710, 160], [709, 112], [707.7, 64], [706, 16], [703.5, -30], [702.3, -80], [702, -128]],
+      "colour": "pale grey",
+      "source": "osm way 1160851851",
+      "thickness": 1.1,
+      "footways": [3, 3],
+      "lanes": [3, 3],
+      "median": 2.4,
+      "lamp_every": 32,
+      "flowers": true,
+      "banks": [
+        [[691.42, 216.0], [692.39, 262.33], [692.89, 303.24], [732.1, 302.77], [731.61, 261.67], [730.65, 216.0]],
+        [[679.41, -211.07], [681.94, -158.0], [721.2, -158.0], [718.59, -212.94]]
+      ]
+    }
+  ],
+  "always_areas": ["float", "landmarks"],
+  "seen_from": 760,
+  "probe_spacing": 26,
+  "places": [
+    {"id": "helix-bridge", "name": "Helix Bridge", "at": [644.5, -51], "heading": 20},
+    {"id": "event-plaza", "name": "Marina Bay Sands event plaza", "at": [426.5, -269.2], "heading": 60},
+    {"id": "artscience", "name": "ArtScience Museum", "at": [478.1, -48.1], "heading": 122}
+  ]
+}

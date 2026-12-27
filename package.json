@@ -1,0 +1,30 @@
+{
+  "name": "singapore-walk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.6"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "starter": "vite --mode starter",
+    "setup": "node tools/setup.mjs",
+    "world:build": "node tools/py.mjs build.py",
+    "world:look": "node tools/look.mjs",
+    "world:find": "node tools/py.mjs find.py",
+    "world:check": "node tools/py.mjs check.py",
+    "world:export": "node tools/py.mjs export.py",
+    "world:try": "node tools/try.mjs",
+    "world:probes": "node tools/probes.mjs",
+    "world:new-district": "node tools/py.mjs layout.py"
+  }
+}

@@ -1,0 +1,884 @@
+{
+ "about": "Every surface in the city. texture = folder in city/source/textures (or 'made:<name>' for ones drawn by tools/py/textures.py). tile = metres one repeat covers. paint = true means the object's colour is painted on; otherwise the photographed colour is used and the object's colour only tints it. brightness = makes a photographed surface lighter or darker, 1 = as photographed.",
+ "surfaces": {
+  "plaster": {
+   "texture": "painted_plaster_wall",
+   "tile": 1.6,
+   "paint": true,
+   "roughness": [
+    0.62,
+    0.95
+   ],
+   "bump": 1.0,
+   "grime": 0.75,
+   "streaks": 0.8,
+   "variation": 0.55,
+   "wet": 0.55,
+   "description": "old lime plaster under many coats of paint"
+  },
+  "worn plaster": {
+   "texture": "white_plaster_02",
+   "tile": 2.2,
+   "paint": true,
+   "roughness": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.0,
+   "grime": 0.95,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 0.6,
+   "description": "stained plaster on party walls and backs of buildings"
+  },
+  "smooth plaster": {
+   "texture": "plastered_wall_04",
+   "tile": 1.4,
+   "paint": true,
+   "roughness": [
+    0.5,
+    0.85
+   ],
+   "bump": 0.6,
+   "grime": 0.55,
+   "streaks": 0.7,
+   "variation": 0.4,
+   "wet": 0.45,
+   "description": "mouldings, columns, ceilings"
+  },
+  "roof tiles": {
+   "texture": "clay_roof_tiles_02",
+   "tile": 1.9,
+   "paint": false,
+   "roughness": [
+    0.6,
+    0.95
+   ],
+   "bump": 1.3,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.9,
+   "wet": 0.7,
+   "description": "v-shaped orange clay roof tiles"
+  },
+  "granite slabs": {
+   "texture": "granite_tile_03",
+   "tile": 2.4,
+   "brightness": 1.7,
+   "paint": false,
+   "roughness": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "grime": 0.5,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 1.0,
+   "ground": true,
+   "description": "dark flamed granite paving"
+  },
+  "pale granite": {
+   "texture": "granite_tile_04",
+   "tile": 2.0,
+   "brightness": 2.3,
+   "paint": false,
+   "roughness": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "grime": 0.5,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 1.0,
+   "ground": true,
+   "description": "pale granite paving, kerbs and steps"
+  },
+  "clay pavers": {
+   "texture": "pavement_06",
+   "tile": 1.7,
+   "brightness": 1.5,
+   "paint": false,
+   "roughness": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.1,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "ground": true,
+   "description": "red-brown brick pavers"
+  },
+  "grey setts": {
+   "texture": "pavement_04",
+   "tile": 1.6,
+   "brightness": 1.9,
+   "paint": false,
+   "roughness": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.1,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": true,
+   "description": "dark grey block paving"
+  },
+  "buff setts": {
+   "texture": "pavement_05",
+   "tile": 1.6,
+   "brightness": 1.25,
+   "paint": false,
+   "roughness": [
+    0.55,
+    0.9
+   ],
+   "bump": 1.0,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": true,
+   "description": "small buff cobbles"
+  },
+  "asphalt": {
+   "texture": "asphalt_02",
+   "tile": 2.6,
+   "paint": false,
+   "roughness": [
+    0.6,
+    0.95
+   ],
+   "bump": 1.0,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "ground": true,
+   "description": "road surface"
+  },
+  "concrete": {
+   "texture": "concrete_wall_008",
+   "tile": 2.4,
+   "paint": false,
+   "roughness": [
+    0.55,
+    0.9
+   ],
+   "bump": 0.8,
+   "grime": 0.7,
+   "streaks": 0.9,
+   "variation": 0.6,
+   "wet": 0.8,
+   "description": "fair-faced concrete"
+  },
+  "painted concrete": {
+   "texture": "concrete_wall_008",
+   "tile": 2.4,
+   "paint": true,
+   "roughness": [
+    0.5,
+    0.85
+   ],
+   "bump": 0.8,
+   "grime": 0.55,
+   "streaks": 0.8,
+   "variation": 0.4,
+   "wet": 0.6,
+   "description": "painted concrete and stone cladding"
+  },
+  "worn concrete": {
+   "texture": "concrete_wall_006",
+   "tile": 2.4,
+   "brightness": 1.8,
+   "paint": false,
+   "roughness": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.0,
+   "grime": 0.9,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 0.9,
+   "description": "old stained concrete"
+  },
+  "concrete floor": {
+   "texture": "concrete_floor_worn_001",
+   "tile": 2.4,
+   "brightness": 2.3,
+   "paint": false,
+   "roughness": [
+    0.45,
+    0.85
+   ],
+   "bump": 0.8,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.7,
+   "wet": 1.0,
+   "ground": true,
+   "description": "cement screed"
+  },
+  "terracotta floor": {
+   "texture": "terracotta_floor_tiles",
+   "tile": 1.3,
+   "brightness": 3.0,
+   "paint": false,
+   "roughness": [
+    0.35,
+    0.75
+   ],
+   "bump": 0.8,
+   "grime": 0.6,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "ground": true,
+   "description": "red clay five-foot-way tiles"
+  },
+  "terrazzo": {
+   "texture": "terrazzo_tiles",
+   "tile": 1.8,
+   "paint": false,
+   "roughness": [
+    0.2,
+    0.5
+   ],
+   "bump": 0.5,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.3,
+   "wet": 0.5,
+   "ground": true,
+   "description": "polished terrazzo"
+  },
+  "star tiles": {
+   "texture": "made:star_tiles",
+   "tile": 1.2,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.7,
+   "grime": 0.55,
+   "streaks": 0.0,
+   "variation": 0.5,
+   "wet": 0.6,
+   "ground": true,
+   "description": "encaustic floor tiles, cream and oxblood star pattern"
+  },
+  "flower tiles": {
+   "texture": "made:flower_tiles",
+   "tile": 1.2,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.7,
+   "grime": 0.55,
+   "streaks": 0.0,
+   "variation": 0.5,
+   "wet": 0.6,
+   "ground": true,
+   "description": "encaustic floor tiles, teal and ochre flower pattern"
+  },
+  "glazed tiles": {
+   "texture": "made:glazed_tiles",
+   "tile": 0.6,
+   "paint": false,
+   "roughness": [
+    0.08,
+    0.3
+   ],
+   "bump": 0.6,
+   "grime": 0.35,
+   "streaks": 0.4,
+   "variation": 0.3,
+   "wet": 0.1,
+   "description": "Peranakan majolica wall tiles, pink and green"
+  },
+  "painted timber": {
+   "texture": "fine_grained_wood",
+   "tile": 0.9,
+   "paint": true,
+   "roughness": [
+    0.35,
+    0.75
+   ],
+   "bump": 0.7,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 0.4,
+   "description": "painted shutters, doors and frames"
+  },
+  "dark timber": {
+   "texture": "dark_wood",
+   "tile": 1.2,
+   "brightness": 1.3,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.6,
+   "grime": 0.4,
+   "streaks": 0.2,
+   "variation": 0.5,
+   "wet": 0.4,
+   "description": "varnished hardwood"
+  },
+  "timber boards": {
+   "texture": "distressed_painted_planks",
+   "tile": 1.6,
+   "paint": true,
+   "roughness": [
+    0.5,
+    0.9
+   ],
+   "bump": 1.0,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.6,
+   "wet": 0.5,
+   "description": "tongue and groove boards"
+  },
+  "painted metal": {
+   "texture": "green_metal_rust",
+   "tile": 1.4,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 0.6,
+   "grime": 0.6,
+   "streaks": 0.7,
+   "variation": 0.5,
+   "wet": 0.1,
+   "description": "painted steel and iron"
+  },
+  "bare metal": {
+   "texture": "green_metal_rust",
+   "tile": 1.4,
+   "paint": true,
+   "roughness": [
+    0.18,
+    0.45
+   ],
+   "bump": 0.4,
+   "metal": 1.0,
+   "grime": 0.3,
+   "streaks": 0.3,
+   "variation": 0.3,
+   "wet": 0.0,
+   "description": "stainless steel and aluminium"
+  },
+  "roller shutter": {
+   "texture": "painted_metal_shutter",
+   "tile": 1.6,
+   "paint": true,
+   "roughness": [
+    0.35,
+    0.7
+   ],
+   "bump": 1.2,
+   "metal": 0.3,
+   "grime": 0.7,
+   "streaks": 0.8,
+   "variation": 0.5,
+   "wet": 0.1,
+   "description": "steel roller shutter"
+  },
+  "corrugated metal": {
+   "texture": "corrugated_iron",
+   "tile": 1.4,
+   "paint": true,
+   "roughness": [
+    0.35,
+    0.8
+   ],
+   "bump": 1.3,
+   "metal": 0.3,
+   "grime": 0.7,
+   "streaks": 0.8,
+   "variation": 0.6,
+   "wet": 0.1,
+   "description": "corrugated roofing"
+  },
+  "canvas": {
+   "texture": "denim_fabric_05",
+   "tile": 0.7,
+   "paint": true,
+   "roughness": [
+    0.75,
+    0.98
+   ],
+   "bump": 0.5,
+   "grime": 0.5,
+   "streaks": 0.5,
+   "variation": 0.4,
+   "wet": 0.6,
+   "description": "awnings and umbrellas"
+  },
+  "plastic": {
+   "texture": "plastered_wall_04",
+   "tile": 0.8,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.6
+   ],
+   "bump": 0.25,
+   "grime": 0.4,
+   "streaks": 0.3,
+   "variation": 0.2,
+   "wet": 0.1,
+   "description": "moulded plastic"
+  },
+  "rain tree bark": {
+   "texture": "japanese_camphor_bark",
+   "tile": 1.1,
+   "paint": false,
+   "roughness": [
+    0.75,
+    1.0
+   ],
+   "bump": 1.4,
+   "grime": 0.3,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "description": "deeply grooved grey-brown bark"
+  },
+  "palm bark": {
+   "texture": "palm_tree_bark",
+   "tile": 1.0,
+   "paint": false,
+   "roughness": [
+    0.75,
+    1.0
+   ],
+   "bump": 1.2,
+   "grime": 0.3,
+   "streaks": 0.0,
+   "variation": 0.6,
+   "wet": 0.8,
+   "description": "ringed pale palm trunk"
+  },
+  "lawn": {
+   "texture": "leafy_grass",
+   "tile": 2.0,
+   "paint": false,
+   "roughness": [
+    0.8,
+    1.0
+   ],
+   "bump": 1.2,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 1.0,
+   "wet": 0.3,
+   "description": "cow grass turf; blades is how high the grass stands near the walker, in metres",
+   "blades": 0.06
+  },
+  "river wall": {
+   "texture": "large_sandstone_blocks_01",
+   "tile": 2.8,
+   "paint": false,
+   "roughness": [
+    0.7,
+    1.0
+   ],
+   "bump": 1.3,
+   "grime": 0.9,
+   "streaks": 1.0,
+   "variation": 0.8,
+   "wet": 1.0,
+   "description": "old granite block embankment"
+  },
+  "stone blocks": {
+   "texture": "stone_block_wall",
+   "tile": 2.4,
+   "paint": true,
+   "roughness": [
+    0.55,
+    0.9
+   ],
+   "bump": 0.8,
+   "grime": 0.7,
+   "streaks": 0.9,
+   "variation": 0.5,
+   "wet": 0.6,
+   "description": "coursed ashlar"
+  },
+  "still water": {
+   "texture": "plastered_wall_04",
+   "tile": 8,
+   "paint": true,
+   "roughness": [
+    0.03,
+    0.08
+   ],
+   "bump": 0,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.3,
+   "wet": 1,
+   "ground": true,
+   "description": "shallow ornamental pool; give it a dark colour"
+  },
+  "marble": {
+   "texture": "marble_01",
+   "tile": 2.4,
+   "paint": false,
+   "roughness": [
+    0.12,
+    0.4
+   ],
+   "bump": 0.3,
+   "grime": 0.2,
+   "streaks": 0.2,
+   "variation": 0.4,
+   "wet": 0.3,
+   "description": "polished stone"
+  },
+  "signs": {
+   "texture": "made:signs",
+   "tile": 1.0,
+   "paint": false,
+   "roughness": [
+    0.35,
+    0.5
+   ],
+   "bump": 0.0,
+   "grime": 0.3,
+   "streaks": 0.4,
+   "variation": 0.0,
+   "wet": 0.1,
+   "atlas": true,
+   "description": "sign faces"
+  },
+  "lit sign": {
+   "texture": "made:signs",
+   "tile": 1.0,
+   "paint": false,
+   "roughness": [
+    0.25,
+    0.4
+   ],
+   "bump": 0.0,
+   "grime": 0.1,
+   "streaks": 0.1,
+   "variation": 0.0,
+   "wet": 0.0,
+   "atlas": true,
+   "glow": "signs",
+   "description": "light-box signs"
+  },
+  "neon": {
+   "texture": "plastered_wall_04",
+   "tile": 1.0,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "glow": "neon",
+   "description": "coloured light tubes"
+  },
+  "lamp": {
+   "texture": "plastered_wall_04",
+   "tile": 1.0,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "glow": "lamps",
+   "description": "lit lamp glass, warm"
+  },
+  "street lamp": {
+   "texture": "plastered_wall_04",
+   "tile": 1.0,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "glow": "street",
+   "description": "street lamp globes and heads"
+  },
+  "floodlight": {
+   "texture": "plastered_wall_04",
+   "tile": 1.0,
+   "paint": true,
+   "roughness": [
+    0.3,
+    0.4
+   ],
+   "bump": 0.0,
+   "grime": 0.0,
+   "streaks": 0.0,
+   "variation": 0.0,
+   "wet": 0.0,
+   "glow": "flood",
+   "description": "architectural floodlights"
+  },
+  "window": {
+   "texture": "plastered_wall_04",
+   "tile": 1.0,
+   "paint": true,
+   "roughness": [
+    0.03,
+    0.08
+   ],
+   "bump": 0.0,
+   "grime": 0.2,
+   "streaks": 0.3,
+   "variation": 0.0,
+   "wet": 0.0,
+   "window": true,
+   "glow": "windows",
+   "description": "glass with a room behind it"
+  },
+  "drain grating": {
+   "texture": "made:drain_grate",
+   "tile": 0.5,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.8
+   ],
+   "bump": 1,
+   "grime": 0.6,
+   "streaks": 0,
+   "variation": 0.35,
+   "wet": 0.5,
+   "ground": true,
+   "metal": 0.5
+  },
+  "tactile paving": {
+   "texture": "made:tactile",
+   "tile": 0.6,
+   "paint": false,
+   "roughness": [
+    0.5,
+    0.9
+   ],
+   "bump": 1,
+   "grime": 0.6,
+   "streaks": 0,
+   "variation": 0.35,
+   "wet": 0.8,
+   "ground": true
+  },
+  "tactile bars": {
+   "texture": "made:tactile_bars",
+   "tile": 0.6,
+   "paint": false,
+   "roughness": [
+    0.5,
+    0.9
+   ],
+   "bump": 1,
+   "grime": 0.6,
+   "streaks": 0,
+   "variation": 0.35,
+   "wet": 0.8,
+   "ground": true
+  },
+  "road paint": {
+   "texture": "plastered_wall_04",
+   "tile": 1.4,
+   "paint": true,
+   "roughness": [
+    0.5,
+    0.8
+   ],
+   "bump": 0.4,
+   "grime": 0.6,
+   "streaks": 0,
+   "variation": 0.8,
+   "wet": 0.8,
+   "ground": true
+  },
+  "foliage": {
+   "texture": "made:foliage",
+   "tile": 1,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 1,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.2,
+   "wet": 0.1,
+   "leaf": true,
+   "atlas": true,
+   "cards": true
+  },
+  "river water": {
+   "texture": "plastered_wall_04",
+   "tile": 8,
+   "paint": true,
+   "roughness": [
+    0.02,
+    0.05
+   ],
+   "bump": 0,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0,
+   "wet": 0,
+   "water": true
+  },
+  "sandstone": {
+   "texture": "large_sandstone_blocks_01",
+   "tile": 2.8,
+   "paint": true,
+   "roughness": [
+    0.7,
+    1.0
+   ],
+   "bump": 1,
+   "grime": 0.6,
+   "streaks": 0.4,
+   "variation": 0.35,
+   "wet": 0.8
+  },
+  "facade stone": {
+   "texture": "granite_tile_04",
+   "tile": 3.0,
+   "paint": true,
+   "roughness": [
+    0.45,
+    0.8
+   ],
+   "bump": 1,
+   "grime": 0.4,
+   "streaks": 0.5,
+   "variation": 0.25,
+   "wet": 0.8
+  },
+  "facade metal": {
+   "texture": "plastered_wall_04",
+   "tile": 2.0,
+   "paint": true,
+   "roughness": [
+    0.25,
+    0.5
+   ],
+   "bump": 0.3,
+   "grime": 0.3,
+   "streaks": 0.35,
+   "variation": 0.15,
+   "wet": 0.8,
+   "metal": 0.3
+  },
+  "water jet": {
+   "texture": "plastered_wall_04",
+   "tile": 1,
+   "paint": true,
+   "roughness": [
+    0.05,
+    0.15
+   ],
+   "bump": 0.3,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.2,
+   "wet": 0
+  },
+  "goods": {
+   "texture": "made:goods",
+   "tile": 1.0,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.6
+   ],
+   "bump": 0.0,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.0,
+   "wet": 0,
+   "atlas": true,
+   "description": "printed packets, tins, magnets, postcards and cloth on market stalls"
+  },
+  "distant ground": {
+   "texture": "asphalt_02",
+   "tile": 2.6,
+   "shade": 0.3,
+   "paint": false,
+   "roughness": [
+    0.85,
+    1.0
+   ],
+   "bump": 1.0,
+   "grime": 0.4,
+   "streaks": 0.0,
+   "variation": 0.8,
+   "wet": 0.3,
+   "ground": true,
+   "description": "plain damp ground under the distant city, never walked on; its shade makes the joints between paving dark"
+  },
+  "palm fronds": {
+   "texture": "made:palm_frond",
+   "tile": 1,
+   "paint": false,
+   "roughness": [
+    0.3,
+    0.7
+   ],
+   "bump": 1,
+   "grime": 0,
+   "streaks": 0,
+   "variation": 0.2,
+   "wet": 0.1,
+   "leaf": true,
+   "atlas": true,
+   "cards": true
+  },
+  "white shell": {
+   "texture": "plastered_wall_04",
+   "tile": 5.0,
+   "paint": true,
+   "roughness": [
+    0.35,
+    0.5
+   ],
+   "bump": 0.05,
+   "grime": 0.25,
+   "streaks": 0.3,
+   "variation": 0.12,
+   "wet": 0.6,
+   "description": "large smooth moulded panels, as on the ArtScience Museum"
+  }
+ }
+}

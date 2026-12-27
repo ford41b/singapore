@@ -1,0 +1,4104 @@
+{
+  "district": "esplanade",
+  "name": "Esplanade",
+  "description": "The two spiked domes of the Esplanade theatres, Jubilee Bridge and the waterfront promenade.",
+  "objects": [
+    {
+      "id": "esplanade/concert-hall",
+      "type": "spiked dome",
+      "area": "landmarks",
+      "name": "Esplanade Concert Hall",
+      "description": "Esplanade Concert Hall: a glass dome under folded aluminium sunshades",
+      "outline": [
+        [89.99, 256.46], [77.84, 250.88], [68.79, 246.86], [65.77, 245.73], [62.42, 244.93], [57.89, 244.33],
+        [53.58, 244.39], [50.17, 244.98], [47.32, 245.79], [43.09, 247.4], [35.36, 254.92], [31.11, 261.38],
+        [28.13, 273.23], [28.64, 283.77], [31.96, 292.15], [38.34, 300.59], [49.22, 306.05], [97.13, 317.54],
+        [104.79, 317.68], [110.16, 314.86], [115.84, 307.41], [119.95, 299.38], [123.92, 286.58], [124.05, 279.53],
+        [121.36, 271.66], [116.98, 266.73]
+      ],
+      "height": 35,
+      "height_source": "OSM",
+      "source": "way/256163011"
+    },
+    {
+      "id": "esplanade/theatre",
+      "type": "spiked dome",
+      "area": "landmarks",
+      "name": "Esplanade Theatre",
+      "description": "Esplanade Theatre: a glass dome under folded aluminium sunshades",
+      "outline": [
+        [83.01, 374.4], [79.41, 382.53], [76.57, 388.74], [76.44, 398.36], [80.02, 407.02], [84.2, 414.13],
+        [90.95, 421.56], [98.98, 424.97], [109.54, 426.85], [118.88, 425.15], [128.15, 420.01], [134.8, 413.71],
+        [139.17, 403.6], [146.14, 380.06], [154.66, 346.53], [154.53, 340.21], [152.53, 335.56], [149.71, 332.6],
+        [140.64, 326.41], [131.14, 322.33], [119.95, 320.07], [111.17, 321.2], [104.92, 325.15], [102.1, 330.21]
+      ],
+      "height": 35,
+      "height_source": "OSM",
+      "source": "way/256163012"
+    },
+    {
+      "id": "esplanade/jubilee-bridge",
+      "type": "footbridge",
+      "area": "bridge",
+      "name": "Jubilee Bridge",
+      "description": "Jubilee Bridge, a slender white footbridge from Merlion Park to the Esplanade",
+      "path": [[-8, 16.5], [-9.5, 60], [-8.5, 120], [-2, 176], [14, 206], [30, 227]],
+      "width": 6.4,
+      "deck": [2.05, 4.7, 2.53],
+      "piers": [0.27, 0.5, 0.74],
+      "source": "osm way 315739150, 688879267, 688879268"
+    },
+    {
+      "id": "esplanade/foyer",
+      "area": "inland",
+      "description": "glass foyer between the two domes of the Esplanade",
+      "outline": [
+        [54.02, 334.87], [60.03, 347.45], [67.49, 358.98], [82.3, 373.41], [104.54, 324.69], [110.98, 320.63],
+        [119.96, 319.47], [131.3, 321.75], [140.88, 325.86], [150.15, 332.19], [153.04, 335.25], [155.12, 340.16],
+        [155.25, 346.64], [146.92, 379.99], [159.77, 384.27], [164.84, 369.57], [171.07, 369.59], [180.63, 366.01],
+        [182.9, 369.24], [192.04, 365.4], [201.33, 358.13], [206.01, 353.22], [210.33, 346.51], [213.54, 335.96],
+        [214.29, 328.89], [211.59, 327.85], [208.22, 265.2], [182.12, 266.94], [175.22, 277.91], [180.72, 284.5],
+        [181.48, 288.25], [180.51, 293.78], [175.16, 299.36], [168.31, 300.54], [161.94, 297.75], [158.28, 291.79],
+        [158.15, 285.77], [159.5, 282.53], [162.82, 278.42], [155.22, 269.79], [144.14, 270.38], [142.76, 262.94],
+        [140.25, 256.45], [132.79, 247.94], [123.36, 243.11], [116.98, 242.06], [109.42, 242.35], [105.93, 243.44],
+        [96.31, 248.82], [92.64, 245.85], [87.74, 250.94], [91.59, 254.25], [91.07, 256.16], [117.22, 266.18],
+        [121.9, 271.39], [124.64, 279.42], [124.52, 286.6], [120.5, 299.62], [116.34, 307.74], [110.64, 315.23],
+        [104.86, 318.28], [97.0, 318.12], [49.77, 306.98], [50.17, 322.2]
+      ],
+      "source": "osm way 97582570",
+      "type": "pavilion",
+      "floors": 3,
+      "floor_height": 4.3,
+      "band": "pale grey",
+      "rooms": ["lobby", "concert foyer", "concert foyer"],
+      "lit": 0.8,
+      "bay": 2.4
+    },
+    {
+      "id": "esplanade/annexe",
+      "area": "inland",
+      "description": "low annexe behind the promenade",
+      "outline": [
+        [206.52, 260.53], [206.64, 264.75], [208.25, 264.67], [211.24, 317.15], [218.81, 316.06], [215.8, 263.21],
+        [218.54, 259.49], [222.83, 258.87], [225.92, 261.18], [230.0, 310.77], [253.96, 309.26], [251.0, 260.95],
+        [236.19, 261.98], [232.66, 255.26], [226.64, 250.48], [219.56, 249.0], [211.15, 252.73]
+      ],
+      "source": "osm way 325895782",
+      "type": "pavilion",
+      "floors": 3,
+      "floor_height": 3.4,
+      "band": "off white",
+      "rooms": ["shop interior", "office", "office"],
+      "lit": 0.5,
+      "bay": 3,
+      "signs": [
+        {
+          "text": "Rosewater",
+          "ground": "#5b1f22",
+          "ink": "cream",
+          "font": "script",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Second Act",
+          "ground": "charcoal",
+          "ink": "#f0c987",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Paper Boat Books",
+          "ground": "#22324a",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Overture Coffee",
+          "ground": "#5b3a2a",
+          "ink": "cream",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Kelong Kitchen",
+          "ground": "#1f3b33",
+          "ink": "gold",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "MARA & CO",
+          "ground": "cream",
+          "ink": "charcoal",
+          "font": "clean",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ],
+      "sun_blades": "#b9b4a8",
+      "roof": {"ribs": 3.0}
+    },
+    {
+      "id": "esplanade/waterfront-theatre",
+      "area": "inland",
+      "description": "Waterfront theatre, a plain dark box with a glass front",
+      "outline": [[265.47, 269.97], [266.33, 270.71], [334.24, 265.88], [332.62, 237.02], [263.93, 241.4]],
+      "source": "osm way 692103122",
+      "type": "pavilion",
+      "floors": 3,
+      "floor_height": 4.6,
+      "band": "charcoal",
+      "rooms": ["lobby", "dark office", "dark office"],
+      "lit": 0.6,
+      "bay": 3.2,
+      "sun_blades": "#8f8a80",
+      "roof": {"ribs": 2.6, "overhang": 2.4},
+      "signs": [
+        {
+          "text": "Stage Door Cafe",
+          "ground": "charcoal",
+          "ink": "cream",
+          "font": "deco",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        },
+        {
+          "text": "Lime & Salt",
+          "ground": "#23402f",
+          "ink": "cream",
+          "font": "serif",
+          "border": false,
+          "lit": true,
+          "aspect": 0.17
+        }
+      ]
+    },
+    {
+      "id": "esplanade/road-shore-a",
+      "type": "paving",
+      "area": "shore-a",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [[-26.38, 300.0], [6.23, 300.0], [-0.29, 268.16], [-0.1, 269.22], [-31.92, 274.95]]
+    },
+    {
+      "id": "esplanade/grass-shore-a",
+      "type": "paving",
+      "area": "shore-a",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [-59.17, 292.36], [-59.89, 292.78], [-60.0, 292.96], [-60.0, 299.75], [-59.94, 299.91], [-59.82, 299.99],
+        [-36.89, 300.0], [-36.74, 299.96], [-36.65, 299.84], [-36.64, 299.69], [-40.72, 283.13], [-40.88, 282.96],
+        [-41.02, 282.95], [-57.6, 286.85], [-57.71, 287.0]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-a",
+      "type": "paving",
+      "area": "shore-a",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [-5.66, 230.31], [-36.62, 236.8], [-49.78, 237.25], [-60.0, 235.49], [-60.0, 292.99], [-59.89, 292.78],
+        [-59.17, 292.36], [-57.71, 287.0], [-57.6, 286.85], [-40.92, 282.95], [-40.72, 283.13], [-36.64, 299.69],
+        [-36.69, 299.9], [-36.89, 300.0], [-26.38, 300.0], [-31.92, 274.95], [-37.22, 275.9], [-42.54, 246.38],
+        [-5.27, 240.5], [-0.29, 268.16], [6.23, 300.0], [9.33, 300.0], [9.33, 226.15]
+      ]
+    },
+    {
+      "id": "esplanade/kerb-shore-a-1",
+      "type": "kerb",
+      "area": "shore-a",
+      "description": "granite kerb",
+      "path": [[6.17, 300.0], [6.23, 300.0], [0.17, 270.39]]
+    },
+    {
+      "id": "esplanade/kerb-shore-a-1-part-2",
+      "type": "kerb",
+      "area": "shore-a",
+      "description": "granite kerb",
+      "path": [[-31.65, 276.12], [-26.33, 300.0]]
+    },
+    {
+      "id": "esplanade/double-yellow-shore-a-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "double yellow line, no parking",
+      "path": [[5.75, 299.55], [-0.2, 270.46]]
+    },
+    {
+      "id": "esplanade/double-yellow-shore-a-1-part-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "double yellow line, no parking",
+      "path": [[-31.28, 276.05], [-26.09, 299.55]]
+    },
+    {
+      "id": "esplanade/river-wall-shore-a-1",
+      "type": "river wall",
+      "area": "shore-a",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[-60.0, 235.49], [-49.78, 237.25], [-36.62, 236.8], [-5.66, 230.31], [9.33, 226.15]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-a-1",
+      "type": "railing",
+      "area": "shore-a",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[-60.05, 235.79], [-49.8, 237.55], [-36.58, 237.09], [-5.58, 230.6], [9.41, 226.44]]
+    },
+    {
+      "id": "esplanade/grass-shore-b",
+      "type": "paving",
+      "area": "shore-b",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [13.81, 236.66], [13.89, 236.78], [14.04, 236.84], [34.19, 237.54], [34.37, 237.48], [34.45, 237.31],
+        [34.42, 237.17], [30.89, 231.3], [30.68, 231.18], [12.96, 230.99], [12.81, 231.11], [12.79, 231.28]
+      ]
+    },
+    {
+      "id": "esplanade/grass-shore-b-2",
+      "type": "paving",
+      "area": "shore-b",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [37.7, 237.57], [37.89, 237.67], [48.04, 238.0], [48.18, 237.82], [49.25, 231.96], [49.22, 231.8],
+        [49.03, 231.67], [45.65, 231.35], [34.2, 231.25], [34.08, 231.39], [34.1, 231.6]
+      ]
+    },
+    {
+      "id": "esplanade/grass-shore-b-3",
+      "type": "paving",
+      "area": "shore-b",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [69.5, 237.29], [69.67, 237.2], [69.72, 237.04], [69.73, 233.07], [69.68, 232.91], [69.56, 232.83],
+        [56.6, 232.8], [56.46, 232.85], [56.36, 232.98], [56.34, 237.02], [56.39, 237.16], [56.52, 237.26]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-b",
+      "type": "paving",
+      "area": "shore-b",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [56.21, 228.45], [33.45, 226.66], [25.62, 225.88], [12.3, 225.33], [9.33, 226.15], [9.33, 300.0],
+        [30.0, 300.0], [30.0, 288.55], [28.15, 283.85], [27.63, 273.25], [30.0, 263.76], [30.0, 262.0], [30.44, 262.0],
+        [30.7, 261.1], [34.97, 254.6], [42.82, 246.98], [47.14, 245.32], [50.08, 244.49], [53.54, 243.9],
+        [57.96, 243.83], [62.49, 244.44], [65.95, 245.26], [68.99, 246.4], [78.67, 250.72], [78.67, 227.65]
+      ],
+      "holes": [
+        [[20.23, 262.77], [19.5, 261.07], [20.19, 259.42], [20.63, 259.07], [21.84, 258.73], [23.51, 259.42], [24.2, 261.07], [23.51, 262.73], [21.84, 263.41]],
+        [[14.84, 268.06], [13.22, 267.41], [12.48, 265.71], [13.17, 264.06], [13.63, 263.71], [14.84, 263.38], [16.51, 264.06], [17.2, 265.71], [16.51, 267.37]],
+        [[56.57, 237.27], [56.42, 237.2], [56.34, 237.02], [56.34, 233.05], [56.39, 232.92], [56.52, 232.82], [69.48, 232.82], [69.62, 232.86], [69.72, 232.99], [69.72, 237.04], [69.67, 237.2], [69.54, 237.28]],
+        [[34.09, 231.58], [34.11, 231.33], [34.32, 231.22], [45.65, 231.35], [49.1, 231.68], [49.22, 231.8], [49.25, 231.96], [48.16, 237.89], [47.93, 238.03], [37.79, 237.65], [37.68, 237.55]],
+        [[12.78, 231.26], [12.84, 231.07], [13.04, 230.98], [30.75, 231.19], [30.89, 231.3], [34.42, 237.17], [34.44, 237.35], [34.35, 237.49], [34.19, 237.54], [13.99, 236.83], [13.87, 236.76], [13.81, 236.63]]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-b-1",
+      "type": "river wall",
+      "area": "shore-b",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[9.33, 226.15], [12.3, 225.33], [25.62, 225.88], [56.21, 228.45], [78.67, 227.65]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-b-1",
+      "type": "railing",
+      "area": "shore-b",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[9.41, 226.44], [12.33, 225.63], [25.47, 226.17]]
+    },
+    {
+      "id": "esplanade/railing-shore-b-1b",
+      "type": "railing",
+      "area": "shore-b",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[33.8, 226.87], [56.2, 228.75], [78.68, 227.95]]
+    },
+    {
+      "id": "esplanade/grass-shore-c",
+      "type": "paving",
+      "area": "shore-c",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [138.03, 251.19], [141.74, 256.28], [144.0, 261.92], [144.18, 262.0], [148.0, 262.0], [148.0, 249.72],
+        [146.84, 249.48], [139.08, 245.51], [138.86, 245.51], [137.6, 246.67], [137.53, 249.15]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-c",
+      "type": "paving",
+      "area": "shore-c",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [147.36, 207.71], [142.9, 211.09], [139.25, 214.36], [142.03, 218.2], [136.45, 225.6], [78.67, 227.65],
+        [78.67, 250.72], [89.82, 255.83], [90.89, 254.36], [86.97, 251.5], [86.82, 251.26], [86.83, 250.98],
+        [86.95, 250.77], [92.76, 244.99], [93.0, 244.96], [93.27, 245.07], [96.36, 248.16], [100.01, 245.55],
+        [102.52, 244.27], [105.75, 242.98], [109.24, 241.87], [112.8, 241.44], [117.04, 241.56], [120.38, 241.98],
+        [123.44, 242.61], [126.64, 243.86], [129.37, 245.1], [131.28, 246.24], [133.17, 247.6], [137.0, 251.49],
+        [138.9, 253.71], [140.62, 256.08], [142.02, 259.2], [142.97, 262.0], [144.18, 262.0], [144.04, 261.96],
+        [143.94, 261.84], [141.74, 256.28], [138.03, 251.19], [137.53, 249.15], [137.59, 246.75], [137.67, 246.57],
+        [138.8, 245.55], [139.03, 245.49], [146.84, 249.48], [148.0, 249.72], [148.0, 207.36]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-c-1",
+      "type": "river wall",
+      "area": "shore-c",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[78.67, 227.65], [136.45, 225.6], [142.03, 218.2], [139.25, 214.36], [142.9, 211.09], [148.0, 207.36]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-c-1",
+      "type": "railing",
+      "area": "shore-c",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[78.68, 227.95], [136.61, 225.89], [142.4, 218.2], [139.65, 214.4], [143.09, 211.32], [148.18, 207.6]]
+    },
+    {
+      "id": "esplanade/grass-shore-d",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [183.05, 252.44], [179.54, 252.05], [174.92, 251.96], [174.76, 252.03], [173.1, 253.7], [173.02, 253.88],
+        [173.08, 257.48], [174.99, 260.7], [176.75, 262.0], [199.46, 262.0], [199.58, 261.93], [199.65, 261.8],
+        [200.43, 258.26], [202.49, 253.47], [205.07, 251.81], [206.66, 248.95], [206.69, 248.78], [205.24, 245.3],
+        [202.18, 242.71], [197.85, 241.1], [193.94, 241.36], [190.64, 243.2], [186.91, 250.35]
+      ]
+    },
+    {
+      "id": "esplanade/grass-shore-d-2",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [163.08, 262.0], [163.28, 261.89], [164.4, 260.23], [164.67, 256.73], [163.74, 254.31], [154.11, 250.97],
+        [148.0, 249.72], [148.0, 262.0]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-d",
+      "type": "paving",
+      "area": "shore-d",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [201.68, 222.2], [194.47, 214.77], [196.57, 210.77], [191.46, 207.12], [184.74, 203.72], [177.34, 201.76],
+        [169.83, 201.35], [161.32, 201.82], [152.96, 204.69], [148.0, 207.36], [148.0, 249.72], [154.11, 250.97],
+        [163.74, 254.31], [164.67, 256.73], [164.4, 260.23], [163.28, 261.89], [163.08, 262.0], [176.77, 262.0],
+        [176.62, 261.95], [174.97, 260.68], [173.08, 257.48], [173.03, 253.8], [174.76, 252.03], [174.94, 251.96],
+        [179.54, 252.05], [183.06, 252.44], [186.91, 250.35], [190.7, 243.15], [193.91, 241.37], [197.88, 241.11],
+        [202.18, 242.71], [205.21, 245.26], [206.69, 248.8], [206.66, 248.95], [205.07, 251.81], [202.49, 253.47],
+        [200.43, 258.26], [199.65, 261.83], [199.57, 261.94], [199.41, 262.0], [205.81, 262.0], [206.02, 260.4],
+        [210.82, 252.31], [210.98, 252.19], [217.33, 249.39], [217.33, 221.36]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-d-1",
+      "type": "river wall",
+      "area": "shore-d",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [
+        [148.0, 207.36], [152.96, 204.69], [161.32, 201.82], [169.83, 201.35], [177.34, 201.76], [184.74, 203.72],
+        [191.46, 207.12], [196.57, 210.77], [194.47, 214.77], [201.68, 222.2], [217.33, 221.36]
+      ],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-d-1",
+      "type": "railing",
+      "area": "shore-d",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [
+        [148.14, 207.62], [153.08, 204.96], [161.37, 202.12], [169.83, 201.65], [177.29, 202.05], [184.63, 204.01],
+        [191.31, 207.38], [196.19, 210.86], [194.1, 214.82], [201.56, 222.51], [217.35, 221.66]
+      ]
+    },
+    {
+      "id": "esplanade/grass-shore-e",
+      "type": "paving",
+      "area": "shore-e",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [223.09, 238.12], [222.93, 238.23], [222.88, 238.39], [223.78, 247.32], [225.96, 248.92], [226.87, 249.12],
+        [227.29, 249.34], [233.48, 254.23], [233.82, 254.6], [234.98, 255.44], [254.23, 254.45], [254.44, 254.31],
+        [253.82, 236.41], [253.67, 236.2]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-e",
+      "type": "paving",
+      "area": "shore-e",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [225.15, 220.94], [217.33, 221.36], [217.33, 249.39], [219.35, 248.5], [219.6, 248.46], [226.76, 249.95],
+        [233.06, 254.93], [236.48, 261.45], [251.23, 260.19], [251.51, 260.28], [251.71, 260.56], [251.81, 262.0],
+        [264.4, 262.0], [262.94, 241.41], [262.96, 241.22], [263.09, 241.01], [263.4, 240.88], [286.67, 239.25],
+        [286.67, 217.68], [243.75, 219.79]
+      ],
+      "holes": [
+        [[253.58, 236.17], [253.74, 236.24], [253.82, 236.41], [254.47, 254.19], [254.42, 254.35], [254.3, 254.43], [235.03, 255.45], [233.82, 254.6], [233.48, 254.23], [227.29, 249.34], [226.87, 249.12], [225.96, 248.92], [223.76, 247.28], [222.88, 238.39], [222.91, 238.25], [223.04, 238.14]]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-e-2",
+      "type": "paving",
+      "area": "shore-e",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[225.44, 261.44], [222.69, 259.39], [218.8, 259.95], [217.33, 262.0], [225.48, 262.0]]
+    },
+    {
+      "id": "esplanade/river-wall-shore-e-1",
+      "type": "river wall",
+      "area": "shore-e",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[217.33, 221.36], [243.75, 219.79], [286.67, 217.68]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-e-1",
+      "type": "railing",
+      "area": "shore-e",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[217.35, 221.66], [243.77, 220.09], [286.68, 217.98]]
+    },
+    {
+      "id": "esplanade/grass-shore-f",
+      "type": "paving",
+      "area": "shore-f",
+      "surface": "lawn",
+      "raised": 0.03,
+      "description": "grass",
+      "outline": [
+        [338.42, 260.84], [337.93, 261.69], [337.95, 261.86], [338.1, 261.99], [345.26, 262.0], [345.4, 261.96],
+        [345.49, 261.85], [347.95, 253.79], [349.65, 232.65], [349.61, 232.49], [349.51, 232.4], [338.38, 232.07],
+        [338.24, 232.11], [338.15, 232.23]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-f",
+      "type": "paving",
+      "area": "shore-f",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [332.98, 236.14], [333.15, 236.49], [334.96, 262.0], [338.17, 262.0], [337.98, 261.9], [337.93, 261.69],
+        [338.42, 260.84], [338.13, 232.33], [338.2, 232.15], [338.38, 232.07], [349.41, 232.38], [349.63, 232.51],
+        [347.95, 253.79], [345.5, 261.82], [345.4, 261.96], [345.26, 262.0], [356.0, 262.0], [356.0, 232.19],
+        [350.0, 229.0], [338.0, 214.0], [330.14, 204.79], [312.98, 216.39], [286.67, 217.68], [286.67, 239.25],
+        [332.61, 236.02]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-f-1",
+      "type": "river wall",
+      "area": "shore-f",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[286.67, 217.68], [312.98, 216.39], [330.14, 204.79], [338, 214], [350, 229], [356, 232.2]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-f-1",
+      "type": "railing",
+      "area": "shore-f",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[286.68, 217.98], [313.08, 216.68], [330.1, 205.2], [337.77, 214.2], [349.8, 229.25], [355.9, 232.5]]
+    },
+    {
+      "id": "esplanade/lane-line-35037535-1-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[-21.36, 274.27], [-15.68, 300.0]]
+    },
+    {
+      "id": "esplanade/lane-line-35037535-2-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[-24.71, 274.87], [-19.16, 300.0]]
+    },
+    {
+      "id": "esplanade/lane-line-35037535-3-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[-28.06, 275.47], [-22.65, 300.0]]
+    },
+    {
+      "id": "esplanade/lane-line-635390734-1-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[-4.44, 300.0], [-10.12, 272.24]]
+    },
+    {
+      "id": "esplanade/lane-line-635390734-2-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[-0.97, 300.0], [-6.77, 271.64]]
+    },
+    {
+      "id": "esplanade/lane-line-635390734-3-shore-a",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "shore-a",
+      "description": "lane marking on Esplanade Drive",
+      "path": [[2.5, 300.0], [-3.42, 271.04]]
+    },
+    {
+      "id": "esplanade/tree-2619487579",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-f",
+      "at": [322.67, 221.42],
+      "height": 13.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487583",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [308.81, 222.13],
+      "height": 7.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487586",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [320.21, 224.37],
+      "height": 9.5,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487590",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [326.98, 224.68],
+      "height": 9.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487593",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-e",
+      "at": [261.1, 225.71],
+      "height": 12.8,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487596",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [311.58, 225.8],
+      "height": 9.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487599",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [300.5, 225.91],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487603",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-f",
+      "at": [306.25, 226.21],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487606",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-f",
+      "at": [293.83, 226.42],
+      "height": 14.3,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487610",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [219.38, 226.63],
+      "height": 7.5,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487613",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [234.73, 226.84],
+      "height": 8.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487616",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [249.0, 226.93],
+      "height": 9.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487619",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [269.64, 228.11],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487622",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [252.31, 228.46],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487625",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [207.99, 228.67],
+      "height": 8.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487630",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-d",
+      "at": [201.55, 228.99],
+      "height": 15.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487632",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [246.12, 229.56],
+      "height": 7.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487636",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-d",
+      "at": [211.98, 229.8],
+      "height": 14.2,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487639",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [228.94, 229.94],
+      "height": 8.4,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487643",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [240.64, 229.94],
+      "height": 7.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487650",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [223.46, 230.47],
+      "height": 6.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487662",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [216.53, 230.65],
+      "height": 7.5,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487665",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [207.91, 230.79],
+      "height": 7.6,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487671",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [201.55, 231.21],
+      "height": 6.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487681",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-d",
+      "at": [204.93, 231.81],
+      "height": 11.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487684",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-c",
+      "at": [136.13, 231.83],
+      "height": 14.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487687",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [117.87, 232.09],
+      "height": 9.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487691",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-c",
+      "at": [86.38, 232.44],
+      "height": 12.0,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487694",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [94.33, 232.58],
+      "height": 8.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487702",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [81.75, 233.04],
+      "height": 8.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487705",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [112.04, 233.18],
+      "height": 7.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487711",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [103.08, 233.28],
+      "height": 7.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487714",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [123.85, 233.28],
+      "height": 8.4,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487717",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [27.72, 233.53],
+      "height": 7.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487724",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [15.35, 233.58],
+      "height": 7.6,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487726",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [34.16, 233.93],
+      "height": 12.4,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487729",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [46.64, 234.13],
+      "height": 7.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487732",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [127.68, 234.59],
+      "height": 9.4,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487733",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [75.51, 234.93],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487734",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [39.7, 234.98],
+      "height": 8.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487745",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [57.8, 235.24],
+      "height": 8.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487748",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [133.46, 235.24],
+      "height": 7.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487754",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [21.43, 235.58],
+      "height": 7.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487757",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [62.89, 235.58],
+      "height": 8.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487760",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [67.62, 235.64],
+      "height": 14.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487766",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-c",
+      "at": [97.8, 235.98],
+      "height": 14.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487769",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [91.36, 236.13],
+      "height": 7.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487772",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [103.43, 236.18],
+      "height": 9.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487780",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-c",
+      "at": [85.43, 236.63],
+      "height": 12.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487797",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-c",
+      "at": [79.24, 237.38],
+      "height": 13.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487801",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [252.24, 237.59],
+      "height": 9.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487832",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-e",
+      "at": [229.29, 238.84],
+      "height": 14.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487841",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-e",
+      "at": [240.15, 238.32],
+      "height": 7.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487914",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [19.93, 243.83],
+      "height": 13.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487929",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [29.78, 244.68],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487948",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [23.59, 245.22],
+      "height": 8.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619487951",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [14.59, 245.38],
+      "height": 14.3,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619487994",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [33.61, 247.02],
+      "height": 15.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488020",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [17.46, 247.98],
+      "height": 7.6,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488030",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [27.36, 248.07],
+      "height": 7.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488050",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [37.12, 248.57],
+      "height": 11.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488087",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [23.39, 250.22],
+      "height": 9.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488093",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [12.79, 250.47],
+      "height": 11.3,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488096",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [30.74, 250.72],
+      "height": 8.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488102",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [34.21, 251.52],
+      "height": 8.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488107",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [25.41, 251.77],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488112",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [15.6, 252.02],
+      "height": 13.7,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488120",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [195.24, 255.34],
+      "height": 8.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488121",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [28.73, 253.47],
+      "height": 7.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488124",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [19.02, 253.87],
+      "height": 13.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488125",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-d",
+      "at": [200.73, 253.94],
+      "height": 9.5,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488130",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [31.55, 254.52],
+      "height": 7.6,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488131",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-c",
+      "at": [146.74, 255.0],
+      "height": 8.8,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488145",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [14.14, 256.22],
+      "height": 7.7,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488150",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [25.71, 256.57],
+      "height": 12.9,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488152",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [17.52, 256.87],
+      "height": 15.1,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488190",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [28.38, 260.87],
+      "height": 8.4,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488194",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-d",
+      "at": [195.61, 261.07],
+      "height": 15.2,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488203",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [16.6, 262.26],
+      "height": 7.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488223",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [23.19, 264.01],
+      "height": 7.2,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488228",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [26.82, 264.42],
+      "height": 7.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488248",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [25.96, 267.81],
+      "height": 7.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488249",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [22.55, 267.86],
+      "height": 7.6,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488258",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [13.84, 270.86],
+      "height": 14.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488263",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [22.29, 272.85],
+      "height": 9.5,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488265",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [25.0, 273.86],
+      "height": 7.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488267",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [22.85, 276.46],
+      "height": 15.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488268",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [18.12, 276.6],
+      "height": 15.3,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488269",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [10.21, 276.7],
+      "height": 14.5,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488271",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [24.85, 276.86],
+      "height": 15.0,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488272",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [13.53, 276.9],
+      "height": 6.9,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488274",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [21.99, 280.51],
+      "height": 7.1,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488276",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [25.36, 280.95],
+      "height": 12.6,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-2619488277",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [18.02, 281.05],
+      "height": 9.3,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488278",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-b",
+      "at": [10.47, 281.26],
+      "height": 7.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-2619488281",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-b",
+      "at": [14.39, 281.56],
+      "height": 13.3,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/street-lamp-shore-a-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "shore-a",
+      "at": [5.17, 291.08],
+      "heading": 282,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-shore-a-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "shore-a",
+      "at": [-28.64, 293.24],
+      "heading": 102,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/palm-1",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [-55.36, 243.9],
+      "height": 11.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-2",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [-39.9, 244.41],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water",
+      "hidden": true,
+      "note": "its crown would grow into the road bridge above"
+    },
+    {
+      "id": "esplanade/palm-3",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [-24.83, 241.97],
+      "height": 9.2,
+      "grate": true,
+      "description": "palm along the water",
+      "hidden": true,
+      "note": "its crown would grow into the road bridge above"
+    },
+    {
+      "id": "esplanade/palm-4",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [-11.17, 239.1],
+      "height": 10.4,
+      "grate": true,
+      "description": "palm along the water",
+      "hidden": true,
+      "note": "its crown would grow into the road bridge above"
+    },
+    {
+      "id": "esplanade/palm-5",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-a",
+      "at": [2.93, 235.71],
+      "height": 10.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-6",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [41.83, 234.84],
+      "height": 10.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-7",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-b",
+      "at": [70.63, 235.44],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-8",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [144.77, 227.02],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-9",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-c",
+      "at": [147.13, 217.36],
+      "height": 11.2,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-10",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [156.34, 211.46],
+      "height": 9.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-11",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [167.89, 208.97],
+      "height": 10.9,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-12",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [179.39, 210.06],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-13",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [189.49, 214.92],
+      "height": 10.3,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-14",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-d",
+      "at": [193.36, 224.39],
+      "height": 9.7,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-15",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [225.86, 228.41],
+      "height": 9.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-16",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [239.86, 227.55],
+      "height": 10.8,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-17",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [253.74, 226.81],
+      "height": 9.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-18",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [267.73, 226.12],
+      "height": 11.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-19",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-e",
+      "at": [281.71, 225.43],
+      "height": 9.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-20",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-f",
+      "at": [295.69, 224.75],
+      "height": 8.6,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-21",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-f",
+      "at": [309.67, 224.06],
+      "height": 10.1,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-22",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-f",
+      "at": [325.73, 216.82],
+      "height": 8.5,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/palm-23",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-f",
+      "at": [334.4, 217.2],
+      "height": 10.0,
+      "grate": true,
+      "description": "palm along the water"
+    },
+    {
+      "id": "esplanade/lamp-1",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [-54.63, 239.66],
+      "heading": 170.2,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-2",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [-31.59, 239.01],
+      "heading": 191.9,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-3",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-a",
+      "at": [-10.08, 234.48],
+      "heading": 191.6,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-4",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [11.41, 228.9],
+      "heading": 195.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-5",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [32.13, 229.74],
+      "heading": 174.4,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-6",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [54.13, 231.49],
+      "heading": 175.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-7",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-b",
+      "at": [76.47, 230.93],
+      "heading": 182.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-8",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [98.46, 230.15],
+      "heading": 182.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-9",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [120.45, 229.37],
+      "heading": 182.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-10",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-c",
+      "at": [142.54, 222.84],
+      "heading": 233.0,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-11",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [151.84, 208.93],
+      "heading": 208.3,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-12",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [171.29, 204.63],
+      "heading": 176.9,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-13",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [190.36, 210.26],
+      "heading": 144.5,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-14",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-d",
+      "at": [203.62, 225.3],
+      "heading": 183.1,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-15",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [225.61, 224.12],
+      "heading": 183.4,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-16",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [247.54, 222.81],
+      "heading": 182.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-17",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-e",
+      "at": [269.51, 221.73],
+      "heading": 182.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-18",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-f",
+      "at": [291.49, 220.65],
+      "heading": 182.8,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-19",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-f",
+      "at": [315.04, 218.86],
+      "heading": 214.1,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/lamp-20",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-f",
+      "at": [332.4, 210.6],
+      "heading": 130,
+      "description": "promenade lamp"
+    },
+    {
+      "id": "esplanade/bench-1",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [-46.07, 239.52],
+      "heading": 182.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-2",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [-23.93, 236.57],
+      "heading": 191.9,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-3",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-a",
+      "at": [-2.29, 231.87],
+      "heading": 195.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-4",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [18.39, 227.98],
+      "heading": 177.6,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-5",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [40.23, 229.6],
+      "heading": 175.5,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-6",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-b",
+      "at": [62.45, 230.63],
+      "heading": 182.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-7",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [84.44, 229.85],
+      "heading": 182.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-8",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [106.43, 229.06],
+      "heading": 182.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-9",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [128.41, 228.28],
+      "heading": 182.0,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-10",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-c",
+      "at": [141.43, 215.63],
+      "heading": 241.2,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-11",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [158.47, 205.34],
+      "heading": 198.9,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-12",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [178.77, 204.62],
+      "heading": 165.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-13",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [193.21, 212.0],
+      "heading": 62.3,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-14",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-d",
+      "at": [211.57, 224.07],
+      "heading": 183.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-15",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [233.55, 222.83],
+      "heading": 183.6,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-16",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [255.49, 221.62],
+      "heading": 182.8,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-17",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-e",
+      "at": [277.46, 220.54],
+      "heading": 182.8,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-18",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-f",
+      "at": [299.44, 219.46],
+      "heading": 182.8,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/bench-19",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-f",
+      "at": [321.22, 213.72],
+      "heading": 214.1,
+      "length": 2.4,
+      "description": "timber bench facing the bay"
+    },
+    {
+      "id": "esplanade/promenade-terrace-1",
+      "type": "terrace",
+      "area": "shore-f",
+      "description": "cafe terrace under parasols by the waterfront theatre",
+      "path": [[330.45, 232.55], [317.48, 233.38]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "esplanade/promenade-terrace-2",
+      "type": "terrace",
+      "area": "shore-f",
+      "description": "cafe terrace under parasols by the waterfront theatre",
+      "path": [[308.5, 233.95], [295.52, 234.78]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["bottle green"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "esplanade/promenade-terrace-3",
+      "type": "terrace",
+      "area": "shore-e",
+      "description": "cafe terrace under parasols by the waterfront theatre",
+      "path": [[286.54, 235.35], [273.57, 236.18]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["oxblood"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "esplanade/promenade-terrace-4",
+      "type": "terrace",
+      "area": "shore-e",
+      "description": "cafe terrace under parasols by the waterfront theatre",
+      "path": [[260.28, 241.23], [259.98, 253.32]],
+      "width": 4.2,
+      "spacing": 3.1,
+      "colours": ["cream", "charcoal"],
+      "chairs": "dining_chair_02",
+      "light": "#ffc285"
+    },
+    {
+      "id": "esplanade/promenade-planter-1",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [-56.81, 246.49],
+      "heading": 170,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.73
+    },
+    {
+      "id": "esplanade/promenade-planter-2",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [-43.91, 245.85],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.57
+    },
+    {
+      "id": "esplanade/promenade-planter-5",
+      "type": "planter",
+      "area": "shore-a",
+      "description": "stone planter on the promenade",
+      "at": [1.22, 237.53],
+      "heading": 196,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.7
+    },
+    {
+      "id": "esplanade/promenade-planter-6",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [13.72, 239.7],
+      "heading": 178,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.86
+    },
+    {
+      "id": "esplanade/promenade-planter-7",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [24.6, 240.15],
+      "heading": 177,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.72
+    },
+    {
+      "id": "esplanade/promenade-planter-8",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [35.08, 241.03],
+      "heading": 175,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "hedge",
+      "growth": 0.57
+    },
+    {
+      "id": "esplanade/promenade-bin-2",
+      "type": "bin",
+      "area": "shore-b",
+      "description": "litter bin on the promenade",
+      "at": [46.04, 241.95],
+      "heading": 175,
+      "colour": "charcoal"
+    },
+    {
+      "id": "esplanade/promenade-planter-9",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [58.61, 240.67],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.86
+    },
+    {
+      "id": "esplanade/promenade-planter-10",
+      "type": "planter",
+      "area": "shore-b",
+      "description": "stone planter on the promenade",
+      "at": [69.6, 240.28],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.79
+    },
+    {
+      "id": "esplanade/promenade-planter-11",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [84.1, 239.76],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.4, 0.9],
+      "plants": "hedge",
+      "growth": 0.86
+    },
+    {
+      "id": "esplanade/promenade-planter-12",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [94.97, 235.88],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "hedge",
+      "growth": 0.56
+    },
+    {
+      "id": "esplanade/promenade-planter-13",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [105.97, 235.49],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.2, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.73
+    },
+    {
+      "id": "esplanade/promenade-bin-3",
+      "type": "bin",
+      "area": "shore-c",
+      "description": "litter bin on the promenade",
+      "at": [116.96, 235.09],
+      "heading": 182,
+      "colour": "charcoal"
+    },
+    {
+      "id": "esplanade/promenade-planter-14",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [128.08, 238.2],
+      "heading": 182,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.62
+    },
+    {
+      "id": "esplanade/promenade-planter-15",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [145.82, 230.28],
+      "heading": 233,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.66
+    },
+    {
+      "id": "esplanade/promenade-planter-16",
+      "type": "planter",
+      "area": "shore-c",
+      "description": "stone planter on the promenade",
+      "at": [147.29, 210.46],
+      "heading": 306,
+      "kind": "stone",
+      "size": [2.3, 0.9],
+      "plants": "fern_02",
+      "growth": 0.79
+    },
+    {
+      "id": "esplanade/promenade-planter-17",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [157.28, 214.05],
+      "heading": 208,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.63
+    },
+    {
+      "id": "esplanade/promenade-planter-18",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [163.47, 210.52],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.5, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.83
+    },
+    {
+      "id": "esplanade/promenade-planter-19",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [173.52, 210.36],
+      "heading": 177,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.63
+    },
+    {
+      "id": "esplanade/promenade-bin-4",
+      "type": "bin",
+      "area": "shore-d",
+      "description": "litter bin on the promenade",
+      "at": [181.52, 211.98],
+      "heading": 158,
+      "colour": "charcoal"
+    },
+    {
+      "id": "esplanade/promenade-planter-20",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [188.44, 217.61],
+      "heading": 145,
+      "kind": "stone",
+      "size": [2.2, 0.9],
+      "plants": "shrub_03",
+      "growth": 0.88
+    },
+    {
+      "id": "esplanade/promenade-planter-21",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [190.88, 223.7],
+      "heading": 134,
+      "kind": "stone",
+      "size": [2.9, 0.9],
+      "plants": "hedge",
+      "growth": 0.68
+    },
+    {
+      "id": "esplanade/promenade-planter-22",
+      "type": "planter",
+      "area": "shore-d",
+      "description": "stone planter on the promenade",
+      "at": [206.62, 234.26],
+      "heading": 183,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "hedge",
+      "growth": 0.69
+    },
+    {
+      "id": "esplanade/promenade-planter-23",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [223.05, 233.34],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "fern_02",
+      "growth": 0.63
+    },
+    {
+      "id": "esplanade/promenade-planter-24",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [233.83, 229.2],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "hedge",
+      "growth": 0.79
+    },
+    {
+      "id": "esplanade/promenade-planter-25",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [244.65, 227.06],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.6, 0.9],
+      "plants": "hedge",
+      "growth": 0.63
+    },
+    {
+      "id": "esplanade/promenade-bin-5",
+      "type": "bin",
+      "area": "shore-e",
+      "description": "litter bin on the promenade",
+      "at": [255.78, 229.51],
+      "heading": 183,
+      "colour": "charcoal"
+    },
+    {
+      "id": "esplanade/promenade-planter-26",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [266.77, 228.97],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.59
+    },
+    {
+      "id": "esplanade/promenade-planter-27",
+      "type": "planter",
+      "area": "shore-e",
+      "description": "stone planter on the promenade",
+      "at": [277.68, 226.93],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.7, 0.9],
+      "plants": "hedge",
+      "growth": 0.68
+    },
+    {
+      "id": "esplanade/promenade-planter-28",
+      "type": "planter",
+      "area": "shore-f",
+      "description": "stone planter on the promenade",
+      "at": [292.02, 224.73],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "anthurium_botany_01",
+      "growth": 0.62
+    },
+    {
+      "id": "esplanade/promenade-planter-29",
+      "type": "planter",
+      "area": "shore-f",
+      "description": "stone planter on the promenade",
+      "at": [303.08, 225.68],
+      "heading": 183,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "hedge",
+      "growth": 0.68
+    },
+    {
+      "id": "esplanade/promenade-planter-30",
+      "type": "planter",
+      "area": "shore-f",
+      "description": "stone planter on the promenade",
+      "at": [317.47, 222.16],
+      "heading": 214,
+      "kind": "stone",
+      "size": [2.8, 0.9],
+      "plants": "fern_02",
+      "growth": 0.76
+    },
+    {
+      "id": "esplanade/promenade-bin-6",
+      "type": "bin",
+      "area": "shore-f",
+      "description": "litter bin on the promenade",
+      "at": [328.26, 218.49],
+      "heading": 214,
+      "colour": "charcoal"
+    },
+    {
+      "id": "esplanade/promenade-planter-31",
+      "type": "planter",
+      "area": "shore-f",
+      "description": "stone planter on the promenade",
+      "at": [340.2, 223.6],
+      "heading": 128,
+      "kind": "stone",
+      "size": [3.0, 0.9],
+      "plants": "hedge",
+      "growth": 0.8
+    },
+    {
+      "id": "esplanade/paving-fill-1",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "inland",
+      "outline": [
+        [28.15, 273.23], [31.12, 261.39], [35.37, 254.93], [43.1, 247.41], [47.33, 245.8], [50.17, 244.99],
+        [53.58, 244.4], [57.89, 244.35], [62.42, 244.94], [65.77, 245.74], [68.78, 246.87], [77.83, 250.89],
+        [89.98, 256.47], [116.97, 266.74], [121.35, 271.67], [124.03, 279.53], [123.91, 286.58], [119.94, 299.37],
+        [115.83, 307.4], [110.15, 314.85], [104.79, 317.66], [97.13, 317.52], [49.23, 306.04], [44.21, 303.52],
+        [44.13, 303.65], [44.93, 304.21], [45.89, 305.04], [46.77, 305.96], [47.55, 306.96], [48.24, 308.03],
+        [48.81, 309.17], [49.27, 310.35], [49.61, 311.58], [49.78, 312.54], [49.93, 312.52], [49.79, 307.0],
+        [97.0, 318.13], [104.86, 318.3], [110.65, 315.24], [116.35, 307.75], [120.51, 299.63], [124.53, 286.6],
+        [124.66, 279.42], [121.91, 271.38], [117.23, 266.17], [91.09, 256.15], [91.61, 254.24], [87.76, 250.94],
+        [92.64, 245.87], [96.31, 248.84], [105.94, 243.45], [109.42, 242.36], [116.98, 242.08], [123.36, 243.12],
+        [132.78, 247.95], [140.24, 256.46], [142.75, 262.94], [144.13, 270.4], [155.21, 269.81], [162.8, 278.42],
+        [159.49, 282.52], [158.13, 285.77], [158.27, 291.79], [161.93, 297.76], [168.31, 300.56], [175.17, 299.37],
+        [180.52, 293.79], [181.5, 288.25], [180.73, 284.49], [175.24, 277.91], [182.13, 266.95], [208.3, 265.21],
+        [208.26, 264.65], [206.65, 264.73], [206.54, 260.53], [211.16, 252.74], [219.56, 249.02], [226.63, 250.49],
+        [232.65, 255.27], [236.18, 262.0], [250.99, 260.97], [252.33, 282.89], [252.48, 282.89], [252.57, 281.86],
+        [252.82, 280.58], [253.19, 279.33], [253.69, 278.12], [254.3, 276.98], [255.03, 275.9], [255.86, 274.89],
+        [256.79, 273.98], [257.8, 273.16], [258.89, 272.45], [260.05, 271.86], [261.26, 271.38], [262.51, 271.02],
+        [263.79, 270.79], [265.09, 270.7], [266.38, 270.73], [265.48, 269.96], [263.95, 241.41], [332.61, 237.04],
+        [334.23, 265.92], [335.13, 265.08], [336.16, 264.3], [337.26, 263.62], [338.43, 263.06], [339.65, 262.61],
+        [340.9, 262.29], [341.96, 262.13], [341.95, 261.98], [334.97, 261.98], [333.16, 236.49], [332.99, 236.13],
+        [332.61, 236.0], [263.4, 240.87], [263.08, 241.0], [262.92, 241.41], [264.38, 261.98], [251.82, 261.98],
+        [251.72, 260.55], [251.52, 260.27], [251.23, 260.17], [236.49, 261.43], [233.07, 254.92], [226.77, 249.94],
+        [219.6, 248.44], [219.35, 248.49], [210.81, 252.3], [206.01, 260.39], [205.8, 261.98], [142.98, 261.98],
+        [142.03, 259.19], [140.63, 256.07], [138.91, 253.7], [137.01, 251.48], [133.18, 247.59], [131.29, 246.23],
+        [129.38, 245.09], [126.65, 243.85], [123.44, 242.6], [120.38, 241.97], [117.04, 241.55], [112.8, 241.42],
+        [109.24, 241.86], [105.74, 242.97], [102.51, 244.26], [100.0, 245.54], [96.36, 248.14], [93.28, 245.06],
+        [93.0, 244.94], [92.75, 244.98], [86.94, 250.76], [86.82, 250.98], [86.8, 251.26], [86.96, 251.51],
+        [90.87, 254.36], [89.82, 255.81], [78.68, 250.71], [69.0, 246.39], [65.95, 245.25], [62.49, 244.43],
+        [57.96, 243.81], [53.54, 243.89], [50.08, 244.48], [47.14, 245.31], [42.81, 246.97], [34.96, 254.59],
+        [30.69, 261.09], [30.43, 261.98], [29.98, 261.98], [29.98, 263.76], [27.61, 273.25], [28.14, 283.85],
+        [29.98, 288.55], [29.98, 300.01], [31.38, 299.74], [32.69, 299.62], [34.0, 299.63], [35.31, 299.77],
+        [36.6, 300.05], [38.46, 300.72], [31.97, 292.14], [28.65, 283.77]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-2",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "inland",
+      "outline": [
+        [210.95, 311.76], [210.71, 311.77], [211.58, 327.86], [214.31, 328.91], [214.04, 326.9], [214.03, 325.68],
+        [214.13, 324.46], [214.34, 323.26], [214.67, 322.08], [215.11, 320.95], [215.65, 319.85], [216.29, 318.81],
+        [217.03, 317.84], [217.85, 316.94], [218.8, 316.1], [220.08, 314.62], [221.0, 313.77], [222.01, 313.01],
+        [223.09, 312.35], [224.22, 311.81], [225.4, 311.37], [226.61, 311.05], [227.85, 310.85], [230.02, 310.78],
+        [225.93, 261.17], [222.83, 258.85], [218.53, 259.48], [215.78, 263.21], [218.79, 316.05], [211.25, 317.13]
+      ],
+      "holes": [[[217.36, 261.98], [218.81, 259.96], [222.69, 259.41], [225.43, 261.45], [225.46, 261.98]]],
+      "surface": "granite slabs",
+      "walk": false
+    },
+    {
+      "id": "esplanade/paving-fill-3",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "landmarks",
+      "outline": [
+        [102.48, 329.16], [102.66, 329.24], [104.93, 325.16], [111.18, 321.21], [119.95, 320.09], [131.14, 322.34],
+        [140.63, 326.42], [149.7, 332.61], [152.52, 335.57], [154.52, 340.21], [154.64, 346.53], [146.13, 380.06],
+        [142.84, 391.14], [142.98, 391.19], [143.42, 390.26], [144.09, 389.14], [144.86, 388.1], [145.74, 387.14],
+        [146.71, 386.27], [147.76, 385.5], [148.88, 384.84], [150.06, 384.3], [151.29, 383.88], [152.56, 383.58],
+        [153.85, 383.41], [155.14, 383.38], [156.44, 383.47], [157.46, 383.64], [157.5, 383.5], [146.94, 379.98],
+        [155.27, 346.64], [155.13, 340.16], [153.05, 335.24], [150.16, 332.18], [140.89, 325.85], [131.3, 321.74],
+        [119.96, 319.45], [110.97, 320.62], [104.53, 324.68]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-4",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "inland",
+      "outline": [
+        [77.76, 368.97], [77.65, 369.06], [78.29, 369.92], [78.97, 371.04], [79.53, 372.22], [79.98, 373.46],
+        [80.29, 374.73], [80.47, 376.03], [80.52, 377.35], [80.44, 378.66], [80.23, 379.95], [79.95, 380.98],
+        [80.09, 381.03], [83.02, 374.41], [99.69, 335.83], [99.48, 335.74], [82.3, 373.38]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-5",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-b",
+      "outline": [
+        [14.84, 268.08], [16.52, 267.38], [17.22, 265.71], [16.52, 264.05], [14.84, 263.36], [13.62, 263.7],
+        [13.16, 264.05], [12.46, 265.71], [13.21, 267.42]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-6",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "shore-b",
+      "outline": [
+        [20.22, 262.78], [21.84, 263.43], [23.52, 262.74], [24.22, 261.07], [23.52, 259.41], [21.84, 258.71],
+        [20.62, 259.06], [20.18, 259.41], [19.48, 261.07]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-7",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "inland",
+      "outline": [
+        [162.45, 376.46], [162.58, 376.52], [163.08, 375.57], [163.81, 374.48], [164.65, 373.46], [165.58, 372.53],
+        [166.61, 371.7], [167.71, 370.98], [168.88, 370.38], [170.1, 369.89], [170.98, 369.65], [170.97, 369.57],
+        [164.83, 369.55]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/paving-fill-8",
+      "type": "paving",
+      "description": "pavement up to the building",
+      "area": "inland",
+      "outline": [
+        [174.44, 368.31], [174.48, 368.46], [175.42, 368.26], [176.69, 368.11], [177.95, 368.09], [179.22, 368.2],
+        [180.47, 368.43], [181.69, 368.78], [182.94, 369.27], [180.64, 365.99]
+      ],
+      "surface": "granite slabs"
+    },
+    {
+      "id": "esplanade/lawn-float",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-g",
+      "description": "park lawn",
+      "outline": [
+        [363.01, 252.0], [361.87, 252.22], [360.89, 252.87], [360.35, 253.6], [360.01, 254.73], [360.0, 284.01],
+        [360.24, 285.17], [360.89, 286.13], [361.87, 286.78], [363.01, 287.0], [396.99, 287.0], [398.17, 286.76],
+        [399.13, 286.11], [399.78, 285.13], [400.0, 284.01], [400.0, 255.01], [399.76, 253.83], [399.11, 252.87],
+        [398.13, 252.22], [396.99, 252.0]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [679.64, 220.43], [686.0, 230.54], [687.26, 233.93], [687.5, 234.11], [687.79, 234.07], [688.0, 233.73],
+        [687.93, 215.18], [687.6, 215.0], [675.76, 215.0], [675.5, 215.09], [675.36, 215.37], [675.44, 215.63]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-2",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [683.3, 289.52], [688.0, 282.74], [688.0, 251.47], [687.44, 250.28], [686.67, 241.26], [683.35, 231.95],
+        [677.31, 222.32], [672.31, 216.62], [671.96, 216.49], [671.63, 216.74], [669.2, 223.05], [665.44, 239.61],
+        [662.34, 259.25], [662.51, 259.52], [666.16, 262.02], [679.35, 271.63], [679.84, 272.34], [679.87, 273.17],
+        [679.63, 273.7], [679.21, 274.08], [672.85, 277.6], [667.73, 279.17], [661.67, 279.57], [656.32, 278.6],
+        [656.02, 278.67], [655.87, 278.89], [652.47, 291.38], [652.6, 291.63], [652.89, 291.73], [681.94, 290.21],
+        [682.81, 289.97]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-3",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [657.96, 275.26], [657.89, 275.63], [658.16, 275.89], [661.78, 276.56], [667.19, 276.2], [671.54, 274.9],
+        [675.12, 272.92], [675.29, 272.53], [675.13, 272.26], [665.89, 265.53], [665.6, 265.46], [665.34, 265.61]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-4",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [637.96, 240.17], [637.87, 240.44], [638.01, 240.72], [640.64, 242.97], [640.91, 243.04], [641.15, 242.92],
+        [645.99, 231.36], [646.46, 230.84], [647.02, 230.61], [647.73, 230.64], [648.25, 230.92], [648.74, 231.64],
+        [648.74, 232.53], [643.58, 244.99], [643.58, 245.31], [659.05, 256.98], [659.49, 257.01], [659.68, 256.73],
+        [662.48, 239.1], [666.25, 222.49], [666.2, 222.18], [665.86, 222.0], [651.81, 222.07]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-5",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [644.83, 267.92], [644.73, 268.17], [644.82, 268.43], [648.47, 272.17], [654.13, 274.81], [654.39, 274.83],
+        [654.62, 274.69], [662.87, 263.91], [662.94, 263.58], [662.77, 263.34], [659.77, 261.28], [654.41, 257.25],
+        [654.06, 257.19]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-6",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [612.0, 287.6], [612.12, 287.88], [612.4, 288.0], [640.11, 288.0], [640.82, 291.68], [641.06, 291.97],
+        [647.75, 292.0], [648.93, 291.94], [649.23, 291.72], [653.01, 277.76], [652.79, 277.49], [646.71, 274.64],
+        [641.22, 268.93], [639.04, 263.87], [638.03, 257.95], [639.96, 246.44], [639.83, 246.22], [636.19, 243.11],
+        [635.92, 243.07], [635.68, 243.21], [628.06, 253.03], [627.99, 253.37], [628.28, 254.0], [612.4, 254.0],
+        [612.05, 254.21]
+      ]
+    },
+    {
+      "id": "esplanade/lawn-youth-park-7",
+      "type": "paving",
+      "surface": "lawn",
+      "raised": 0.03,
+      "area": "shore-i",
+      "description": "park lawn",
+      "outline": [
+        [641.06, 257.79], [641.93, 263.02], [642.74, 264.9], [642.94, 265.08], [643.21, 265.09], [651.43, 255.55],
+        [651.51, 255.19], [651.36, 254.97], [643.21, 248.84], [642.87, 248.77], [642.57, 249.09]
+      ]
+    },
+    {
+      "id": "esplanade/paving-shore-g",
+      "type": "paving",
+      "area": "shore-g",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [366.0, 237.5], [356.01, 232.19], [356.0, 288.0], [470.0, 288.0], [470.0, 285.41], [403.99, 285.4],
+        [403.99, 249.99], [470.0, 249.99], [470.0, 237.9]
+      ],
+      "holes": [
+        [[361.83, 252.23], [362.39, 252.05], [363.01, 251.99], [396.99, 251.99], [397.57, 252.04], [398.13, 252.21], [398.92, 252.69], [399.34, 253.11], [399.77, 253.83], [399.95, 254.39], [400.01, 255.01], [400.01, 284.01], [399.96, 284.57], [399.79, 285.13], [399.31, 285.92], [398.89, 286.34], [398.17, 286.77], [397.61, 286.95], [396.99, 287.01], [363.01, 287.01], [362.43, 286.96], [361.87, 286.79], [361.08, 286.31], [360.66, 285.89], [360.23, 285.17], [360.05, 284.61], [359.99, 284.01], [359.99, 255.01], [360.11, 254.15], [360.49, 253.34], [361.08, 252.69]]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-g-1",
+      "type": "river wall",
+      "area": "shore-g",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[356.0, 232.19], [366.0, 237.5], [470.0, 237.9]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-g-1",
+      "type": "railing",
+      "area": "shore-g",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[355.86, 232.45], [365.92, 237.8], [470.0, 238.2]]
+    },
+    {
+      "id": "esplanade/paving-shore-h",
+      "type": "paving",
+      "area": "shore-h",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[470.0, 237.9], [470.0, 249.99], [585.0, 249.99], [585.0, 238.34]]
+    },
+    {
+      "id": "esplanade/paving-shore-h-2",
+      "type": "paving",
+      "area": "shore-h",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[470.0, 285.41], [470.0, 288.0], [585.0, 288.0], [585.0, 285.41]]
+    },
+    {
+      "id": "esplanade/river-wall-shore-h-1",
+      "type": "river wall",
+      "area": "shore-h",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[470.0, 237.9], [585.0, 238.34]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-h-1",
+      "type": "railing",
+      "area": "shore-h",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[470.0, 238.2], [585.0, 238.64]]
+    },
+    {
+      "id": "esplanade/paving-shore-i",
+      "type": "paving",
+      "area": "shore-i",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [636.5, 226.0], [628.0, 238.5], [585.0, 238.34], [585.0, 249.99], [602.01, 250.0], [602.01, 285.4],
+        [585.0, 285.41], [585.0, 288.0], [612.31, 288.0], [612.08, 287.86], [611.99, 287.6], [611.99, 254.4],
+        [612.04, 254.21], [612.17, 254.06], [612.4, 253.99], [628.26, 253.99], [627.98, 253.37], [628.05, 253.02],
+        [634.26, 244.96], [635.67, 243.2], [635.92, 243.06], [636.26, 243.15], [639.84, 246.21], [639.97, 246.44],
+        [638.04, 257.95], [639.05, 263.86], [641.23, 268.92], [646.72, 274.63], [652.79, 277.48], [653.01, 277.72],
+        [653.02, 277.96], [650.27, 288.0], [653.36, 288.0], [655.86, 278.89], [656.09, 278.62], [656.33, 278.59],
+        [661.67, 279.56], [667.73, 279.16], [672.85, 277.59], [679.2, 274.07], [679.63, 273.68], [679.86, 273.17],
+        [679.83, 272.34], [679.34, 271.64], [666.15, 262.03], [662.5, 259.53], [662.33, 259.25], [665.43, 239.6],
+        [669.19, 223.05], [671.62, 216.74], [671.77, 216.55], [672.0, 216.47], [672.32, 216.61], [677.32, 222.32],
+        [683.36, 231.94], [686.68, 241.26], [687.45, 250.28], [688.01, 251.46], [688.01, 282.74], [687.94, 282.93],
+        [684.39, 288.0], [690.0, 288.0], [690.0, 199.39], [683.06, 199.88], [655.15, 201.53], [639.09, 202.37]
+      ],
+      "holes": [
+        [[687.6, 214.99], [687.89, 215.11], [688.01, 215.4], [688.01, 233.73], [687.89, 234.01], [687.61, 234.13], [687.38, 234.07], [687.23, 233.9], [685.99, 230.54], [679.63, 220.44], [675.45, 215.67], [675.35, 215.37], [675.49, 215.08], [675.76, 214.99]],
+        [[657.89, 275.36], [665.33, 265.6], [665.6, 265.45], [665.9, 265.52], [675.14, 272.25], [675.3, 272.53], [675.28, 272.73], [675.13, 272.93], [671.54, 274.91], [667.19, 276.21], [661.78, 276.57], [658.16, 275.9], [657.99, 275.8], [657.88, 275.63]],
+        [[640.63, 242.98], [638.0, 240.73], [637.87, 240.48], [637.9, 240.23], [651.77, 222.08], [652.03, 221.99], [665.86, 221.99], [666.06, 222.04], [666.21, 222.17], [666.26, 222.49], [662.49, 239.1], [659.69, 256.73], [659.56, 256.97], [659.3, 257.07], [659.04, 256.99], [643.7, 245.47], [643.57, 245.31], [643.57, 244.99], [648.73, 232.52], [648.73, 231.65], [648.24, 230.93], [647.73, 230.65], [647.02, 230.62], [646.47, 230.85], [646.0, 231.37], [641.25, 242.79], [640.99, 243.03]],
+        [[644.77, 267.98], [653.86, 257.31], [654.06, 257.18], [654.42, 257.24], [659.78, 261.27], [662.78, 263.33], [662.95, 263.58], [662.88, 263.92], [654.63, 274.7], [654.4, 274.84], [654.13, 274.82], [648.46, 272.18], [644.81, 268.44], [644.72, 268.21]],
+        [[641.92, 263.02], [641.04, 257.83], [642.56, 249.09], [642.73, 248.83], [642.99, 248.75], [643.22, 248.83], [651.37, 254.96], [651.49, 255.11], [651.53, 255.3], [651.44, 255.56], [643.32, 265.05], [643.01, 265.11], [642.73, 264.91]]
+      ]
+    },
+    {
+      "id": "esplanade/river-wall-shore-i-1",
+      "type": "river wall",
+      "area": "shore-i",
+      "description": "stone wall down to the water with a pale coping",
+      "path": [[585.0, 238.34], [628.0, 238.5], [636.5, 226.0], [639.09, 202.37], [690.05, 199.38]],
+      "solid": false
+    },
+    {
+      "id": "esplanade/railing-shore-i-1",
+      "type": "railing",
+      "area": "shore-i",
+      "kind": "bars",
+      "colour": "steel",
+      "height": 1.05,
+      "raised": 0.08,
+      "description": "railing along the water",
+      "path": [[585.0, 238.64], [628.16, 238.8], [636.79, 226.11], [639.36, 202.65], [690.07, 199.68]]
+    },
+    {
+      "id": "esplanade/road-avenue-west",
+      "type": "paving",
+      "area": "avenue-west",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [[470.0, 308.03], [356.0, 314.05], [356.0, 322.0], [470.0, 322.0]]
+    },
+    {
+      "id": "esplanade/paving-avenue-west",
+      "type": "paving",
+      "area": "avenue-west",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[356.0, 314.05], [470.0, 308.03], [470.0, 288.0], [356.0, 288.0]]
+    },
+    {
+      "id": "esplanade/kerb-avenue-west-1",
+      "type": "kerb",
+      "area": "avenue-west",
+      "description": "granite kerb",
+      "path": [[470.0, 308.03], [356.0, 314.1]]
+    },
+    {
+      "id": "esplanade/double-yellow-avenue-west-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "double yellow line, no parking",
+      "path": [[470.0, 308.41], [356.45, 314.4]]
+    },
+    {
+      "id": "esplanade/road-avenue-middle",
+      "type": "paving",
+      "area": "avenue-middle",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [473.44, 321.96], [521.03, 319.45], [557.97, 317.74], [585.0, 316.17], [585.0, 302.05], [557.19, 303.66],
+        [520.43, 305.37], [470.0, 308.03], [470.0, 322.0]
+      ]
+    },
+    {
+      "id": "esplanade/paving-avenue-middle",
+      "type": "paving",
+      "area": "avenue-middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[470.0, 308.03], [520.43, 305.37], [557.19, 303.66], [585.0, 302.05], [585.0, 288.0], [470.0, 288.0]]
+    },
+    {
+      "id": "esplanade/paving-avenue-middle-2",
+      "type": "paving",
+      "area": "avenue-middle",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[585.0, 316.17], [557.97, 317.74], [521.03, 319.45], [472.72, 322.0], [585.0, 322.0]]
+    },
+    {
+      "id": "esplanade/kerb-avenue-middle-1",
+      "type": "kerb",
+      "area": "avenue-middle",
+      "description": "granite kerb",
+      "path": [[585.0, 302.05], [557.19, 303.66], [520.43, 305.37], [470.0, 308.03]]
+    },
+    {
+      "id": "esplanade/kerb-avenue-middle-2",
+      "type": "kerb",
+      "area": "avenue-middle",
+      "description": "granite kerb",
+      "path": [[472.67, 322.0], [521.03, 319.45], [557.97, 317.74], [585.0, 316.17]]
+    },
+    {
+      "id": "esplanade/double-yellow-avenue-middle-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "double yellow line, no parking",
+      "path": [[585.0, 302.43], [557.21, 304.04], [520.45, 305.75], [470.0, 308.41]]
+    },
+    {
+      "id": "esplanade/double-yellow-avenue-middle-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "double yellow line, no parking",
+      "path": [[474.04, 321.55], [521.01, 319.07], [557.95, 317.36], [585.0, 315.79]]
+    },
+    {
+      "id": "esplanade/road-avenue-east",
+      "type": "paving",
+      "area": "avenue-east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface",
+      "light_density": 5,
+      "outline": [
+        [609.42, 314.78], [690.0, 310.53], [690.0, 290.96], [688.27, 292.9], [685.24, 295.89], [684.51, 296.36],
+        [683.76, 296.65], [683.32, 296.74], [608.72, 300.69], [585.0, 302.05], [585.0, 316.17]
+      ]
+    },
+    {
+      "id": "esplanade/paving-avenue-east",
+      "type": "paving",
+      "area": "avenue-east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [
+        [608.66, 300.7], [683.32, 296.74], [683.76, 296.65], [684.51, 296.36], [685.24, 295.89], [688.27, 292.9],
+        [690.0, 290.96], [690.0, 288.0], [684.39, 288.0], [683.36, 289.47], [682.91, 289.91], [682.74, 290.01],
+        [681.94, 290.22], [652.85, 291.74], [652.56, 291.6], [652.46, 291.26], [653.36, 288.0], [650.27, 288.0],
+        [649.22, 291.76], [648.93, 291.95], [647.73, 292.01], [641.21, 292.01], [641.02, 291.96], [640.81, 291.68],
+        [640.1, 288.01], [585.0, 288.0], [585.0, 302.05]
+      ]
+    },
+    {
+      "id": "esplanade/paving-avenue-east-2",
+      "type": "paving",
+      "area": "avenue-east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[690.0, 310.53], [609.44, 314.77], [585.0, 316.17], [585.0, 322.0], [690.0, 322.0]]
+    },
+    {
+      "id": "esplanade/kerb-avenue-east-1",
+      "type": "kerb",
+      "area": "avenue-east",
+      "description": "granite kerb",
+      "path": [
+        [690.0, 291.03], [690.0, 290.96], [688.27, 292.9], [685.24, 295.89], [684.16, 296.52], [682.93, 296.78],
+        [608.72, 300.69], [585.0, 302.05]
+      ]
+    },
+    {
+      "id": "esplanade/kerb-avenue-east-2",
+      "type": "kerb",
+      "area": "avenue-east",
+      "description": "granite kerb",
+      "path": [[585.0, 316.17], [609.44, 314.77], [690.0, 310.48]]
+    },
+    {
+      "id": "esplanade/double-yellow-avenue-east-1",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "double yellow line, no parking",
+      "path": [
+        [689.55, 292.04], [688.54, 293.17], [685.45, 296.2], [684.3, 296.87], [682.97, 297.16], [608.74, 301.07],
+        [585.0, 302.43]
+      ]
+    },
+    {
+      "id": "esplanade/double-yellow-avenue-east-2",
+      "type": "lines",
+      "kind": "double yellow",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "double yellow line, no parking",
+      "path": [[585.0, 315.79], [609.42, 314.4], [689.55, 310.17]]
+    },
+    {
+      "id": "esplanade/lane-line-173791995-1-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[690.0, 306.87], [678.23, 307.49]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-1-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[585.0, 312.52], [575.42, 313.06]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-1-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[609.23, 311.13], [585.0, 312.52]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-2-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[585.0, 309.11], [575.23, 309.67]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-2-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[609.04, 307.74], [585.0, 309.11]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-3-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[585.0, 305.71], [575.04, 306.28]]
+    },
+    {
+      "id": "esplanade/lane-line-180551367-3-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[608.85, 304.34], [585.0, 305.71]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-1-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[470.0, 318.49], [457.15, 319.18]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-1-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[485.37, 317.69], [470.0, 318.49]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-2-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[470.0, 315.09], [456.97, 315.78]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-2-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[485.19, 314.29], [470.0, 315.09]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-3-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[470.0, 311.68], [456.79, 312.39]]
+    },
+    {
+      "id": "esplanade/lane-line-479565608-3-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[485.02, 310.9], [470.0, 311.68]]
+    },
+    {
+      "id": "esplanade/lane-line-581942152-1-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[678.23, 307.49], [609.22, 311.13]]
+    },
+    {
+      "id": "esplanade/lane-line-581942152-2-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[678.05, 304.1], [609.04, 307.74]]
+    },
+    {
+      "id": "esplanade/lane-line-581942152-3-avenue-east",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-east",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[676.81, 300.76], [608.86, 304.34]]
+    },
+    {
+      "id": "esplanade/lane-line-633340452-1-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[457.15, 319.18], [422.3, 321.0]]
+    },
+    {
+      "id": "esplanade/lane-line-633340452-2-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[456.97, 315.78], [422.13, 317.61]]
+    },
+    {
+      "id": "esplanade/lane-line-633340452-3-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[456.79, 312.39], [421.95, 314.21]]
+    },
+    {
+      "id": "esplanade/lane-line-633340456-1-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[557.74, 314.09], [520.85, 315.81]]
+    },
+    {
+      "id": "esplanade/lane-line-633340456-2-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[557.58, 310.7], [520.7, 312.41]]
+    },
+    {
+      "id": "esplanade/lane-line-633340456-3-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[557.42, 307.3], [520.54, 309.02]]
+    },
+    {
+      "id": "esplanade/lane-line-633343709-1-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[422.31, 321.0], [403.43, 322.0]]
+    },
+    {
+      "id": "esplanade/lane-line-633343709-2-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[422.13, 317.61], [398.27, 318.87]]
+    },
+    {
+      "id": "esplanade/lane-line-633343709-3-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[421.95, 314.21], [398.09, 315.47]]
+    },
+    {
+      "id": "esplanade/lane-line-635394837-1-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[575.43, 313.06], [557.78, 314.09]]
+    },
+    {
+      "id": "esplanade/lane-line-635394837-2-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[575.23, 309.67], [557.58, 310.7]]
+    },
+    {
+      "id": "esplanade/lane-line-635394837-3-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[575.03, 306.28], [557.38, 307.3]]
+    },
+    {
+      "id": "esplanade/lane-line-763531722-2-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[398.27, 318.87], [362.37, 320.77]]
+    },
+    {
+      "id": "esplanade/lane-line-763531722-3-avenue-west",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-west",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[398.09, 315.47], [362.19, 317.37]]
+    },
+    {
+      "id": "esplanade/lane-line-842953325-1-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[520.88, 315.81], [485.37, 317.69]]
+    },
+    {
+      "id": "esplanade/lane-line-842953325-2-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[520.7, 312.41], [485.19, 314.29]]
+    },
+    {
+      "id": "esplanade/lane-line-842953325-3-avenue-middle",
+      "type": "lines",
+      "kind": "dashed white",
+      "smooth": false,
+      "area": "avenue-middle",
+      "description": "lane marking on Raffles Avenue",
+      "path": [[520.52, 309.02], [485.02, 310.9]]
+    },
+    {
+      "id": "esplanade/tree-2619487991",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-g",
+      "at": [381.73, 246.57],
+      "height": 11.8,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/tree-3953557447",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "avenue-east",
+      "at": [638.87, 319.69],
+      "height": 8.0,
+      "description": "broadleaf"
+    },
+    {
+      "id": "esplanade/tree-3953557448",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "avenue-east",
+      "at": [679.47, 316.73],
+      "height": 15.2,
+      "description": "rain tree"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-west-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-west",
+      "at": [461.01, 307.76],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-west-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-west",
+      "at": [433.05, 309.23],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-west-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-west",
+      "at": [405.09, 310.7],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-west-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-west",
+      "at": [377.13, 312.18],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [576.01, 301.81],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [548.06, 303.33],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [520.09, 304.63],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [492.13, 306.11],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-5",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [498.0, 321.42],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-6",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [525.96, 319.98],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-middle-7",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-middle",
+      "at": [553.93, 318.68],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-1",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [683.2, 296.0],
+      "heading": 6,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-2",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [655.24, 297.49],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-3",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [627.28, 298.96],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-4",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [599.32, 300.48],
+      "heading": 3,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-5",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [593.99, 316.41],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-6",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [621.94, 314.87],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-7",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [649.9, 313.4],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/street-lamp-avenue-east-8",
+      "type": "lamp post",
+      "kind": "road",
+      "area": "avenue-east",
+      "at": [677.87, 311.92],
+      "heading": 183,
+      "description": "street lamp"
+    },
+    {
+      "id": "esplanade/lamp-float-1",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-g",
+      "at": [368.0, 240.41],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-1",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-g",
+      "at": [377.2, 240.74],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/lamp-float-2",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-g",
+      "at": [395.6, 240.52],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-2",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-g",
+      "at": [404.8, 240.86],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/bin-float-1",
+      "type": "bin",
+      "area": "shore-g",
+      "at": [414.0, 240.19],
+      "heading": 180,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "esplanade/lamp-float-3",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-g",
+      "at": [423.2, 240.63],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-3",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-g",
+      "at": [432.4, 240.97],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/lamp-float-4",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-g",
+      "at": [450.8, 240.74],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-4",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-g",
+      "at": [460.0, 241.08],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/bin-float-2",
+      "type": "bin",
+      "area": "shore-g",
+      "at": [469.2, 240.41],
+      "heading": 180,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "esplanade/lamp-float-5",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-h",
+      "at": [478.4, 240.85],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-5",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-h",
+      "at": [487.6, 241.19],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/lamp-float-6",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-h",
+      "at": [506.0, 240.96],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-6",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-h",
+      "at": [515.2, 241.3],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/bin-float-3",
+      "type": "bin",
+      "area": "shore-h",
+      "at": [524.4, 240.63],
+      "heading": 180,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "esplanade/lamp-float-7",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-h",
+      "at": [533.6, 241.07],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-7",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-h",
+      "at": [542.8, 241.41],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/lamp-float-8",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-h",
+      "at": [561.2, 241.18],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-8",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-h",
+      "at": [570.4, 241.52],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/bin-float-4",
+      "type": "bin",
+      "area": "shore-h",
+      "at": [579.6, 240.85],
+      "heading": 180,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "esplanade/lamp-float-9",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-i",
+      "at": [588.8, 241.29],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-9",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-i",
+      "at": [598.0, 241.63],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/lamp-float-10",
+      "type": "lamp post",
+      "kind": "promenade",
+      "area": "shore-i",
+      "at": [616.4, 241.4],
+      "heading": 180,
+      "description": "promenade lamp before The Float"
+    },
+    {
+      "id": "esplanade/bench-float-10",
+      "type": "bench",
+      "kind": "plain",
+      "area": "shore-i",
+      "at": [625.6, 241.74],
+      "heading": 180,
+      "length": 2.4,
+      "description": "timber bench facing the floating stage"
+    },
+    {
+      "id": "esplanade/bin-float-5",
+      "type": "bin",
+      "area": "shore-i",
+      "at": [634.8, 241.08],
+      "heading": 180,
+      "colour": "charcoal",
+      "description": "litter bin"
+    },
+    {
+      "id": "esplanade/tree-float-1",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-g",
+      "at": [385.0, 283.4],
+      "height": 8.7,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-2",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-g",
+      "at": [369.01, 262.51],
+      "height": 10.6,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-3",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-g",
+      "at": [391.88, 268.38],
+      "height": 11.8,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-4",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-g",
+      "at": [377.8, 269.66],
+      "height": 8.1,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-5",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-g",
+      "at": [379.87, 260.66],
+      "height": 8.1,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-6",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-g",
+      "at": [367.7, 276.22],
+      "height": 11.4,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-7",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-g",
+      "at": [393.2, 257.41],
+      "height": 7.4,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-8",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-i",
+      "at": [655.44, 226.26],
+      "height": 10.1,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-9",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-i",
+      "at": [676.13, 257.74],
+      "height": 14.2,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-10",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-i",
+      "at": [637.16, 284.96],
+      "height": 7.9,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-11",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-i",
+      "at": [685.51, 273.85],
+      "height": 10.3,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-12",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-i",
+      "at": [630.89, 276.61],
+      "height": 11.6,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-13",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-i",
+      "at": [618.75, 263.05],
+      "height": 7.6,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-14",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-i",
+      "at": [670.86, 281.9],
+      "height": 9.7,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-15",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-i",
+      "at": [681.4, 242.27],
+      "height": 13.3,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-16",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-i",
+      "at": [633.45, 257.96],
+      "height": 8.0,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-17",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-i",
+      "at": [627.93, 266.82],
+      "height": 10.2,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-18",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-i",
+      "at": [656.18, 250.35],
+      "height": 13.3,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-19",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-i",
+      "at": [668.56, 260.74],
+      "height": 7.6,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-20",
+      "type": "tree",
+      "species": "palm",
+      "area": "shore-i",
+      "at": [658.95, 285.73],
+      "height": 9.9,
+      "description": "palm on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-21",
+      "type": "tree",
+      "species": "rain tree",
+      "area": "shore-i",
+      "at": [646.08, 287.22],
+      "height": 14.2,
+      "description": "rain tree on the lawn"
+    },
+    {
+      "id": "esplanade/tree-float-22",
+      "type": "tree",
+      "species": "broadleaf",
+      "area": "shore-i",
+      "at": [680.57, 267.77],
+      "height": 7.2,
+      "description": "broadleaf on the lawn"
+    },
+    {
+      "id": "esplanade/planter-float-1",
+      "type": "planter",
+      "kind": "stone",
+      "area": "shore-g",
+      "at": [364, 249.6],
+      "heading": 0,
+      "size": [4.2, 1.0],
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "long stone planter at the edge of the lawn"
+    },
+    {
+      "id": "esplanade/planter-float-2",
+      "type": "planter",
+      "kind": "stone",
+      "area": "shore-g",
+      "at": [376, 249.6],
+      "heading": 0,
+      "size": [4.2, 1.0],
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "long stone planter at the edge of the lawn"
+    },
+    {
+      "id": "esplanade/planter-float-3",
+      "type": "planter",
+      "kind": "stone",
+      "area": "shore-g",
+      "at": [388, 249.6],
+      "heading": 0,
+      "size": [4.2, 1.0],
+      "plants": "anthurium_botany_01",
+      "growth": 0.75,
+      "description": "long stone planter at the edge of the lawn"
+    },
+    {
+      "id": "esplanade/planter-float-4",
+      "type": "planter",
+      "kind": "stone",
+      "area": "shore-i",
+      "at": [612, 251.5],
+      "heading": 0,
+      "size": [4.2, 1.0],
+      "plants": "hedge",
+      "growth": 0.75,
+      "description": "long stone planter at the edge of the lawn"
+    },
+    {
+      "id": "esplanade/planter-float-5",
+      "type": "planter",
+      "kind": "stone",
+      "area": "shore-i",
+      "at": [624, 251.5],
+      "heading": 0,
+      "size": [4.2, 1.0],
+      "plants": "fern_02",
+      "growth": 0.75,
+      "description": "long stone planter at the edge of the lawn"
+    },
+    {
+      "id": "esplanade/road-junction-east",
+      "type": "paving",
+      "area": "avenue-east",
+      "surface": "asphalt",
+      "raised": -0.13,
+      "description": "road surface where Raffles Avenue meets Bayfront Bridge",
+      "light_density": 5,
+      "outline": [[690, 290.96], [692.9, 290.96], [692.95, 303.1], [732.0, 302.7], [748, 302.7], [748, 310.53], [690, 310.53]]
+    },
+    {
+      "id": "esplanade/paving-junction-east",
+      "type": "paving",
+      "area": "avenue-east",
+      "surface": "granite slabs",
+      "description": "footpath paving",
+      "outline": [[690, 310.53], [748, 310.53], [748, 318], [690, 322]]
+    },
+    {
+      "id": "esplanade/kerb-junction-east",
+      "type": "kerb",
+      "area": "avenue-east",
+      "description": "granite kerb",
+      "path": [[690, 310.53], [748, 310.53]]
+    }
+  ],
+  "always_areas": ["landmarks"],
+  "seen_from": 560,
+  "probe_spacing": 26,
+  "places": [
+    {"id": "esplanade", "name": "Esplanade promenade", "at": [113.5, 229], "heading": 300},
+    {"id": "jubilee-bridge", "name": "Jubilee Bridge", "at": [-7.5, 60.0], "heading": 20},
+    {"id": "the-float", "name": "The Float", "at": [470, 243.5], "heading": 120}
+  ]
+}
